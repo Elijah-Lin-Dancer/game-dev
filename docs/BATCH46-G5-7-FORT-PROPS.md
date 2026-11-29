@@ -1,7 +1,7 @@
 # BATCH46 · G5-7 旧堡关键摆件：守门石像 + 石环篝火
 
 日期：2026-11-29
-状态：已实现、本地验收通过；Pages 线上复核与飞书待回填
+状态：已实现，Pages 线上复核通过；飞书待回填
 范围：旧堡 gate 房 / rest 房的关键摆件视觉层；32px 格子、碰撞、门锁、刷怪、Boss 状态机不动
 
 ## 目标
@@ -77,7 +77,9 @@
 | `npm run audit:font` | CHARS 1425 / CMAP 3939 / MISSING 0 |
 | `npm run audit:font:single` | `passed:true` |
 | `npm run audit:font:ui` | `passed:true`，6 张标题/地图截图 |
-| `npm run audit:pages` | 待推送后复核 |
+| `npm run audit:pages` | `passed:true`；`errors:[]`；entry scripts `assets.8aa8b108.js` / `game.68fb81ea.js`；`sw:true`；world `mire-6` 36/36、visible 1312、missing `[]` |
+
+Pages：https://elijah-lin-dancer.github.io/game-dev/ ，`docs/audit/PAGES-AUDIT.json` 已回填。
 
 ## 已知限制
 

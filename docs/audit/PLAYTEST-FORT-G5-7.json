@@ -86,7 +86,7 @@
     "auditFont": "CHARS 1425 / CMAP 3939 / MISSING 0",
     "auditFontSingle": "passed:true",
     "auditFontUi": "passed:true",
-    "auditPages": "pending after push"
+    "auditPages": "passed:true; entry assets.8aa8b108.js / game.68fb81ea.js; sw:true; world mire-6 36/36, visible 1312, missing []"
   },
   "knownLimits": [
     "fort:2-6 未在 G5-7 构建重跑整关；G5-6 的 fort:4 真实键盘 1/1 仍是最近整关基线。",
