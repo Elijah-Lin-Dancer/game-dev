@@ -61,4 +61,4 @@ G5-3 的 4 帧墙体在墙段、拐角、门洞和 2×2 障碍上仍会露出逐
 - 渲染器输出 `512×32`，在 `S` 空的一侧 2D 补 11px 石砌立面，在 `S` 有邻居的一侧填满整格并清掉接边 2px 暗边；
 - 运行时按 `this.walls` 四邻接选 `n|e|s|w`，不改 `isWall()` / `reachableTiles()` / 门锁 / 刷怪 / Boss。
 
-结果：960/844/640 与 Boss 房、gate 房截图中，连续墙段和 2×2 障碍读成一块，底部只有一道立面；`fort:4` 一次真实键盘 1/1（129.1s，26/26 HP，22 kills）；Pages `passed:true`、errors `[]`、world 36/36。这不改变第 4 条 pilot 的结论：`fort:2/3/5/6` 未在本构建重跑，640/844 真机触屏与关键摆件仍未做，49 关全量继续暂缓。
+结果：960/844/640 与 Boss 房、gate 房截图中，连续墙段和 2×2 障碍读成一块，底部只有一道立面；`fort:4` 一次真实键盘 1/1（129.1s，26/26 HP，22 kills）；Pages `passed:true`、errors `[]`、world 36/36；飞书 https://my.feishu.cn/file/IY2wbWNy0oOEkhxe1VHc2NqgnDe 。这不改变第 4 条 pilot 的结论：`fort:2/3/5/6` 未在本构建重跑，640/844 真机触屏与关键摆件仍未做，49 关全量继续暂缓。

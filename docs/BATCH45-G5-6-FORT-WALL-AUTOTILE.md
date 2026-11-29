@@ -2,6 +2,7 @@
 
 日期：2026-11-29
 状态：已完成，Pages 线上复核通过
+飞书：https://my.feishu.cn/file/IY2wbWNy0oOEkhxe1VHc2NqgnDe （file_token `IY2wbWNy0oOEkhxe1VHc2NqgnDe`，5,188 B）
 范围：旧堡 `theme==='fort'` 墙体视觉层；32px 碰撞、门锁、刷怪、Boss 状态机不动
 
 ## 目标
