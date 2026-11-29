@@ -541,11 +541,15 @@ export class Play extends Phaser.Scene {
       .setAlpha(alpha[theme] || 0.85);
   }
 
-  /* G5-3：墙体贴图。按坐标哈希选 4 帧，不改碰撞 / 门锁 / 刷怪。 */
+  /* G5-3 / G5-6：墙体贴图。16 帧四邻接 autotile，不改碰撞 / 门锁 / 刷怪。 */
   paintFortWalls(wrap, cells) {
+    // G5-6：16 帧四邻接墙体。N=1 E=2 S=4 W=8，与 art-src/g5/fort-terrain.cjs 的顺序一致。
     for (const [x, y] of cells) {
-      const frame = ((x * 7 + y * 11) % 4 + 4) % 4;
-      wrap.add(this.add.image(x * TILE + TILE / 2, y * TILE + TILE / 2, 'fortWall', frame));
+      const n = this.walls.has(x + ',' + (y - 1)) ? 1 : 0;
+      const e = this.walls.has((x + 1) + ',' + y) ? 2 : 0;
+      const s = this.walls.has(x + ',' + (y + 1)) ? 4 : 0;
+      const w = this.walls.has((x - 1) + ',' + y) ? 8 : 0;
+      wrap.add(this.add.image(x * TILE + TILE / 2, y * TILE + TILE / 2, 'fortWall', n | e | s | w));
     }
     // 墙体南侧投到下一格地面；门洞未锁前也算空地，和实际可走区域一致。
     for (const [x, y] of cells) {

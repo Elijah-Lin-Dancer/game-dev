@@ -1,8 +1,8 @@
 # 0018 · 地形美术方向：3D 像素套件，暂缓真多边形碰撞
 
 - 日期：2026-11-26
-- 状态：美术方向已接受；G5-1 / G5-2 Boss 已上线，G5-3 旧堡地形套件已发布，G5-4 已把 `fort:4` 补到 3/3 通关；真多边形碰撞仍列 backlog
-- 进展：2026-11-27 完成「蓝武士 3D 四向 Boss」（`fort:1` 2/2）、「赤武士 3D 四向 Boss」（整关 1/1）与「旧堡地形套件第一版」（8×8 地面 / 4 帧墙体 / 墙脚阴影，32px 碰撞未动）；关键摆件、其他章节、真多边形尚未开始，见 `docs/BATCH39-G5-SAMBLUE.md`、`docs/BATCH41-G5-SAMRED.md`、`docs/BATCH42-G5-3-FORT-TERRAIN.md`
+- 状态：美术方向已接受；G5-1 / G5-2 Boss 已上线，G5-3 旧堡地形套件已发布，G5-4 已把 `fort:4` 补到 3/3 通关，G5-5 旧堡 2–6 9/9 通关，G5-6 墙体已换 16 帧 autotile；真多边形碰撞仍列 backlog
+- 进展：2026-11-27 完成「蓝武士 3D 四向 Boss」（`fort:1` 2/2）、「赤武士 3D 四向 Boss」（整关 1/1）与「旧堡地形套件第一版」（8×8 地面 / 4 帧墙体 / 墙脚阴影，32px 碰撞未动）；关键摆件、其他章节、真多边形尚未开始，见 `docs/BATCH39-G5-SAMBLUE.md`、`docs/BATCH41-G5-SAMRED.md`、`docs/BATCH42-G5-3-FORT-TERRAIN.md`、`docs/BATCH45-G5-6-FORT-WALL-AUTOTILE.md`
 - 相关：`docs/BACKLOG.md`、`docs/BATCH37-FORT.md`、`docs/ART_PIPELINE.md`
 
 ## 背景
@@ -51,3 +51,14 @@ G5-3 发布后 `fort:4` 仍未稳定通关。G5-4 先确认不是地形碰撞回
 - 机器人补 `pathClosest()` 最近可达格兜底、Boss 前摇按落点最大化距离、只在 recover 相位 Q 贴脸。
 
 结果：`fort:4` 三次独立真实键盘启动 3/3 通关，131.9 / 130.8 / 131.9s，Boss 清零。证据见 `docs/BATCH43-G5-4-FORT-PLAYABILITY.md` 与 `docs/audit/PLAYTEST-FORT-G5-4.json`。这不改变第 4 条 pilot 的结论：关键摆件、墙体拐角与真触屏仍未做，49 关全量继续暂缓。
+
+
+## G5-6 执行记录（2026-11-29）
+
+G5-3 的 4 帧墙体在墙段、拐角、门洞和 2×2 障碍上仍会露出逐格棋盘缝。G5-6 只替换墙体视觉层：
+
+- 生成器改为 16 个 `N/E/S/W` mask，顶板按邻居外扩到格边；3D 不再画被顶板完全遮住的南侧 body；
+- 渲染器输出 `512×32`，在 `S` 空的一侧 2D 补 11px 石砌立面，在 `S` 有邻居的一侧填满整格并清掉接边 2px 暗边；
+- 运行时按 `this.walls` 四邻接选 `n|e|s|w`，不改 `isWall()` / `reachableTiles()` / 门锁 / 刷怪 / Boss。
+
+结果：960/844/640 与 Boss 房、gate 房截图中，连续墙段和 2×2 障碍读成一块，底部只有一道立面；`fort:4` 一次真实键盘 1/1（129.1s，26/26 HP，22 kills）。这不改变第 4 条 pilot 的结论：`fort:2/3/5/6` 未在本构建重跑，640/844 真机触屏与关键摆件仍未做，49 关全量继续暂缓。

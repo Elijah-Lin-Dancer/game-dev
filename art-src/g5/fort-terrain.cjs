@@ -1,6 +1,7 @@
 /* 旧堡地形套件 / Fort terrain kit
  * ink-studio 离线源：32px 格子的地面板与墙体块。逻辑碰撞仍走 game 的 32px walls。
- * 视觉只做预渲染：4×4 地面变体板（128×128）、4 帧墙体（128×32）、墙脚阴影。
+ * 视觉只做预渲染：8×8 地面变体板（256×256）、16 帧四邻接墙体（512×32）、墙脚阴影。
+ * 墙体帧位 = N|E|S|W 四位；没有邻居的一侧才画立面和顶面边线，接边填满 32px。
  * seed 4207 固定色板与裂缝分布。
  */
 module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => {
@@ -44,21 +45,33 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => {
     return B.finish({ cam: { target: [0, 0, 0], dist: 20, pitch: 1.55, yaw: 0 }, detail: 12 });
   }
 
-  function wall(variant) {
+  // mask: bit0=N bit1=E bit2=S bit3=W。墙体做成“厚顶板 + 南侧立面”：
+  // 接邻居的顶板延伸到格边，拼起来是连续顶面；只有南边空时才落 32px 立面。
+  function wall(mask) {
     const B = makeBuilder(4207, P);
     const S = K.sculpt(makeSculpt(B));
-    const { dark, stone, stoneWarm, light, chip, slate, slateLight, slateDark } = mats;
-    // 暗色底块只作为 32px 内的勾缝，墙体本身缩进 0.40。
-    S.box([0, -0.055, 0], [0.488, 0.055, 0.488], dark, { res: 0.024 });
-    S.box([0, 0.52, 0], [0.400, 0.52, 0.400], slate, { res: 0.022, rd: 0.035 });
-    S.box([0, 1.00, 0], [0.350, 0.08, 0.350], slateLight, { res: 0.012, rd: 0.018 });
-    // 正面（南侧）受光的下唇，给墙体一个明确的立面。
-    S.box([0, 0.38, 0.405], [0.330, 0.28, 0.025], slateDark, { res: 0.012, rd: 0.008 });
-    S.box([0, 0.24, 0.410], [0.300, 0.05, 0.012], slateLight, { res: 0.008 });
-    // 顶面裂口与边角缺口，四个变体错开。
-    if (variant % 2 === 0) S.tube([[-0.24, 1.088, 0.10], [-0.02, 1.088, -0.02], [0.22, 1.088, 0.14]], 0.011, 0.006, dark, { res: 0.005 });
-    if (variant > 1) S.box([-0.28, 1.086, -0.27], [0.12, 0.004, 0.055], dark, { res: 0.005 });
-    if (variant === 3) S.box([0.24, 1.086, 0.23], [0.08, 0.004, 0.05], chip, { res: 0.005 });
+    const { dark, chip, slate, slateLight } = mats;
+    const xl = (mask & 8) ? 0.5 : 0.4;
+    const xr = (mask & 2) ? 0.5 : 0.4;
+    const zb = (mask & 4) ? 0.5 : 0.4;   // 屏幕下方 = 近侧 -z
+    const zf = (mask & 1) ? 0.5 : 0.4;   // 屏幕上方 = 远侧 +z
+    const cx = (xr - xl) / 2, cz = (zf - zb) / 2;
+    const hx = (xr + xl) / 2, hz = (zf + zb) / 2;
+    const v = (mask * 3 + 1) % 4;
+
+    // 厚顶板：唯一的大面。接邻居的一侧铺到 0.5，拼起来是连续顶面。
+    // 南侧立面不在 3D 里画，由 render-fort-terrain.cjs 在 32px 图集上补 11px 石砌立面，
+    // 避免顶板在正交投影里把立面完全遮住。
+    S.box([cx, 1.00, cz], [hx, 0.012, hz], slate, { res: 0.012, rd: 0.010 });
+    // 露出的顶面边线：给孤立墙和墙头一个轮廓；有邻居的一侧不画，直接接平。
+    if (!(mask & 1)) S.box([cx, 1.014, zf - 0.008], [hx * 0.88, 0.004, 0.012], slateLight, { res: 0.005 });
+    if (!(mask & 4)) S.box([cx, 1.014, -zb + 0.008], [hx * 0.88, 0.004, 0.012], slateLight, { res: 0.005 });
+    if (!(mask & 2)) S.box([xr - 0.008, 1.014, cz], [0.012, 0.004, hz * 0.88], slateLight, { res: 0.005 });
+    if (!(mask & 8)) S.box([-xl + 0.008, 1.014, cz], [0.012, 0.004, hz * 0.88], slateLight, { res: 0.005 });
+    // 顶面裂口与边角缺口：16 个 mask 走 4 套图案，避免整面墙一块花纹都不变。
+    if (v % 2 === 0) S.tube([[-0.24, 1.014, 0.10], [-0.02, 1.014, -0.02], [0.22, 1.014, 0.14]], 0.011, 0.006, dark, { res: 0.005 });
+    if (v > 1) S.box([-0.28, 1.013, -0.27], [0.12, 0.004, 0.055], dark, { res: 0.005 });
+    if (v === 3) S.box([0.24, 1.013, 0.23], [0.08, 0.004, 0.05], chip, { res: 0.005 });
     S.bake();
     return B.finish({ cam: { target: [0, 0.52, 0], dist: 20, pitch: 1.30, yaw: 0 }, detail: 12 });
   }

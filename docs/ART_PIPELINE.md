@@ -374,11 +374,11 @@ G3 世界 Boss 第 4、5 只：雪原霜灯巨鸮、火山熔心巨像。两只�
 | 件 | 源 | 源尺寸 | 正式输出 | 运行时 |
 |---|---|---|---|---|
 | 旧堡地面 | `art-src/g5/fort-terrain.cjs`（seed 4207，17 色，8×8 变体） | 1024×1024 | `docs/revamp/g5-3d/fort-floor.png` 256×256 | `assets/01-primary/world/fort-floor.png`；构建键 `fortFloor`，`FRAME [256,256]`；`tileSprite` 平铺整房 |
-| 旧堡墙体 | 同上（4 个 hash 变体） | 512×512 → 4×32×32 | `docs/revamp/g5-3d/fort-wall.png` 128×32（4×32） | `assets/01-primary/world/fort-wall.png`；构建键 `fortWall`，`FRAME [32,32]` |
+| 旧堡墙体 | 同上（16 个 N/E/S/W mask） | 512×512 → 16×32×32 | `docs/revamp/g5-3d/fort-wall.png` 512×32（16×32） | `assets/01-primary/world/fort-wall.png`；构建键 `fortWall`，`FRAME [32,32]` |
 | 墙脚阴影 | 渲染脚本生成 | 32×32 RGBA | `docs/revamp/g5-3d/fort-shadow.png` 32×32 | `assets/01-primary/world/fort-shadow.png`；构建键 `fortShadow`，`FRAME [32,32]` |
 
 - 地面：8×8 共 64 块 32px 石板；深色勾缝底板 + 每块顶面 + 裂缝 / 铁锈 / 缺口；颜色带 `stone` / `stoneWarm` 变化，降低 4×4 在大房间里的重复感。
-- 墙体：灰岩色板 `slate` / `slateLight` / `slateDark`，4 帧按 `((x*7+y*11)%4+4)%4` 选帧；顶盖 + 南侧暗立面 + 顶面裂缝。不是 N/E/S/W autotile，内外拐角仍靠单块贴图。
+- 墙体：G5-3 当时为灰岩色板 `slate` / `slateLight` / `slateDark`，4 帧按 `((x*7+y*11)%4+4)%4` 选帧；顶盖 + 南侧暗立面 + 顶面裂缝。此 4 帧版本已在 G5-6 被 16 帧 N/E/S/W autotile 替换。
 - 渲染：地面 1024→256 最近邻；墙体 512→32，相机 `pitch 1.10 / target [0,0.50,0] / lens 20.0`，让墙顶和南侧立面都能读出高度；阴影顶部 12px 渐变透明。
 - 运行时：`paintFloorAndWalls` 识别 `theme==='fort'`；`paintFortWalls` 按 `fortWallCells` 铺墙、按南侧空地格铺阴影；门洞不再铺旧 `field` 路面，门锁改用 `fortWall` 暖色 tint，锁的容器 / 碰撞不变。
 - 预算：图集 189 切片 / 151,754 B；`dist/assets.b269ef7b.js` 133,313 B、`dist/game.2f403d3b.js` 391,232 B；首屏 1947 KB / 2.00 MB，gzip 753 KB。
@@ -406,3 +406,15 @@ G3 世界 Boss 第 4、5 只：雪原霜灯巨鸮、火山熔心巨像。两只�
 - 构建：`dist/assets.b269ef7b.js` 133,313 B；`dist/game.2906b6e2.js` 391,727 B；首屏 1948 KB / gzip 753 KB；`sw.js` `na-b18-f9d9c2e8`；`web/game.html` 2,040 KB。
 - 静态：`npm run smoke` `SMOKE OK`；`npm run audit` 49/49 关、108/108 屏、6 Boss、35 过渡；`npm run audit:font` 1426 / 3939 / 0；单文件字体审计 `passed:true`。
 - 未做：旧堡墙体 16 向 autotile、关键摆件、640/844 真机触屏、其他 4 章回归。详见 `docs/BATCH44-G5-5-FORT-REGRESSION.md`。
+
+
+## G5-6 产出（2026-11-29）
+
+旧堡墙体 16 向 autotile。只改墙体视觉层，32px 碰撞、门锁、刷怪、Boss 状态机不动。
+
+- 生成：`art-src/g5/fort-terrain.cjs` 的 `wall(mask)` 改为 `N=1 / E=2 / S=4 / W=8` 16 个 mask；顶板接邻居外扩到 `0.5`，无邻居停在 `0.4`；3D 不再画被顶板遮住的南侧 body。
+- 渲染：`art-src/g5/render-fort-terrain.cjs` 输出 `512×32`（16×32）；`S` 有邻居的帧填满整格并清掉接边 2px 暗边；`S` 空的帧补 11px 2D 石砌立面（顶沿高光、砖面、水平灰缝、错缝竖缝、墙脚压暗）。
+- 运行时：`src/scenes/play.js` 的 `paintFortWalls()` 按 `this.walls` 四邻接选 `n|e|s|w`，阴影仍只在南侧空地铺。
+- 构建：`dist/assets.d3df1fcc.js` 133,306 B；`dist/game.333c0c9d.js` 391,844 B；首屏 1948 KB / gzip 754 KB；`web/atlas/core.png` 152,037 B / 189 切片；`web/game.html` 2,089,357 B；`sw.js` `na-b18-608b9fb4`。
+- 验收：`npm run smoke` `SMOKE OK`；`npm run audit` 49/49 关、108/108 屏、6 Boss、35 过渡；`npm run audit:font` 1425 / 3939 / 0；`npm run audit:font:single` `passed:true`；`fort:4` 真实键盘 1/1（129.1s，26/26 HP，22 kills）；截图 `fort-g56-wall-{960,844,640}.png`、`fort-g56-boss-{960,640}.png`、`fort-g56-gate-960.png`；记录 `docs/audit/PLAYTEST-FORT-G5-6.json`。
+- 未做：`fort:2/3/5/6` 未在 G5-6 构建重跑；640/844 真机触屏、gate 石像 / 休息房篝火等关键摆件仍未做。详见 `docs/BATCH45-G5-6-FORT-WALL-AUTOTILE.md`。
