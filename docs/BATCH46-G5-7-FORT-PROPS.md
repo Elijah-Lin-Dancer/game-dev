@@ -1,7 +1,8 @@
 # BATCH46 · G5-7 旧堡关键摆件：守门石像 + 石环篝火
 
 日期：2026-11-29
-状态：已实现，Pages 线上复核通过；飞书待回填
+状态：已实现，Pages 线上复核通过；飞书已上传
+飞书：https://my.feishu.cn/file/PcLEbVDMYoLtXmxUGi8cJ6h3nFf （file_token `PcLEbVDMYoLtXmxUGi8cJ6h3nFf`，7,119 B）
 范围：旧堡 gate 房 / rest 房的关键摆件视觉层；32px 格子、碰撞、门锁、刷怪、Boss 状态机不动
 
 ## 目标

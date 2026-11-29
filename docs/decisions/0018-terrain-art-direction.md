@@ -71,4 +71,4 @@ G5-6 把墙体收成整块后，gate 房仍是通用 `statue` 染金、rest 房�
 - `play.js` 只改 gate/rest 分支的贴图键与 scale：gate 1.2 + alpha 呼吸，rest 1.6 + `fort-rest-burn` 8 fps；`put()` 的 origin、`nearestProp(56)`、门锁 `gateOpen`、篝火 `openRest()`、刷怪与 Boss 状态机均未改；
 - `shrine` 与 `brazier` 仍用通用件，留到后续批次。
 
-验证：gate 按 E 后 `gateOpen:true`、tint 压暗、提示 `机关已启`；rest 打开 `旧堡 · 免费回满` 面板，选项 1 后 HP 回满、`used:true`、提示 `火快灭了`；960/844/640 三个视口均完成定向交互。`npm run audit` 仍 49/49 关、108/108 屏；Pages `passed:true`、errors `[]`、entry `assets.8aa8b108.js` / `game.68fb81ea.js`。未重跑 `fort:2–6` 整关，因此不把本批次写成整关通关；飞书待上传后回填。详见 `docs/BATCH46-G5-7-FORT-PROPS.md`。
+验证：gate 按 E 后 `gateOpen:true`、tint 压暗、提示 `机关已启`；rest 打开 `旧堡 · 免费回满` 面板，选项 1 后 HP 回满、`used:true`、提示 `火快灭了`；960/844/640 三个视口均完成定向交互。`npm run audit` 仍 49/49 关、108/108 屏；Pages `passed:true`、errors `[]`、entry `assets.8aa8b108.js` / `game.68fb81ea.js`。未重跑 `fort:2–6` 整关，因此不把本批次写成整关通关；飞书 https://my.feishu.cn/file/PcLEbVDMYoLtXmxUGi8cJ6h3nFf 。详见 `docs/BATCH46-G5-7-FORT-PROPS.md`。
