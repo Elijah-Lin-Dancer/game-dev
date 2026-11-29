@@ -62,3 +62,13 @@ G5-3 的 4 帧墙体在墙段、拐角、门洞和 2×2 障碍上仍会露出逐
 - 运行时按 `this.walls` 四邻接选 `n|e|s|w`，不改 `isWall()` / `reachableTiles()` / 门锁 / 刷怪 / Boss。
 
 结果：960/844/640 与 Boss 房、gate 房截图中，连续墙段和 2×2 障碍读成一块，底部只有一道立面；`fort:4` 一次真实键盘 1/1（129.1s，26/26 HP，22 kills）；Pages `passed:true`、errors `[]`、world 36/36；飞书 https://my.feishu.cn/file/IY2wbWNy0oOEkhxe1VHc2NqgnDe 。这不改变第 4 条 pilot 的结论：`fort:2/3/5/6` 未在本构建重跑，640/844 真机触屏与关键摆件仍未做，49 关全量继续暂缓。
+
+## G5-7 执行记录（2026-11-29）
+
+G5-6 把墙体收成整块后，gate 房仍是通用 `statue` 染金、rest 房仍是通用 `campfire` 放大 3 倍的借用件，旧堡缺少自己的守门石像与休息篝火。G5-7 只替换这两处摆件视觉：
+
+- `fort-props.cjs` 生成 gate 48×64 单帧与 rest 48×64×4；rest 的 20px 高火苗在灰岩地面上读不出来，因此在渲染层给透明像素叠一层暖橙光晕，石环与火焰本身不被覆盖；
+- `play.js` 只改 gate/rest 分支的贴图键与 scale：gate 1.2 + alpha 呼吸，rest 1.6 + `fort-rest-burn` 8 fps；`put()` 的 origin、`nearestProp(56)`、门锁 `gateOpen`、篝火 `openRest()`、刷怪与 Boss 状态机均未改；
+- `shrine` 与 `brazier` 仍用通用件，留到后续批次。
+
+验证：gate 按 E 后 `gateOpen:true`、tint 压暗、提示 `机关已启`；rest 打开 `旧堡 · 免费回满` 面板，选项 1 后 HP 回满、`used:true`、提示 `火快灭了`；960/844/640 三个视口均完成定向交互。`npm run audit` 仍 49/49 关、108/108 屏。未重跑 `fort:2–6` 整关，因此不把本批次写成整关通关；Pages 与飞书待推送后回填。详见 `docs/BATCH46-G5-7-FORT-PROPS.md`。

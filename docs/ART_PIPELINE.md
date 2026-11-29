@@ -418,3 +418,14 @@ G3 世界 Boss 第 4、5 只：雪原霜灯巨鸮、火山熔心巨像。两只�
 - 构建：`dist/assets.d3df1fcc.js` 133,306 B；`dist/game.333c0c9d.js` 391,844 B；首屏 1948 KB / gzip 754 KB；`web/atlas/core.png` 152,037 B / 189 切片；`web/game.html` 2,089,357 B；`sw.js` `na-b18-608b9fb4`。
 - 验收：`npm run smoke` `SMOKE OK`；`npm run audit` 49/49 关、108/108 屏、6 Boss、35 过渡；`npm run audit:font` 1425 / 3939 / 0；`npm run audit:font:single` `passed:true`；`npm run audit:pages` `passed:true`（entry `assets.d3df1fcc.js` / `game.333c0c9d.js`，world 36/36、visible 1312、missing `[]`）；`fort:4` 真实键盘 1/1（129.1s，26/26 HP，22 kills）；截图 `fort-g56-wall-{960,844,640}.png`、`fort-g56-boss-{960,640}.png`、`fort-g56-gate-960.png`；记录 `docs/audit/PLAYTEST-FORT-G5-6.json`；飞书 https://my.feishu.cn/file/IY2wbWNy0oOEkhxe1VHc2NqgnDe 。
 - 未做：`fort:2/3/5/6` 未在 G5-6 构建重跑；640/844 真机触屏、gate 石像 / 休息房篝火等关键摆件仍未做。详见 `docs/BATCH45-G5-6-FORT-WALL-AUTOTILE.md`。
+
+## G5-7 产出（2026-11-29）
+
+旧堡关键摆件：gate 房守门石像、rest 房石环篝火，替换通用 `statue` / `campfire`。只改视觉层，32px 格子、碰撞、门锁、刷怪、Boss 状态机不动。
+
+- 生成：`art-src/g5/fort-props.cjs` 的 `gate()` 为两级石台、腿/战裙/胸甲/肩甲、头盔双角、金色眼缝、长矛与十字盾徽，48×64 单帧；`rest(frame)` 为 8 块粗石环、灰烬、交叉木柴、三层锥火焰，4 帧改变火焰倾斜/高度，48×64×4。
+- 渲染：`art-src/g5/render-fort-props.cjs` 输出透明 RGBA；gate bbox `(6,4)-(42,57)`，rest 整体 bbox `(6,15)-(187,52)`；rest 在透明像素上叠半径 20px、最大 alpha 0.20 的暖橙光晕，避免 20px 高火苗在灰岩地面上读成灰石。暖光是 2D 后处理，不是动态光源。
+- 运行时：`tools/build.mjs` 新增 `fortGate` / `fortRest`，`FRAME [48,64]`；`src/scenes/boot.js` 新增 `fort-rest-burn`（0–3，8 fps，循环）；`src/scenes/play.js` gate 分支 `fortGate` + `setScale(1.2)` + 保留 alpha 呼吸，rest 分支 `fortRest` + `setScale(1.6)` + 4 帧动画；`brazier` / `shrine` 仍用通用件。
+- 构建：`dist/assets.8aa8b108.js` 133,426 B；`dist/game.68fb81ea.js` 391,962 B；首屏 1950 KB / gzip 755 KB；`web/atlas/core.png` 153,455 B / 191 切片；`web/game.html` 2,091,479 B；`sw.js` `na-b18-c036797e`。
+- 验收：`npm run smoke` `SMOKE OK`；`npm run audit` 49/49 关、108/108 屏、6 Boss、35 过渡；`npm run audit:font` 1425 / 3939 / 0；`npm run audit:font:single` / `audit:font:ui` `passed:true`；gate / rest 定向交互（960/844/640）`gateOpen:true`、`used:true`、`旧堡 · 免费回满`、HP 回满；截图 `fort-g57-gate-{960,844,640}.png`、`fort-g57-gate-{prompt,open}-960.png`、`fort-g57-rest-{960,844,640}.png`、`fort-g57-rest-{panel,used}-{960,640}.png`；记录 `docs/audit/PLAYTEST-FORT-G5-7.json`。
+- 未做：`fort:2–6` 未在 G5-7 构建重跑整关；shrine / brazier 仍是通用件；640/844 真机触屏与提示 HUD 边缘处理未做。详见 `docs/BATCH46-G5-7-FORT-PROPS.md`。

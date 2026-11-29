@@ -102,6 +102,12 @@ export class Boot extends Phaser.Scene {
       frames: this.anims.generateFrameNumbers('campfire', { start: 0, end: 3 }),
       frameRate: 8, repeat: -1,
     });
+    // G5-7：旧堡休息房石环篝火，4 帧火焰循环
+    this.anims.create({
+      key: 'fort-rest-burn',
+      frames: this.anims.generateFrameNumbers('fortRest', { start: 0, end: 3 }),
+      frameRate: 8, repeat: -1,
+    });
     this.anims.create({
       key: 'aura-pulse',
       frames: this.anims.generateFrameNumbers('aura', { start: 0, end: 3 }),

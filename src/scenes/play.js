@@ -1410,16 +1410,16 @@ export class Play extends Phaser.Scene {
 
     if (t === 'gate') {
       const spot = this.findFreeSpot(170);
-      const p = put('gate', 'gate', spot.x, spot.y, 'statue', true);
-      p.spr.setScale(2.6).setTint(0xffd479);
+      const p = put('gate', 'gate', spot.x, spot.y, 'fortGate', true);
+      p.spr.setScale(1.2);
       this.tweens.add({ targets: p.spr, alpha: 0.72, duration: 720, yoyo: true, repeat: -1 });
       return;
     }
 
     if (t === 'rest') {
       const spot = this.findFreeSpot(120);
-      const p = put('rest', 'rest', spot.x, spot.y, 'campfire', true);
-      p.spr.setScale(3).play('campfire-burn');
+      const p = put('rest', 'rest', spot.x, spot.y, 'fortRest', true);
+      p.spr.setScale(1.6).play('fort-rest-burn');
       return;
     }
   }

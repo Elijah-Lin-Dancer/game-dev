@@ -1,0 +1,97 @@
+{
+  "chapter": "fort",
+  "batch": "G5-7",
+  "build": "game.68fb81ea",
+  "assets": "assets.8aa8b108",
+  "scope": "gate 石像 / rest 石环篝火替换后的交互点定向验证；不是整关通关记录",
+  "mode": "debug-teleport-targeted-interaction",
+  "notes": "用 __dbg.tp 把玩家传送到摆件旁，按真实 E 键触发交互；不调用 __dbg.next / __dbg.win，不把未整关跑写成通关。",
+  "passed": true,
+  "checks": [
+    {
+      "room": "fort:3 room5 gate",
+      "viewport": "960x540",
+      "prop": { "x": 494, "y": 345 },
+      "before": { "gateOpen": false, "used": false },
+      "after": { "gateOpen": true, "used": true, "tint": 9407106, "prompt": "机关已启" },
+      "screenshots": [
+        "docs/revamp/playtest/fort-g57-gate-prompt-960.png",
+        "docs/revamp/playtest/fort-g57-gate-open-960.png"
+      ]
+    },
+    {
+      "room": "fort:4 room3 rest",
+      "viewport": "960x540",
+      "prop": { "x": 397, "y": 385 },
+      "before": { "panelOpen": false, "used": false, "hp": 26, "maxHp": 26 },
+      "after": { "panelOpen": false, "used": true, "hp": 26, "maxHp": 26, "tint": 9407106, "prompt": "火快灭了" },
+      "panel": { "open": true, "rows": ["旧堡 · 免费回满", "离开"] },
+      "screenshots": [
+        "docs/revamp/playtest/fort-g57-rest-960.png",
+        "docs/revamp/playtest/fort-g57-rest-panel-960.png",
+        "docs/revamp/playtest/fort-g57-rest-used-960.png"
+      ]
+    },
+    {
+      "room": "fort:4 room3 rest",
+      "viewport": "640x360",
+      "prop": { "x": 472, "y": 154 },
+      "before": { "panelOpen": false, "used": false },
+      "after": { "panelOpen": false, "used": true, "tint": 9407106 },
+      "panel": { "open": true, "rows": ["旧堡 · 免费回满", "离开"] },
+      "screenshots": [
+        "docs/revamp/playtest/fort-g57-rest-640.png",
+        "docs/revamp/playtest/fort-g57-rest-panel-640.png",
+        "docs/revamp/playtest/fort-g57-rest-used-640.png"
+      ]
+    },
+    {
+      "room": "fort:4 room3 rest",
+      "viewport": "844x390",
+      "prop": { "x": 417, "y": 317 },
+      "after": { "panelOpen": false, "used": true, "tint": 9407106 },
+      "panel": { "open": true, "rows": ["旧堡 · 免费回满", "离开"] },
+      "screenshots": [
+        "docs/revamp/playtest/fort-g57-rest-844.png"
+      ]
+    },
+    {
+      "room": "fort:3 room5 gate",
+      "viewport": "844x390",
+      "prop": { "x": 657, "y": 386 },
+      "after": { "gateOpen": true, "used": true, "tint": 9407106 },
+      "screenshots": [
+        "docs/revamp/playtest/fort-g57-gate-844.png"
+      ]
+    }
+  ],
+  "artifacts": {
+    "gate": "docs/revamp/g5-3d/fort-gate-statue.png",
+    "rest": "docs/revamp/g5-3d/fort-rest-fire.png",
+    "credit": "assets/CREDITS.md"
+  },
+  "buildOutputs": {
+    "assetsJs": "dist/assets.8aa8b108.js",
+    "gameJs": "dist/game.68fb81ea.js",
+    "atlas": "web/atlas/core.png",
+    "atlasBytes": 153455,
+    "atlasSlices": 191,
+    "singleFile": "web/game.html",
+    "singleFileBytes": 2091479,
+    "swCache": "na-b18-c036797e"
+  },
+  "staticChecks": {
+    "smoke": "SMOKE OK",
+    "audit": "49/49 stages, 108/108 screens, 6 bosses, 35 transitions",
+    "auditFont": "CHARS 1425 / CMAP 3939 / MISSING 0",
+    "auditFontSingle": "passed:true",
+    "auditFontUi": "passed:true",
+    "auditPages": "pending after push"
+  },
+  "knownLimits": [
+    "fort:2-6 未在 G5-7 构建重跑整关；G5-6 的 fort:4 真实键盘 1/1 仍是最近整关基线。",
+    "shrine 仍用通用 statue，brazier 仍用通用 campfire。",
+    "篝火暖光是 PNG 内 2D 后处理，不是动态光源；用过后的 tint 会把暖光压灰。",
+    "640/844 只有截图，没有真机触屏。"
+  ]
+}

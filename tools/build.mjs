@@ -221,6 +221,9 @@ const img = {
   magmaColossusIdle: join(ROOT, 'assets/01-primary/world/magma-colossus-idle.png'),
   magmaColossusCharge: join(ROOT, 'assets/01-primary/world/magma-colossus-charge.png'),
   magmaColossusRoar: join(ROOT, 'assets/01-primary/world/magma-colossus-roar.png'),
+  /* G5-7 旧堡关键摆件：ink-studio gate 石像 / rest 石环篝火 4 帧 */
+  fortGate: join(ROOT, 'assets/01-primary/world/fort-gate-statue.png'),
+  fortRest: join(ROOT, 'assets/01-primary/world/fort-rest-fire.png'),
   /* G4-2 世界 Boss：ink-studio 沉灯水魇 96×96 四向 idle / charge / roar */
   mireWraithIdle: join(ROOT, 'assets/01-primary/world/mire-wraith-idle.png'),
   mireWraithCharge: join(ROOT, 'assets/01-primary/world/mire-wraith-charge.png'),
@@ -265,6 +268,7 @@ const FRAME = {
   samBlueIdle: [96, 96], samBlueWalk: [96, 96], samBlueSlash: [96, 96],
   samBlueCharge: [96, 96], samBlueRoar: [96, 96],
   fortFloor: [256, 256], fortWall: [32, 32], fortShadow: [32, 32],
+  fortGate: [48, 64], fortRest: [48, 64],
   samRedIdle: [96, 96], samRedWalk: [96, 96], samRedSlash: [96, 96],
   samRedCharge: [96, 96], samRedRoar: [96, 96],
   rsamIdle: [96, 48], rsamWalk: [96, 48], rsamAtkL: [96, 96], rsamAtkR: [96, 96],
