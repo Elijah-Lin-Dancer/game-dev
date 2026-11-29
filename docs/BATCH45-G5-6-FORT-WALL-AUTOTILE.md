@@ -1,7 +1,7 @@
 # BATCH45 · G5-6 旧堡墙体 16 向 autotile
 
 日期：2026-11-29
-状态：已完成，待 Pages 线上复核
+状态：已完成，Pages 线上复核通过
 范围：旧堡 `theme==='fort'` 墙体视觉层；32px 碰撞、门锁、刷怪、Boss 状态机不动
 
 ## 目标
@@ -64,6 +64,7 @@ frame = n | e | s | w;
 | `npm run audit` | 49/49 关、108/108 屏、6 Boss、35 过渡 |
 | `npm run audit:font` | CHARS 1425 / CMAP 3939 / MISSING 0 |
 | `npm run audit:font:single` | `passed:true` |
+| `npm run audit:pages` | `passed:true`；`errors:[]`；entry scripts `assets.d3df1fcc.js` / `game.333c0c9d.js`；world `mire-6` 36/36、visible 1312、missing `[]` |
 
 ### 实机
 
@@ -73,7 +74,7 @@ frame = n | e | s | w;
 |---|---|---|---|---|---|
 | `fort:4` | 1 | 129.1s | 26/26 | 22 | win |
 
-记录：`docs/audit/PLAYTEST-FORT-G5-6.json`；截图 `docs/revamp/playtest/g56-4-a1-win.png`。
+记录：`docs/audit/PLAYTEST-FORT-G5-6.json`；截图 `docs/revamp/playtest/g56-4-a1-win.png`。Pages：https://elijah-lin-dancer.github.io/game-dev/ ，`docs/audit/PAGES-AUDIT.json` 已回填。
 
 本轮是纯视觉批次，没有重跑 `fort:2/3/5/6` 的 9 次全量回归；G5-5 的 9/9 结果仍是玩法基线，G5-6 只验证 `fort:4` 不因选帧改动崩溃/卡门。
 

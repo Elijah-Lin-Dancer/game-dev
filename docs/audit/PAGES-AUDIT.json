@@ -9,10 +9,10 @@
     "bosses": 6,
     "scripts": [
       "./web/vendor/phaser.min.js",
-      "./dist/assets.b269ef7b.js",
-      "./dist/game.2906b6e2.js"
+      "./dist/assets.d3df1fcc.js",
+      "./dist/game.333c0c9d.js"
     ],
-    "sw": true
+    "sw": false
   },
   "stage": {
     "key": "lava:9",
