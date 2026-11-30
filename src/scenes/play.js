@@ -1084,14 +1084,14 @@ export class Play extends Phaser.Scene {
     return { x: RW / 2, y: Math.max(TILE * 3, minY) };
   }
 
-  /* 宝箱是 48×48 的大件，随机落点可能压到顶部 HUD；用屏幕坐标再筛一遍。 */
-  findChestSpot() {
+  /* 大件摆件（宝箱 / 商店）随机落点可能压到顶部 HUD；用屏幕坐标再筛一遍。 */
+  findHudSafeSpot(minDist = 120, minScreenY = 138) {
     const cam = this.cameras.main;
     for (let i = 0; i < 40; i += 1) {
-      const spot = this.findFreeSpot(120, 2, 132);
+      const spot = this.findFreeSpot(minDist, 2, 132);
       const view = cam.worldView;
       const screenY = view.height ? (spot.y - view.y) * (cam.height / view.height) : 0;
-      if (screenY >= 138) return spot;
+      if (screenY >= minScreenY) return spot;
     }
     return { x: RW / 2, y: RH * 0.62 };
   }
@@ -1405,7 +1405,7 @@ export class Play extends Phaser.Scene {
 
     if (t === 'treasure') {
       // 宝箱是 48×48 的大件，靠 HUD 会被顶栏压住；把落点压到 HUD 以下。
-      const spot = this.findChestSpot();
+      const spot = this.findHudSafeSpot(120);
       // G5-13：熔岩地心的宝箱用黑石熔核匣，其他章节仍用通用木箱。
       const p = put('chest', 'treasure', spot.x, spot.y, lavaRoom ? 'lavaChest' : 'chest', true);
       p.spr.setScale(lavaRoom ? 1.6 : 2.6);
@@ -1413,14 +1413,23 @@ export class Play extends Phaser.Scene {
     }
 
     if (t === 'shop') {
-      const spot = this.findFreeSpot(120);
-      put('npc', 'vendor', spot.x, spot.y, 'villager2', true).spr.setTint(0xd8e7ff);
+      // 商店件更高，屏幕顶部至少要留 170px，避免吊牌被 HUD 切掉。
+      const spot = this.findHudSafeSpot(150, 170);
+      // G5-14：熔岩地心的行脚商换成「熔渣铺」柜台 + 炉渣掌柜；其他章节仍用 villager2 蓝染。
+      if (lavaRoom) {
+        put('npc', 'vendor', spot.x, spot.y, 'lavaShop', true).spr.setScale(1.3);
+      } else {
+        put('npc', 'vendor', spot.x, spot.y, 'villager2', true).spr.setTint(0xd8e7ff);
+      }
       if (!room.shopStock) room.shopStock = this.rollShopStock();
-      // 三件货就是三个悬浮图标：不画货架，用"货摆在地上"表达明码标价
+      // 三件货就是三个悬浮图标：通用件摆在地上；熔渣铺摆在柜台面上。
+      const spread = lavaRoom ? 44 : 36;
+      const shelfY = lavaRoom ? spot.y - 6 : spot.y + 26;
       room.shopStock.forEach((o, i) => {
-        const x = spot.x - 36 + i * 36;
-        const y = spot.y + 26;
-        const spr = this.add.image(x, y, o.icon, o.frame || 0).setScale(o.kind === 'key' ? 2.6 : 2).setDepth(3);
+        const x = spot.x - spread + i * spread;
+        const y = shelfY;
+        const iconScale = lavaRoom ? (o.kind === 'key' ? 1.8 : 1.5) : (o.kind === 'key' ? 2.6 : 2);
+        const spr = this.add.image(x, y, o.icon, o.frame || 0).setScale(iconScale).setDepth(3);
         this.tweens.add({ targets: spr, y: y - 5, duration: 620, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
         this.props.push({ kind: 'shelf', type: o.kind, spr, x, y, used: false, offer: o });
       });
@@ -1589,9 +1598,13 @@ export class Play extends Phaser.Scene {
     d.timer = this.time.addEvent({
       delay: 28, loop: true,
       callback: () => {
+        if (this.dlg !== d) return;
         d.char += 1;
         d.ui[2].setText(line.slice(0, d.char));
-        if (d.char >= line.length) { d.timer.remove(); d.timer = null; }
+        if (d.char >= line.length) {
+          if (d.timer) d.timer.remove();
+          d.timer = null;
+        }
       },
     });
   }
