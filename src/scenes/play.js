@@ -1378,6 +1378,8 @@ export class Play extends Phaser.Scene {
     }
 
     const t = room.type || 'battle';
+    // G5-7 的旧堡专属摆件只应作用于 fort；其他章节的 rest / gate 仍用通用件。
+    const fortRoom = this.spec && this.spec.chapterId === 'fort';
 
     if (t === 'treasure') {
       const spot = this.findFreeSpot(120);
@@ -1410,16 +1412,27 @@ export class Play extends Phaser.Scene {
 
     if (t === 'gate') {
       const spot = this.findFreeSpot(170);
-      const p = put('gate', 'gate', spot.x, spot.y, 'fortGate', true);
-      p.spr.setScale(1.2);
-      this.tweens.add({ targets: p.spr, alpha: 0.72, duration: 720, yoyo: true, repeat: -1 });
+      if (fortRoom) {
+        const p = put('gate', 'gate', spot.x, spot.y, 'fortGate', true);
+        p.spr.setScale(1.2);
+        this.tweens.add({ targets: p.spr, alpha: 0.72, duration: 720, yoyo: true, repeat: -1 });
+      } else {
+        const p = put('gate', 'gate', spot.x, spot.y, 'statue', true);
+        p.spr.setScale(2.6).setTint(0xffd479);
+        this.tweens.add({ targets: p.spr, alpha: 0.72, duration: 720, yoyo: true, repeat: -1 });
+      }
       return;
     }
 
     if (t === 'rest') {
       const spot = this.findFreeSpot(120);
-      const p = put('rest', 'rest', spot.x, spot.y, 'fortRest', true);
-      p.spr.setScale(1.6).play('fort-rest-burn');
+      if (fortRoom) {
+        const p = put('rest', 'rest', spot.x, spot.y, 'fortRest', true);
+        p.spr.setScale(1.6).play('fort-rest-burn');
+      } else {
+        const p = put('rest', 'rest', spot.x, spot.y, 'campfire', true);
+        p.spr.setScale(3).play('campfire-burn');
+      }
       return;
     }
   }

@@ -1,0 +1,510 @@
+{
+  "chapter": "fort",
+  "stages": [
+    {
+      "stage": "fort:2",
+      "stageIndex": 2,
+      "attempt": 1,
+      "startHp": 22,
+      "maxHp": 22,
+      "weapon": "katana",
+      "rooms": [
+        {
+          "key": "2,0",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 22,
+          "enemiesAt": 2,
+          "startedAt": 1796001254506
+        },
+        {
+          "key": "1,0",
+          "idx": 1,
+          "type": "battle",
+          "hpAt": 20,
+          "enemiesAt": 2,
+          "startedAt": 1796001272197
+        },
+        {
+          "key": "0,0",
+          "idx": 2,
+          "type": "rest",
+          "hpAt": 16,
+          "enemiesAt": 0,
+          "startedAt": 1796001291660
+        },
+        {
+          "key": "0,1",
+          "idx": 3,
+          "type": "battle",
+          "hpAt": 26,
+          "enemiesAt": 2,
+          "startedAt": 1796001302550
+        },
+        {
+          "key": "1,1",
+          "idx": 4,
+          "type": "gate",
+          "hpAt": 24,
+          "enemiesAt": 1,
+          "startedAt": 1796001326325
+        },
+        {
+          "key": "2,1",
+          "idx": 5,
+          "type": "rest",
+          "hpAt": 24,
+          "enemiesAt": 0,
+          "startedAt": 1796001339534
+        },
+        {
+          "key": "2,2",
+          "idx": 6,
+          "type": "boss",
+          "hpAt": 24,
+          "enemiesAt": 1,
+          "startedAt": 1796001353034
+        }
+      ],
+      "startedAt": 1796001254477,
+      "maxRoom": 6,
+      "minHp": 16,
+      "hitsApprox": 6,
+      "talents": [
+        "厚皮",
+        "吸血",
+        "稳手"
+      ],
+      "rest": 1,
+      "ended": "win",
+      "endHp": 24,
+      "endRoom": 6,
+      "endRoomKey": "2,2",
+      "endedAt": 1796001369083,
+      "durationMs": 114606,
+      "kills": 21,
+      "coins": 4,
+      "gems": 3,
+      "talentsFinal": [
+        "tough",
+        "vampire",
+        "steady"
+      ],
+      "bossKind": "sam",
+      "bossEnd": null,
+      "endEnemies": [],
+      "endPx": 398,
+      "endPy": 477,
+      "error": "",
+      "screenshot": "docs/revamp/playtest/g58-2-a1-win.png"
+    },
+    {
+      "stage": "fort:3",
+      "stageIndex": 3,
+      "attempt": 1,
+      "startHp": 24,
+      "maxHp": 24,
+      "weapon": "katana",
+      "rooms": [
+        {
+          "key": "2,0",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 24,
+          "enemiesAt": 2,
+          "startedAt": 1796001371036
+        },
+        {
+          "key": "1,0",
+          "idx": 1,
+          "type": "battle",
+          "hpAt": 24,
+          "enemiesAt": 2,
+          "startedAt": 1796001388662
+        },
+        {
+          "key": "0,0",
+          "idx": 2,
+          "type": "rest",
+          "hpAt": 26,
+          "enemiesAt": 0,
+          "startedAt": 1796001403237
+        },
+        {
+          "key": "0,1",
+          "idx": 3,
+          "type": "battle",
+          "hpAt": 28,
+          "enemiesAt": 2,
+          "startedAt": 1796001412742
+        },
+        {
+          "key": "1,1",
+          "idx": 4,
+          "type": "gate",
+          "hpAt": 13,
+          "enemiesAt": 1,
+          "startedAt": 1796001452435
+        },
+        {
+          "key": "2,1",
+          "idx": 5,
+          "type": "rest",
+          "hpAt": 13,
+          "enemiesAt": 0,
+          "startedAt": 1796001476231
+        },
+        {
+          "key": "2,2",
+          "idx": 6,
+          "type": "boss",
+          "hpAt": 25,
+          "enemiesAt": 1,
+          "startedAt": 1796001487937
+        }
+      ],
+      "startedAt": 1796001371007,
+      "maxRoom": 6,
+      "minHp": 13,
+      "hitsApprox": 9,
+      "talents": [
+        "厚皮",
+        "狂战",
+        "快手"
+      ],
+      "rest": 2,
+      "ended": "win",
+      "endHp": 25,
+      "endRoom": 6,
+      "endRoomKey": "2,2",
+      "endedAt": 1796001511655,
+      "durationMs": 140648,
+      "kills": 18,
+      "coins": 4,
+      "gems": 5,
+      "talentsFinal": [
+        "tough",
+        "berserk",
+        "quick"
+      ],
+      "bossKind": "sam",
+      "bossEnd": null,
+      "endEnemies": [],
+      "endPx": 396,
+      "endPy": 385,
+      "error": "",
+      "screenshot": "docs/revamp/playtest/g58-3-a1-win.png"
+    },
+    {
+      "stage": "fort:4",
+      "stageIndex": 4,
+      "attempt": 1,
+      "startHp": 26,
+      "maxHp": 26,
+      "weapon": "katana",
+      "rooms": [
+        {
+          "key": "0,2",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 26,
+          "enemiesAt": 2,
+          "startedAt": 1796001513621
+        },
+        {
+          "key": "1,2",
+          "idx": 1,
+          "type": "battle",
+          "hpAt": 26,
+          "enemiesAt": 2,
+          "startedAt": 1796001530771
+        },
+        {
+          "key": "2,2",
+          "idx": 2,
+          "type": "rest",
+          "hpAt": 26,
+          "enemiesAt": 0,
+          "startedAt": 1796001549179
+        },
+        {
+          "key": "2,1",
+          "idx": 3,
+          "type": "battle",
+          "hpAt": 26,
+          "enemiesAt": 2,
+          "startedAt": 1796001556799
+        },
+        {
+          "key": "1,1",
+          "idx": 4,
+          "type": "gate",
+          "hpAt": 21,
+          "enemiesAt": 1,
+          "startedAt": 1796001573989
+        },
+        {
+          "key": "0,1",
+          "idx": 5,
+          "type": "rest",
+          "hpAt": 21,
+          "enemiesAt": 0,
+          "startedAt": 1796001600288
+        },
+        {
+          "key": "0,0",
+          "idx": 6,
+          "type": "boss",
+          "hpAt": 23,
+          "enemiesAt": 1,
+          "startedAt": 1796001613766
+        }
+      ],
+      "startedAt": 1796001513592,
+      "maxRoom": 6,
+      "minHp": 21,
+      "hitsApprox": 2,
+      "talents": [
+        "稳手",
+        "狂战",
+        "铁胃"
+      ],
+      "rest": 1,
+      "ended": "win",
+      "endHp": 23,
+      "endRoom": 6,
+      "endRoomKey": "0,0",
+      "endedAt": 1796001632891,
+      "durationMs": 119299,
+      "kills": 24,
+      "coins": 0,
+      "gems": 5,
+      "talentsFinal": [
+        "steady",
+        "berserk",
+        "ironstomach"
+      ],
+      "bossKind": "sam",
+      "bossEnd": null,
+      "endEnemies": [],
+      "endPx": 365,
+      "endPy": 101,
+      "error": "",
+      "screenshot": "docs/revamp/playtest/g58-4-a1-win.png"
+    },
+    {
+      "stage": "fort:5",
+      "stageIndex": 5,
+      "attempt": 1,
+      "startHp": 28,
+      "maxHp": 28,
+      "weapon": "katana",
+      "rooms": [
+        {
+          "key": "2,2",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 28,
+          "enemiesAt": 2,
+          "startedAt": 1796001634833
+        },
+        {
+          "key": "1,2",
+          "idx": 1,
+          "type": "battle",
+          "hpAt": 26,
+          "enemiesAt": 2,
+          "startedAt": 1796001653571
+        },
+        {
+          "key": "0,2",
+          "idx": 2,
+          "type": "rest",
+          "hpAt": 24,
+          "enemiesAt": 0,
+          "startedAt": 1796001672798
+        },
+        {
+          "key": "0,1",
+          "idx": 3,
+          "type": "battle",
+          "hpAt": 28,
+          "enemiesAt": 2,
+          "startedAt": 1796001682612
+        },
+        {
+          "key": "1,1",
+          "idx": 4,
+          "type": "gate",
+          "hpAt": 25,
+          "enemiesAt": 1,
+          "startedAt": 1796001716613
+        },
+        {
+          "key": "2,1",
+          "idx": 5,
+          "type": "rest",
+          "hpAt": 26,
+          "enemiesAt": 0,
+          "startedAt": 1796001740821
+        },
+        {
+          "key": "2,0",
+          "idx": 6,
+          "type": "boss",
+          "hpAt": 28,
+          "enemiesAt": 1,
+          "startedAt": 1796001757840
+        }
+      ],
+      "startedAt": 1796001634801,
+      "maxRoom": 6,
+      "minHp": 19,
+      "hitsApprox": 7,
+      "talents": [
+        "重击",
+        "铁胃",
+        "稳手"
+      ],
+      "rest": 2,
+      "ended": "win",
+      "endHp": 23,
+      "endRoom": 6,
+      "endRoomKey": "2,0",
+      "endedAt": 1796001782678,
+      "durationMs": 147877,
+      "kills": 20,
+      "coins": 4,
+      "gems": 3,
+      "talentsFinal": [
+        "heavy",
+        "ironstomach",
+        "steady"
+      ],
+      "bossKind": "sam",
+      "bossEnd": null,
+      "endEnemies": [],
+      "endPx": 401,
+      "endPy": 365,
+      "error": "",
+      "screenshot": "docs/revamp/playtest/g58-5-a1-win.png"
+    },
+    {
+      "stage": "fort:6",
+      "stageIndex": 6,
+      "attempt": 1,
+      "startHp": 30,
+      "maxHp": 30,
+      "weapon": "katana",
+      "rooms": [
+        {
+          "key": "0,0",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 30,
+          "enemiesAt": 2,
+          "startedAt": 1796001784624
+        },
+        {
+          "key": "1,0",
+          "idx": 1,
+          "type": "battle",
+          "hpAt": 30,
+          "enemiesAt": 2,
+          "startedAt": 1796001810431
+        },
+        {
+          "key": "2,0",
+          "idx": 2,
+          "type": "rest",
+          "hpAt": 25,
+          "enemiesAt": 0,
+          "startedAt": 1796001829992
+        },
+        {
+          "key": "2,1",
+          "idx": 3,
+          "type": "battle",
+          "hpAt": 27,
+          "enemiesAt": 2,
+          "startedAt": 1796001843158
+        },
+        {
+          "key": "1,1",
+          "idx": 4,
+          "type": "gate",
+          "hpAt": 21,
+          "enemiesAt": 1,
+          "startedAt": 1796001858476
+        },
+        {
+          "key": "0,1",
+          "idx": 5,
+          "type": "rest",
+          "hpAt": 24,
+          "enemiesAt": 0,
+          "startedAt": 1796001878083
+        },
+        {
+          "key": "0,2",
+          "idx": 6,
+          "type": "boss",
+          "hpAt": 29,
+          "enemiesAt": 1,
+          "startedAt": 1796001891725
+        }
+      ],
+      "startedAt": 1796001784595,
+      "maxRoom": 6,
+      "minHp": 19,
+      "hitsApprox": 8,
+      "talents": [
+        "狂战",
+        "吸血",
+        "厚皮"
+      ],
+      "rest": 2,
+      "ended": "win",
+      "endHp": 29,
+      "endRoom": 6,
+      "endRoomKey": "0,2",
+      "endedAt": 1796001910972,
+      "durationMs": 126377,
+      "kills": 22,
+      "coins": 2,
+      "gems": 5,
+      "talentsFinal": [
+        "berserk",
+        "vampire",
+        "tough"
+      ],
+      "bossKind": "sam",
+      "bossEnd": null,
+      "endEnemies": [],
+      "endPx": 402,
+      "endPy": 425,
+      "error": "",
+      "screenshot": "docs/revamp/playtest/g58-6-a1-win.png"
+    }
+  ],
+  "errors": [],
+  "mode": "real-keyboard-input",
+  "notes": "G5-8 scope fix: fort-only G5-7 props; real keyboard 2-6, 1 attempt each, no __dbg.next/win.",
+  "passed": true,
+  "tag": "g58",
+  "scope": {
+    "bambooRest": {
+      "texture": "campfire",
+      "frame": 3,
+      "scale": 3,
+      "anim": "campfire-burn"
+    },
+    "fortRest": {
+      "texture": "fortRest",
+      "frame": 3,
+      "scale": 1.6,
+      "anim": "fort-rest-burn"
+    },
+    "note": "G5-7 专属件仅 fort；其他章节回退通用 campfire。"
+  }
+}
