@@ -73,7 +73,9 @@
 - `npm run audit:font`：`CHARS 1429 / CMAP 3939 / MISSING 0`，`GLYPHS OK`。
 - `npm run audit:font:single`：`passed:true`。
 - `npm run audit:font:ui`：`passed:true`。
-- Pages：待推送后回填。
+- `npm run audit:pages`：**线上 Pages 复核** `passed:true`、`errors:[]`；入口 `./dist/assets.d17e62fb.js` / `./dist/game.6700c95c.js`；`world mire-6` 36/36、`visible 1312`、`missing []`。
+  - 首次执行时线上仍是 G5-12 旧入口；推送并等待部署后重跑，入口与 SW 均已切到 G5-13。
+- `npm run audit:font:pages`：`passed:true`、`errors:[]`，线上字体复核入口同上。
 
 ## 7. 限制
 
@@ -85,6 +87,6 @@
 
 ## 8. 提交与线上
 
-- 提交：待回填。
-- Pages：`https://elijah-lin-dancer.github.io/game-dev/`，待推送后回填。
-- 飞书：待上传后回填。
+- 提交：`3915f09 feat(art): G5-13 lava chest and HUD-safe chest placement`。
+- Pages：`https://elijah-lin-dancer.github.io/game-dev/`，线上复核 `passed:true`、`errors:[]`，入口 `assets.d17e62fb.js` / `game.6700c95c.js`，SW `na-b18-90c43375`。
+- 飞书：`https://my.feishu.cn/file/CSLzbf0gAoY4n5x1yavcLW19nqd`。
