@@ -1,0 +1,158 @@
+{
+  "batch": "G5-12",
+  "feature": "lavaRestFire",
+  "passed": true,
+  "playthrough": false,
+  "mode": "debug jump to lava rest room + real keyboard E + real keyboard 1; coins/HP seeded for heal visibility",
+  "notes": "Visual prop batch. Direct rest room via __dbg.jump; no full lava stage playthrough. Rest heal/coins/used state verified.",
+  "cases": [
+    {
+      "viewport": [
+        960,
+        540
+      ],
+      "room": "8:rest",
+      "rest": {
+        "kind": "rest",
+        "type": "rest",
+        "x": 97,
+        "y": 424,
+        "tex": "lavaRest",
+        "scale": 1.5,
+        "used": false,
+        "anim": "lava-rest-burn"
+      },
+      "before": {
+        "room": "8/10",
+        "hp": 10,
+        "coins": 3,
+        "panel": null,
+        "prompt": "E 烤火"
+      },
+      "panel": {
+        "type": "rest",
+        "opts": [
+          "付 2 金币 · 回 6 血",
+          "离开"
+        ]
+      },
+      "after": {
+        "hp": 16,
+        "coins": 1,
+        "panel": null,
+        "prop": [
+          {
+            "used": true,
+            "tint": 9407106,
+            "tex": "lavaRest",
+            "anim": "lava-rest-burn"
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g512-lava-rest-960-before.png",
+        "docs/revamp/playtest/g512-lava-rest-960-panel.png",
+        "docs/revamp/playtest/g512-lava-rest-960-after.png"
+      ]
+    },
+    {
+      "viewport": [
+        640,
+        360
+      ],
+      "room": "8:rest",
+      "rest": {
+        "kind": "rest",
+        "type": "rest",
+        "x": 301,
+        "y": 678,
+        "tex": "lavaRest",
+        "scale": 1.5,
+        "used": false,
+        "anim": "lava-rest-burn"
+      },
+      "before": {
+        "room": "8/10",
+        "hp": 10,
+        "coins": 3,
+        "panel": null,
+        "prompt": "E 烤火"
+      },
+      "panel": {
+        "type": "rest",
+        "opts": [
+          "付 2 金币 · 回 6 血",
+          "离开"
+        ]
+      },
+      "after": {
+        "hp": 16,
+        "coins": 1,
+        "panel": null,
+        "prop": [
+          {
+            "used": true,
+            "tint": 9407106,
+            "tex": "lavaRest",
+            "anim": "lava-rest-burn"
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g512-lava-rest-640-before.png",
+        "docs/revamp/playtest/g512-lava-rest-640-panel.png",
+        "docs/revamp/playtest/g512-lava-rest-640-after.png"
+      ]
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "room": "8:rest",
+      "rest": {
+        "kind": "rest",
+        "type": "rest",
+        "x": 113,
+        "y": 418,
+        "tex": "lavaRest",
+        "scale": 1.5,
+        "used": false,
+        "anim": "lava-rest-burn"
+      },
+      "before": {
+        "room": "8/10",
+        "hp": 10,
+        "coins": 3,
+        "panel": null,
+        "prompt": "E 烤火"
+      },
+      "panel": {
+        "type": "rest",
+        "opts": [
+          "付 2 金币 · 回 6 血",
+          "离开"
+        ]
+      },
+      "after": {
+        "hp": 16,
+        "coins": 1,
+        "panel": null,
+        "prop": [
+          {
+            "used": true,
+            "tint": 9407106,
+            "tex": "lavaRest",
+            "anim": "lava-rest-burn"
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g512-lava-rest-844-before.png",
+        "docs/revamp/playtest/g512-lava-rest-844-panel.png",
+        "docs/revamp/playtest/g512-lava-rest-844-after.png"
+      ]
+    }
+  ],
+  "errors": []
+}

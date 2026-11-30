@@ -114,6 +114,12 @@ export class Boot extends Phaser.Scene {
       frames: this.anims.generateFrameNumbers('forgeBrazierLit', { start: 0, end: 3 }),
       frameRate: 8, repeat: -1,
     });
+    // G5-12：熔岩地心休息篝火，4 帧火焰循环
+    this.anims.create({
+      key: 'lava-rest-burn',
+      frames: this.anims.generateFrameNumbers('lavaRest', { start: 0, end: 3 }),
+      frameRate: 8, repeat: -1,
+    });
     this.anims.create({
       key: 'aura-pulse',
       frames: this.anims.generateFrameNumbers('aura', { start: 0, end: 3 }),

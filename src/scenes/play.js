@@ -1439,9 +1439,14 @@ export class Play extends Phaser.Scene {
 
     if (t === 'rest') {
       const spot = this.findFreeSpot(120);
+      // G5-12：熔岩地心的休息篝火用低矮火山岩火塘，其他章节仍回退通用篝火。
+      const lavaRoom = this.spec && this.spec.chapterId === 'lava';
       if (fortRoom) {
         const p = put('rest', 'rest', spot.x, spot.y, 'fortRest', true);
         p.spr.setScale(1.6).play('fort-rest-burn');
+      } else if (lavaRoom) {
+        const p = put('rest', 'rest', spot.x, spot.y, 'lavaRest', true);
+        p.spr.setScale(1.5).play('lava-rest-burn');
       } else {
         const p = put('rest', 'rest', spot.x, spot.y, 'campfire', true);
         p.spr.setScale(3).play('campfire-burn');
