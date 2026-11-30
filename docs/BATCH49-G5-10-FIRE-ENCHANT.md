@@ -86,7 +86,23 @@ G5-9 解决的是「熔炉核心的火盆看起来是专属件」；G5-10 解决
 | 字体 | 133,768 B（131 KB） |
 | SW 缓存 | `na-b18-7b07f901` |
 
-## 6. 交付边界
+## 6. Pages 线上复核
+
+提交 `e44043a feat(forge): G5-10 fireEnchant weapon damage and HUD` 推送后，Pages 复核通过：
+
+| 项目 | 结果 |
+|---|---|
+| 入口 | `./dist/assets.4b8a1c4f.js`、`./dist/game.3c36775a.js` |
+| `sw` | `true` |
+| 数据规模 | 6 章 / 36 关 / 6 特殊关 / 4 条件关 / 36 屏 / 6 Boss |
+| 代表世界屏 | `mire-6`，36/36，visible 1312，missing `[]` |
+| pageerror / console error | `[]` |
+| `passed` | `true` |
+| Pages 字体复核 | `passed: true`；online font 200 / 133,768 B |
+
+`tools/audit_font_pages.mjs` 原先写死了旧入口哈希与字体字节，本次改为从 `index.html` 与 `web/fonts/game.woff2` 读取当前值，避免每批手工改常量。
+
+## 7. 交付边界
 
 - 本轮把奖励做成可感知的战斗增益，但没有改奖励文案、没有新增成就、没有改 `forge` 的房间结构。
 - 火焰附魔强度是 +1 平伤，属于自主选取的低风险方案；如果后续觉得过强，改 `web/data/balance.json` 的 `player.fireEnchantDmg` 即可。

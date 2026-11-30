@@ -1,7 +1,7 @@
 /* Pages 字体 / HUD 线上复核：入口哈希、字体字节、Title / Map 三档、0 pageerror。
  * 用法：node tools/audit_font_pages.mjs
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,7 +9,10 @@ const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const PW = process.env.PLAYWRIGHT_PATH || '/opt/vm/preinstall/npm-global/lib/node_modules/playwright/index.mjs';
 const { chromium } = await import(PW);
 const SITE = 'https://elijah-lin-dancer.github.io/game-dev/';
-const EXPECT = { game: 'game.79e777bc.js', assets: 'assets.7758173e.js', fontBytes: 133724 };
+const INDEX = readFileSync(join(ROOT, 'index.html'), 'utf8');
+const GAME = (INDEX.match(/dist\/(game\.[a-f0-9]+\.js)/) || [])[1];
+const ASSETS = (INDEX.match(/dist\/(assets\.[a-f0-9]+\.js)/) || [])[1];
+const EXPECT = { game: GAME, assets: ASSETS, fontBytes: statSync(join(ROOT, 'web/fonts/game.woff2')).size };
 const errors = [];
 const out = { site: SITE, expected: EXPECT, screenshots: [] };
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || '/usr/local/bin/chromium', args: ['--no-sandbox', '--disable-gpu'] });
