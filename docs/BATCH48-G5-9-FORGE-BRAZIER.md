@@ -86,6 +86,8 @@ Pages 线上验收：`passed:true`、`errors:[]`，入口 `./dist/assets.58b10d6
 
 首次 audit 的 `sw:false` 是 600ms 时 SW 尚未 `clients.claim()` 的采样假阴性；`tools/audit_pages.mjs` 已加最多 5s 的 controller 等待，复核为 `sw:true`。
 
+飞书报告：https://my.feishu.cn/file/CMZebBUilokpMjxLc2RcOSTbnvg
+
 ## 6. 已知限制
 
 - 没有跑完整熔炉特殊关，也没有走地图特殊关入口；当前是 `stage.special='forge'` 的定向验证，`playthrough:false`。
