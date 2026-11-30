@@ -1,0 +1,31 @@
+{
+  "site": "https://elijah-lin-dancer.github.io/game-dev/index.html?debug=1&cb=g515-pages",
+  "chest": "5:treasure",
+  "state": {
+    "room": "5/8",
+    "plan": [
+      "0:battle",
+      "1:battle",
+      "2:battle",
+      "3:elite",
+      "4:elite",
+      "5:treasure",
+      "6:shrine",
+      "7:boss"
+    ],
+    "chest": [
+      {
+        "tex": "sunkenChest",
+        "scale": 1.7,
+        "frame": 0,
+        "x": 698,
+        "y": 624
+      }
+    ],
+    "keys": 0,
+    "missing": [],
+    "prompt": ""
+  },
+  "errors": [],
+  "passed": true
+}
