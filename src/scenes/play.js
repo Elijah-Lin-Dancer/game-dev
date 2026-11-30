@@ -1064,11 +1064,11 @@ export class Play extends Phaser.Scene {
   }
 
   /* 找一个不压墙、与玩家连通、且离玩家至少 minDist 的空地 */
-  findFreeSpot(minDistFromPlayer, needOpen = 2) {
+  findFreeSpot(minDistFromPlayer, needOpen = 2, minY = 0) {
     const reach = this.reachableTiles();
     for (let i = 0; i < 90; i++) {
       const x = Phaser.Math.Between(TILE + 16, RW - TILE - 16);
-      const y = Phaser.Math.Between(TILE + 16, RH - TILE - 16);
+      const y = Phaser.Math.Between(Math.max(TILE + 16, minY), RH - TILE - 16);
       if (this.isWall(x, y, 14)) continue;
       const tx = Math.floor(x / TILE), ty = Math.floor(y / TILE);
       if (!reach.has(tx + ',' + ty)) continue;
@@ -1081,7 +1081,19 @@ export class Play extends Phaser.Scene {
       if (Phaser.Math.Distance.Between(x, y, this.player.x, this.player.y) < minDistFromPlayer) continue;
       return { x, y };
     }
-    return { x: RW / 2, y: TILE * 3 };
+    return { x: RW / 2, y: Math.max(TILE * 3, minY) };
+  }
+
+  /* 宝箱是 48×48 的大件，随机落点可能压到顶部 HUD；用屏幕坐标再筛一遍。 */
+  findChestSpot() {
+    const cam = this.cameras.main;
+    for (let i = 0; i < 40; i += 1) {
+      const spot = this.findFreeSpot(120, 2, 132);
+      const view = cam.worldView;
+      const screenY = view.height ? (spot.y - view.y) * (cam.height / view.height) : 0;
+      if (screenY >= 138) return spot;
+    }
+    return { x: RW / 2, y: RH * 0.62 };
   }
 
   spawnBeast() { this.spawnFoe('beast', 200); }
@@ -1389,11 +1401,14 @@ export class Play extends Phaser.Scene {
     const t = room.type || 'battle';
     // G5-7 的旧堡专属摆件只应作用于 fort；其他章节的 rest / gate 仍用通用件。
     const fortRoom = this.spec && this.spec.chapterId === 'fort';
+    const lavaRoom = this.spec && this.spec.chapterId === 'lava';
 
     if (t === 'treasure') {
-      const spot = this.findFreeSpot(120);
-      const p = put('chest', 'treasure', spot.x, spot.y, 'chest', true);
-      p.spr.setScale(2.6);
+      // 宝箱是 48×48 的大件，靠 HUD 会被顶栏压住；把落点压到 HUD 以下。
+      const spot = this.findChestSpot();
+      // G5-13：熔岩地心的宝箱用黑石熔核匣，其他章节仍用通用木箱。
+      const p = put('chest', 'treasure', spot.x, spot.y, lavaRoom ? 'lavaChest' : 'chest', true);
+      p.spr.setScale(lavaRoom ? 1.6 : 2.6);
       return;
     }
 
@@ -1440,7 +1455,6 @@ export class Play extends Phaser.Scene {
     if (t === 'rest') {
       const spot = this.findFreeSpot(120);
       // G5-12：熔岩地心的休息篝火用低矮火山岩火塘，其他章节仍回退通用篝火。
-      const lavaRoom = this.spec && this.spec.chapterId === 'lava';
       if (fortRoom) {
         const p = put('rest', 'rest', spot.x, spot.y, 'fortRest', true);
         p.spr.setScale(1.6).play('fort-rest-burn');

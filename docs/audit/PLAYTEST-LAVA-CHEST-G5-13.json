@@ -1,0 +1,235 @@
+{
+  "batch": "G5-13",
+  "feature": "lavaChest",
+  "passed": true,
+  "playthrough": false,
+  "mode": "debug jump to lava treasure room + real keyboard E; 0-key refusal then 1-key open; player placed beside chest for screenshots",
+  "notes": "Visual prop batch. Direct treasure room via __dbg.jump; no full lava stage playthrough. Chest is 48x48 at scale 1.6, two art frames (closed/open); Phaser frameTotal includes base frame.",
+  "cases": [
+    {
+      "viewport": [
+        960,
+        540
+      ],
+      "room": "6:treasure",
+      "chest": {
+        "kind": "chest",
+        "type": "treasure",
+        "x": 719,
+        "y": 693,
+        "tex": "lavaChest",
+        "frame": 0,
+        "frames": 3,
+        "scale": 1.6,
+        "used": false
+      },
+      "before": {
+        "room": "6/10",
+        "keys": 0,
+        "drops": 0,
+        "prop": [
+          {
+            "used": false,
+            "frame": 0,
+            "tex": "lavaChest",
+            "scale": 1.6
+          }
+        ],
+        "prompt": "E 开箱"
+      },
+      "locked": {
+        "keys": 0,
+        "drops": 0,
+        "prop": [
+          {
+            "used": false,
+            "frame": 0,
+            "tint": 16777215
+          }
+        ],
+        "float": null
+      },
+      "after": {
+        "keys": 0,
+        "drops": 2,
+        "dropList": [
+          {
+            "k": "weapon",
+            "x": 763,
+            "y": 687
+          },
+          {
+            "k": "upg",
+            "x": 719,
+            "y": 719
+          }
+        ],
+        "prop": [
+          {
+            "used": true,
+            "frame": 1,
+            "tex": "lavaChest",
+            "scale": 1.6
+          }
+        ],
+        "prompt": "E 空箱子"
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g513-lava-chest-960-before.png",
+        "docs/revamp/playtest/g513-lava-chest-960-after.png"
+      ]
+    },
+    {
+      "viewport": [
+        640,
+        360
+      ],
+      "room": "6:treasure",
+      "chest": {
+        "kind": "chest",
+        "type": "treasure",
+        "x": 596,
+        "y": 505,
+        "tex": "lavaChest",
+        "frame": 0,
+        "frames": 3,
+        "scale": 1.6,
+        "used": false
+      },
+      "before": {
+        "room": "6/10",
+        "keys": 0,
+        "drops": 0,
+        "prop": [
+          {
+            "used": false,
+            "frame": 0,
+            "tex": "lavaChest",
+            "scale": 1.6
+          }
+        ],
+        "prompt": "E 开箱"
+      },
+      "locked": {
+        "keys": 0,
+        "drops": 0,
+        "prop": [
+          {
+            "used": false,
+            "frame": 0,
+            "tint": 16777215
+          }
+        ],
+        "float": null
+      },
+      "after": {
+        "keys": 0,
+        "drops": 2,
+        "dropList": [
+          {
+            "k": "weapon",
+            "x": 640,
+            "y": 499
+          },
+          {
+            "k": "upg",
+            "x": 596,
+            "y": 531
+          }
+        ],
+        "prop": [
+          {
+            "used": true,
+            "frame": 1,
+            "tex": "lavaChest",
+            "scale": 1.6
+          }
+        ],
+        "prompt": "E 空箱子"
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g513-lava-chest-640-before.png",
+        "docs/revamp/playtest/g513-lava-chest-640-after.png"
+      ]
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "room": "6:treasure",
+      "chest": {
+        "kind": "chest",
+        "type": "treasure",
+        "x": 98,
+        "y": 408,
+        "tex": "lavaChest",
+        "frame": 0,
+        "frames": 3,
+        "scale": 1.6,
+        "used": false
+      },
+      "before": {
+        "room": "6/10",
+        "keys": 0,
+        "drops": 0,
+        "prop": [
+          {
+            "used": false,
+            "frame": 0,
+            "tex": "lavaChest",
+            "scale": 1.6
+          }
+        ],
+        "prompt": "E 开箱"
+      },
+      "locked": {
+        "keys": 0,
+        "drops": 0,
+        "prop": [
+          {
+            "used": false,
+            "frame": 0,
+            "tint": 16777215
+          }
+        ],
+        "float": null
+      },
+      "after": {
+        "keys": 0,
+        "drops": 3,
+        "dropList": [
+          {
+            "k": "coin",
+            "x": 54,
+            "y": 402
+          },
+          {
+            "k": "upg",
+            "x": 98,
+            "y": 434
+          },
+          {
+            "k": "weapon",
+            "x": 136,
+            "y": 414
+          }
+        ],
+        "prop": [
+          {
+            "used": true,
+            "frame": 1,
+            "tex": "lavaChest",
+            "scale": 1.6
+          }
+        ],
+        "prompt": "E 空箱子"
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g513-lava-chest-844-before.png",
+        "docs/revamp/playtest/g513-lava-chest-844-after.png"
+      ]
+    }
+  ],
+  "errors": []
+}
