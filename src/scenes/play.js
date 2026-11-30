@@ -1363,12 +1363,20 @@ export class Play extends Phaser.Scene {
     // 熔炉核心：前 3 间各放一处火盆；本房未点燃时门锁住，点完才放行
     if (this.brazierTotal && room.idx < this.brazierTotal) {
       const spot = this.findFreeSpot(150);
-      const p = put('brazier', 'brazier', spot.x, spot.y, 'campfire', true);
-      p.spr.setScale(3).play('campfire-burn');
+      const forgeBrazier = this.spec && this.spec.special && this.spec.special.id === 'forge';
+      const lit = !!room.brazierUsed;
+      const p = put('brazier', 'brazier', spot.x, spot.y,
+        forgeBrazier ? (lit ? 'forgeBrazierLit' : 'forgeBrazier') : 'campfire', true);
+      if (forgeBrazier) {
+        p.spr.setScale(1.5);
+        if (lit) p.spr.play('forge-brazier-burn');
+      } else {
+        p.spr.setScale(3).play('campfire-burn');
+      }
       p.isBrazier = true;
       p.room = room;
-      p.used = !!room.brazierUsed;
-      p.spr.setTint(p.used ? 0xffd479 : 0x8f8a80);
+      p.used = lit;
+      p.spr.setTint(forgeBrazier ? 0xffffff : (lit ? 0xffd479 : 0x8f8a80));
     }
 
     // 第一间一定有引路人（开局就把规则讲清楚）
@@ -1509,7 +1517,12 @@ export class Play extends Phaser.Scene {
     p.used = true;
     if (p.room) p.room.brazierUsed = true;
     this.braziersLit = Math.min(this.brazierTotal, this.braziersLit + 1);
-    p.spr.setTint(0xffd479).setAlpha(1);
+    if (p.spr.texture.key === 'forgeBrazier') {
+      p.spr.setTexture('forgeBrazierLit').play('forge-brazier-burn');
+      p.spr.clearTint().setAlpha(1);
+    } else {
+      p.spr.setTint(0xffd479).setAlpha(1);
+    }
     this.sfx.bonus.play({ rate: 1.1, volume: 0.75 });
     playAct(this, 'upgrade', p.spr.x, p.spr.y - 4);
     this.floatText(p.spr.x, p.spr.y - 34, '火盆 ' + this.braziersLit + '/' + this.brazierTotal, '#ffd479');

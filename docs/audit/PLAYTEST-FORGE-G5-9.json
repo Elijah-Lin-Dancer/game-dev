@@ -1,0 +1,110 @@
+{
+  "chapter": "forge",
+  "stage": "sp_forge:1",
+  "mode": "direct-special + real keyboard E",
+  "special": "forge",
+  "passed": true,
+  "playthrough": false,
+  "note": "Direct play with stage.special='forge'; room 0 set cleared in harness to inspect brazier door lock; first brazier lit with real E; rooms 1/2 reached via __dbg.jump and lit with E after closing talent panel.",
+  "brazierTotal": 3,
+  "textures": {
+    "unlit": {
+      "key": "forgeBrazier",
+      "frames": 1,
+      "bytes": 438,
+      "bbox": [
+        1,
+        22,
+        47,
+        49
+      ]
+    },
+    "lit": {
+      "key": "forgeBrazierLit",
+      "frames": 4,
+      "bytes": 1215,
+      "bbox": [
+        1,
+        10,
+        191,
+        49
+      ]
+    }
+  },
+  "viewports": [
+    {
+      "width": 960,
+      "height": 540,
+      "room": 0,
+      "doorDir": "r",
+      "lockBefore": true,
+      "lockAfter": false,
+      "braziersBefore": 0,
+      "braziersAfterFirst": 1,
+      "braziersFinal": 3,
+      "unlit": {
+        "x": 405,
+        "y": 222,
+        "scale": 1.5,
+        "texture": "forgeBrazier"
+      },
+      "lit": {
+        "texture": "forgeBrazierLit",
+        "anim": "forge-brazier-burn",
+        "used": true
+      }
+    },
+    {
+      "width": 640,
+      "height": 360,
+      "room": 0,
+      "doorDir": "l",
+      "lockBefore": true,
+      "lockAfter": false,
+      "braziersBefore": 0,
+      "braziersAfterFirst": 1,
+      "braziersFinal": 3,
+      "unlit": {
+        "x": 516,
+        "y": 161,
+        "scale": 1.5,
+        "texture": "forgeBrazier"
+      },
+      "lit": {
+        "texture": "forgeBrazierLit",
+        "anim": "forge-brazier-burn",
+        "used": true
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "room": 0,
+      "doorDir": "l",
+      "lockBefore": true,
+      "lockAfter": false,
+      "braziersBefore": 0,
+      "braziersAfterFirst": 1,
+      "braziersFinal": 3,
+      "unlit": {
+        "x": 417,
+        "y": 262,
+        "scale": 1.5,
+        "texture": "forgeBrazier"
+      },
+      "lit": {
+        "texture": "forgeBrazierLit",
+        "anim": "forge-brazier-burn",
+        "used": true
+      }
+    }
+  ],
+  "screenshots": [
+    "docs/revamp/playtest/forge-g59-brazier-unlit-960.png",
+    "docs/revamp/playtest/forge-g59-brazier-lit-960.png",
+    "docs/revamp/playtest/forge-g59-brazier-unlit-640.png",
+    "docs/revamp/playtest/forge-g59-brazier-lit-640.png",
+    "docs/revamp/playtest/forge-g59-brazier-lit-844.png",
+    "docs/revamp/playtest/forge-g59-brazier-alllit-960.png"
+  ]
+}
