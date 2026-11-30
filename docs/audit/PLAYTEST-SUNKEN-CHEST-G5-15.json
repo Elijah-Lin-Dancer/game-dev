@@ -1,0 +1,264 @@
+{
+  "batch": "G5-15",
+  "cases": [
+    {
+      "viewport": [
+        960,
+        540
+      ],
+      "room": "5:treasure",
+      "chest": {
+        "i": 0,
+        "kind": "chest",
+        "type": "treasure",
+        "x": 185,
+        "y": 547,
+        "tex": "sunkenChest",
+        "scale": 1.7,
+        "frame": 0,
+        "used": false
+      },
+      "before": {
+        "room": "5/8",
+        "keys": 0,
+        "hp": 10,
+        "prompt": "E 开箱",
+        "chest": [
+          {
+            "tex": "sunkenChest",
+            "frame": 0,
+            "used": false,
+            "x": 185,
+            "y": 547,
+            "scale": 1.7
+          }
+        ]
+      },
+      "locked": {
+        "keys": 0,
+        "prompt": "E 开箱",
+        "chest": [
+          {
+            "frame": 0,
+            "used": false
+          }
+        ]
+      },
+      "after": {
+        "keys": 0,
+        "prompt": "E 空箱子",
+        "chest": [
+          {
+            "tex": "sunkenChest",
+            "frame": 1,
+            "used": true,
+            "x": 185,
+            "y": 547
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g515-sunken-chest-960-before.png",
+        "docs/revamp/playtest/g515-sunken-chest-960-locked.png",
+        "docs/revamp/playtest/g515-sunken-chest-960-after.png"
+      ]
+    },
+    {
+      "viewport": [
+        640,
+        360
+      ],
+      "room": "5:treasure",
+      "chest": {
+        "i": 0,
+        "kind": "chest",
+        "type": "treasure",
+        "x": 176,
+        "y": 422,
+        "tex": "sunkenChest",
+        "scale": 1.7,
+        "frame": 0,
+        "used": false
+      },
+      "before": {
+        "room": "5/8",
+        "keys": 0,
+        "hp": 10,
+        "prompt": "E 开箱",
+        "chest": [
+          {
+            "tex": "sunkenChest",
+            "frame": 0,
+            "used": false,
+            "x": 176,
+            "y": 422,
+            "scale": 1.7
+          }
+        ]
+      },
+      "locked": {
+        "keys": 0,
+        "prompt": "E 开箱",
+        "chest": [
+          {
+            "frame": 0,
+            "used": false
+          }
+        ]
+      },
+      "after": {
+        "keys": 0,
+        "prompt": "E 空箱子",
+        "chest": [
+          {
+            "tex": "sunkenChest",
+            "frame": 1,
+            "used": true,
+            "x": 176,
+            "y": 422
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g515-sunken-chest-640-before.png",
+        "docs/revamp/playtest/g515-sunken-chest-640-locked.png",
+        "docs/revamp/playtest/g515-sunken-chest-640-after.png"
+      ]
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "room": "5:treasure",
+      "chest": {
+        "i": 0,
+        "kind": "chest",
+        "type": "treasure",
+        "x": 478,
+        "y": 747,
+        "tex": "sunkenChest",
+        "scale": 1.7,
+        "frame": 0,
+        "used": false
+      },
+      "before": {
+        "room": "5/8",
+        "keys": 0,
+        "hp": 10,
+        "prompt": "E 开箱",
+        "chest": [
+          {
+            "tex": "sunkenChest",
+            "frame": 0,
+            "used": false,
+            "x": 478,
+            "y": 747,
+            "scale": 1.7
+          }
+        ]
+      },
+      "locked": {
+        "keys": 0,
+        "prompt": "E 开箱",
+        "chest": [
+          {
+            "frame": 0,
+            "used": false
+          }
+        ]
+      },
+      "after": {
+        "keys": 0,
+        "prompt": "E 空箱子",
+        "chest": [
+          {
+            "tex": "sunkenChest",
+            "frame": 1,
+            "used": true,
+            "x": 478,
+            "y": 747
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g515-sunken-chest-844-before.png",
+        "docs/revamp/playtest/g515-sunken-chest-844-locked.png",
+        "docs/revamp/playtest/g515-sunken-chest-844-after.png"
+      ]
+    }
+  ],
+  "errors": [],
+  "960Plan": [
+    "0:battle",
+    "1:battle",
+    "2:battle",
+    "3:elite",
+    "4:elite",
+    "5:treasure",
+    "6:shrine",
+    "7:boss"
+  ],
+  "960Props": [
+    {
+      "i": 0,
+      "kind": "chest",
+      "type": "treasure",
+      "x": 185,
+      "y": 547,
+      "tex": "sunkenChest",
+      "scale": 1.7,
+      "frame": 0,
+      "used": false
+    }
+  ],
+  "640Plan": [
+    "0:battle",
+    "1:battle",
+    "2:battle",
+    "3:elite",
+    "4:elite",
+    "5:treasure",
+    "6:shrine",
+    "7:boss"
+  ],
+  "640Props": [
+    {
+      "i": 0,
+      "kind": "chest",
+      "type": "treasure",
+      "x": 176,
+      "y": 422,
+      "tex": "sunkenChest",
+      "scale": 1.7,
+      "frame": 0,
+      "used": false
+    }
+  ],
+  "844Plan": [
+    "0:battle",
+    "1:battle",
+    "2:battle",
+    "3:elite",
+    "4:elite",
+    "5:treasure",
+    "6:shrine",
+    "7:boss"
+  ],
+  "844Props": [
+    {
+      "i": 0,
+      "kind": "chest",
+      "type": "treasure",
+      "x": 478,
+      "y": 747,
+      "tex": "sunkenChest",
+      "scale": 1.7,
+      "frame": 0,
+      "used": false
+    }
+  ],
+  "passed": true,
+  "playthrough": false,
+  "note": "G5-15 只验证 sunken:1 5:treasure 单房；未完整跑 sunken:1。"
+}

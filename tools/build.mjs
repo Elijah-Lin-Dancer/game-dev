@@ -236,6 +236,8 @@ const img = {
   lavaChest: join(ROOT, 'assets/01-primary/world/lava-chest.png'),
   /* G5-14 熔渣铺：64×64 单帧 */
   lavaShop: join(ROOT, 'assets/01-primary/world/lava-shop.png'),
+  /* G5-15 沉水宝箱：48×48×2 帧（合盖 / 开盖） */
+  sunkenChest: join(ROOT, 'assets/01-primary/world/sunken-chest.png'),
   /* G4-2 世界 Boss：ink-studio 沉灯水魇 96×96 四向 idle / charge / roar */
   mireWraithIdle: join(ROOT, 'assets/01-primary/world/mire-wraith-idle.png'),
   mireWraithCharge: join(ROOT, 'assets/01-primary/world/mire-wraith-charge.png'),
@@ -283,7 +285,7 @@ const FRAME = {
   fortGate: [48, 64], fortRest: [48, 64],
   forgeBrazier: [48, 64], forgeBrazierLit: [48, 64],
   desertShrine: [48, 64], sunkenShrine: [48, 64],
-  lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64],
+  lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], sunkenChest: [48, 48],
   samRedIdle: [96, 96], samRedWalk: [96, 96], samRedSlash: [96, 96],
   samRedCharge: [96, 96], samRedRoar: [96, 96],
   rsamIdle: [96, 48], rsamWalk: [96, 48], rsamAtkL: [96, 96], rsamAtkR: [96, 96],

@@ -1402,13 +1402,15 @@ export class Play extends Phaser.Scene {
     // G5-7 的旧堡专属摆件只应作用于 fort；其他章节的 rest / gate 仍用通用件。
     const fortRoom = this.spec && this.spec.chapterId === 'fort';
     const lavaRoom = this.spec && this.spec.chapterId === 'lava';
+    const sunkenRoom = this.spec && this.spec.chapterId === 'sunken';
 
     if (t === 'treasure') {
       // 宝箱是 48×48 的大件，靠 HUD 会被顶栏压住；把落点压到 HUD 以下。
       const spot = this.findHudSafeSpot(120);
-      // G5-13：熔岩地心的宝箱用黑石熔核匣，其他章节仍用通用木箱。
-      const p = put('chest', 'treasure', spot.x, spot.y, lavaRoom ? 'lavaChest' : 'chest', true);
-      p.spr.setScale(lavaRoom ? 1.6 : 2.6);
+      // G5-13：熔岩地心的宝箱用黑石熔核匣；G5-15：沉水神殿用贝壳沉石匣；其他章节仍用通用木箱。
+      const chestTex = lavaRoom ? 'lavaChest' : (sunkenRoom ? 'sunkenChest' : 'chest');
+      const p = put('chest', 'treasure', spot.x, spot.y, chestTex, true);
+      p.spr.setScale(lavaRoom ? 1.6 : (sunkenRoom ? 1.7 : 2.6));
       return;
     }
 
