@@ -1,0 +1,251 @@
+{
+  "batch": "G5-11",
+  "feature": "desertSunkenShrine",
+  "passed": true,
+  "playthrough": false,
+  "mode": "debug jump to shrine room + real keyboard E + real keyboard 1; talent panel dismissed via debug choice",
+  "notes": "Art-only prop batch. Direct shrine room via __dbg.jump; no full desert/sunken stage playthrough. Shrine interaction and used state verified.",
+  "cases": [
+    {
+      "viewport": [
+        960,
+        540
+      ],
+      "chapter": "desert",
+      "room": "4:shrine",
+      "shrine": {
+        "kind": "event",
+        "type": "shrine",
+        "x": 135,
+        "y": 180,
+        "tex": "desertShrine",
+        "scale": 1.35,
+        "used": false,
+        "vis": true,
+        "tint": 16777215
+      },
+      "before": {
+        "room": "4/7",
+        "hp": 20,
+        "upg": {
+          "power": 0,
+          "speed": 0,
+          "atk": 0
+        },
+        "panel": null,
+        "prompt": "E 查看"
+      },
+      "panel": {
+        "type": "shrine",
+        "opts": [
+          "攻击 +1",
+          "移速 +1",
+          "攻速 +1",
+          "离开"
+        ]
+      },
+      "after": {
+        "hp": 20,
+        "upg": {
+          "power": 1,
+          "speed": 0,
+          "atk": 0
+        },
+        "panel": null,
+        "prop": [
+          {
+            "used": true,
+            "tint": 7829367,
+            "tex": "desertShrine"
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g511-shrine-desert-960-before.png",
+        "docs/revamp/playtest/g511-shrine-desert-960-panel.png",
+        "docs/revamp/playtest/g511-shrine-desert-960-after.png"
+      ]
+    },
+    {
+      "viewport": [
+        640,
+        360
+      ],
+      "chapter": "desert",
+      "room": "4:shrine",
+      "shrine": {
+        "kind": "event",
+        "type": "shrine",
+        "x": 568,
+        "y": 668,
+        "tex": "desertShrine",
+        "scale": 1.35,
+        "used": false,
+        "vis": true,
+        "tint": 16777215
+      },
+      "before": {
+        "room": "4/7",
+        "hp": 20,
+        "upg": {
+          "power": 0,
+          "speed": 0,
+          "atk": 0
+        },
+        "panel": null,
+        "prompt": "E 查看"
+      },
+      "panel": {
+        "type": "shrine",
+        "opts": [
+          "攻击 +1",
+          "移速 +1",
+          "攻速 +1",
+          "离开"
+        ]
+      },
+      "after": {
+        "hp": 20,
+        "upg": {
+          "power": 1,
+          "speed": 0,
+          "atk": 0
+        },
+        "panel": null,
+        "prop": [
+          {
+            "used": true,
+            "tint": 7829367,
+            "tex": "desertShrine"
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g511-shrine-desert-640-before.png",
+        "docs/revamp/playtest/g511-shrine-desert-640-panel.png",
+        "docs/revamp/playtest/g511-shrine-desert-640-after.png"
+      ]
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "chapter": "desert",
+      "room": "4:shrine",
+      "shrine": {
+        "kind": "event",
+        "type": "shrine",
+        "x": 240,
+        "y": 673,
+        "tex": "desertShrine",
+        "scale": 1.35,
+        "used": false,
+        "vis": true,
+        "tint": 16777215
+      },
+      "before": {
+        "room": "4/7",
+        "hp": 20,
+        "upg": {
+          "power": 0,
+          "speed": 0,
+          "atk": 0
+        },
+        "panel": null,
+        "prompt": "E 查看"
+      },
+      "panel": {
+        "type": "shrine",
+        "opts": [
+          "攻击 +1",
+          "移速 +1",
+          "攻速 +1",
+          "离开"
+        ]
+      },
+      "after": {
+        "hp": 20,
+        "upg": {
+          "power": 1,
+          "speed": 0,
+          "atk": 0
+        },
+        "panel": null,
+        "prop": [
+          {
+            "used": true,
+            "tint": 7829367,
+            "tex": "desertShrine"
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g511-shrine-desert-844-before.png",
+        "docs/revamp/playtest/g511-shrine-desert-844-panel.png",
+        "docs/revamp/playtest/g511-shrine-desert-844-after.png"
+      ]
+    },
+    {
+      "viewport": [
+        960,
+        540
+      ],
+      "chapter": "sunken",
+      "room": "6:shrine",
+      "shrine": {
+        "kind": "event",
+        "type": "shrine",
+        "x": 654,
+        "y": 602,
+        "tex": "sunkenShrine",
+        "scale": 1.35,
+        "used": false,
+        "vis": true,
+        "tint": 16777215
+      },
+      "before": {
+        "room": "6/8",
+        "hp": 20,
+        "upg": {
+          "power": 0,
+          "speed": 0,
+          "atk": 0
+        },
+        "panel": null,
+        "prompt": "E 查看"
+      },
+      "panel": {
+        "type": "shrine",
+        "opts": [
+          "攻击 +1",
+          "移速 +1",
+          "攻速 +1",
+          "离开"
+        ]
+      },
+      "after": {
+        "hp": 20,
+        "upg": {
+          "power": 1,
+          "speed": 0,
+          "atk": 0
+        },
+        "panel": null,
+        "prop": [
+          {
+            "used": true,
+            "tint": 7829367,
+            "tex": "sunkenShrine"
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g511-shrine-sunken-960-before.png",
+        "docs/revamp/playtest/g511-shrine-sunken-960-panel.png",
+        "docs/revamp/playtest/g511-shrine-sunken-960-after.png"
+      ]
+    }
+  ],
+  "errors": []
+}

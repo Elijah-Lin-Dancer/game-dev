@@ -1414,8 +1414,12 @@ export class Play extends Phaser.Scene {
 
     if (t === 'shrine') {
       const spot = this.findFreeSpot(150);
-      const p = put('event', 'shrine', spot.x, spot.y, 'statue', true);
-      p.spr.setTint(0x9fd8d0);
+      // G5-11：沙漠 / 沉水神殿的专属石龛；其他章节仍回退通用雕像。
+      const shrineTex = this.spec && this.spec.chapterId === 'desert' ? 'desertShrine'
+        : this.spec && this.spec.chapterId === 'sunken' ? 'sunkenShrine' : null;
+      const p = put('event', 'shrine', spot.x, spot.y, shrineTex || 'statue', true);
+      if (shrineTex) p.spr.setScale(1.35);
+      else p.spr.setTint(0x9fd8d0);
       return;
     }
 

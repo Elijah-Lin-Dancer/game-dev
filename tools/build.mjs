@@ -227,6 +227,9 @@ const img = {
   /* G5-9 熔炉核心火盆：未燃单帧 + 4 帧燃烧 */
   forgeBrazier: join(ROOT, 'assets/01-primary/world/forge-brazier.png'),
   forgeBrazierLit: join(ROOT, 'assets/01-primary/world/forge-brazier-lit.png'),
+  /* G5-11 沙海 / 沉水石龛：两套 48×64 单帧 */
+  desertShrine: join(ROOT, 'assets/01-primary/world/desert-shrine.png'),
+  sunkenShrine: join(ROOT, 'assets/01-primary/world/sunken-shrine.png'),
   /* G4-2 世界 Boss：ink-studio 沉灯水魇 96×96 四向 idle / charge / roar */
   mireWraithIdle: join(ROOT, 'assets/01-primary/world/mire-wraith-idle.png'),
   mireWraithCharge: join(ROOT, 'assets/01-primary/world/mire-wraith-charge.png'),
@@ -273,6 +276,7 @@ const FRAME = {
   fortFloor: [256, 256], fortWall: [32, 32], fortShadow: [32, 32],
   fortGate: [48, 64], fortRest: [48, 64],
   forgeBrazier: [48, 64], forgeBrazierLit: [48, 64],
+  desertShrine: [48, 64], sunkenShrine: [48, 64],
   samRedIdle: [96, 96], samRedWalk: [96, 96], samRedSlash: [96, 96],
   samRedCharge: [96, 96], samRedRoar: [96, 96],
   rsamIdle: [96, 48], rsamWalk: [96, 48], rsamAtkL: [96, 96], rsamAtkR: [96, 96],
