@@ -96,8 +96,9 @@ node tools/playtest_ch1.mjs --chapter=fort --start=2 --end=6 --attempts=1 --stag
 - `npm run audit:font`：1425 / 3939 / 0，`GLYPHS OK`
 - `npm run audit:font:single`：`passed: true`
 - `npm run audit:font:ui`：`passed: true`、`errors: []`
+- `npm run audit:pages`：`passed: true`、`errors: []`；entry `./web/vendor/phaser.min.js`、`./dist/assets.8aa8b108.js`、`./dist/game.cb18875e.js`，`sw:true`；world `mire-6` 36/36、visible 1312、missing `[]`
 
-Pages 线上验收在提交推送后单独回填。
+提交：`13c5191 fix(fort): scope G5-7 props to fort and rerun 2-6`，已推送 `main`。
 
 ## 6. 已知限制
 
@@ -116,4 +117,7 @@ Pages 线上验收在提交推送后单独回填。
 - `docs/revamp/playtest/g58-2-a1-win.png` ~ `g58-6-a1-win.png`
 - `docs/audit/FULL-AUDIT.json`：本轮 49 关审计回填
 - `docs/audit/FONT-AUDIT*.json`：字体审计回填（由脚本生成）
+- `docs/audit/PAGES-AUDIT.json`：Pages 线上验收回填
 - 构建产物：`dist/assets.8aa8b108.js`、`dist/game.cb18875e.js`、`index.html`、`sw.js`、`web/game.html`、`web/atlas/*`、`web/fonts/game.woff2`
+
+飞书副本：https://my.feishu.cn/file/GKFUbz8UmoOAPxxTplgcK3rbngf
