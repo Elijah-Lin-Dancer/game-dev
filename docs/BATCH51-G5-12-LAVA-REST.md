@@ -73,8 +73,9 @@
 - `npm run audit:font`：`CHARS 1427 / CMAP 3939 / MISSING 0`，`GLYPHS OK`。
 - `npm run audit:font:single`：`passed:true`。
 - `npm run audit:font:ui`：`passed:true`。
-- `npm run audit:pages`：`passed:true`、`errors:[]`；`world mire-6` 36/36、`visible 1312`、`missing []`。
-  - 说明：这是本地 Pages 入口验收；线上 Pages 待推送后复核。
+- `npm run audit:pages`：**线上 Pages 复核** `passed:true`、`errors:[]`；入口 `./dist/assets.22fccf81.js` / `./dist/game.f768a5eb.js`；`world mire-6` 36/36、`visible 1312`、`missing []`。
+  - 首次执行时线上仍指向 G5-11 旧入口；推送并等待部署后重跑，入口与 SW 均已切到 G5-12。
+- `npm run audit:font:pages`：`passed:true`、`errors:[]`，线上字体复核入口同上。
 
 ## 7. 限制
 
@@ -86,6 +87,6 @@
 
 ## 8. 提交与线上
 
-- 提交：待回填。
-- Pages：`https://elijah-lin-dancer.github.io/game-dev/`，待推送后回填线上复核结果。
-- 飞书：待上传后回填。
+- 提交：`b8c4148 feat(art): G5-12 lava rest fire pit and runtime`。
+- Pages：`https://elijah-lin-dancer.github.io/game-dev/`，线上复核 `passed:true`、`errors:[]`，入口 `assets.22fccf81.js` / `game.f768a5eb.js`，SW `na-b18-e5289be6`。
+- 飞书：`https://my.feishu.cn/file/B313bVXERoFIvwxM2accUtoWngh`。
