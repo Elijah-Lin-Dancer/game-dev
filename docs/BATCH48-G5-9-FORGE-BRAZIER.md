@@ -82,7 +82,9 @@ seed：`5212`
 - `npm run audit:font:single`：`passed: true`
 - `npm run audit:font:ui`：`passed: true`、`errors: []`
 
-Pages 线上验收在提交推送后回填。
+Pages 线上验收：`passed:true`、`errors:[]`，入口 `./dist/assets.58b10d6c.js` / `./dist/game.1ff5849f.js`，`sw:true`，world `mire-6` 36/36、visible 1312、missing `[]`。
+
+首次 audit 的 `sw:false` 是 600ms 时 SW 尚未 `clients.claim()` 的采样假阴性；`tools/audit_pages.mjs` 已加最多 5s 的 controller 等待，复核为 `sw:true`。
 
 ## 6. 已知限制
 
@@ -104,5 +106,7 @@ Pages 线上验收在提交推送后回填。
 - `src/scenes/play.js`
 - `assets/CREDITS.md`
 - `docs/audit/PLAYTEST-FORGE-G5-9.json`
+- `docs/audit/PAGES-AUDIT.json`
+- `tools/audit_pages.mjs`
 - 截图见上
 - 构建产物：`dist/assets.58b10d6c.js`、`dist/game.1ff5849f.js`、`index.html`、`sw.js`、`web/game.html`、`web/atlas/*`、`web/fonts/game.woff2`

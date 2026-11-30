@@ -23,6 +23,7 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push('CONSOLE ' + m
 await page.goto(SITE + '?debug=1', { waitUntil: 'domcontentloaded', timeout: 45000 });
 await page.waitForFunction(() => window.__game && window.__chaptersData && window.__worldData, null, { timeout: 45000 });
 await page.waitForTimeout(600);
+await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 5000 }).catch(() => {});
 
 out.entry = await page.evaluate(() => ({
   chapters: window.__chaptersData.chapters.length,
