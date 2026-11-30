@@ -9,6 +9,7 @@ const MAP = [
   ['player.maxHp', 'maxHp'],
   ['player.touchDmg', 'touchDmg'],
   ['player.playerDmg', 'playerDmg'],
+  ['player.fireEnchantDmg', 'fireEnchantDmg'],
   ['player.atkCd', 'atkCd'],
   ['player.atkReach', 'atkReach'],
   ['player.iFrame', 'iFrame'],

@@ -7,7 +7,8 @@
     "playerDmg": 3,
     "atkCd": 300,
     "atkReach": 30,
-    "iFrame": 700
+    "iFrame": 700,
+    "fireEnchantDmg": 1
   },
   "beast": {
     "hp": 6,

@@ -1,0 +1,114 @@
+{
+  "batch": "G5-10",
+  "feature": "fireEnchant",
+  "passed": true,
+  "mode": "seeded-save + real keyboard Space against debug-spawned dummy",
+  "notes": "Flag seeded to isolate the effect; forge win flag write is pre-existing (BATCH14/G5-9). No full forge clear in this batch. Dummy spawn is a fixture; attack uses real Space.",
+  "config": {
+    "fireEnchantDmg": 1,
+    "baseNinjaKatanaDmg": 3
+  },
+  "cases": [
+    {
+      "width": 960,
+      "height": 540,
+      "fireEnchant": true,
+      "stats": {
+        "dmg": 4,
+        "cd": 280,
+        "spd": 96,
+        "w": "katana",
+        "fire": true,
+        "fireBonus": 1,
+        "firePops": 1
+      },
+      "weaponLabel": "忍者刀 · 火附魔",
+      "target": {
+        "kind": "beast",
+        "hpBefore": 6,
+        "hpAfter": 2,
+        "x": 384,
+        "y": 463
+      },
+      "firePops": 1,
+      "fxCount": 25,
+      "screenshot": "docs/revamp/playtest/g510-fire-960-enabled.png"
+    },
+    {
+      "width": 960,
+      "height": 540,
+      "fireEnchant": false,
+      "stats": {
+        "dmg": 3,
+        "cd": 280,
+        "spd": 96,
+        "w": "katana",
+        "fire": false,
+        "fireBonus": 0,
+        "firePops": 0
+      },
+      "weaponLabel": "忍者刀",
+      "target": {
+        "kind": "beast",
+        "hpBefore": 6,
+        "hpAfter": 3,
+        "x": 384,
+        "y": 460
+      },
+      "firePops": 0,
+      "fxCount": 25,
+      "screenshot": "docs/revamp/playtest/g510-fire-960-base.png"
+    },
+    {
+      "width": 640,
+      "height": 360,
+      "fireEnchant": true,
+      "stats": {
+        "dmg": 4,
+        "cd": 280,
+        "spd": 96,
+        "w": "katana",
+        "fire": true,
+        "fireBonus": 1,
+        "firePops": 1
+      },
+      "weaponLabel": "忍者刀 · 火附魔",
+      "target": {
+        "kind": "beast",
+        "hpBefore": 6,
+        "hpAfter": 2,
+        "x": 384,
+        "y": 463
+      },
+      "firePops": 1,
+      "fxCount": 26,
+      "screenshot": "docs/revamp/playtest/g510-fire-640-enabled.png"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "fireEnchant": true,
+      "stats": {
+        "dmg": 4,
+        "cd": 280,
+        "spd": 96,
+        "w": "katana",
+        "fire": true,
+        "fireBonus": 1,
+        "firePops": 1
+      },
+      "weaponLabel": "忍者刀 · 火附魔",
+      "target": {
+        "kind": "beast",
+        "hpBefore": 6,
+        "hpAfter": 2,
+        "x": 384,
+        "y": 463
+      },
+      "firePops": 1,
+      "fxCount": 26,
+      "screenshot": "docs/revamp/playtest/g510-fire-844-enabled.png"
+    }
+  ],
+  "errors": []
+}

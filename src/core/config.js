@@ -9,7 +9,7 @@ const MINOR = 360, MAX_MAJOR = 800;
 const FONT = '"NinjaPixel", ui-monospace, monospace';
 
 const CFG = {
-  maxHp: 20, touchDmg: 3, playerDmg: 3, enemyHp: 6,
+  maxHp: 20, touchDmg: 3, playerDmg: 3, fireEnchantDmg: 1, enemyHp: 6,
   atkCd: 300, atkReach: 30, atkBox: [34, 30],
   enemySpeed: 46, chaseRange: 420, iFrame: 700, hitStop: 55,
   bossHp: 28, bossSpeed: 52, bossDmg: 3,

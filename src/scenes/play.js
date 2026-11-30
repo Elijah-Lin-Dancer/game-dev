@@ -73,6 +73,7 @@ export class Play extends Phaser.Scene {
     this.paused = false;
     setMuted(this.meta.muted || this.options.muted);
     this.meta = patchSave({ runs: this.meta.runs + 1 });
+    this.fireEnchant = !!(this.meta.flags && this.meta.flags.fireEnchant);
     // 批 5：角色决定起始血量/伤害/移速/武器/技能；数值来自 chars.json
     this.chars = normalizeChars(window.__charsData);
     this.charId = (data && data.char) || this.meta.lastChar || 'ninja';
@@ -252,7 +253,7 @@ export class Play extends Phaser.Scene {
         // 截图用：出招后 ms 毫秒把场景冻住，保证每次抓到的都是同一帧
         atkHold: (ms) => { this.attack(); this.time.delayedCall(ms || 80, () => this.scene.pause()); },
         resume: () => this.scene.resume(),
-        stats: () => ({ dmg: this.wdmg(), cd: Math.round(this.wcd()), spd: Math.round(this.moveSpeed()), w: this.weapon.id }),
+        stats: () => ({ dmg: this.wdmg(), cd: Math.round(this.wcd()), spd: Math.round(this.moveSpeed()), w: this.weapon.id, fire: !!this.fireEnchant, fireBonus: this.fireEnchant ? CFG.fireEnchantDmg : 0, firePops: this.firePops || 0 }),
         weapon: () => ({ id: this.weapon.id, name: this.weapon.name, kind: this.weapon.kind, dmg: this.wdmg(), cd: Math.round(this.wcd()) }),
         give: (id) => { this.equipWeapon(id, true); return this.weapon.id; },
         dropW: (id) => this.dropItem(this.player.x + 22, this.player.y + 8, 'weapon', null, id || 'bigsword'),
@@ -2087,7 +2088,8 @@ export class Play extends Phaser.Scene {
 
   /* 伤害 = 角色基础 × 武器倍率（乘区 1） + 力量强化（乘区 2） */
   wdmg() {
-    return Math.round(CFG.playerDmg * this.weapon.dmgMul + CFG.upgrades.powerStep * this.upg.power);
+    const base = Math.round(CFG.playerDmg * this.weapon.dmgMul + CFG.upgrades.powerStep * this.upg.power);
+    return base + (this.fireEnchant ? CFG.fireEnchantDmg : 0);
   }
 
   attackMelee(w, v) {
@@ -2096,6 +2098,7 @@ export class Play extends Phaser.Scene {
     const rot = ANGLE[this.facing] + (w.fx === 'slC' ? 0 : Math.PI / 4);
     const fx = this.add.sprite(this.player.x + v[0] * 12, this.player.y + v[1] * 9, w.fx)
       .setDepth(600).setRotation(rot).setScale(w.fxScale);
+    if (this.fireEnchant) fx.setTint(0xffa451);
     fx.play(w.fx + '-play');
     this.tweens.add({
       targets: fx, scale: w.fxScale + 0.45, duration: 200, ease: 'Quad.easeOut',
@@ -2142,6 +2145,7 @@ export class Play extends Phaser.Scene {
     });
     const spr = this.add.sprite(this.player.x + v[0] * 14, this.player.y + v[1] * 12, w.proj, 0)
       .setDepth(610).setScale(w.proj === 'fireball' ? 2 : 2.2);
+    if (this.fireEnchant) spr.setTint(0xffad5a);
     if (w.projAnim) spr.play(w.projAnim);
     else spr.setRotation(Math.atan2(v[1], v[0]));
     this.bolts.push({
@@ -2194,6 +2198,24 @@ export class Play extends Phaser.Scene {
     });
   }
 
+  firePop(x, y) {
+    this.firePops = (this.firePops || 0) + 1;
+    const ring = this.add.circle(x, y, 9, 0xff8a3a, 0.55).setDepth(620);
+    ring.setStrokeStyle(2, 0xffc06a, 0.95);
+    this.tweens.add({
+      targets: ring, scale: 2.4, alpha: 0, duration: 190, ease: 'Quad.easeOut',
+      onComplete: () => ring.destroy(),
+    });
+    for (let i = 0; i < 4; i++) {
+      const ray = this.add.rectangle(x, y, 16, 2, 0xffa451, 0.95).setDepth(621)
+        .setRotation(Math.PI / 4 * i + (i % 2 ? Math.PI / 8 : 0));
+      this.tweens.add({
+        targets: ray, scaleX: 1.7, alpha: 0, duration: 130, ease: 'Quad.easeOut',
+        onComplete: () => ray.destroy(),
+      });
+    }
+  }
+
   damageFoe(e, dmg, kx, ky) {
     if (e.invuln) { this.floatText(e.spr.x, e.spr.y - 20, '无敌', '#c8b48a'); return; }
     if (e.shield > 0) {
@@ -2219,6 +2241,7 @@ export class Play extends Phaser.Scene {
     e.hp -= dmg;
     e.flash = 70;
     e.kb.set(kx, ky);
+    if (this.fireEnchant) this.firePop(e.spr.x, e.spr.y - 2);
     if (e.type === 'boss') e.spr.setAlpha(0.45);
     else e.spr.setTintFill(0xffffff);
     if (e.hp <= 0) this.killEnemy(e);
@@ -2236,6 +2259,10 @@ export class Play extends Phaser.Scene {
     this.meta = patchSave({ seen: next });
   }
 
+  weaponLabel(name) {
+    return this.fireEnchant ? name + ' · 火附魔' : name;
+  }
+
   equipWeapon(id, silent) {
     if (this.fistMode) return;
     const w = this.W.byId[id];
@@ -2243,8 +2270,9 @@ export class Play extends Phaser.Scene {
     this.markSeen('weapons', id);
     this.weapon = w;
     this.hand.setTexture(w.inhand || w.icon);
+    if (this.fireEnchant) this.hand.setTint(0xffb066);
     if (this.weaponIcon) this.weaponIcon.setTexture(w.icon);
-    if (this.weaponName) this.weaponName.setText(w.name);
+    if (this.weaponName) this.weaponName.setText(this.weaponLabel(w.name));
     if (!silent) this.floatText(this.player.x, this.player.y - 28, w.name, '#ffe9a8');
   }
 
@@ -4743,9 +4771,13 @@ export class Play extends Phaser.Scene {
     this.weaponIcon = this.add.image(20, 78, this.weapon.icon)
       .setScrollFactor(0).setDepth(800).setScale(2);
     if (this.fistMode) this.weaponIcon.setVisible(false);
-    this.weaponName = hudText(this, 32, 70, this.weapon.name, 'body', {
+    this.weaponName = hudText(this, 32, 70, this.weaponLabel(this.weapon.name), 'body', {
       color: UI.text.primary, background: UI.hud.bg, padding: { x: 6, y: 3 }, depth: 800,
     });
+    if (this.fireEnchant) {
+      this.hand.setTint(0xffb066);
+      this.weaponName.setColor('#ffb36b');
+    }
     this.promptT = hudText(this, 0, 0, '', 'body', {
       color: UI.text.heading, origin: [0.5, 1], background: UI.hud.bgSoft,
       padding: { x: 4, y: 2 }, depth: 850,
@@ -5191,6 +5223,7 @@ export class Play extends Phaser.Scene {
       roomIdx: this.room.idx + 1, total: this.roomTotal,
       stageKey: this.spec ? this.spec.key : '', stageName: this.spec ? (this.spec.chapterName + ' ' + this.spec.index) : '',
       stageRooms: this.spec ? this.spec.rooms : 0, stageDiff: +this.stageMul.toFixed(2), usedRest: !!this.usedRest,
+      fireEnchant: !!this.fireEnchant, fireBonus: this.fireEnchant ? CFG.fireEnchantDmg : 0,
       cleared: this.room.cleared, isBoss: this.room.isBoss,
       doors: Object.keys(this.room.doors), entry: this.entry,
       enemies: this.enemiesAlive(), drops: this.drops.length,
