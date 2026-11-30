@@ -1403,6 +1403,7 @@ export class Play extends Phaser.Scene {
     const fortRoom = this.spec && this.spec.chapterId === 'fort';
     const lavaRoom = this.spec && this.spec.chapterId === 'lava';
     const sunkenRoom = this.spec && this.spec.chapterId === 'sunken';
+    const desertRoom = this.spec && this.spec.chapterId === 'desert';
 
     if (t === 'treasure') {
       // 宝箱是 48×48 的大件，靠 HUD 会被顶栏压住；把落点压到 HUD 以下。
@@ -1417,20 +1418,23 @@ export class Play extends Phaser.Scene {
     if (t === 'shop') {
       // 商店件更高，屏幕顶部至少要留 170px，避免吊牌被 HUD 切掉。
       const spot = this.findHudSafeSpot(150, 170);
-      // G5-14：熔岩地心的行脚商换成「熔渣铺」柜台 + 炉渣掌柜；其他章节仍用 villager2 蓝染。
+      // G5-14：熔岩地心用「熔渣铺」；G5-16：沙海用「沙海行商」；其他章节仍用 villager2 蓝染。
       if (lavaRoom) {
         put('npc', 'vendor', spot.x, spot.y, 'lavaShop', true).spr.setScale(1.3);
+      } else if (desertRoom) {
+        put('npc', 'vendor', spot.x, spot.y, 'desertShop', true).spr.setScale(1.3);
       } else {
         put('npc', 'vendor', spot.x, spot.y, 'villager2', true).spr.setTint(0xd8e7ff);
       }
       if (!room.shopStock) room.shopStock = this.rollShopStock();
-      // 三件货就是三个悬浮图标：通用件摆在地上；熔渣铺摆在柜台面上。
-      const spread = lavaRoom ? 44 : 36;
-      const shelfY = lavaRoom ? spot.y - 6 : spot.y + 26;
+      // 三件货就是三个悬浮图标：通用件摆在地上；熔渣铺 / 沙海行商摆在柜台面上。
+      const shelfShop = lavaRoom || desertRoom;
+      const spread = shelfShop ? 44 : 36;
+      const shelfY = shelfShop ? spot.y - 6 : spot.y + 26;
       room.shopStock.forEach((o, i) => {
         const x = spot.x - spread + i * spread;
         const y = shelfY;
-        const iconScale = lavaRoom ? (o.kind === 'key' ? 1.8 : 1.5) : (o.kind === 'key' ? 2.6 : 2);
+        const iconScale = shelfShop ? (o.kind === 'key' ? 1.8 : 1.5) : (o.kind === 'key' ? 2.6 : 2);
         const spr = this.add.image(x, y, o.icon, o.frame || 0).setScale(iconScale).setDepth(3);
         this.tweens.add({ targets: spr, y: y - 5, duration: 620, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
         this.props.push({ kind: 'shelf', type: o.kind, spr, x, y, used: false, offer: o });
@@ -1723,7 +1727,13 @@ export class Play extends Phaser.Scene {
       }),
     }));
     options.push({ label: (this.story.ui || {}).leave || '离开', act: () => {} });
-    this.showPanel(R.name || '商店', R.text || '三件货，明码标价，银货两讫。', options, p);
+    // G5-16：沙海行商有柜台 / 布棚，不能再沿用通用「把三件货摆在地上」的文案。
+    const desertShop = this.spec && this.spec.chapterId === 'desert';
+    const shopTitle = desertShop ? '沙海行商' : (R.name || '商店');
+    const shopText = desertShop
+      ? '沙海的风很大，三件货摆在台上，价钱写在木牌上，不还价。'
+      : (R.text || '三件货，明码标价，银货两讫。');
+    this.showPanel(shopTitle, shopText, options, p);
   }
 
   /* 宝箱：必须持 1 把钥匙；开完变敞开帧，不再可交互 */

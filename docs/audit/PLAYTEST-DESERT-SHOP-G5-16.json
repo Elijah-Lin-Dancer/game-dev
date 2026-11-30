@@ -1,0 +1,510 @@
+{
+  "batch": "G5-16",
+  "cases": [
+    {
+      "viewport": [
+        960,
+        540
+      ],
+      "room": "5:shop",
+      "vendor": {
+        "i": 0,
+        "kind": "npc",
+        "type": "vendor",
+        "x": 590,
+        "y": 718,
+        "tex": "desertShop",
+        "scale": 1.3
+      },
+      "before": {
+        "room": "5/7",
+        "coins": 15,
+        "hp": 10,
+        "prompt": "E 交谈",
+        "vendor": [
+          {
+            "tex": "desertShop",
+            "scale": 1.3,
+            "x": 590,
+            "y": 718
+          }
+        ],
+        "stock": [
+          [
+            "weapon",
+            "武器 · 魔杖",
+            10
+          ],
+          [
+            "heal",
+            "回血 +6",
+            4
+          ],
+          [
+            "key",
+            "钥匙 ×1",
+            5
+          ]
+        ]
+      },
+      "dialog": {
+        "dlg": {
+          "i": 0,
+          "n": 2,
+          "line": "金币是好东西，但带不出去，花掉才值钱。",
+          "done": false
+        },
+        "panel": null,
+        "prompt": "E 交谈"
+      },
+      "panel": {
+        "type": "vendor",
+        "opts": [
+          "武器 · 魔杖 · 10 金币",
+          "回血 +6 · 4 金币",
+          "钥匙 ×1 · 5 金币（本局持有 0）",
+          "离开"
+        ]
+      },
+      "after": {
+        "coins": 11,
+        "hp": 16,
+        "panel": null,
+        "stock": [
+          [
+            "weapon",
+            "武器 · 魔杖",
+            10
+          ],
+          [
+            "heal",
+            "回血 +6",
+            4
+          ],
+          [
+            "key",
+            "钥匙 ×1",
+            5
+          ]
+        ],
+        "shelves": [
+          {
+            "kind": "weapon",
+            "x": 546,
+            "y": 709,
+            "tex": "wWand"
+          },
+          {
+            "kind": "heal",
+            "x": 590,
+            "y": 709,
+            "tex": "heart"
+          },
+          {
+            "kind": "key",
+            "x": 634,
+            "y": 709,
+            "tex": "key"
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g516-desert-shop-960-before.png",
+        "docs/revamp/playtest/g516-desert-shop-960-dialog.png",
+        "docs/revamp/playtest/g516-desert-shop-960-panel.png",
+        "docs/revamp/playtest/g516-desert-shop-960-after.png"
+      ]
+    },
+    {
+      "viewport": [
+        640,
+        360
+      ],
+      "room": "5:shop",
+      "vendor": {
+        "i": 0,
+        "kind": "npc",
+        "type": "vendor",
+        "x": 536,
+        "y": 739,
+        "tex": "desertShop",
+        "scale": 1.3
+      },
+      "before": {
+        "room": "5/7",
+        "coins": 15,
+        "hp": 10,
+        "prompt": "E 交谈",
+        "vendor": [
+          {
+            "tex": "desertShop",
+            "scale": 1.3,
+            "x": 536,
+            "y": 739
+          }
+        ],
+        "stock": [
+          [
+            "weapon",
+            "武器 · 巨剑",
+            10
+          ],
+          [
+            "heal",
+            "回血 +6",
+            4
+          ],
+          [
+            "key",
+            "钥匙 ×1",
+            5
+          ]
+        ]
+      },
+      "dialog": {
+        "dlg": {
+          "i": 0,
+          "n": 2,
+          "line": "金币是好东西，但带不出去，花掉才值钱。",
+          "done": false
+        },
+        "panel": null,
+        "prompt": "E 交谈"
+      },
+      "panel": {
+        "type": "vendor",
+        "opts": [
+          "武器 · 巨剑 · 10 金币",
+          "回血 +6 · 4 金币",
+          "钥匙 ×1 · 5 金币（本局持有 0）",
+          "离开"
+        ]
+      },
+      "after": {
+        "coins": 11,
+        "hp": 16,
+        "panel": null,
+        "stock": [
+          [
+            "weapon",
+            "武器 · 巨剑",
+            10
+          ],
+          [
+            "heal",
+            "回血 +6",
+            4
+          ],
+          [
+            "key",
+            "钥匙 ×1",
+            5
+          ]
+        ],
+        "shelves": [
+          {
+            "kind": "weapon",
+            "x": 492,
+            "y": 729,
+            "tex": "wBigSword"
+          },
+          {
+            "kind": "heal",
+            "x": 536,
+            "y": 729,
+            "tex": "heart"
+          },
+          {
+            "kind": "key",
+            "x": 580,
+            "y": 729,
+            "tex": "key"
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g516-desert-shop-640-before.png",
+        "docs/revamp/playtest/g516-desert-shop-640-dialog.png",
+        "docs/revamp/playtest/g516-desert-shop-640-panel.png",
+        "docs/revamp/playtest/g516-desert-shop-640-after.png"
+      ]
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "room": "5:shop",
+      "vendor": {
+        "i": 0,
+        "kind": "npc",
+        "type": "vendor",
+        "x": 270,
+        "y": 622,
+        "tex": "desertShop",
+        "scale": 1.3
+      },
+      "before": {
+        "room": "5/7",
+        "coins": 15,
+        "hp": 10,
+        "prompt": "E 交谈",
+        "vendor": [
+          {
+            "tex": "desertShop",
+            "scale": 1.3,
+            "x": 270,
+            "y": 622
+          }
+        ],
+        "stock": [
+          [
+            "weapon",
+            "武器 · 魔杖",
+            10
+          ],
+          [
+            "heal",
+            "回血 +6",
+            4
+          ],
+          [
+            "key",
+            "钥匙 ×1",
+            5
+          ]
+        ]
+      },
+      "dialog": {
+        "dlg": {
+          "i": 0,
+          "n": 2,
+          "line": "金币是好东西，但带不出去，花掉才值钱。",
+          "done": false
+        },
+        "panel": null,
+        "prompt": "E 交谈"
+      },
+      "panel": {
+        "type": "vendor",
+        "opts": [
+          "武器 · 魔杖 · 10 金币",
+          "回血 +6 · 4 金币",
+          "钥匙 ×1 · 5 金币（本局持有 0）",
+          "离开"
+        ]
+      },
+      "after": {
+        "coins": 11,
+        "hp": 16,
+        "panel": null,
+        "stock": [
+          [
+            "weapon",
+            "武器 · 魔杖",
+            10
+          ],
+          [
+            "heal",
+            "回血 +6",
+            4
+          ],
+          [
+            "key",
+            "钥匙 ×1",
+            5
+          ]
+        ],
+        "shelves": [
+          {
+            "kind": "weapon",
+            "x": 226,
+            "y": 611,
+            "tex": "wWand"
+          },
+          {
+            "kind": "heal",
+            "x": 270,
+            "y": 611,
+            "tex": "heart"
+          },
+          {
+            "kind": "key",
+            "x": 314,
+            "y": 611,
+            "tex": "key"
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g516-desert-shop-844-before.png",
+        "docs/revamp/playtest/g516-desert-shop-844-dialog.png",
+        "docs/revamp/playtest/g516-desert-shop-844-panel.png",
+        "docs/revamp/playtest/g516-desert-shop-844-after.png"
+      ]
+    }
+  ],
+  "errors": [],
+  "960Plan": [
+    "0:battle",
+    "1:battle",
+    "2:battle",
+    "3:elite",
+    "4:shrine",
+    "5:shop",
+    "6:boss"
+  ],
+  "960Props": [
+    {
+      "i": 0,
+      "kind": "npc",
+      "type": "vendor",
+      "x": 590,
+      "y": 718,
+      "tex": "desertShop",
+      "scale": 1.3
+    },
+    {
+      "i": 1,
+      "kind": "shelf",
+      "type": "weapon",
+      "x": 546,
+      "y": 710,
+      "tex": "wWand",
+      "scale": 1.5,
+      "icon": "weapon",
+      "price": 10
+    },
+    {
+      "i": 2,
+      "kind": "shelf",
+      "type": "heal",
+      "x": 590,
+      "y": 710,
+      "tex": "heart",
+      "scale": 1.5,
+      "icon": "heal",
+      "price": 4
+    },
+    {
+      "i": 3,
+      "kind": "shelf",
+      "type": "key",
+      "x": 634,
+      "y": 710,
+      "tex": "key",
+      "scale": 1.8,
+      "icon": "key",
+      "price": 5
+    }
+  ],
+  "640Plan": [
+    "0:battle",
+    "1:battle",
+    "2:battle",
+    "3:elite",
+    "4:shrine",
+    "5:shop",
+    "6:boss"
+  ],
+  "640Props": [
+    {
+      "i": 0,
+      "kind": "npc",
+      "type": "vendor",
+      "x": 536,
+      "y": 739,
+      "tex": "desertShop",
+      "scale": 1.3
+    },
+    {
+      "i": 1,
+      "kind": "shelf",
+      "type": "weapon",
+      "x": 492,
+      "y": 731,
+      "tex": "wBigSword",
+      "scale": 1.5,
+      "icon": "weapon",
+      "price": 10
+    },
+    {
+      "i": 2,
+      "kind": "shelf",
+      "type": "heal",
+      "x": 536,
+      "y": 731,
+      "tex": "heart",
+      "scale": 1.5,
+      "icon": "heal",
+      "price": 4
+    },
+    {
+      "i": 3,
+      "kind": "shelf",
+      "type": "key",
+      "x": 580,
+      "y": 731,
+      "tex": "key",
+      "scale": 1.8,
+      "icon": "key",
+      "price": 5
+    }
+  ],
+  "844Plan": [
+    "0:battle",
+    "1:battle",
+    "2:battle",
+    "3:elite",
+    "4:shrine",
+    "5:shop",
+    "6:boss"
+  ],
+  "844Props": [
+    {
+      "i": 0,
+      "kind": "npc",
+      "type": "vendor",
+      "x": 270,
+      "y": 622,
+      "tex": "desertShop",
+      "scale": 1.3
+    },
+    {
+      "i": 1,
+      "kind": "shelf",
+      "type": "weapon",
+      "x": 226,
+      "y": 614,
+      "tex": "wWand",
+      "scale": 1.5,
+      "icon": "weapon",
+      "price": 10
+    },
+    {
+      "i": 2,
+      "kind": "shelf",
+      "type": "heal",
+      "x": 270,
+      "y": 614,
+      "tex": "heart",
+      "scale": 1.5,
+      "icon": "heal",
+      "price": 4
+    },
+    {
+      "i": 3,
+      "kind": "shelf",
+      "type": "key",
+      "x": 314,
+      "y": 614,
+      "tex": "key",
+      "scale": 1.8,
+      "icon": "key",
+      "price": 5
+    }
+  ],
+  "passed": true,
+  "playthrough": false,
+  "note": "G5-16 只验证 desert:1 5:shop 单房；未完整跑 desert:1。"
+}
