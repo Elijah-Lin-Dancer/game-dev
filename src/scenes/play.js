@@ -402,6 +402,20 @@ export class Play extends Phaser.Scene {
             visible: d.visible, depth: d.depth,
           } : null;
         },
+        obstacles: () => {
+          const blocks = (this.bossObstacles || []).map((b) => ({ ...b }));
+          const d = this.bossDais;
+          if (!d) return { count: blocks.length, blocks, overlap: 0, overlaps: [] };
+          const db = d.getBounds();
+          const overlaps = blocks.filter((b) => !(b.x + b.w <= db.left || b.x >= db.right
+            || b.y + b.h <= db.top || b.y >= db.bottom));
+          return { count: blocks.length, blocks, overlap: overlaps.length, overlaps, daisBounds: {
+            left: Math.round(db.left), top: Math.round(db.top), right: Math.round(db.right), bottom: Math.round(db.bottom),
+          } };
+        },
+        banner: () => this.children.list
+          .filter((o) => o.depth === 830 && o.type === 'Text')
+          .map((o) => ({ text: o.text, alpha: Math.round(o.alpha * 100) / 100, y: Math.round(o.y) })),
         light: (on) => {
           if (this.roomFx) this.roomFx.setVisible(!!on);
           if (this.vig) this.vig.setVisible(!!on);
@@ -605,6 +619,7 @@ export class Play extends Phaser.Scene {
     const wrap = this.roomWrap;
     this.bossSeal = null;
     this.bossDais = null;
+    this.bossObstacles = [];
     // 主题：前半程草地、后半程石砖；Boss 房与二周目起强制石砖
     // 章节模式：沙漠/水殿沿用石砖底板，靠染色 + 环境粒子/光柱区分（包内没有整屏专属地板）
     const THEME_SET = ['field', 'fort', 'desert', 'water', 'lava', 'sky'];
@@ -785,10 +800,14 @@ export class Play extends Phaser.Scene {
       // Boss 在正中央线上生成；2×2 障碍压到中线会把 Boss 与玩家隔成两个封闭半场，
       // 近战玩家/机器人只能顶墙罚站。Boss 房整条中线留空，普通房仍只避让出生点。
       if (room.isBoss && Math.abs(bx - midX) <= 3) continue;
+      // G5-23：Boss 房石台可见范围约 x 7.7–16.3 / y 9.1–16.8 格；2×2 障碍避开这块，
+      // 避免深色石块压住符印和石台。只挪障碍位置，不改数量 / 碰撞规则。
+      if (room.isBoss && this.bossDais && bx >= 6 && bx <= 16 && by >= 7 && by <= 17) continue;
       if (Math.abs(bx - midX) <= 3 && Math.abs(by - midY) <= 3) continue;      // 别堵住出生点
       if (Math.abs(by - midY) <= 3 && (bx < 4 || bx > COLS - 5)) continue;     // 别堵左右门
       if (Math.abs(bx - midX) <= 3 && (by < 4 || by > ROWS - 5)) continue;     // 别堵上下门
       for (let ix = 0; ix < 2; ix++) for (let iy = 0; iy < 2; iy++) wallAt(bx + ix, by + iy);
+      this.bossObstacles.push({ bx, by, x: bx * TILE, y: by * TILE, w: TILE * 2, h: TILE * 2 });
       placed++;
     }
     if (fortTerrain) this.paintFortWalls(wrap, fortWallCells);

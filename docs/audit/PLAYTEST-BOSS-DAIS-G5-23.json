@@ -1,0 +1,2554 @@
+{
+  "batch": "G5-23",
+  "cases": [
+    {
+      "chapter": "bamboo",
+      "viewport": [
+        960,
+        540
+      ],
+      "expectedDais": "bossDaisBamboo",
+      "expectedSeal": "bossSealBamboo",
+      "state": {
+        "plan": [
+          "0:battle",
+          "1:battle",
+          "2:shop",
+          "3:rest",
+          "4:boss"
+        ],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "1,1",
+          "roomType": "boss",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "frog",
+          "bossId": "frog",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 5,
+          "total": 5,
+          "stageKey": "bamboo:1",
+          "stageName": "竹林村 1",
+          "stageRooms": 5,
+          "stageDiff": 1,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": false,
+          "isBoss": true,
+          "doors": [
+            "r"
+          ],
+          "entry": null,
+          "enemies": 1,
+          "drops": 0,
+          "enemyList": [
+            [
+              384,
+              547,
+              "boss",
+              "",
+              false
+            ]
+          ],
+          "bossHp": 28,
+          "bossPhase": "windup",
+          "bossPhase2": false,
+          "shots": 0,
+          "kinds": [
+            "boss"
+          ],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": 384,
+          "bossY": 547,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 100,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 64,
+          "camY": 252,
+          "w": 640,
+          "h": 360
+        },
+        "dais": {
+          "key": "bossDaisBamboo",
+          "x": 384,
+          "y": 416,
+          "scale": 1.2,
+          "alpha": 0.88,
+          "visible": true,
+          "depth": 0.36
+        },
+        "seal": {
+          "key": "bossSealBamboo",
+          "x": 384,
+          "y": 416,
+          "scale": 1.6,
+          "alpha": 0.58,
+          "visible": true,
+          "depth": 0.45
+        },
+        "obstacles": {
+          "count": 4,
+          "blocks": [
+            {
+              "bx": 7,
+              "by": 5,
+              "x": 224,
+              "y": 160,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 16,
+              "by": 6,
+              "x": 512,
+              "y": 192,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 3,
+              "by": 9,
+              "x": 96,
+              "y": 288,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 17,
+              "by": 18,
+              "x": 544,
+              "y": 576,
+              "w": 64,
+              "h": 64
+            }
+          ],
+          "overlap": 0,
+          "overlaps": [],
+          "daisBounds": {
+            "left": 230,
+            "top": 262,
+            "right": 538,
+            "bottom": 570
+          }
+        },
+        "banner": [],
+        "boss": {
+          "x": 384,
+          "y": 547,
+          "ph": "windup",
+          "hp": 28,
+          "maxHp": 28,
+          "p2": false,
+          "ring": null,
+          "dist": 131,
+          "px": 384,
+          "py": 416,
+          "speed": 52,
+          "blockedW": false
+        },
+        "theme": "field"
+      },
+      "shot": "docs/revamp/playtest/g523-boss-dais-bamboo-960.png",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "chapter": "bamboo",
+      "viewport": [
+        640,
+        360
+      ],
+      "expectedDais": "bossDaisBamboo",
+      "expectedSeal": "bossSealBamboo",
+      "state": {
+        "plan": [
+          "0:battle",
+          "1:battle",
+          "2:shop",
+          "3:rest",
+          "4:boss"
+        ],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "1,1",
+          "roomType": "boss",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "frog",
+          "bossId": "frog",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 5,
+          "total": 5,
+          "stageKey": "bamboo:1",
+          "stageName": "竹林村 1",
+          "stageRooms": 5,
+          "stageDiff": 1,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": false,
+          "isBoss": true,
+          "doors": [
+            "l"
+          ],
+          "entry": null,
+          "enemies": 1,
+          "drops": 0,
+          "enemyList": [
+            [
+              384,
+              547,
+              "boss",
+              "",
+              false
+            ]
+          ],
+          "bossHp": 28,
+          "bossPhase": "windup",
+          "bossPhase2": false,
+          "shots": 0,
+          "kinds": [
+            "boss"
+          ],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": 384,
+          "bossY": 547,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 100,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 64,
+          "camY": 252,
+          "w": 640,
+          "h": 360
+        },
+        "dais": {
+          "key": "bossDaisBamboo",
+          "x": 384,
+          "y": 416,
+          "scale": 1.2,
+          "alpha": 0.88,
+          "visible": true,
+          "depth": 0.36
+        },
+        "seal": {
+          "key": "bossSealBamboo",
+          "x": 384,
+          "y": 416,
+          "scale": 1.6,
+          "alpha": 0.58,
+          "visible": true,
+          "depth": 0.45
+        },
+        "obstacles": {
+          "count": 4,
+          "blocks": [
+            {
+              "bx": 17,
+              "by": 6,
+              "x": 544,
+              "y": 192,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 5,
+              "by": 6,
+              "x": 160,
+              "y": 192,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 5,
+              "by": 19,
+              "x": 160,
+              "y": 608,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 16,
+              "by": 3,
+              "x": 512,
+              "y": 96,
+              "w": 64,
+              "h": 64
+            }
+          ],
+          "overlap": 0,
+          "overlaps": [],
+          "daisBounds": {
+            "left": 230,
+            "top": 262,
+            "right": 538,
+            "bottom": 570
+          }
+        },
+        "banner": [],
+        "boss": {
+          "x": 384,
+          "y": 547,
+          "ph": "windup",
+          "hp": 28,
+          "maxHp": 28,
+          "p2": false,
+          "ring": null,
+          "dist": 131,
+          "px": 384,
+          "py": 416,
+          "speed": 52,
+          "blockedW": false
+        },
+        "theme": "field"
+      },
+      "shot": "docs/revamp/playtest/g523-boss-dais-bamboo-640.png",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "chapter": "bamboo",
+      "viewport": [
+        844,
+        390
+      ],
+      "expectedDais": "bossDaisBamboo",
+      "expectedSeal": "bossSealBamboo",
+      "state": {
+        "plan": [
+          "0:battle",
+          "1:battle",
+          "2:shop",
+          "3:rest",
+          "4:boss"
+        ],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "1,1",
+          "roomType": "boss",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "frog",
+          "bossId": "frog",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 5,
+          "total": 5,
+          "stageKey": "bamboo:1",
+          "stageName": "竹林村 1",
+          "stageRooms": 5,
+          "stageDiff": 1,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": false,
+          "isBoss": true,
+          "doors": [
+            "l"
+          ],
+          "entry": null,
+          "enemies": 1,
+          "drops": 0,
+          "enemyList": [
+            [
+              384,
+              547,
+              "boss",
+              "",
+              false
+            ]
+          ],
+          "bossHp": 28,
+          "bossPhase": "windup",
+          "bossPhase2": false,
+          "shots": 0,
+          "kinds": [
+            "boss"
+          ],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": 384,
+          "bossY": 547,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 202,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 0,
+          "camY": 251,
+          "w": 779,
+          "h": 360
+        },
+        "dais": {
+          "key": "bossDaisBamboo",
+          "x": 384,
+          "y": 416,
+          "scale": 1.2,
+          "alpha": 0.88,
+          "visible": true,
+          "depth": 0.36
+        },
+        "seal": {
+          "key": "bossSealBamboo",
+          "x": 384,
+          "y": 416,
+          "scale": 1.6,
+          "alpha": 0.58,
+          "visible": true,
+          "depth": 0.45
+        },
+        "obstacles": {
+          "count": 4,
+          "blocks": [
+            {
+              "bx": 3,
+              "by": 7,
+              "x": 96,
+              "y": 224,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 3,
+              "by": 17,
+              "x": 96,
+              "y": 544,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 7,
+              "by": 19,
+              "x": 224,
+              "y": 608,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 16,
+              "by": 21,
+              "x": 512,
+              "y": 672,
+              "w": 64,
+              "h": 64
+            }
+          ],
+          "overlap": 0,
+          "overlaps": [],
+          "daisBounds": {
+            "left": 230,
+            "top": 262,
+            "right": 538,
+            "bottom": 570
+          }
+        },
+        "banner": [],
+        "boss": {
+          "x": 384,
+          "y": 547,
+          "ph": "windup",
+          "hp": 28,
+          "maxHp": 28,
+          "p2": false,
+          "ring": null,
+          "dist": 131,
+          "px": 384,
+          "py": 416,
+          "speed": 52,
+          "blockedW": false
+        },
+        "theme": "field"
+      },
+      "shot": "docs/revamp/playtest/g523-boss-dais-bamboo-844.png",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "chapter": "desert",
+      "viewport": [
+        960,
+        540
+      ],
+      "expectedDais": "bossDaisDesert",
+      "expectedSeal": "bossSealDesert",
+      "state": {
+        "plan": [
+          "0:battle",
+          "1:battle",
+          "2:battle",
+          "3:elite",
+          "4:shrine",
+          "5:shop",
+          "6:boss"
+        ],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "0,0",
+          "roomType": "boss",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "tengu",
+          "bossId": "tenguBlue",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 7,
+          "total": 7,
+          "stageKey": "desert:1",
+          "stageName": "沙海遗迹 1",
+          "stageRooms": 7,
+          "stageDiff": 1.3,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": false,
+          "isBoss": true,
+          "doors": [
+            "d"
+          ],
+          "entry": null,
+          "enemies": 1,
+          "drops": 0,
+          "enemyList": [
+            [
+              384,
+              597,
+              "boss",
+              "",
+              false
+            ]
+          ],
+          "bossHp": 55,
+          "bossPhase": "hover",
+          "bossPhase2": false,
+          "shots": 0,
+          "kinds": [
+            "boss"
+          ],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": 384,
+          "bossY": 597,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 185,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 64,
+          "camY": 251,
+          "w": 640,
+          "h": 360
+        },
+        "dais": {
+          "key": "bossDaisDesert",
+          "x": 384,
+          "y": 416,
+          "scale": 1.2,
+          "alpha": 0.88,
+          "visible": true,
+          "depth": 0.36
+        },
+        "seal": {
+          "key": "bossSealDesert",
+          "x": 384,
+          "y": 416,
+          "scale": 1.6,
+          "alpha": 0.58,
+          "visible": true,
+          "depth": 0.45
+        },
+        "obstacles": {
+          "count": 4,
+          "blocks": [
+            {
+              "bx": 8,
+              "by": 18,
+              "x": 256,
+              "y": 576,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 5,
+              "by": 3,
+              "x": 160,
+              "y": 96,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 3,
+              "by": 4,
+              "x": 96,
+              "y": 128,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 7,
+              "by": 21,
+              "x": 224,
+              "y": 672,
+              "w": 64,
+              "h": 64
+            }
+          ],
+          "overlap": 0,
+          "overlaps": [],
+          "daisBounds": {
+            "left": 230,
+            "top": 262,
+            "right": 538,
+            "bottom": 570
+          }
+        },
+        "banner": [],
+        "boss": {
+          "x": 384,
+          "y": 597,
+          "ph": "hover",
+          "hp": 55,
+          "maxHp": 55,
+          "p2": false,
+          "ring": null,
+          "dist": 181,
+          "px": 384,
+          "py": 416,
+          "speed": 78,
+          "blockedW": false
+        },
+        "theme": "desert"
+      },
+      "shot": "docs/revamp/playtest/g523-boss-dais-desert-960.png",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "chapter": "desert",
+      "viewport": [
+        640,
+        360
+      ],
+      "expectedDais": "bossDaisDesert",
+      "expectedSeal": "bossSealDesert",
+      "state": {
+        "plan": [
+          "0:battle",
+          "1:battle",
+          "2:battle",
+          "3:elite",
+          "4:shrine",
+          "5:shop",
+          "6:boss"
+        ],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "2,0",
+          "roomType": "boss",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "tengu",
+          "bossId": "tenguBlue",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 7,
+          "total": 7,
+          "stageKey": "desert:1",
+          "stageName": "沙海遗迹 1",
+          "stageRooms": 7,
+          "stageDiff": 1.3,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": false,
+          "isBoss": true,
+          "doors": [
+            "d"
+          ],
+          "entry": null,
+          "enemies": 1,
+          "drops": 0,
+          "enemyList": [
+            [
+              384,
+              598,
+              "boss",
+              "",
+              false
+            ]
+          ],
+          "bossHp": 55,
+          "bossPhase": "hover",
+          "bossPhase2": false,
+          "shots": 0,
+          "kinds": [
+            "boss"
+          ],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": 384,
+          "bossY": 598,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 183,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 64,
+          "camY": 251,
+          "w": 640,
+          "h": 360
+        },
+        "dais": {
+          "key": "bossDaisDesert",
+          "x": 384,
+          "y": 416,
+          "scale": 1.2,
+          "alpha": 0.88,
+          "visible": true,
+          "depth": 0.36
+        },
+        "seal": {
+          "key": "bossSealDesert",
+          "x": 384,
+          "y": 416,
+          "scale": 1.6,
+          "alpha": 0.59,
+          "visible": true,
+          "depth": 0.45
+        },
+        "obstacles": {
+          "count": 4,
+          "blocks": [
+            {
+              "bx": 18,
+              "by": 7,
+              "x": 576,
+              "y": 224,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 18,
+              "by": 14,
+              "x": 576,
+              "y": 448,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 19,
+              "by": 12,
+              "x": 608,
+              "y": 384,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 8,
+              "by": 21,
+              "x": 256,
+              "y": 672,
+              "w": 64,
+              "h": 64
+            }
+          ],
+          "overlap": 0,
+          "overlaps": [],
+          "daisBounds": {
+            "left": 230,
+            "top": 262,
+            "right": 538,
+            "bottom": 570
+          }
+        },
+        "banner": [],
+        "boss": {
+          "x": 384,
+          "y": 598,
+          "ph": "hover",
+          "hp": 55,
+          "maxHp": 55,
+          "p2": false,
+          "ring": null,
+          "dist": 182,
+          "px": 384,
+          "py": 416,
+          "speed": 78,
+          "blockedW": false
+        },
+        "theme": "desert"
+      },
+      "shot": "docs/revamp/playtest/g523-boss-dais-desert-640.png",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "chapter": "desert",
+      "viewport": [
+        844,
+        390
+      ],
+      "expectedDais": "bossDaisDesert",
+      "expectedSeal": "bossSealDesert",
+      "state": {
+        "plan": [
+          "0:battle",
+          "1:battle",
+          "2:battle",
+          "3:elite",
+          "4:shrine",
+          "5:shop",
+          "6:boss"
+        ],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "0,0",
+          "roomType": "boss",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "tengu",
+          "bossId": "tenguBlue",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 7,
+          "total": 7,
+          "stageKey": "desert:1",
+          "stageName": "沙海遗迹 1",
+          "stageRooms": 7,
+          "stageDiff": 1.3,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": false,
+          "isBoss": true,
+          "doors": [
+            "d"
+          ],
+          "entry": null,
+          "enemies": 1,
+          "drops": 0,
+          "enemyList": [
+            [
+              384,
+              597,
+              "boss",
+              "",
+              false
+            ]
+          ],
+          "bossHp": 55,
+          "bossPhase": "hover",
+          "bossPhase2": false,
+          "shots": 0,
+          "kinds": [
+            "boss"
+          ],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": 384,
+          "bossY": 597,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 235,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 0,
+          "camY": 251,
+          "w": 779,
+          "h": 360
+        },
+        "dais": {
+          "key": "bossDaisDesert",
+          "x": 384,
+          "y": 416,
+          "scale": 1.2,
+          "alpha": 0.88,
+          "visible": true,
+          "depth": 0.36
+        },
+        "seal": {
+          "key": "bossSealDesert",
+          "x": 384,
+          "y": 416,
+          "scale": 1.6,
+          "alpha": 0.58,
+          "visible": true,
+          "depth": 0.45
+        },
+        "obstacles": {
+          "count": 4,
+          "blocks": [
+            {
+              "bx": 19,
+              "by": 18,
+              "x": 608,
+              "y": 576,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 8,
+              "by": 19,
+              "x": 256,
+              "y": 608,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 18,
+              "by": 14,
+              "x": 576,
+              "y": 448,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 18,
+              "by": 15,
+              "x": 576,
+              "y": 480,
+              "w": 64,
+              "h": 64
+            }
+          ],
+          "overlap": 0,
+          "overlaps": [],
+          "daisBounds": {
+            "left": 230,
+            "top": 262,
+            "right": 538,
+            "bottom": 570
+          }
+        },
+        "banner": [],
+        "boss": {
+          "x": 384,
+          "y": 597,
+          "ph": "hover",
+          "hp": 55,
+          "maxHp": 55,
+          "p2": false,
+          "ring": null,
+          "dist": 181,
+          "px": 384,
+          "py": 416,
+          "speed": 78,
+          "blockedW": false
+        },
+        "theme": "desert"
+      },
+      "shot": "docs/revamp/playtest/g523-boss-dais-desert-844.png",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "chapter": "sunken",
+      "viewport": [
+        960,
+        540
+      ],
+      "expectedDais": "bossDaisSunken",
+      "expectedSeal": "bossSealSunken",
+      "state": {
+        "plan": [
+          "0:battle",
+          "1:battle",
+          "2:battle",
+          "3:elite",
+          "4:elite",
+          "5:treasure",
+          "6:shrine",
+          "7:boss"
+        ],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "1,0",
+          "roomType": "boss",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "spirit",
+          "bossId": "spirit",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 8,
+          "total": 8,
+          "stageKey": "sunken:1",
+          "stageName": "沉水神殿 1",
+          "stageRooms": 8,
+          "stageDiff": 1.45,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": false,
+          "isBoss": true,
+          "doors": [
+            "r"
+          ],
+          "entry": null,
+          "enemies": 1,
+          "drops": 0,
+          "enemyList": [
+            [
+              384,
+              566,
+              "boss",
+              "",
+              false
+            ]
+          ],
+          "bossHp": 67,
+          "bossPhase": "hover",
+          "bossPhase2": false,
+          "shots": 1,
+          "kinds": [
+            "boss"
+          ],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": 384,
+          "bossY": 566,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 152,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 64,
+          "camY": 252,
+          "w": 640,
+          "h": 360
+        },
+        "dais": {
+          "key": "bossDaisSunken",
+          "x": 384,
+          "y": 416,
+          "scale": 1.2,
+          "alpha": 0.88,
+          "visible": true,
+          "depth": 0.36
+        },
+        "seal": {
+          "key": "bossSealSunken",
+          "x": 384,
+          "y": 416,
+          "scale": 1.6,
+          "alpha": 0.59,
+          "visible": true,
+          "depth": 0.45
+        },
+        "obstacles": {
+          "count": 4,
+          "blocks": [
+            {
+              "bx": 4,
+              "by": 19,
+              "x": 128,
+              "y": 608,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 18,
+              "by": 5,
+              "x": 576,
+              "y": 160,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 7,
+              "by": 21,
+              "x": 224,
+              "y": 672,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 17,
+              "by": 10,
+              "x": 544,
+              "y": 320,
+              "w": 64,
+              "h": 64
+            }
+          ],
+          "overlap": 0,
+          "overlaps": [],
+          "daisBounds": {
+            "left": 230,
+            "top": 262,
+            "right": 538,
+            "bottom": 570
+          }
+        },
+        "banner": [],
+        "boss": {
+          "x": 384,
+          "y": 566,
+          "ph": "hover",
+          "hp": 67,
+          "maxHp": 67,
+          "p2": false,
+          "ring": null,
+          "dist": 150,
+          "px": 384,
+          "py": 416,
+          "speed": 36,
+          "blockedW": false
+        },
+        "theme": "water"
+      },
+      "shot": "docs/revamp/playtest/g523-boss-dais-sunken-960.png",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "chapter": "sunken",
+      "viewport": [
+        640,
+        360
+      ],
+      "expectedDais": "bossDaisSunken",
+      "expectedSeal": "bossSealSunken",
+      "state": {
+        "plan": [
+          "0:battle",
+          "1:battle",
+          "2:battle",
+          "3:elite",
+          "4:elite",
+          "5:treasure",
+          "6:shrine",
+          "7:boss"
+        ],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "1,0",
+          "roomType": "boss",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "spirit",
+          "bossId": "spirit",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 8,
+          "total": 8,
+          "stageKey": "sunken:1",
+          "stageName": "沉水神殿 1",
+          "stageRooms": 8,
+          "stageDiff": 1.45,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": false,
+          "isBoss": true,
+          "doors": [
+            "l"
+          ],
+          "entry": null,
+          "enemies": 1,
+          "drops": 0,
+          "enemyList": [
+            [
+              384,
+              567,
+              "boss",
+              "",
+              false
+            ]
+          ],
+          "bossHp": 67,
+          "bossPhase": "hover",
+          "bossPhase2": false,
+          "shots": 1,
+          "kinds": [
+            "boss"
+          ],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": 384,
+          "bossY": 567,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 150,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 64,
+          "camY": 252,
+          "w": 640,
+          "h": 360
+        },
+        "dais": {
+          "key": "bossDaisSunken",
+          "x": 384,
+          "y": 416,
+          "scale": 1.2,
+          "alpha": 0.88,
+          "visible": true,
+          "depth": 0.36
+        },
+        "seal": {
+          "key": "bossSealSunken",
+          "x": 384,
+          "y": 416,
+          "scale": 1.6,
+          "alpha": 0.58,
+          "visible": true,
+          "depth": 0.45
+        },
+        "obstacles": {
+          "count": 4,
+          "blocks": [
+            {
+              "bx": 5,
+              "by": 17,
+              "x": 160,
+              "y": 544,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 17,
+              "by": 8,
+              "x": 544,
+              "y": 256,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 19,
+              "by": 17,
+              "x": 608,
+              "y": 544,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 19,
+              "by": 14,
+              "x": 608,
+              "y": 448,
+              "w": 64,
+              "h": 64
+            }
+          ],
+          "overlap": 0,
+          "overlaps": [],
+          "daisBounds": {
+            "left": 230,
+            "top": 262,
+            "right": 538,
+            "bottom": 570
+          }
+        },
+        "banner": [],
+        "boss": {
+          "x": 384,
+          "y": 567,
+          "ph": "hover",
+          "hp": 67,
+          "maxHp": 67,
+          "p2": false,
+          "ring": null,
+          "dist": 151,
+          "px": 384,
+          "py": 416,
+          "speed": 36,
+          "blockedW": false
+        },
+        "theme": "water"
+      },
+      "shot": "docs/revamp/playtest/g523-boss-dais-sunken-640.png",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "chapter": "sunken",
+      "viewport": [
+        844,
+        390
+      ],
+      "expectedDais": "bossDaisSunken",
+      "expectedSeal": "bossSealSunken",
+      "state": {
+        "plan": [
+          "0:battle",
+          "1:battle",
+          "2:battle",
+          "3:elite",
+          "4:elite",
+          "5:treasure",
+          "6:shrine",
+          "7:boss"
+        ],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "1,0",
+          "roomType": "boss",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "spirit",
+          "bossId": "spirit",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 8,
+          "total": 8,
+          "stageKey": "sunken:1",
+          "stageName": "沉水神殿 1",
+          "stageRooms": 8,
+          "stageDiff": 1.45,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": false,
+          "isBoss": true,
+          "doors": [
+            "r"
+          ],
+          "entry": null,
+          "enemies": 1,
+          "drops": 0,
+          "enemyList": [
+            [
+              384,
+              566,
+              "boss",
+              "",
+              false
+            ]
+          ],
+          "bossHp": 67,
+          "bossPhase": "hover",
+          "bossPhase2": false,
+          "shots": 1,
+          "kinds": [
+            "boss"
+          ],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": 384,
+          "bossY": 566,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 218,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 0,
+          "camY": 251,
+          "w": 779,
+          "h": 360
+        },
+        "dais": {
+          "key": "bossDaisSunken",
+          "x": 384,
+          "y": 416,
+          "scale": 1.2,
+          "alpha": 0.88,
+          "visible": true,
+          "depth": 0.36
+        },
+        "seal": {
+          "key": "bossSealSunken",
+          "x": 384,
+          "y": 416,
+          "scale": 1.6,
+          "alpha": 0.57,
+          "visible": true,
+          "depth": 0.45
+        },
+        "obstacles": {
+          "count": 4,
+          "blocks": [
+            {
+              "bx": 5,
+              "by": 11,
+              "x": 160,
+              "y": 352,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 16,
+              "by": 21,
+              "x": 512,
+              "y": 672,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 5,
+              "by": 21,
+              "x": 160,
+              "y": 672,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 18,
+              "by": 9,
+              "x": 576,
+              "y": 288,
+              "w": 64,
+              "h": 64
+            }
+          ],
+          "overlap": 0,
+          "overlaps": [],
+          "daisBounds": {
+            "left": 230,
+            "top": 262,
+            "right": 538,
+            "bottom": 570
+          }
+        },
+        "banner": [],
+        "boss": {
+          "x": 384,
+          "y": 566,
+          "ph": "hover",
+          "hp": 67,
+          "maxHp": 67,
+          "p2": false,
+          "ring": null,
+          "dist": 150,
+          "px": 384,
+          "py": 416,
+          "speed": 36,
+          "blockedW": false
+        },
+        "theme": "water"
+      },
+      "shot": "docs/revamp/playtest/g523-boss-dais-sunken-844.png",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "chapter": "lava",
+      "viewport": [
+        960,
+        540
+      ],
+      "expectedDais": "bossDaisLava",
+      "expectedSeal": "bossSealLava",
+      "state": {
+        "plan": [
+          "0:battle",
+          "1:battle",
+          "2:battle",
+          "3:battle",
+          "4:elite",
+          "5:elite",
+          "6:treasure",
+          "7:shop",
+          "8:rest",
+          "9:boss"
+        ],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "2,1",
+          "roomType": "boss",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "flam",
+          "bossId": "flam",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 10,
+          "total": 10,
+          "stageKey": "lava:1",
+          "stageName": "熔岩地心 1",
+          "stageRooms": 10,
+          "stageDiff": 1.6,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": false,
+          "isBoss": true,
+          "doors": [
+            "r"
+          ],
+          "entry": null,
+          "enemies": 1,
+          "drops": 0,
+          "enemyList": [
+            [
+              384,
+              566,
+              "boss",
+              "",
+              false
+            ]
+          ],
+          "bossHp": 93,
+          "bossPhase": "hover",
+          "bossPhase2": false,
+          "shots": 0,
+          "kinds": [
+            "boss"
+          ],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": 384,
+          "bossY": 566,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 152,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 64,
+          "camY": 252,
+          "w": 640,
+          "h": 360
+        },
+        "dais": {
+          "key": "bossDaisLava",
+          "x": 384,
+          "y": 416,
+          "scale": 1.2,
+          "alpha": 0.88,
+          "visible": true,
+          "depth": 0.36
+        },
+        "seal": {
+          "key": "bossSealLava",
+          "x": 384,
+          "y": 416,
+          "scale": 1.6,
+          "alpha": 0.57,
+          "visible": true,
+          "depth": 0.45
+        },
+        "obstacles": {
+          "count": 4,
+          "blocks": [
+            {
+              "bx": 18,
+              "by": 5,
+              "x": 576,
+              "y": 160,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 3,
+              "by": 9,
+              "x": 96,
+              "y": 288,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 19,
+              "by": 7,
+              "x": 608,
+              "y": 224,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 16,
+              "by": 21,
+              "x": 512,
+              "y": 672,
+              "w": 64,
+              "h": 64
+            }
+          ],
+          "overlap": 0,
+          "overlaps": [],
+          "daisBounds": {
+            "left": 230,
+            "top": 262,
+            "right": 538,
+            "bottom": 570
+          }
+        },
+        "banner": [],
+        "boss": {
+          "x": 384,
+          "y": 566,
+          "ph": "hover",
+          "hp": 93,
+          "maxHp": 93,
+          "p2": false,
+          "ring": null,
+          "dist": 150,
+          "px": 384,
+          "py": 416,
+          "speed": 44,
+          "blockedW": false
+        },
+        "theme": "lava"
+      },
+      "shot": "docs/revamp/playtest/g523-boss-dais-lava-960.png",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "chapter": "lava",
+      "viewport": [
+        640,
+        360
+      ],
+      "expectedDais": "bossDaisLava",
+      "expectedSeal": "bossSealLava",
+      "state": {
+        "plan": [
+          "0:battle",
+          "1:battle",
+          "2:battle",
+          "3:battle",
+          "4:elite",
+          "5:elite",
+          "6:treasure",
+          "7:shop",
+          "8:rest",
+          "9:boss"
+        ],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "2,2",
+          "roomType": "boss",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "flam",
+          "bossId": "flam",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 10,
+          "total": 10,
+          "stageKey": "lava:1",
+          "stageName": "熔岩地心 1",
+          "stageRooms": 10,
+          "stageDiff": 1.6,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": false,
+          "isBoss": true,
+          "doors": [
+            "r"
+          ],
+          "entry": null,
+          "enemies": 1,
+          "drops": 0,
+          "enemyList": [
+            [
+              384,
+              567,
+              "boss",
+              "",
+              false
+            ]
+          ],
+          "bossHp": 93,
+          "bossPhase": "hover",
+          "bossPhase2": false,
+          "shots": 0,
+          "kinds": [
+            "boss"
+          ],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": 384,
+          "bossY": 567,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 133,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 64,
+          "camY": 252,
+          "w": 640,
+          "h": 360
+        },
+        "dais": {
+          "key": "bossDaisLava",
+          "x": 384,
+          "y": 416,
+          "scale": 1.2,
+          "alpha": 0.88,
+          "visible": true,
+          "depth": 0.36
+        },
+        "seal": {
+          "key": "bossSealLava",
+          "x": 384,
+          "y": 416,
+          "scale": 1.6,
+          "alpha": 0.58,
+          "visible": true,
+          "depth": 0.45
+        },
+        "obstacles": {
+          "count": 4,
+          "blocks": [
+            {
+              "bx": 17,
+              "by": 20,
+              "x": 544,
+              "y": 640,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 5,
+              "by": 7,
+              "x": 160,
+              "y": 224,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 18,
+              "by": 19,
+              "x": 576,
+              "y": 608,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 18,
+              "by": 13,
+              "x": 576,
+              "y": 416,
+              "w": 64,
+              "h": 64
+            }
+          ],
+          "overlap": 0,
+          "overlaps": [],
+          "daisBounds": {
+            "left": 230,
+            "top": 262,
+            "right": 538,
+            "bottom": 570
+          }
+        },
+        "banner": [],
+        "boss": {
+          "x": 384,
+          "y": 567,
+          "ph": "hover",
+          "hp": 93,
+          "maxHp": 93,
+          "p2": false,
+          "ring": null,
+          "dist": 151,
+          "px": 384,
+          "py": 416,
+          "speed": 44,
+          "blockedW": false
+        },
+        "theme": "lava"
+      },
+      "shot": "docs/revamp/playtest/g523-boss-dais-lava-640.png",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "chapter": "lava",
+      "viewport": [
+        844,
+        390
+      ],
+      "expectedDais": "bossDaisLava",
+      "expectedSeal": "bossSealLava",
+      "state": {
+        "plan": [
+          "0:battle",
+          "1:battle",
+          "2:battle",
+          "3:battle",
+          "4:elite",
+          "5:elite",
+          "6:treasure",
+          "7:shop",
+          "8:rest",
+          "9:boss"
+        ],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "1,2",
+          "roomType": "boss",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "flam",
+          "bossId": "flam",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 10,
+          "total": 10,
+          "stageKey": "lava:1",
+          "stageName": "熔岩地心 1",
+          "stageRooms": 10,
+          "stageDiff": 1.6,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": false,
+          "isBoss": true,
+          "doors": [
+            "l"
+          ],
+          "entry": null,
+          "enemies": 1,
+          "drops": 0,
+          "enemyList": [
+            [
+              384,
+              565,
+              "boss",
+              "",
+              false
+            ]
+          ],
+          "bossHp": 93,
+          "bossPhase": "hover",
+          "bossPhase2": false,
+          "shots": 0,
+          "kinds": [
+            "boss"
+          ],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": 384,
+          "bossY": 565,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 250,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 0,
+          "camY": 250,
+          "w": 779,
+          "h": 360
+        },
+        "dais": {
+          "key": "bossDaisLava",
+          "x": 384,
+          "y": 416,
+          "scale": 1.2,
+          "alpha": 0.88,
+          "visible": true,
+          "depth": 0.36
+        },
+        "seal": {
+          "key": "bossSealLava",
+          "x": 384,
+          "y": 416,
+          "scale": 1.6,
+          "alpha": 0.57,
+          "visible": true,
+          "depth": 0.45
+        },
+        "obstacles": {
+          "count": 4,
+          "blocks": [
+            {
+              "bx": 8,
+              "by": 5,
+              "x": 256,
+              "y": 160,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 17,
+              "by": 4,
+              "x": 544,
+              "y": 128,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 7,
+              "by": 18,
+              "x": 224,
+              "y": 576,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 5,
+              "by": 18,
+              "x": 160,
+              "y": 576,
+              "w": 64,
+              "h": 64
+            }
+          ],
+          "overlap": 0,
+          "overlaps": [],
+          "daisBounds": {
+            "left": 230,
+            "top": 262,
+            "right": 538,
+            "bottom": 570
+          }
+        },
+        "banner": [],
+        "boss": {
+          "x": 384,
+          "y": 565,
+          "ph": "hover",
+          "hp": 93,
+          "maxHp": 93,
+          "p2": false,
+          "ring": null,
+          "dist": 149,
+          "px": 384,
+          "py": 416,
+          "speed": 44,
+          "blockedW": false
+        },
+        "theme": "lava"
+      },
+      "shot": "docs/revamp/playtest/g523-boss-dais-lava-844.png",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "chapter": "final",
+      "viewport": [
+        960,
+        540
+      ],
+      "expectedDais": "bossDaisSky",
+      "expectedSeal": "bossSealSky",
+      "state": {
+        "plan": [
+          "0:boss"
+        ],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "0,0",
+          "roomType": "boss",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "weaver",
+          "bossId": "weaver",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 1,
+          "total": 1,
+          "stageKey": "final:1",
+          "stageName": "星火之巅 1",
+          "stageRooms": 1,
+          "stageDiff": 1.8,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": false,
+          "isBoss": true,
+          "doors": [],
+          "entry": null,
+          "enemies": 1,
+          "drops": 0,
+          "enemyList": [
+            [
+              384,
+              536,
+              "boss",
+              "",
+              false
+            ]
+          ],
+          "bossHp": 194,
+          "bossPhase": "stalk",
+          "bossPhase2": false,
+          "shots": 0,
+          "kinds": [
+            "boss"
+          ],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": 384,
+          "bossY": 536,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 133,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 64,
+          "camY": 252,
+          "w": 640,
+          "h": 360
+        },
+        "dais": {
+          "key": "bossDaisSky",
+          "x": 384,
+          "y": 416,
+          "scale": 1.2,
+          "alpha": 0.88,
+          "visible": true,
+          "depth": 0.36
+        },
+        "seal": {
+          "key": "bossSealSky",
+          "x": 384,
+          "y": 416,
+          "scale": 1.6,
+          "alpha": 0.57,
+          "visible": true,
+          "depth": 0.45
+        },
+        "obstacles": {
+          "count": 4,
+          "blocks": [
+            {
+              "bx": 17,
+              "by": 17,
+              "x": 544,
+              "y": 544,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 6,
+              "by": 6,
+              "x": 192,
+              "y": 192,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 17,
+              "by": 6,
+              "x": 544,
+              "y": 192,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 4,
+              "by": 8,
+              "x": 128,
+              "y": 256,
+              "w": 64,
+              "h": 64
+            }
+          ],
+          "overlap": 0,
+          "overlaps": [],
+          "daisBounds": {
+            "left": 230,
+            "top": 262,
+            "right": 538,
+            "bottom": 570
+          }
+        },
+        "banner": [],
+        "boss": {
+          "x": 384,
+          "y": 536,
+          "ph": "stalk",
+          "hp": 194,
+          "maxHp": 194,
+          "p2": false,
+          "ring": null,
+          "dist": 120,
+          "px": 384,
+          "py": 416,
+          "speed": 52,
+          "blockedW": false
+        },
+        "theme": "sky"
+      },
+      "shot": "docs/revamp/playtest/g523-boss-dais-final-960.png",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "chapter": "final",
+      "viewport": [
+        640,
+        360
+      ],
+      "expectedDais": "bossDaisSky",
+      "expectedSeal": "bossSealSky",
+      "state": {
+        "plan": [
+          "0:boss"
+        ],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "1,1",
+          "roomType": "boss",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "weaver",
+          "bossId": "weaver",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 1,
+          "total": 1,
+          "stageKey": "final:1",
+          "stageName": "星火之巅 1",
+          "stageRooms": 1,
+          "stageDiff": 1.8,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": false,
+          "isBoss": true,
+          "doors": [],
+          "entry": null,
+          "enemies": 1,
+          "drops": 0,
+          "enemyList": [
+            [
+              384,
+              539,
+              "boss",
+              "",
+              false
+            ]
+          ],
+          "bossHp": 194,
+          "bossPhase": "stalk",
+          "bossPhase2": false,
+          "shots": 0,
+          "kinds": [
+            "boss"
+          ],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": 384,
+          "bossY": 539,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 183,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 64,
+          "camY": 251,
+          "w": 640,
+          "h": 360
+        },
+        "dais": {
+          "key": "bossDaisSky",
+          "x": 384,
+          "y": 416,
+          "scale": 1.2,
+          "alpha": 0.88,
+          "visible": true,
+          "depth": 0.36
+        },
+        "seal": {
+          "key": "bossSealSky",
+          "x": 384,
+          "y": 416,
+          "scale": 1.6,
+          "alpha": 0.58,
+          "visible": true,
+          "depth": 0.45
+        },
+        "obstacles": {
+          "count": 4,
+          "blocks": [
+            {
+              "bx": 3,
+              "by": 19,
+              "x": 96,
+              "y": 608,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 3,
+              "by": 20,
+              "x": 96,
+              "y": 640,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 5,
+              "by": 19,
+              "x": 160,
+              "y": 608,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 18,
+              "by": 3,
+              "x": 576,
+              "y": 96,
+              "w": 64,
+              "h": 64
+            }
+          ],
+          "overlap": 0,
+          "overlaps": [],
+          "daisBounds": {
+            "left": 230,
+            "top": 262,
+            "right": 538,
+            "bottom": 570
+          }
+        },
+        "banner": [],
+        "boss": {
+          "x": 384,
+          "y": 539,
+          "ph": "stalk",
+          "hp": 194,
+          "maxHp": 194,
+          "p2": false,
+          "ring": null,
+          "dist": 123,
+          "px": 384,
+          "py": 416,
+          "speed": 52,
+          "blockedW": false
+        },
+        "theme": "sky"
+      },
+      "shot": "docs/revamp/playtest/g523-boss-dais-final-640.png",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "chapter": "final",
+      "viewport": [
+        844,
+        390
+      ],
+      "expectedDais": "bossDaisSky",
+      "expectedSeal": "bossSealSky",
+      "state": {
+        "plan": [
+          "0:boss"
+        ],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "0,1",
+          "roomType": "boss",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "weaver",
+          "bossId": "weaver",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 1,
+          "total": 1,
+          "stageKey": "final:1",
+          "stageName": "星火之巅 1",
+          "stageRooms": 1,
+          "stageDiff": 1.8,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": false,
+          "isBoss": true,
+          "doors": [],
+          "entry": null,
+          "enemies": 1,
+          "drops": 0,
+          "enemyList": [
+            [
+              384,
+              542,
+              "boss",
+              "",
+              false
+            ]
+          ],
+          "bossHp": 194,
+          "bossPhase": "stalk",
+          "bossPhase2": false,
+          "shots": 0,
+          "kinds": [
+            "boss"
+          ],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": 384,
+          "bossY": 542,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 233,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 0,
+          "camY": 251,
+          "w": 779,
+          "h": 360
+        },
+        "dais": {
+          "key": "bossDaisSky",
+          "x": 384,
+          "y": 416,
+          "scale": 1.2,
+          "alpha": 0.88,
+          "visible": true,
+          "depth": 0.36
+        },
+        "seal": {
+          "key": "bossSealSky",
+          "x": 384,
+          "y": 416,
+          "scale": 1.6,
+          "alpha": 0.55,
+          "visible": true,
+          "depth": 0.45
+        },
+        "obstacles": {
+          "count": 4,
+          "blocks": [
+            {
+              "bx": 18,
+              "by": 18,
+              "x": 576,
+              "y": 576,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 19,
+              "by": 11,
+              "x": 608,
+              "y": 352,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 18,
+              "by": 14,
+              "x": 576,
+              "y": 448,
+              "w": 64,
+              "h": 64
+            },
+            {
+              "bx": 19,
+              "by": 17,
+              "x": 608,
+              "y": 544,
+              "w": 64,
+              "h": 64
+            }
+          ],
+          "overlap": 0,
+          "overlaps": [],
+          "daisBounds": {
+            "left": 230,
+            "top": 262,
+            "right": 538,
+            "bottom": 570
+          }
+        },
+        "banner": [],
+        "boss": {
+          "x": 384,
+          "y": 542,
+          "ph": "stalk",
+          "hp": 194,
+          "maxHp": 194,
+          "p2": false,
+          "ring": null,
+          "dist": 126,
+          "px": 384,
+          "py": 416,
+          "speed": 52,
+          "blockedW": false
+        },
+        "theme": "sky"
+      },
+      "shot": "docs/revamp/playtest/g523-boss-dais-final-844.png",
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "notes": "Single boss-room smoke; playthrough=false; dais is decorative only; obstacle replacement only, no collision change."
+}

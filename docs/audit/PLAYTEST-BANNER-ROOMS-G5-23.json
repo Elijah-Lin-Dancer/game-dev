@@ -1,0 +1,360 @@
+{
+  "batch": "G5-23",
+  "cases": [
+    {
+      "type": "battle",
+      "viewport": [
+        960,
+        540
+      ],
+      "waitMs": 2100,
+      "atStart": [
+        {
+          "text": "通道",
+          "alpha": 0.8,
+          "y": 103
+        }
+      ],
+      "state": {
+        "roomType": "battle",
+        "banner": [],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "2,0",
+          "roomType": "battle",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "",
+          "bossId": "",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 1,
+          "total": 5,
+          "stageKey": "bamboo:1",
+          "stageName": "竹林村 1",
+          "stageRooms": 5,
+          "stageDiff": 1,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": false,
+          "isBoss": false,
+          "doors": [
+            "l"
+          ],
+          "entry": null,
+          "enemies": 3,
+          "drops": 0,
+          "enemyList": [
+            [
+              69,
+              606,
+              "beast",
+              "",
+              false
+            ],
+            [
+              307,
+              617,
+              "racoon",
+              "",
+              false
+            ],
+            [
+              214,
+              253,
+              "beast",
+              "",
+              false
+            ]
+          ],
+          "bossPhase2": false,
+          "shots": 0,
+          "kinds": [
+            "beast",
+            "racoon",
+            "beast"
+          ],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": -1,
+          "bossY": -1,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 0,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 64,
+          "camY": 253,
+          "w": 640,
+          "h": 360
+        }
+      },
+      "shot": "docs/revamp/playtest/g523-banner-battle-960.png",
+      "passed": true
+    },
+    {
+      "type": "shop",
+      "viewport": [
+        960,
+        540
+      ],
+      "waitMs": 2100,
+      "atStart": [
+        {
+          "text": "行商",
+          "alpha": 0.87,
+          "y": 103
+        }
+      ],
+      "state": {
+        "roomType": "shop",
+        "banner": [],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "0,0",
+          "roomType": "shop",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "",
+          "bossId": "",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 3,
+          "total": 5,
+          "stageKey": "bamboo:1",
+          "stageName": "竹林村 1",
+          "stageRooms": 5,
+          "stageDiff": 1,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": true,
+          "isBoss": false,
+          "doors": [
+            "r",
+            "d"
+          ],
+          "entry": null,
+          "enemies": 0,
+          "drops": 0,
+          "enemyList": [],
+          "bossPhase2": false,
+          "shots": 0,
+          "kinds": [],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": -1,
+          "bossY": -1,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 0,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 64,
+          "camY": 253,
+          "w": 640,
+          "h": 360
+        }
+      },
+      "shot": "docs/revamp/playtest/g523-banner-shop-960.png",
+      "passed": true
+    },
+    {
+      "type": "rest",
+      "viewport": [
+        960,
+        540
+      ],
+      "waitMs": 2100,
+      "atStart": [
+        {
+          "text": "篝火",
+          "alpha": 0.78,
+          "y": 103
+        }
+      ],
+      "state": {
+        "roomType": "rest",
+        "banner": [],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "0,1",
+          "roomType": "rest",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "",
+          "bossId": "",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 4,
+          "total": 5,
+          "stageKey": "bamboo:1",
+          "stageName": "竹林村 1",
+          "stageRooms": 5,
+          "stageDiff": 1,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": true,
+          "isBoss": false,
+          "doors": [
+            "u",
+            "r"
+          ],
+          "entry": null,
+          "enemies": 0,
+          "drops": 0,
+          "enemyList": [],
+          "bossPhase2": false,
+          "shots": 0,
+          "kinds": [],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": -1,
+          "bossY": -1,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 0,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 64,
+          "camY": 253,
+          "w": 640,
+          "h": 360
+        }
+      },
+      "shot": "docs/revamp/playtest/g523-banner-rest-960.png",
+      "passed": true
+    },
+    {
+      "type": "boss",
+      "viewport": [
+        960,
+        540
+      ],
+      "waitMs": 2100,
+      "atStart": [
+        {
+          "text": "深处",
+          "alpha": 0.9,
+          "y": 103
+        }
+      ],
+      "state": {
+        "roomType": "boss",
+        "banner": [],
+        "status": {
+          "hp": 20,
+          "kills": 0,
+          "coins": 0,
+          "gems": 0,
+          "weapon": "katana",
+          "cycle": 1,
+          "room": "1,1",
+          "roomType": "boss",
+          "keys": 0,
+          "slowUntil": 0,
+          "zones": 0,
+          "bossKind": "frog",
+          "bossId": "frog",
+          "talents": [],
+          "maxHp": 20,
+          "roomIdx": 5,
+          "total": 5,
+          "stageKey": "bamboo:1",
+          "stageName": "竹林村 1",
+          "stageRooms": 5,
+          "stageDiff": 1,
+          "usedRest": false,
+          "fireEnchant": false,
+          "fireBonus": 0,
+          "cleared": false,
+          "isBoss": true,
+          "doors": [
+            "l"
+          ],
+          "entry": null,
+          "enemies": 1,
+          "drops": 0,
+          "enemyList": [
+            [
+              384,
+              495,
+              "boss",
+              "",
+              false
+            ]
+          ],
+          "bossHp": 28,
+          "bossPhase": "windup",
+          "bossPhase2": false,
+          "shots": 0,
+          "kinds": [
+            "boss"
+          ],
+          "upg": {
+            "power": 0,
+            "speed": 0,
+            "atk": 0
+          },
+          "bossX": 384,
+          "bossY": 495,
+          "dropList": [],
+          "dead": false,
+          "won": false,
+          "iframe": 0,
+          "freeze": 0,
+          "freezePaused": false,
+          "px": 384,
+          "py": 416,
+          "camX": 64,
+          "camY": 253,
+          "w": 640,
+          "h": 360
+        }
+      },
+      "shot": "docs/revamp/playtest/g523-banner-boss-960.png",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "notes": "Bamboo stage 1 room types; wait 2100ms per room; banner depth=830 should be empty.",
+  "passed": true
+}
