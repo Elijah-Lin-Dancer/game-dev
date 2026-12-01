@@ -1,0 +1,55 @@
+{
+  "batch": "G5-18",
+  "url": "https://elijah-lin-dancer.github.io/game-dev/",
+  "entry": {
+    "assets": "https://elijah-lin-dancer.github.io/game-dev/dist/assets.9b4b9434.js",
+    "game": "https://elijah-lin-dancer.github.io/game-dev/dist/game.c6132df2.js"
+  },
+  "before": {
+    "room": 3,
+    "coins": 15,
+    "hp": 10,
+    "props": [
+      {
+        "tex": "bambooRest",
+        "scale": 1.5,
+        "anim": "bamboo-rest-burn",
+        "used": false
+      }
+    ]
+  },
+  "dialog": {
+    "panel": {
+      "type": "rest",
+      "opts": [
+        "付 2 金币 · 回 6 血",
+        "离开"
+      ]
+    },
+    "dlg": null
+  },
+  "panel": {
+    "type": "rest",
+    "title": "竹炉茶灶",
+    "text": "茶灶还热着，坐一会儿再走。",
+    "opts": [
+      "付 2 金币 · 回 6 血",
+      "离开"
+    ]
+  },
+  "after": {
+    "coins": 13,
+    "hp": 16,
+    "panel": null,
+    "rest": [
+      {
+        "used": true,
+        "anim": "bamboo-rest-burn"
+      }
+    ]
+  },
+  "errors": [],
+  "passed": true,
+  "playthrough": false,
+  "note": "G5-18 Pages 只验证 bamboo:1 的 3:rest 单房；SW 已阻断，未完整跑 bamboo:1。"
+}
