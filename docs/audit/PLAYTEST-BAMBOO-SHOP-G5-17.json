@@ -1,0 +1,510 @@
+{
+  "batch": "G5-17",
+  "cases": [
+    {
+      "viewport": [
+        960,
+        540
+      ],
+      "room": "2:shop",
+      "vendor": {
+        "i": 0,
+        "kind": "npc",
+        "type": "vendor",
+        "x": 469,
+        "y": 623,
+        "tex": "bambooShop",
+        "scale": 1.5
+      },
+      "before": {
+        "room": "2/5",
+        "coins": 15,
+        "hp": 10,
+        "prompt": "E 交谈",
+        "vendor": [
+          {
+            "tex": "bambooShop",
+            "scale": 1.5,
+            "x": 469,
+            "y": 623
+          }
+        ],
+        "stock": [
+          [
+            "weapon",
+            "武器 · 巨剑",
+            10
+          ],
+          [
+            "heal",
+            "回血 +6",
+            4
+          ],
+          [
+            "key",
+            "钥匙 ×1",
+            5
+          ]
+        ]
+      },
+      "dialog": {
+        "dlg": {
+          "i": 0,
+          "n": 2,
+          "line": "金币是好东西，但带不出去，花掉才值钱。",
+          "done": true
+        },
+        "panel": null,
+        "prompt": "E 交谈"
+      },
+      "panel": {
+        "type": "vendor",
+        "title": "竹棚茶摊",
+        "text": "竹棚里很静，三件货摆在竹台上，价钱写在竹牌上，不还价。",
+        "opts": [
+          "武器 · 巨剑 · 10 金币",
+          "回血 +6 · 4 金币",
+          "钥匙 ×1 · 5 金币（本局持有 0）",
+          "离开"
+        ]
+      },
+      "after": {
+        "coins": 11,
+        "hp": 16,
+        "panel": null,
+        "stock": [
+          [
+            "weapon",
+            "武器 · 巨剑",
+            10
+          ],
+          [
+            "heal",
+            "回血 +6",
+            4
+          ],
+          [
+            "key",
+            "钥匙 ×1",
+            5
+          ]
+        ],
+        "shelves": [
+          {
+            "kind": "weapon",
+            "x": 425,
+            "y": 612,
+            "tex": "wBigSword"
+          },
+          {
+            "kind": "heal",
+            "x": 469,
+            "y": 612,
+            "tex": "heart"
+          },
+          {
+            "kind": "key",
+            "x": 513,
+            "y": 612,
+            "tex": "key"
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g517-bamboo-shop-960-before.png",
+        "docs/revamp/playtest/g517-bamboo-shop-960-dialog.png",
+        "docs/revamp/playtest/g517-bamboo-shop-960-panel.png",
+        "docs/revamp/playtest/g517-bamboo-shop-960-after.png"
+      ]
+    },
+    {
+      "viewport": [
+        640,
+        360
+      ],
+      "room": "2:shop",
+      "vendor": {
+        "i": 0,
+        "kind": "npc",
+        "type": "vendor",
+        "x": 372,
+        "y": 621,
+        "tex": "bambooShop",
+        "scale": 1.5
+      },
+      "before": {
+        "room": "2/5",
+        "coins": 15,
+        "hp": 10,
+        "prompt": "E 交谈",
+        "vendor": [
+          {
+            "tex": "bambooShop",
+            "scale": 1.5,
+            "x": 372,
+            "y": 621
+          }
+        ],
+        "stock": [
+          [
+            "weapon",
+            "武器 · 苦无",
+            10
+          ],
+          [
+            "heal",
+            "回血 +6",
+            4
+          ],
+          [
+            "key",
+            "钥匙 ×1",
+            5
+          ]
+        ]
+      },
+      "dialog": {
+        "dlg": {
+          "i": 0,
+          "n": 2,
+          "line": "金币是好东西，但带不出去，花掉才值钱。",
+          "done": true
+        },
+        "panel": null,
+        "prompt": "E 交谈"
+      },
+      "panel": {
+        "type": "vendor",
+        "title": "竹棚茶摊",
+        "text": "竹棚里很静，三件货摆在竹台上，价钱写在竹牌上，不还价。",
+        "opts": [
+          "武器 · 苦无 · 10 金币",
+          "回血 +6 · 4 金币",
+          "钥匙 ×1 · 5 金币（本局持有 0）",
+          "离开"
+        ]
+      },
+      "after": {
+        "coins": 11,
+        "hp": 16,
+        "panel": null,
+        "stock": [
+          [
+            "weapon",
+            "武器 · 苦无",
+            10
+          ],
+          [
+            "heal",
+            "回血 +6",
+            4
+          ],
+          [
+            "key",
+            "钥匙 ×1",
+            5
+          ]
+        ],
+        "shelves": [
+          {
+            "kind": "weapon",
+            "x": 328,
+            "y": 610,
+            "tex": "wKunai"
+          },
+          {
+            "kind": "heal",
+            "x": 372,
+            "y": 610,
+            "tex": "heart"
+          },
+          {
+            "kind": "key",
+            "x": 416,
+            "y": 610,
+            "tex": "key"
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g517-bamboo-shop-640-before.png",
+        "docs/revamp/playtest/g517-bamboo-shop-640-dialog.png",
+        "docs/revamp/playtest/g517-bamboo-shop-640-panel.png",
+        "docs/revamp/playtest/g517-bamboo-shop-640-after.png"
+      ]
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "room": "2:shop",
+      "vendor": {
+        "i": 0,
+        "kind": "npc",
+        "type": "vendor",
+        "x": 312,
+        "y": 710,
+        "tex": "bambooShop",
+        "scale": 1.5
+      },
+      "before": {
+        "room": "2/5",
+        "coins": 15,
+        "hp": 10,
+        "prompt": "E 交谈",
+        "vendor": [
+          {
+            "tex": "bambooShop",
+            "scale": 1.5,
+            "x": 312,
+            "y": 710
+          }
+        ],
+        "stock": [
+          [
+            "weapon",
+            "武器 · 巨剑",
+            10
+          ],
+          [
+            "heal",
+            "回血 +6",
+            4
+          ],
+          [
+            "key",
+            "钥匙 ×1",
+            5
+          ]
+        ]
+      },
+      "dialog": {
+        "dlg": {
+          "i": 0,
+          "n": 2,
+          "line": "金币是好东西，但带不出去，花掉才值钱。",
+          "done": false
+        },
+        "panel": null,
+        "prompt": "E 交谈"
+      },
+      "panel": {
+        "type": "vendor",
+        "title": "竹棚茶摊",
+        "text": "竹棚里很静，三件货摆在竹台上，价钱写在竹牌上，不还价。",
+        "opts": [
+          "武器 · 巨剑 · 10 金币",
+          "回血 +6 · 4 金币",
+          "钥匙 ×1 · 5 金币（本局持有 0）",
+          "离开"
+        ]
+      },
+      "after": {
+        "coins": 11,
+        "hp": 16,
+        "panel": null,
+        "stock": [
+          [
+            "weapon",
+            "武器 · 巨剑",
+            10
+          ],
+          [
+            "heal",
+            "回血 +6",
+            4
+          ],
+          [
+            "key",
+            "钥匙 ×1",
+            5
+          ]
+        ],
+        "shelves": [
+          {
+            "kind": "weapon",
+            "x": 268,
+            "y": 699,
+            "tex": "wBigSword"
+          },
+          {
+            "kind": "heal",
+            "x": 312,
+            "y": 699,
+            "tex": "heart"
+          },
+          {
+            "kind": "key",
+            "x": 356,
+            "y": 699,
+            "tex": "key"
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g517-bamboo-shop-844-before.png",
+        "docs/revamp/playtest/g517-bamboo-shop-844-dialog.png",
+        "docs/revamp/playtest/g517-bamboo-shop-844-panel.png",
+        "docs/revamp/playtest/g517-bamboo-shop-844-after.png"
+      ]
+    }
+  ],
+  "errors": [],
+  "960Plan": [
+    "0:battle",
+    "1:battle",
+    "2:shop",
+    "3:rest",
+    "4:boss"
+  ],
+  "960Props": [
+    {
+      "i": 0,
+      "kind": "npc",
+      "type": "vendor",
+      "x": 469,
+      "y": 623,
+      "tex": "bambooShop",
+      "scale": 1.5
+    },
+    {
+      "i": 1,
+      "kind": "shelf",
+      "type": "weapon",
+      "x": 425,
+      "y": 615,
+      "tex": "wBigSword",
+      "scale": 1.5,
+      "icon": "weapon",
+      "price": 10
+    },
+    {
+      "i": 2,
+      "kind": "shelf",
+      "type": "heal",
+      "x": 469,
+      "y": 615,
+      "tex": "heart",
+      "scale": 1.5,
+      "icon": "heal",
+      "price": 4
+    },
+    {
+      "i": 3,
+      "kind": "shelf",
+      "type": "key",
+      "x": 513,
+      "y": 615,
+      "tex": "key",
+      "scale": 1.8,
+      "icon": "key",
+      "price": 5
+    }
+  ],
+  "640Plan": [
+    "0:battle",
+    "1:battle",
+    "2:shop",
+    "3:rest",
+    "4:boss"
+  ],
+  "640Props": [
+    {
+      "i": 0,
+      "kind": "npc",
+      "type": "vendor",
+      "x": 372,
+      "y": 621,
+      "tex": "bambooShop",
+      "scale": 1.5
+    },
+    {
+      "i": 1,
+      "kind": "shelf",
+      "type": "weapon",
+      "x": 328,
+      "y": 613,
+      "tex": "wKunai",
+      "scale": 1.5,
+      "icon": "weapon",
+      "price": 10
+    },
+    {
+      "i": 2,
+      "kind": "shelf",
+      "type": "heal",
+      "x": 372,
+      "y": 613,
+      "tex": "heart",
+      "scale": 1.5,
+      "icon": "heal",
+      "price": 4
+    },
+    {
+      "i": 3,
+      "kind": "shelf",
+      "type": "key",
+      "x": 416,
+      "y": 613,
+      "tex": "key",
+      "scale": 1.8,
+      "icon": "key",
+      "price": 5
+    }
+  ],
+  "844Plan": [
+    "0:battle",
+    "1:battle",
+    "2:shop",
+    "3:rest",
+    "4:boss"
+  ],
+  "844Props": [
+    {
+      "i": 0,
+      "kind": "npc",
+      "type": "vendor",
+      "x": 312,
+      "y": 710,
+      "tex": "bambooShop",
+      "scale": 1.5
+    },
+    {
+      "i": 1,
+      "kind": "shelf",
+      "type": "weapon",
+      "x": 268,
+      "y": 702,
+      "tex": "wBigSword",
+      "scale": 1.5,
+      "icon": "weapon",
+      "price": 10
+    },
+    {
+      "i": 2,
+      "kind": "shelf",
+      "type": "heal",
+      "x": 312,
+      "y": 702,
+      "tex": "heart",
+      "scale": 1.5,
+      "icon": "heal",
+      "price": 4
+    },
+    {
+      "i": 3,
+      "kind": "shelf",
+      "type": "key",
+      "x": 356,
+      "y": 702,
+      "tex": "key",
+      "scale": 1.8,
+      "icon": "key",
+      "price": 5
+    }
+  ],
+  "passed": true,
+  "playthrough": false,
+  "note": "G5-17 只验证 bamboo:1 的 2:shop 单房；未完整跑 bamboo:1。"
+}

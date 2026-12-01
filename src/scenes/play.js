@@ -1085,13 +1085,14 @@ export class Play extends Phaser.Scene {
   }
 
   /* 大件摆件（宝箱 / 商店）随机落点可能压到顶部 HUD；用屏幕坐标再筛一遍。 */
-  findHudSafeSpot(minDist = 120, minScreenY = 138) {
+  findHudSafeSpot(minDist = 120, minScreenY = 138, minScreenX = 0, maxScreenX = 0) {
     const cam = this.cameras.main;
     for (let i = 0; i < 40; i += 1) {
       const spot = this.findFreeSpot(minDist, 2, 132);
       const view = cam.worldView;
       const screenY = view.height ? (spot.y - view.y) * (cam.height / view.height) : 0;
-      if (screenY >= minScreenY) return spot;
+      const screenX = view.width ? (spot.x - view.x) * (cam.width / view.width) : 0;
+      if (screenY >= minScreenY && screenX >= minScreenX && (!maxScreenX || screenX <= maxScreenX)) return spot;
     }
     return { x: RW / 2, y: RH * 0.62 };
   }
@@ -1404,6 +1405,7 @@ export class Play extends Phaser.Scene {
     const lavaRoom = this.spec && this.spec.chapterId === 'lava';
     const sunkenRoom = this.spec && this.spec.chapterId === 'sunken';
     const desertRoom = this.spec && this.spec.chapterId === 'desert';
+    const bambooRoom = this.spec && this.spec.chapterId === 'bamboo';
 
     if (t === 'treasure') {
       // 宝箱是 48×48 的大件，靠 HUD 会被顶栏压住；把落点压到 HUD 以下。
@@ -1417,18 +1419,23 @@ export class Play extends Phaser.Scene {
 
     if (t === 'shop') {
       // 商店件更高，屏幕顶部至少要留 170px，避免吊牌被 HUD 切掉。
-      const spot = this.findHudSafeSpot(150, 170);
-      // G5-14：熔岩地心用「熔渣铺」；G5-16：沙海用「沙海行商」；其他章节仍用 villager2 蓝染。
+      // G5-17：竹林茶摊额外避开左侧武器栏 / 右侧累计金币，否则 960 下会钻到 HUD 下面。
+      const spot = bambooRoom
+        ? this.findHudSafeSpot(150, 170, this.cameras.main.width * 0.20, this.cameras.main.width * 0.78)
+        : this.findHudSafeSpot(150, 170);
+      // G5-14：熔岩地心用「熔渣铺」；G5-16：沙海用「沙海行商」；G5-17：竹林用「竹棚茶摊」；其他章节仍用 villager2 蓝染。
       if (lavaRoom) {
         put('npc', 'vendor', spot.x, spot.y, 'lavaShop', true).spr.setScale(1.3);
       } else if (desertRoom) {
         put('npc', 'vendor', spot.x, spot.y, 'desertShop', true).spr.setScale(1.3);
+      } else if (bambooRoom) {
+        put('npc', 'vendor', spot.x, spot.y, 'bambooShop', true).spr.setScale(1.5);
       } else {
         put('npc', 'vendor', spot.x, spot.y, 'villager2', true).spr.setTint(0xd8e7ff);
       }
       if (!room.shopStock) room.shopStock = this.rollShopStock();
       // 三件货就是三个悬浮图标：通用件摆在地上；熔渣铺 / 沙海行商摆在柜台面上。
-      const shelfShop = lavaRoom || desertRoom;
+      const shelfShop = lavaRoom || desertRoom || bambooRoom;
       const spread = shelfShop ? 44 : 36;
       const shelfY = shelfShop ? spot.y - 6 : spot.y + 26;
       room.shopStock.forEach((o, i) => {
@@ -1729,10 +1736,13 @@ export class Play extends Phaser.Scene {
     options.push({ label: (this.story.ui || {}).leave || '离开', act: () => {} });
     // G5-16：沙海行商有柜台 / 布棚，不能再沿用通用「把三件货摆在地上」的文案。
     const desertShop = this.spec && this.spec.chapterId === 'desert';
-    const shopTitle = desertShop ? '沙海行商' : (R.name || '商店');
+    const bambooShop = this.spec && this.spec.chapterId === 'bamboo';
+    const shopTitle = desertShop ? '沙海行商' : bambooShop ? '竹棚茶摊' : (R.name || '商店');
     const shopText = desertShop
       ? '沙海的风很大，三件货摆在台上，价钱写在木牌上，不还价。'
-      : (R.text || '三件货，明码标价，银货两讫。');
+      : bambooShop
+        ? '竹棚里很静，三件货摆在竹台上，价钱写在竹牌上，不还价。'
+        : (R.text || '三件货，明码标价，银货两讫。');
     this.showPanel(shopTitle, shopText, options, p);
   }
 
