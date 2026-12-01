@@ -17,7 +17,6 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => {
     fort: [0x140f0c, 0x241a15, 0x3a2820, 0x50382a, 0x6a4a34, 0x866446, 0xa8845c, 0x7a2a12],
     trial: [0x0e100a, 0x1a1e12, 0x2a301e, 0x3c4428, 0x54603a, 0x6e7c4a, 0x92a060, 0xc8c090],
   };
-  const SEEDS = { bamboo: 7401, desert: 7402, sunken: 7403, lava: 7404, sky: 7405, fort: 7406, trial: 7407 };
 
   function matsFor(theme) {
     const t = THEME[theme] || THEME.lava;
