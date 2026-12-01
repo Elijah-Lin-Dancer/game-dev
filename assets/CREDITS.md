@@ -64,3 +64,4 @@
 | 归途 G5-15 沉水宝箱 3D 像素（48×48×2 帧） | Elijah-Lin-Dancer（本项目）；生成工具 siliconjungle | 成品自制；工具 MIT（已随包保留） | https://github.com/siliconjungle/shapeshift-labs-ink-studio | 否（工具 MIT；成品版权归本项目） | `3D pixel assets generated with siliconjungle/shapeshift-labs-ink-studio (MIT)` | `assets/01-primary/world/ink-studio-LICENSE.txt` |
 | 归途 G5-16 沙海行商 3D 像素（64×64 单帧） | Elijah-Lin-Dancer（本项目）；生成工具 siliconjungle | 成品自制；工具 MIT（已随包保留） | https://github.com/siliconjungle/shapeshift-labs-ink-studio | 否（工具 MIT；成品版权归本项目） | `3D pixel assets generated with siliconjungle/shapeshift-labs-ink-studio (MIT)` | `assets/01-primary/world/ink-studio-LICENSE.txt` |
 - `bamboo-shop.png` — G5-17 竹棚茶摊，ink-studio 3D 像素自绘；工具 MIT，成品自制。
+- `bamboo-rest-fire.png` — G5-18 竹炉茶摊 4 帧，ink-studio 3D 像素自绘；工具 MIT，成品自制。

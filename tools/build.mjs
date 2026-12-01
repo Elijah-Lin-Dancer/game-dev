@@ -240,6 +240,8 @@ const img = {
   desertShop: join(ROOT, 'assets/01-primary/world/desert-shop.png'),
   /* G5-17 竹林茶摊：64×64 单帧 */
   bambooShop: join(ROOT, 'assets/01-primary/world/bamboo-shop.png'),
+  /* G5-18 竹炉茶摊：48×64×4 帧 */
+  bambooRest: join(ROOT, 'assets/01-primary/world/bamboo-rest-fire.png'),
   /* G5-15 沉水宝箱：48×48×2 帧（合盖 / 开盖） */
   sunkenChest: join(ROOT, 'assets/01-primary/world/sunken-chest.png'),
   /* G4-2 世界 Boss：ink-studio 沉灯水魇 96×96 四向 idle / charge / roar */
@@ -289,7 +291,7 @@ const FRAME = {
   fortGate: [48, 64], fortRest: [48, 64],
   forgeBrazier: [48, 64], forgeBrazierLit: [48, 64],
   desertShrine: [48, 64], sunkenShrine: [48, 64],
-  lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], desertShop: [64, 64], bambooShop: [64, 64], sunkenChest: [48, 48],
+  lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], desertShop: [64, 64], bambooShop: [64, 64], bambooRest: [48, 64], sunkenChest: [48, 48],
   samRedIdle: [96, 96], samRedWalk: [96, 96], samRedSlash: [96, 96],
   samRedCharge: [96, 96], samRedRoar: [96, 96],
   rsamIdle: [96, 48], rsamWalk: [96, 48], rsamAtkL: [96, 96], rsamAtkR: [96, 96],

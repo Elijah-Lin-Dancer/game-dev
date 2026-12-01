@@ -1475,14 +1475,20 @@ export class Play extends Phaser.Scene {
     }
 
     if (t === 'rest') {
-      const spot = this.findFreeSpot(120);
-      // G5-12：熔岩地心的休息篝火用低矮火山岩火塘，其他章节仍回退通用篝火。
+      // G5-18：竹林茶摊的矮炉更高，避开 HUD；其他章节保持原来的自由落点。
+      const spot = bambooRoom
+        ? this.findHudSafeSpot(130, 150, this.cameras.main.width * 0.20, this.cameras.main.width * 0.78)
+        : this.findFreeSpot(120);
+      // G5-12：熔岩地心的休息篝火用低矮火山岩火塘；G5-18：竹林用竹炉茶摊；其他章节仍回退通用篝火。
       if (fortRoom) {
         const p = put('rest', 'rest', spot.x, spot.y, 'fortRest', true);
         p.spr.setScale(1.6).play('fort-rest-burn');
       } else if (lavaRoom) {
         const p = put('rest', 'rest', spot.x, spot.y, 'lavaRest', true);
         p.spr.setScale(1.5).play('lava-rest-burn');
+      } else if (bambooRoom) {
+        const p = put('rest', 'rest', spot.x, spot.y, 'bambooRest', true);
+        p.spr.setScale(1.5).play('bamboo-rest-burn');
       } else {
         const p = put('rest', 'rest', spot.x, spot.y, 'campfire', true);
         p.spr.setScale(3).play('campfire-burn');
@@ -1773,6 +1779,10 @@ export class Play extends Phaser.Scene {
   /* 篝火：付 2 金币回 6 血，一间一次 */
   openRest(p) {
     const R = (this.story.rooms || {}).rest || {};
+    const bambooRest = this.spec && this.spec.chapterId === 'bamboo';
+    const restName = bambooRest ? '竹炉茶摊' : (R.name || '篝火');
+    const restText = bambooRest ? '茶炉还热着，坐一会儿再走。' : (R.text || '火还在烧，坐一会儿再走。');
+    const restSpent = bambooRest ? '茶炉凉了，坐不下了' : (R.spent || '已经休息过了');
     const options = [];
     // 首领门前的最后一处篝火免费：这一关的消耗已经够长，不能再让“没带够 2 金币”变成必死。
     // 第 1 关只回 8 血；2–6 关普通篝火也免费回满，避免 7 房长线被经济卡死。
@@ -1783,7 +1793,7 @@ export class Play extends Phaser.Scene {
     const freeFortRest = this.room && this.room.type === 'rest' && this.spec
       && this.spec.chapterId === 'fort' && this.spec.index >= 2;
     if (p.used) {
-      options.push({ label: R.spent || '已经休息过了', act: () => {}, dim: true });
+      options.push({ label: restSpent, act: () => {}, dim: true });
     } else if (preBoss || freeFortRest) {
       // 旧堡 2–6 的篝火免费回满；第 1 关首领门前仍只回 8，保留原教学关节奏。
       const full = freeFortRest;
@@ -1808,7 +1818,7 @@ export class Play extends Phaser.Scene {
       });
     }
     options.push({ label: (this.story.ui || {}).leave || '离开', act: () => {} });
-    this.showPanel(R.name || '篝火', R.text || '火还在烧，坐一会儿再走。', options, p);
+    this.showPanel(restName, restText, options, p);
   }
 
   pullGate(p) {

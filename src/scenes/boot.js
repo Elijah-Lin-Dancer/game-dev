@@ -120,6 +120,12 @@ export class Boot extends Phaser.Scene {
       frames: this.anims.generateFrameNumbers('lavaRest', { start: 0, end: 3 }),
       frameRate: 8, repeat: -1,
     });
+    // G5-18：竹林休息房竹炉茶摊，4 帧蒸汽 / 炉火循环
+    this.anims.create({
+      key: 'bamboo-rest-burn',
+      frames: this.anims.generateFrameNumbers('bambooRest', { start: 0, end: 3 }),
+      frameRate: 8, repeat: -1,
+    });
     this.anims.create({
       key: 'aura-pulse',
       frames: this.anims.generateFrameNumbers('aura', { start: 0, end: 3 }),

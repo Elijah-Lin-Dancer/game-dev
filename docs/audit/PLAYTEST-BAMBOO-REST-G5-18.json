@@ -1,0 +1,276 @@
+{
+  "batch": "G5-18",
+  "cases": [
+    {
+      "viewport": [
+        960,
+        540
+      ],
+      "room": "3:rest",
+      "rest": {
+        "i": 0,
+        "kind": "rest",
+        "type": "rest",
+        "x": 348,
+        "y": 657,
+        "tex": "bambooRest",
+        "scale": 1.5,
+        "anim": "bamboo-rest-burn"
+      },
+      "before": {
+        "room": "3/5",
+        "coins": 15,
+        "hp": 10,
+        "prompt": "E 烤火",
+        "rest": [
+          {
+            "tex": "bambooRest",
+            "scale": 1.5,
+            "anim": "bamboo-rest-burn",
+            "x": 348,
+            "y": 657,
+            "used": false
+          }
+        ]
+      },
+      "dialog": {
+        "dlg": null,
+        "panel": {
+          "type": "rest",
+          "opts": [
+            "付 2 金币 · 回 6 血",
+            "离开"
+          ]
+        }
+      },
+      "panel": {
+        "type": "rest",
+        "title": "竹炉茶摊",
+        "text": "茶炉还热着，坐一会儿再走。",
+        "opts": [
+          "付 2 金币 · 回 6 血",
+          "离开"
+        ]
+      },
+      "after": {
+        "coins": 13,
+        "hp": 16,
+        "panel": null,
+        "rest": [
+          {
+            "used": true,
+            "tint": 9407106,
+            "anim": "bamboo-rest-burn"
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g518-bamboo-rest-960-before.png",
+        "docs/revamp/playtest/g518-bamboo-rest-960-dialog.png",
+        "docs/revamp/playtest/g518-bamboo-rest-960-panel.png",
+        "docs/revamp/playtest/g518-bamboo-rest-960-after.png"
+      ]
+    },
+    {
+      "viewport": [
+        640,
+        360
+      ],
+      "room": "3:rest",
+      "rest": {
+        "i": 0,
+        "kind": "rest",
+        "type": "rest",
+        "x": 393,
+        "y": 733,
+        "tex": "bambooRest",
+        "scale": 1.5,
+        "anim": "bamboo-rest-burn"
+      },
+      "before": {
+        "room": "3/5",
+        "coins": 15,
+        "hp": 10,
+        "prompt": "E 烤火",
+        "rest": [
+          {
+            "tex": "bambooRest",
+            "scale": 1.5,
+            "anim": "bamboo-rest-burn",
+            "x": 393,
+            "y": 733,
+            "used": false
+          }
+        ]
+      },
+      "dialog": {
+        "dlg": null,
+        "panel": {
+          "type": "rest",
+          "opts": [
+            "付 2 金币 · 回 6 血",
+            "离开"
+          ]
+        }
+      },
+      "panel": {
+        "type": "rest",
+        "title": "竹炉茶摊",
+        "text": "茶炉还热着，坐一会儿再走。",
+        "opts": [
+          "付 2 金币 · 回 6 血",
+          "离开"
+        ]
+      },
+      "after": {
+        "coins": 13,
+        "hp": 16,
+        "panel": null,
+        "rest": [
+          {
+            "used": true,
+            "tint": 9407106,
+            "anim": "bamboo-rest-burn"
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g518-bamboo-rest-640-before.png",
+        "docs/revamp/playtest/g518-bamboo-rest-640-dialog.png",
+        "docs/revamp/playtest/g518-bamboo-rest-640-panel.png",
+        "docs/revamp/playtest/g518-bamboo-rest-640-after.png"
+      ]
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "room": "3:rest",
+      "rest": {
+        "i": 0,
+        "kind": "rest",
+        "type": "rest",
+        "x": 593,
+        "y": 575,
+        "tex": "bambooRest",
+        "scale": 1.5,
+        "anim": "bamboo-rest-burn"
+      },
+      "before": {
+        "room": "3/5",
+        "coins": 15,
+        "hp": 10,
+        "prompt": "E 烤火",
+        "rest": [
+          {
+            "tex": "bambooRest",
+            "scale": 1.5,
+            "anim": "bamboo-rest-burn",
+            "x": 593,
+            "y": 575,
+            "used": false
+          }
+        ]
+      },
+      "dialog": {
+        "dlg": null,
+        "panel": {
+          "type": "rest",
+          "opts": [
+            "付 2 金币 · 回 6 血",
+            "离开"
+          ]
+        }
+      },
+      "panel": {
+        "type": "rest",
+        "title": "竹炉茶摊",
+        "text": "茶炉还热着，坐一会儿再走。",
+        "opts": [
+          "付 2 金币 · 回 6 血",
+          "离开"
+        ]
+      },
+      "after": {
+        "coins": 13,
+        "hp": 16,
+        "panel": null,
+        "rest": [
+          {
+            "used": true,
+            "tint": 9407106,
+            "anim": "bamboo-rest-burn"
+          }
+        ]
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g518-bamboo-rest-844-before.png",
+        "docs/revamp/playtest/g518-bamboo-rest-844-dialog.png",
+        "docs/revamp/playtest/g518-bamboo-rest-844-panel.png",
+        "docs/revamp/playtest/g518-bamboo-rest-844-after.png"
+      ]
+    }
+  ],
+  "errors": [],
+  "960Plan": [
+    "0:battle",
+    "1:battle",
+    "2:shop",
+    "3:rest",
+    "4:boss"
+  ],
+  "960Props": [
+    {
+      "i": 0,
+      "kind": "rest",
+      "type": "rest",
+      "x": 348,
+      "y": 657,
+      "tex": "bambooRest",
+      "scale": 1.5,
+      "anim": "bamboo-rest-burn"
+    }
+  ],
+  "640Plan": [
+    "0:battle",
+    "1:battle",
+    "2:shop",
+    "3:rest",
+    "4:boss"
+  ],
+  "640Props": [
+    {
+      "i": 0,
+      "kind": "rest",
+      "type": "rest",
+      "x": 393,
+      "y": 733,
+      "tex": "bambooRest",
+      "scale": 1.5,
+      "anim": "bamboo-rest-burn"
+    }
+  ],
+  "844Plan": [
+    "0:battle",
+    "1:battle",
+    "2:shop",
+    "3:rest",
+    "4:boss"
+  ],
+  "844Props": [
+    {
+      "i": 0,
+      "kind": "rest",
+      "type": "rest",
+      "x": 593,
+      "y": 575,
+      "tex": "bambooRest",
+      "scale": 1.5,
+      "anim": "bamboo-rest-burn"
+    }
+  ],
+  "passed": true,
+  "playthrough": false,
+  "note": "G5-18 只验证 bamboo:1 的 3:rest 单房；未完整跑 bamboo:1。"
+}
