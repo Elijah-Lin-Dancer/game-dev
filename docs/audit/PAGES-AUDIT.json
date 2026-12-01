@@ -9,8 +9,8 @@
     "bosses": 6,
     "scripts": [
       "./web/vendor/phaser.min.js",
-      "./dist/assets.e3f4f132.js",
-      "./dist/game.4318f71f.js"
+      "./dist/assets.570592ab.js",
+      "./dist/game.e1454c04.js"
     ],
     "sw": true
   },
