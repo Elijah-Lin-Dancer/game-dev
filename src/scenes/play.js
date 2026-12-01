@@ -52,6 +52,26 @@ const BOSS_DAIS = {
   lava: 'bossDaisLava',
   final: 'bossDaisSky',
 };
+/* 特殊关没有独立章节 id，按来源章节或主题回退到同一套群系石台；
+ * field 主题在主线里是竹林村，但特殊关里只有苦无试炼落在野地，用试炼台区分。 */
+const BOSS_DAIS_BY_THEME = {
+  bamboo: 'bossDaisBamboo',
+  fort: 'bossDaisFort',
+  desert: 'bossDaisDesert',
+  water: 'bossDaisSunken',
+  lava: 'bossDaisLava',
+  sky: 'bossDaisSky',
+  field: 'bossDaisTrial',
+  dungeon: 'bossDaisTrial',
+};
+function bossDaisKeyFor(spec) {
+  if (!spec) return null;
+  if (BOSS_DAIS[spec.chapterId]) return BOSS_DAIS[spec.chapterId];
+  if (spec.special && spec.special.chapter && BOSS_DAIS[spec.special.chapter]) {
+    return BOSS_DAIS[spec.special.chapter];
+  }
+  return BOSS_DAIS_BY_THEME[spec.chapter.theme] || null;
+}
 
 /* 赤手空拳：不读 weapons.json，也不参与掉落；仅给 attack() 一套短拳参数 */
 const FIST_WEAPON = {
@@ -702,7 +722,7 @@ export class Play extends Phaser.Scene {
       const BT = { dungeon: 0x223322, fort: 0x33221a, desert: 0x33220f, water: 0x0e2633, lava: 0x33100c, sky: 0x100820 };
       wrap.add(this.add.rectangle(0, 0, RW, RH, BT[theme] || 0x223322, 0.25).setOrigin(0));
       // G5-22：先垫群系石台，再叠 G5-21 符印；两层都不占碰撞格、不参与刷怪。
-      const daisKey = this.spec ? BOSS_DAIS[this.spec.chapterId] : null;
+      const daisKey = this.spec ? bossDaisKeyFor(this.spec) : null;
       if (daisKey) {
         const dais = this.add.image(RW / 2, RH / 2, daisKey)
           .setScale(1.2).setAlpha(0.88).setDepth(0.36);

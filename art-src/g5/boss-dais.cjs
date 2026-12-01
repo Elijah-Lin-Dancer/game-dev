@@ -1,7 +1,7 @@
 /* G5-22 五章 Boss 场群系石台：垫在 G5-21 符印下方的低矮残破石台。
  * ink-studio 离线源，固定 seed；只产出透明 RGBA，不接运行时 3D。
  * 边界：不改变碰撞 / 刷怪 / 攻击；石台只是 Boss 房中央地面贴花。
- * 六个变体：bamboo 苔痕根须、desert 风蚀沙台、sunken 湿石珊瑚、lava 玄武岩裂纹、sky 星石轨道、fort 旧堡铁锈砖缝。
+ * 七个变体：bamboo 苔痕根须、desert 风蚀沙台、sunken 湿石珊瑚、lava 玄武岩裂纹、sky 星石轨道、fort 旧堡铁锈砖缝、trial 野地试炼台。
  */
 module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => {
   const BASE = [
@@ -15,8 +15,9 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => {
     lava: [0x1e0603, 0x380c05, 0x561407, 0x7a2009, 0xa63410, 0xd45218, 0xff8a38, 0xffd080],
     sky: [0x100a24, 0x1c1238, 0x2e1e56, 0x46306e, 0x62468a, 0x8a68aa, 0xb898cc, 0xe8d8ff],
     fort: [0x140f0c, 0x241a15, 0x3a2820, 0x50382a, 0x6a4a34, 0x866446, 0xa8845c, 0x7a2a12],
+    trial: [0x0e100a, 0x1a1e12, 0x2a301e, 0x3c4428, 0x54603a, 0x6e7c4a, 0x92a060, 0xc8c090],
   };
-  const SEEDS = { bamboo: 7401, desert: 7402, sunken: 7403, lava: 7404, sky: 7405, fort: 7406 };
+  const SEEDS = { bamboo: 7401, desert: 7402, sunken: 7403, lava: 7404, sky: 7405, fort: 7406, trial: 7407 };
 
   function matsFor(theme) {
     const t = THEME[theme] || THEME.lava;
@@ -175,6 +176,39 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => {
         const a = i * Math.PI * 2 / 10 + 0.5;
         chip(S, Math.cos(a) * (0.74 + (i % 3) * 0.06), Math.sin(a) * (0.74 + (i % 3) * 0.06), 0.026,
           i % 2 ? themeHot : pale, 0.128);
+      }
+    } else if (theme === 'trial') {
+      // 野地试炼台：八块浅石楔、四段断开的白垩外环、六道短兵痕、四簇干草；
+      // 不画法阵，只让它像一块被反复踩过的旧练武台。
+      for (let i = 0; i < 8; i += 1) {
+        const a = i * Math.PI / 4 + 0.15;
+        S.box([Math.cos(a) * 1.00, 0.114, Math.sin(a) * 1.00], [0.14, 0.012, 0.10],
+          i % 2 ? themeLight : pale, { res: 0.008 });
+      }
+      for (let i = 0; i < 4; i += 1) {
+        const a0 = i * Math.PI / 2 + 0.22;
+        arc(S, 0.86, a0, a0 + 1.02, pale, 0.012, 0.120);
+      }
+      // 兵痕：从外圈向内的短划痕，保留断口，不闭合成纹样。
+      for (let i = 0; i < 6; i += 1) {
+        const a = i * Math.PI / 3 + 0.28;
+        const r0 = 0.84 - (i % 2) * 0.06;
+        S.tube([[Math.cos(a) * r0, 0.132, Math.sin(a) * r0],
+          [Math.cos(a + 0.16) * 0.60, 0.136, Math.sin(a + 0.16) * 0.60]],
+          0.014 - (i % 3) * 0.002, 0.004, i % 2 ? themeDark : themeMid, { res: 0.006 });
+      }
+      // 干草束贴在台缘，给草地关一点接地感。
+      for (let i = 0; i < 4; i += 1) {
+        const a = i * Math.PI / 2 + 0.72;
+        const x = Math.cos(a) * 0.94, z = Math.sin(a) * 0.94;
+        S.tube([[x, 0.124, z], [x + 0.08, 0.138, z + 0.06]], 0.030, 0.006, themeMid, { res: 0.006 });
+        S.tube([[x, 0.124, z], [x + 0.03, 0.140, z + 0.12]], 0.026, 0.005, themeLight, { res: 0.006 });
+        S.tube([[x, 0.124, z], [x - 0.06, 0.136, z + 0.05]], 0.022, 0.005, themeDark, { res: 0.006 });
+      }
+      for (let i = 0; i < 8; i += 1) {
+        const a = i * Math.PI * 2 / 8 + 0.4;
+        chip(S, Math.cos(a) * (0.72 + (i % 3) * 0.07), Math.sin(a) * (0.72 + (i % 3) * 0.07),
+          0.026, i % 2 ? pale : themeLight, 0.130);
       }
     } else {
       // 星石：外圈星点 + 两道轨道弧 + 冷白碎晶。

@@ -1,4 +1,4 @@
-/* G5-22/24 群系 Boss 场石台：6 个 256×256 透明 RGBA。
+/* G5-22/24/25 群系 Boss 场石台：7 个 256×256 透明 RGBA。
  * 复现：INK_STUDIO=... node art-src/g5/render-boss-dais.cjs
  */
 const fs = require('node:fs');
@@ -11,7 +11,7 @@ const studio = lib.load();
 const outDir = path.resolve(__dirname, '../../docs/revamp/g5-3d');
 fs.mkdirSync(outDir, { recursive: true });
 
-const VARIANTS = ['bamboo', 'desert', 'sunken', 'lava', 'sky', 'fort'];
+const VARIANTS = ['bamboo', 'desert', 'sunken', 'lava', 'sky', 'fort', 'trial'];
 const SIZE = 256;
 for (const variant of VARIANTS) {
   const scene = require(path.join(__dirname, 'boss-dais.cjs'))(studio);
