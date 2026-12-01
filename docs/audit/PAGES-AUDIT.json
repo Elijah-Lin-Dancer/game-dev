@@ -10,7 +10,7 @@
     "scripts": [
       "./web/vendor/phaser.min.js",
       "./dist/assets.9b4b9434.js",
-      "./dist/game.c6132df2.js"
+      "./dist/game.95b4aba3.js"
     ],
     "sw": true
   },
