@@ -1,0 +1,130 @@
+{
+  "batch": "G5-20",
+  "url": "https://elijah-lin-dancer.github.io/game-dev/",
+  "entry": {
+    "assets": "https://elijah-lin-dancer.github.io/game-dev/dist/assets.9b4b9434.js",
+    "game": "https://elijah-lin-dancer.github.io/game-dev/dist/game.9a507b8c.js"
+  },
+  "cases": [
+    {
+      "chapter": "bamboo",
+      "entry": {
+        "assets": "https://elijah-lin-dancer.github.io/game-dev/dist/assets.9b4b9434.js",
+        "game": "https://elijah-lin-dancer.github.io/game-dev/dist/game.9a507b8c.js"
+      },
+      "guide": {
+        "i": 0,
+        "x": 384,
+        "y": 516,
+        "tex": "bambooHermit",
+        "scale": 1.8
+      },
+      "dlg": {
+        "name": "竹隐",
+        "lines": [
+          "雾里有脚步声，跟紧竹节。",
+          "你来得正好。这座地牢每天都会重新长出来一次。",
+          "往里走，清完怪门才开。到了最深处，你会碰到那只青蛙。",
+          "路上有些房间不打架：宝箱要一把钥匙才开，钥匙藏在精英身上；篝火能花两枚金币烤一烤；商店明码标价。",
+          "它半血之后会变脸——看到脚下亮起黄圈，别站着不动。"
+        ],
+        "i": 0,
+        "n": 5,
+        "line": "雾里有脚步声，跟紧竹节。"
+      },
+      "errors": [],
+      "passed": true
+    },
+    {
+      "chapter": "desert",
+      "entry": {
+        "assets": "https://elijah-lin-dancer.github.io/game-dev/dist/assets.9b4b9434.js",
+        "game": "https://elijah-lin-dancer.github.io/game-dev/dist/game.9a507b8c.js"
+      },
+      "guide": {
+        "i": 0,
+        "x": 384,
+        "y": 516,
+        "tex": "desertNomad",
+        "scale": 1.8
+      },
+      "dlg": {
+        "name": "沙婆阿砾",
+        "lines": [
+          "沙海的风会抹平脚印。",
+          "你来得正好。这座地牢每天都会重新长出来一次。",
+          "往里走，清完怪门才开。到了最深处，你会碰到那只青蛙。",
+          "路上有些房间不打架：宝箱要一把钥匙才开，钥匙藏在精英身上；篝火能花两枚金币烤一烤；商店明码标价。",
+          "它半血之后会变脸——看到脚下亮起黄圈，别站着不动。"
+        ],
+        "i": 0,
+        "n": 5,
+        "line": "沙海的风会抹平脚印。"
+      },
+      "errors": [],
+      "passed": true
+    },
+    {
+      "chapter": "sunken",
+      "entry": {
+        "assets": "https://elijah-lin-dancer.github.io/game-dev/dist/assets.9b4b9434.js",
+        "game": "https://elijah-lin-dancer.github.io/game-dev/dist/game.9a507b8c.js"
+      },
+      "guide": {
+        "i": 0,
+        "x": 384,
+        "y": 516,
+        "tex": "mireKeeper",
+        "scale": 1.8
+      },
+      "dlg": {
+        "name": "守泽人阿芦",
+        "lines": [
+          "水底的声音慢半拍。",
+          "你来得正好。这座地牢每天都会重新长出来一次。",
+          "往里走，清完怪门才开。到了最深处，你会碰到那只青蛙。",
+          "路上有些房间不打架：宝箱要一把钥匙才开，钥匙藏在精英身上；篝火能花两枚金币烤一烤；商店明码标价。",
+          "它半血之后会变脸——看到脚下亮起黄圈，别站着不动。"
+        ],
+        "i": 0,
+        "n": 5,
+        "line": "水底的声音慢半拍。"
+      },
+      "errors": [],
+      "passed": true
+    },
+    {
+      "chapter": "lava",
+      "entry": {
+        "assets": "https://elijah-lin-dancer.github.io/game-dev/dist/assets.9b4b9434.js",
+        "game": "https://elijah-lin-dancer.github.io/game-dev/dist/game.9a507b8c.js"
+      },
+      "guide": {
+        "i": 0,
+        "x": 384,
+        "y": 516,
+        "tex": "volcanoSmith",
+        "scale": 1.8
+      },
+      "dlg": {
+        "name": "熔匠赤砧",
+        "lines": [
+          "炉火只认铁，不认路。",
+          "你来得正好。这座地牢每天都会重新长出来一次。",
+          "往里走，清完怪门才开。到了最深处，你会碰到那只青蛙。",
+          "路上有些房间不打架：宝箱要一把钥匙才开，钥匙藏在精英身上；篝火能花两枚金币烤一烤；商店明码标价。",
+          "它半血之后会变脸——看到脚下亮起黄圈，别站着不动。"
+        ],
+        "i": 0,
+        "n": 5,
+        "line": "炉火只认铁，不认路。"
+      },
+      "errors": [],
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "playthrough": false,
+  "note": "G5-20 Pages 只验证 bamboo:1 / desert:1 / sunken:1 / lava:1 的第 1 房引路人，960×540；SW 已阻断，未完整跑四章。"
+}
