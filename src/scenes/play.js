@@ -1394,9 +1394,14 @@ export class Play extends Phaser.Scene {
     }
 
     // 第一间一定有引路人（开局就把规则讲清楚）
+    // G5-19：竹林的引路人换成既有「竹隐」立绘，先避开顶部 HUD 再落地。
+    const bambooGuide = this.spec && this.spec.chapterId === 'bamboo';
     if (room.idx === 0) {
-      const spot = this.findFreeSpot(120);
-      put('npc', 'guide', spot.x, spot.y, 'villager');
+      const spot = bambooGuide
+        ? this.findHudSafeSpot(130, 170, this.cameras.main.width * 0.20, this.cameras.main.width * 0.78)
+        : this.findFreeSpot(120);
+      const p = put('npc', 'guide', spot.x, spot.y, bambooGuide ? 'bambooHermit' : 'villager');
+      if (bambooGuide) p.spr.setScale(1.8);
     }
 
     const t = room.type || 'battle';
@@ -1549,10 +1554,15 @@ export class Play extends Phaser.Scene {
     if (p.kind === 'npc') {
       const npc = (this.story.npc || {})[p.type] || { name: '陌生人', lines: ['……'] };
       const seen = this.meta && this.meta.kills > 0;
-      const lines = seen && npc.repeat ? [npc.repeat] : npc.lines;
+      const bambooGuide = p.type === 'guide' && this.spec && this.spec.chapterId === 'bamboo';
+      const guideName = bambooGuide ? '竹隐' : npc.name;
+      const guideIntro = '竹雾会移位。别追声音，追竹节断口。';
+      const lines = seen && npc.repeat
+        ? [npc.repeat]
+        : (bambooGuide ? [guideIntro, ...npc.lines] : npc.lines);
       // 商店里的行脚商：说完开场白直接接价目面板，免得玩家还要再找一次"货架"
       const shop = (this.room.type === 'shop') ? () => this.openShop(p) : null;
-      this.talk(lines, npc.name, shop);
+      this.talk(lines, guideName, shop);
     } else if (p.kind === 'chest') {
       this.openChest(p);
     } else if (p.kind === 'rest') {

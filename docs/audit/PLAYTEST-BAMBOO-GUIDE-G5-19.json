@@ -1,0 +1,138 @@
+{
+  "batch": "G5-19",
+  "cases": [
+    {
+      "viewport": [
+        960,
+        540
+      ],
+      "guide": {
+        "i": 0,
+        "kind": "npc",
+        "type": "guide",
+        "x": 384,
+        "y": 516,
+        "tex": "bambooHermit",
+        "scale": 1.8
+      },
+      "dlg": {
+        "name": "竹隐",
+        "lines": [
+          "竹雾会移位。别追声音，追竹节断口。",
+          "你来得正好。这座地牢每天都会重新长出来一次。",
+          "往里走，清完怪门才开。到了最深处，你会碰到那只青蛙。",
+          "路上有些房间不打架：宝箱要一把钥匙才开，钥匙藏在精英身上；篝火能花两枚金币烤一烤；商店明码标价。",
+          "它半血之后会变脸——看到脚下亮起黄圈，别站着不动。"
+        ],
+        "i": 0,
+        "n": 5,
+        "line": "竹雾会移位。别追声音，追竹节断口。"
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g519-bamboo-guide-960-before.png",
+        "docs/revamp/playtest/g519-bamboo-guide-960-dialog.png"
+      ]
+    },
+    {
+      "viewport": [
+        640,
+        360
+      ],
+      "guide": {
+        "i": 0,
+        "kind": "npc",
+        "type": "guide",
+        "x": 384,
+        "y": 516,
+        "tex": "bambooHermit",
+        "scale": 1.8
+      },
+      "dlg": {
+        "name": "竹隐",
+        "lines": [
+          "竹雾会移位。别追声音，追竹节断口。",
+          "你来得正好。这座地牢每天都会重新长出来一次。",
+          "往里走，清完怪门才开。到了最深处，你会碰到那只青蛙。",
+          "路上有些房间不打架：宝箱要一把钥匙才开，钥匙藏在精英身上；篝火能花两枚金币烤一烤；商店明码标价。",
+          "它半血之后会变脸——看到脚下亮起黄圈，别站着不动。"
+        ],
+        "i": 0,
+        "n": 5,
+        "line": "竹雾会移位。别追声音，追竹节断口。"
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g519-bamboo-guide-640-before.png",
+        "docs/revamp/playtest/g519-bamboo-guide-640-dialog.png"
+      ]
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "guide": {
+        "i": 0,
+        "kind": "npc",
+        "type": "guide",
+        "x": 384,
+        "y": 516,
+        "tex": "bambooHermit",
+        "scale": 1.8
+      },
+      "dlg": {
+        "name": "竹隐",
+        "lines": [
+          "竹雾会移位。别追声音，追竹节断口。",
+          "你来得正好。这座地牢每天都会重新长出来一次。",
+          "往里走，清完怪门才开。到了最深处，你会碰到那只青蛙。",
+          "路上有些房间不打架：宝箱要一把钥匙才开，钥匙藏在精英身上；篝火能花两枚金币烤一烤；商店明码标价。",
+          "它半血之后会变脸——看到脚下亮起黄圈，别站着不动。"
+        ],
+        "i": 0,
+        "n": 5,
+        "line": "竹雾会移位。别追声音，追竹节断口。"
+      },
+      "screenshots": [
+        "docs/revamp/playtest/g519-bamboo-guide-844-before.png",
+        "docs/revamp/playtest/g519-bamboo-guide-844-dialog.png"
+      ]
+    }
+  ],
+  "errors": [],
+  "960Props": [
+    {
+      "i": 0,
+      "kind": "npc",
+      "type": "guide",
+      "x": 384,
+      "y": 516,
+      "tex": "bambooHermit",
+      "scale": 1.8
+    }
+  ],
+  "640Props": [
+    {
+      "i": 0,
+      "kind": "npc",
+      "type": "guide",
+      "x": 384,
+      "y": 516,
+      "tex": "bambooHermit",
+      "scale": 1.8
+    }
+  ],
+  "844Props": [
+    {
+      "i": 0,
+      "kind": "npc",
+      "type": "guide",
+      "x": 384,
+      "y": 516,
+      "tex": "bambooHermit",
+      "scale": 1.8
+    }
+  ],
+  "passed": true,
+  "playthrough": false,
+  "note": "G5-19 只验证 bamboo:1 的第 1 房引路人；未完整跑 bamboo:1。"
+}
