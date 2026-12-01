@@ -43,6 +43,15 @@ const BOSS_SEAL = {
   final: 'bossSealSky',
 };
 
+/* G5-22：各章 Boss 房符印下方的群系石台；同样只做视觉，不占碰撞格。 */
+const BOSS_DAIS = {
+  bamboo: 'bossDaisBamboo',
+  desert: 'bossDaisDesert',
+  sunken: 'bossDaisSunken',
+  lava: 'bossDaisLava',
+  final: 'bossDaisSky',
+};
+
 /* 赤手空拳：不读 weapons.json，也不参与掉落；仅给 attack() 一套短拳参数 */
 const FIST_WEAPON = {
   id: 'fist', name: '赤手', kind: 'melee', icon: 'wKatana', inhand: 'hKatana',
@@ -385,6 +394,14 @@ export class Play extends Phaser.Scene {
             visible: s.visible, depth: s.depth,
           } : null;
         },
+        dais: () => {
+          const d = this.bossDais;
+          return d ? {
+            key: d.texture.key, x: Math.round(d.x), y: Math.round(d.y),
+            scale: d.scaleX, alpha: Math.round(d.alpha * 100) / 100,
+            visible: d.visible, depth: d.depth,
+          } : null;
+        },
         light: (on) => {
           if (this.roomFx) this.roomFx.setVisible(!!on);
           if (this.vig) this.vig.setVisible(!!on);
@@ -508,9 +525,8 @@ export class Play extends Phaser.Scene {
       origin: [0.5, 0], background: UI.hud.bgClear, padding: { x: 10, y: 6 }, depth: 830,
     }).setAlpha(0);
     this.tweens.add({ targets: txt, alpha: 1, y: S.H * 0.3 - 6, duration: 260, ease: 'Quad.easeOut' });
-    this.time.delayedCall(1100, () => {
-      this.tweens.add({ targets: txt, alpha: 0, duration: 300, onComplete: () => txt.destroy() });
-    });
+    // G5-22：房名横幅用 tween 的 delay 收尾；旧 delayedCall 在 Boss 房实测未触发，会留下常驻“深处”。
+    this.tweens.add({ targets: txt, alpha: 0, delay: 1100, duration: 300, onComplete: () => txt.destroy() });
   }
 
   /* 房型进过一次就记一笔（只写不读，给批 7 的图鉴用） */
@@ -588,6 +604,7 @@ export class Play extends Phaser.Scene {
   paintFloorAndWalls(room) {
     const wrap = this.roomWrap;
     this.bossSeal = null;
+    this.bossDais = null;
     // 主题：前半程草地、后半程石砖；Boss 房与二周目起强制石砖
     // 章节模式：沙漠/水殿沿用石砖底板，靠染色 + 环境粒子/光柱区分（包内没有整屏专属地板）
     const THEME_SET = ['field', 'fort', 'desert', 'water', 'lava', 'sky'];
@@ -668,6 +685,14 @@ export class Play extends Phaser.Scene {
     if (room.isBoss) {
       const BT = { dungeon: 0x223322, fort: 0x33221a, desert: 0x33220f, water: 0x0e2633, lava: 0x33100c, sky: 0x100820 };
       wrap.add(this.add.rectangle(0, 0, RW, RH, BT[theme] || 0x223322, 0.25).setOrigin(0));
+      // G5-22：先垫群系石台，再叠 G5-21 符印；两层都不占碰撞格、不参与刷怪。
+      const daisKey = this.spec ? BOSS_DAIS[this.spec.chapterId] : null;
+      if (daisKey) {
+        const dais = this.add.image(RW / 2, RH / 2, daisKey)
+          .setScale(1.2).setAlpha(0.88).setDepth(0.36);
+        wrap.add(dais);
+        this.bossDais = dais;
+      }
       // G5-21：Boss 场中央符印，压在深色底之上、墙体/角色之下；只做视觉，不占碰撞格。
       const sealKey = this.spec ? BOSS_SEAL[this.spec.chapterId] : null;
       if (sealKey) {

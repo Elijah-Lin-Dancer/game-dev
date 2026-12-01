@@ -248,6 +248,12 @@ const img = {
   bossSealSunken: join(ROOT, 'assets/01-primary/world/boss-seal-sunken.png'),
   bossSealLava: join(ROOT, 'assets/01-primary/world/boss-seal-lava.png'),
   bossSealSky: join(ROOT, 'assets/01-primary/world/boss-seal-sky.png'),
+  /* G5-22 五章 Boss 场群系石台：256×256 单帧 */
+  bossDaisBamboo: join(ROOT, 'assets/01-primary/world/boss-dais-bamboo.png'),
+  bossDaisDesert: join(ROOT, 'assets/01-primary/world/boss-dais-desert.png'),
+  bossDaisSunken: join(ROOT, 'assets/01-primary/world/boss-dais-sunken.png'),
+  bossDaisLava: join(ROOT, 'assets/01-primary/world/boss-dais-lava.png'),
+  bossDaisSky: join(ROOT, 'assets/01-primary/world/boss-dais-sky.png'),
   /* G5-15 沉水宝箱：48×48×2 帧（合盖 / 开盖） */
   sunkenChest: join(ROOT, 'assets/01-primary/world/sunken-chest.png'),
   /* G4-2 世界 Boss：ink-studio 沉灯水魇 96×96 四向 idle / charge / roar */
@@ -299,6 +305,7 @@ const FRAME = {
   desertShrine: [48, 64], sunkenShrine: [48, 64],
   lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], desertShop: [64, 64], bambooShop: [64, 64], bambooRest: [48, 64], sunkenChest: [48, 48],
   bossSealBamboo: [128, 128], bossSealDesert: [128, 128], bossSealSunken: [128, 128], bossSealLava: [128, 128], bossSealSky: [128, 128],
+  bossDaisBamboo: [256, 256], bossDaisDesert: [256, 256], bossDaisSunken: [256, 256], bossDaisLava: [256, 256], bossDaisSky: [256, 256],
   samRedIdle: [96, 96], samRedWalk: [96, 96], samRedSlash: [96, 96],
   samRedCharge: [96, 96], samRedRoar: [96, 96],
   rsamIdle: [96, 48], rsamWalk: [96, 48], rsamAtkL: [96, 96], rsamAtkR: [96, 96],
