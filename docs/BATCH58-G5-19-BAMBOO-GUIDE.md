@@ -67,3 +67,5 @@ G5-19 把 `bamboo` 第 1 房的通用 `villager` 引路人换成既有「竹隐�
 - 报告：本文件
 - 线上：`https://elijah-lin-dancer.github.io/game-dev/`
 - 飞书：`https://my.feishu.cn/file/XNZlbimMQoNZKpxeg0Hcc5mznu2`
+
+> G5-20 已将首句统一缩短为「雾里有脚步声，跟紧竹节。」；本报告保留 G5-19 当时文案作为历史记录。

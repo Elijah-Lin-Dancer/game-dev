@@ -26,6 +26,14 @@ const UPG_ICON = { power: 'upgPower', speed: 'upgSpeed', atk: 'upgAtk' };
 const UPG_NAME = { power: '攻击', speed: '移速', atk: '攻速' };
 const TYPE_NAME = { battle: '战斗', elite: '精英', treasure: '宝箱', shop: '行脚商', shrine: '石龛', rest: '篝火', gate: '机关', boss: '首领' };
 
+/* G5-20：各章首房引路人的既有立绘 / 名字 / 首句；立绘全部来自世界 NPC，不新增图集切片。 */
+const GUIDE_PROFILE = {
+  bamboo: { asset: 'bambooHermit', scale: 1.8, name: '竹隐', intro: '雾里有脚步声，跟紧竹节。' },
+  desert: { asset: 'desertNomad', scale: 1.8, name: '沙婆阿砾', intro: '沙海的风会抹平脚印。' },
+  sunken: { asset: 'mireKeeper', scale: 1.8, name: '守泽人阿芦', intro: '水底的声音慢半拍。' },
+  lava: { asset: 'volcanoSmith', scale: 1.8, name: '熔匠赤砧', intro: '炉火只认铁，不认路。' },
+};
+
 /* 赤手空拳：不读 weapons.json，也不参与掉落；仅给 attack() 一套短拳参数 */
 const FIST_WEAPON = {
   id: 'fist', name: '赤手', kind: 'melee', icon: 'wKatana', inhand: 'hKatana',
@@ -1394,14 +1402,14 @@ export class Play extends Phaser.Scene {
     }
 
     // 第一间一定有引路人（开局就把规则讲清楚）
-    // G5-19：竹林的引路人换成既有「竹隐」立绘，先避开顶部 HUD 再落地。
-    const bambooGuide = this.spec && this.spec.chapterId === 'bamboo';
+    // G5-20：兰竹 / 沙海 / 沉水 / 熔岩各用既有群系 NPC 立绘；其他章节仍回退 villager。
+    const guideProfile = this.spec ? GUIDE_PROFILE[this.spec.chapterId] : null;
     if (room.idx === 0) {
-      const spot = bambooGuide
+      const spot = guideProfile
         ? this.findHudSafeSpot(130, 170, this.cameras.main.width * 0.20, this.cameras.main.width * 0.78)
         : this.findFreeSpot(120);
-      const p = put('npc', 'guide', spot.x, spot.y, bambooGuide ? 'bambooHermit' : 'villager');
-      if (bambooGuide) p.spr.setScale(1.8);
+      const p = put('npc', 'guide', spot.x, spot.y, guideProfile ? guideProfile.asset : 'villager');
+      if (guideProfile) p.spr.setScale(guideProfile.scale);
     }
 
     const t = room.type || 'battle';
@@ -1554,12 +1562,11 @@ export class Play extends Phaser.Scene {
     if (p.kind === 'npc') {
       const npc = (this.story.npc || {})[p.type] || { name: '陌生人', lines: ['……'] };
       const seen = this.meta && this.meta.kills > 0;
-      const bambooGuide = p.type === 'guide' && this.spec && this.spec.chapterId === 'bamboo';
-      const guideName = bambooGuide ? '竹隐' : npc.name;
-      const guideIntro = '竹雾会移位。别追声音，追竹节断口。';
+      const guideProfile = p.type === 'guide' && this.spec ? GUIDE_PROFILE[this.spec.chapterId] : null;
+      const guideName = guideProfile ? guideProfile.name : npc.name;
       const lines = seen && npc.repeat
         ? [npc.repeat]
-        : (bambooGuide ? [guideIntro, ...npc.lines] : npc.lines);
+        : (guideProfile ? [guideProfile.intro, ...npc.lines] : npc.lines);
       // 商店里的行脚商：说完开场白直接接价目面板，免得玩家还要再找一次"货架"
       const shop = (this.room.type === 'shop') ? () => this.openShop(p) : null;
       this.talk(lines, guideName, shop);
