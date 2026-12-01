@@ -66,4 +66,4 @@
 - `bamboo-shop.png` — G5-17 竹棚茶摊，ink-studio 3D 像素自绘；工具 MIT，成品自制。
 - `bamboo-rest-fire.png` — G5-18 竹炉茶摊 4 帧，ink-studio 3D 像素自绘；工具 MIT，成品自制。
 - `boss-seal-{bamboo,desert,sunken,lava,sky}.png` — G5-21 四章 Boss 场印记 5 张 128×128，ink-studio 3D 像素自绘；工具 MIT，成品自制。
-- `boss-dais-{bamboo,desert,sunken,lava,sky}.png` — G5-22 五章 Boss 场群系石台 5 张 256×256，ink-studio 3D 像素自绘；工具 MIT，成品自制。
+- `boss-dais-{bamboo,fort,desert,sunken,lava,sky}.png` — G5-22/24 各章 Boss 场群系石台 6 张 256×256，ink-studio 3D 像素自绘；工具 MIT，成品自制。

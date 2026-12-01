@@ -46,6 +46,7 @@ const BOSS_SEAL = {
 /* G5-22：各章 Boss 房符印下方的群系石台；同样只做视觉，不占碰撞格。 */
 const BOSS_DAIS = {
   bamboo: 'bossDaisBamboo',
+  fort: 'bossDaisFort',
   desert: 'bossDaisDesert',
   sunken: 'bossDaisSunken',
   lava: 'bossDaisLava',

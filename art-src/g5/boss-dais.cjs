@@ -1,7 +1,7 @@
 /* G5-22 五章 Boss 场群系石台：垫在 G5-21 符印下方的低矮残破石台。
  * ink-studio 离线源，固定 seed；只产出透明 RGBA，不接运行时 3D。
  * 边界：不改变碰撞 / 刷怪 / 攻击；石台只是 Boss 房中央地面贴花。
- * 五个变体：bamboo 苔痕根须、desert 风蚀沙台、sunken 湿石珊瑚、lava 玄武岩裂纹、sky 星石轨道。
+ * 六个变体：bamboo 苔痕根须、desert 风蚀沙台、sunken 湿石珊瑚、lava 玄武岩裂纹、sky 星石轨道、fort 旧堡铁锈砖缝。
  */
 module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => {
   const BASE = [
@@ -14,8 +14,9 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => {
     sunken: [0x081c24, 0x0e2e38, 0x164852, 0x22626a, 0x328286, 0x52a8a0, 0x90d0c0, 0xc8f0e0],
     lava: [0x1e0603, 0x380c05, 0x561407, 0x7a2009, 0xa63410, 0xd45218, 0xff8a38, 0xffd080],
     sky: [0x100a24, 0x1c1238, 0x2e1e56, 0x46306e, 0x62468a, 0x8a68aa, 0xb898cc, 0xe8d8ff],
+    fort: [0x140f0c, 0x241a15, 0x3a2820, 0x50382a, 0x6a4a34, 0x866446, 0xa8845c, 0x7a2a12],
   };
-  const SEEDS = { bamboo: 7401, desert: 7402, sunken: 7403, lava: 7404, sky: 7405 };
+  const SEEDS = { bamboo: 7401, desert: 7402, sunken: 7403, lava: 7404, sky: 7405, fort: 7406 };
 
   function matsFor(theme) {
     const t = THEME[theme] || THEME.lava;
@@ -152,6 +153,28 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => {
       for (let i = 0; i < 9; i += 1) {
         const a = i * Math.PI * 2 / 9 + 0.5;
         chip(S, Math.cos(a) * 0.75, Math.sin(a) * 0.75, 0.030, themeHot, 0.130);
+      }
+    } else if (theme === 'fort') {
+      // 旧堡：断裂石砖 + 铁锈边钉 + 暗红余烬；没有符印，中心保持低矮石眼。
+      for (let i = 0; i < 8; i += 1) {
+        const a = i * Math.PI / 4 + 0.22;
+        S.box([Math.cos(a) * 1.00, 0.116, Math.sin(a) * 1.00], [0.12, 0.010, 0.085],
+          i % 2 ? themeMid : themeLight, { res: 0.008 });
+      }
+      // 三段断开的旧砖缝，不闭合成法阵。
+      for (let i = 0; i < 3; i += 1) {
+        arc(S, 0.88 - i * 0.055, 0.18 + i * 1.85, 1.55 + i * 1.85, themeDark, 0.018 - i * 0.002, 0.116 + i * 0.003);
+      }
+      // 四条锈蚀裂缝，从内圈向外，短而断。
+      radial(S, 8, 0.36, 0.72, themeHot, 0.010, 0.124, 0.42, (i) => i % 2 === 0);
+      for (let i = 0; i < 4; i += 1) {
+        const a = i * Math.PI / 2 + 0.35;
+        S.box([Math.cos(a) * 0.60, 0.140, Math.sin(a) * 0.60], [0.040, 0.010, 0.040], themeHot, { res: 0.007 });
+      }
+      for (let i = 0; i < 10; i += 1) {
+        const a = i * Math.PI * 2 / 10 + 0.5;
+        chip(S, Math.cos(a) * (0.74 + (i % 3) * 0.06), Math.sin(a) * (0.74 + (i % 3) * 0.06), 0.026,
+          i % 2 ? themeHot : pale, 0.128);
       }
     } else {
       // 星石：外圈星点 + 两道轨道弧 + 冷白碎晶。
