@@ -34,6 +34,15 @@ const GUIDE_PROFILE = {
   lava: { asset: 'volcanoSmith', scale: 1.8, name: '熔匠赤砧', intro: '炉火只认铁，不认路。' },
 };
 
+/* G5-21：各章 Boss 房中央的地面符印；只做视觉，不占用碰撞格。final 用 sky 星火环。 */
+const BOSS_SEAL = {
+  bamboo: 'bossSealBamboo',
+  desert: 'bossSealDesert',
+  sunken: 'bossSealSunken',
+  lava: 'bossSealLava',
+  final: 'bossSealSky',
+};
+
 /* 赤手空拳：不读 weapons.json，也不参与掉落；仅给 attack() 一套短拳参数 */
 const FIST_WEAPON = {
   id: 'fist', name: '赤手', kind: 'melee', icon: 'wKatana', inhand: 'hKatana',
@@ -368,6 +377,14 @@ export class Play extends Phaser.Scene {
         clock: () => Math.round(this.time.now),
         char: () => ({ id: this.char.id, hp: this.maxHp(), dmg: this.dmg(), spd: Math.round(this.moveSpeed()), w: this.weapon.id, skill: this.char.skill.id }),
         theme: () => this.theme || '',
+        seal: () => {
+          const s = this.bossSeal;
+          return s ? {
+            key: s.texture.key, x: Math.round(s.x), y: Math.round(s.y),
+            scale: s.scaleX, alpha: Math.round(s.alpha * 100) / 100,
+            visible: s.visible, depth: s.depth,
+          } : null;
+        },
         light: (on) => {
           if (this.roomFx) this.roomFx.setVisible(!!on);
           if (this.vig) this.vig.setVisible(!!on);
@@ -570,6 +587,7 @@ export class Play extends Phaser.Scene {
 
   paintFloorAndWalls(room) {
     const wrap = this.roomWrap;
+    this.bossSeal = null;
     // 主题：前半程草地、后半程石砖；Boss 房与二周目起强制石砖
     // 章节模式：沙漠/水殿沿用石砖底板，靠染色 + 环境粒子/光柱区分（包内没有整屏专属地板）
     const THEME_SET = ['field', 'fort', 'desert', 'water', 'lava', 'sky'];
@@ -650,6 +668,17 @@ export class Play extends Phaser.Scene {
     if (room.isBoss) {
       const BT = { dungeon: 0x223322, fort: 0x33221a, desert: 0x33220f, water: 0x0e2633, lava: 0x33100c, sky: 0x100820 };
       wrap.add(this.add.rectangle(0, 0, RW, RH, BT[theme] || 0x223322, 0.25).setOrigin(0));
+      // G5-21：Boss 场中央符印，压在深色底之上、墙体/角色之下；只做视觉，不占碰撞格。
+      const sealKey = this.spec ? BOSS_SEAL[this.spec.chapterId] : null;
+      if (sealKey) {
+        const seal = this.add.image(RW / 2, RH / 2, sealKey)
+          .setScale(1.6).setAlpha(0.52).setDepth(0.45);
+        wrap.add(seal);
+        this.bossSeal = seal;
+        this.tweens.add({
+          targets: seal, alpha: 0.72, duration: 1700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
+        });
+      }
     }
 
     const midX = Math.floor(COLS / 2), midY = Math.floor(ROWS / 2);
