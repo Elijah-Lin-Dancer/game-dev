@@ -1,0 +1,119 @@
+{
+  "batch": "G5-17",
+  "url": "https://elijah-lin-dancer.github.io/game-dev/",
+  "viewport": [
+    960,
+    540
+  ],
+  "checks": {
+    "entry": [
+      "https://elijah-lin-dancer.github.io/game-dev/dist/assets.cf6573e9.js",
+      "https://elijah-lin-dancer.github.io/game-dev/dist/game.efacba5b.js"
+    ],
+    "plan": [
+      "0:battle",
+      "1:battle",
+      "2:shop",
+      "3:rest",
+      "4:boss"
+    ],
+    "props": [
+      {
+        "i": 0,
+        "kind": "npc",
+        "type": "vendor",
+        "x": 403,
+        "y": 681,
+        "tex": "bambooShop",
+        "scale": 1.5
+      },
+      {
+        "i": 1,
+        "kind": "shelf",
+        "type": "weapon",
+        "x": 359,
+        "y": 674,
+        "tex": "wBigSword",
+        "scale": 1.5
+      },
+      {
+        "i": 2,
+        "kind": "shelf",
+        "type": "heal",
+        "x": 403,
+        "y": 674,
+        "tex": "heart",
+        "scale": 1.5
+      },
+      {
+        "i": 3,
+        "kind": "shelf",
+        "type": "key",
+        "x": 447,
+        "y": 674,
+        "tex": "key",
+        "scale": 1.8
+      }
+    ],
+    "before": {
+      "room": "2/5",
+      "coins": 15,
+      "hp": 10,
+      "prompt": "E 交谈",
+      "vendor": [
+        {
+          "tex": "bambooShop",
+          "scale": 1.5,
+          "x": 403,
+          "y": 681
+        }
+      ],
+      "stock": [
+        [
+          "weapon",
+          "武器 · 巨剑",
+          10
+        ],
+        [
+          "heal",
+          "回血 +6",
+          4
+        ],
+        [
+          "key",
+          "钥匙 ×1",
+          5
+        ]
+      ]
+    },
+    "dialog": {
+      "dlg": {
+        "i": 0,
+        "n": 2,
+        "line": "金币是好东西，但带不出去，花掉才值钱。",
+        "done": true
+      },
+      "panel": null,
+      "prompt": "E 交谈"
+    },
+    "panel": {
+      "type": "vendor",
+      "title": "竹棚茶摊",
+      "text": "竹棚里很静，三件货摆在竹台上，价钱写在竹牌上，不还价。",
+      "opts": [
+        "武器 · 巨剑 · 10 金币",
+        "回血 +6 · 4 金币",
+        "钥匙 ×1 · 5 金币（本局持有 0）",
+        "离开"
+      ]
+    },
+    "after": {
+      "coins": 11,
+      "hp": 16,
+      "panel": null
+    }
+  },
+  "errors": [],
+  "passed": true,
+  "playthrough": false
+}
