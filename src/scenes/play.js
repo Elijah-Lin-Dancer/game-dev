@@ -1780,9 +1780,9 @@ export class Play extends Phaser.Scene {
   openRest(p) {
     const R = (this.story.rooms || {}).rest || {};
     const bambooRest = this.spec && this.spec.chapterId === 'bamboo';
-    const restName = bambooRest ? '竹炉茶摊' : (R.name || '篝火');
-    const restText = bambooRest ? '茶炉还热着，坐一会儿再走。' : (R.text || '火还在烧，坐一会儿再走。');
-    const restSpent = bambooRest ? '茶炉凉了，坐不下了' : (R.spent || '已经休息过了');
+    const restName = bambooRest ? '竹炉茶灶' : (R.name || '篝火');
+    const restText = bambooRest ? '茶灶还热着，坐一会儿再走。' : (R.text || '火还在烧，坐一会儿再走。');
+    const restSpent = bambooRest ? '茶灶凉了，坐不下了' : (R.spent || '已经休息过了');
     const options = [];
     // 首领门前的最后一处篝火免费：这一关的消耗已经够长，不能再让“没带够 2 金币”变成必死。
     // 第 1 关只回 8 血；2–6 关普通篝火也免费回满，避免 7 房长线被经济卡死。

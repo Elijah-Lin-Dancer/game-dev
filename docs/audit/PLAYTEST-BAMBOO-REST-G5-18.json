@@ -11,8 +11,8 @@
         "i": 0,
         "kind": "rest",
         "type": "rest",
-        "x": 348,
-        "y": 657,
+        "x": 421,
+        "y": 589,
         "tex": "bambooRest",
         "scale": 1.5,
         "anim": "bamboo-rest-burn"
@@ -27,8 +27,8 @@
             "tex": "bambooRest",
             "scale": 1.5,
             "anim": "bamboo-rest-burn",
-            "x": 348,
-            "y": 657,
+            "x": 421,
+            "y": 589,
             "used": false
           }
         ]
@@ -45,8 +45,8 @@
       },
       "panel": {
         "type": "rest",
-        "title": "竹炉茶摊",
-        "text": "茶炉还热着，坐一会儿再走。",
+        "title": "竹炉茶灶",
+        "text": "茶灶还热着，坐一会儿再走。",
         "opts": [
           "付 2 金币 · 回 6 血",
           "离开"
@@ -81,8 +81,8 @@
         "i": 0,
         "kind": "rest",
         "type": "rest",
-        "x": 393,
-        "y": 733,
+        "x": 196,
+        "y": 784,
         "tex": "bambooRest",
         "scale": 1.5,
         "anim": "bamboo-rest-burn"
@@ -97,8 +97,8 @@
             "tex": "bambooRest",
             "scale": 1.5,
             "anim": "bamboo-rest-burn",
-            "x": 393,
-            "y": 733,
+            "x": 196,
+            "y": 784,
             "used": false
           }
         ]
@@ -115,8 +115,8 @@
       },
       "panel": {
         "type": "rest",
-        "title": "竹炉茶摊",
-        "text": "茶炉还热着，坐一会儿再走。",
+        "title": "竹炉茶灶",
+        "text": "茶灶还热着，坐一会儿再走。",
         "opts": [
           "付 2 金币 · 回 6 血",
           "离开"
@@ -151,8 +151,8 @@
         "i": 0,
         "kind": "rest",
         "type": "rest",
-        "x": 593,
-        "y": 575,
+        "x": 246,
+        "y": 529,
         "tex": "bambooRest",
         "scale": 1.5,
         "anim": "bamboo-rest-burn"
@@ -167,8 +167,8 @@
             "tex": "bambooRest",
             "scale": 1.5,
             "anim": "bamboo-rest-burn",
-            "x": 593,
-            "y": 575,
+            "x": 246,
+            "y": 529,
             "used": false
           }
         ]
@@ -185,8 +185,8 @@
       },
       "panel": {
         "type": "rest",
-        "title": "竹炉茶摊",
-        "text": "茶炉还热着，坐一会儿再走。",
+        "title": "竹炉茶灶",
+        "text": "茶灶还热着，坐一会儿再走。",
         "opts": [
           "付 2 金币 · 回 6 血",
           "离开"
@@ -225,8 +225,8 @@
       "i": 0,
       "kind": "rest",
       "type": "rest",
-      "x": 348,
-      "y": 657,
+      "x": 421,
+      "y": 589,
       "tex": "bambooRest",
       "scale": 1.5,
       "anim": "bamboo-rest-burn"
@@ -244,8 +244,8 @@
       "i": 0,
       "kind": "rest",
       "type": "rest",
-      "x": 393,
-      "y": 733,
+      "x": 196,
+      "y": 784,
       "tex": "bambooRest",
       "scale": 1.5,
       "anim": "bamboo-rest-burn"
@@ -263,8 +263,8 @@
       "i": 0,
       "kind": "rest",
       "type": "rest",
-      "x": 593,
-      "y": 575,
+      "x": 246,
+      "y": 529,
       "tex": "bambooRest",
       "scale": 1.5,
       "anim": "bamboo-rest-burn"
