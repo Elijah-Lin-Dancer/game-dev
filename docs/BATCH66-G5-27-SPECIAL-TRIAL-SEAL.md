@@ -178,4 +178,4 @@ Boss 房线上验收：`docs/audit/PLAYTEST-TRIAL-SEAL-PAGES-G5-27.json`
 - 线上 entry：`./dist/assets.2fcc0d29.js` / `./dist/game.e9cb8a75.js`
 - SW cache：`na-b18-77b47855`
 
-飞书归档：待上传后回填。
+飞书归档：https://my.feishu.cn/file/JagObWivvozajOxyuRicD7YcnZd
