@@ -1627,7 +1627,7 @@ export class Play extends Phaser.Scene {
 
     // G5-28：旧堡普通 / 精英战斗房补低矮地面杂物；G5-29 给旧堡最深战斗房再加一件 96px 重型残骸。
     if (fortTheme && (t === 'battle' || t === 'elite')) this.spawnFortDebris(room);
-    if (fortTheme && t === 'battle' && room.idx === 3) this.spawnFortWreck(room);
+    if (fortTheme && (t === 'battle' || t === 'elite') && room.idx === 3) this.spawnFortWreck(room);
   }
 
   /* G5-29：旧堡最深战斗房的重型残骸。只放 1 件 96×96 大物，仍不占碰撞格、不进 props。 */
@@ -1637,10 +1637,10 @@ export class Play extends Phaser.Scene {
     const anchors = [
       [RW * 0.34, RH * 0.40], [RW * 0.66, RH * 0.40],
       [RW * 0.30, RH * 0.44], [RW * 0.70, RH * 0.44],
-      [RW * 0.24, RH * 0.40], [RW * 0.76, RH * 0.40],
-      [RW * 0.26, RH * 0.34], [RW * 0.74, RH * 0.34],
-      [RW * 0.24, RH * 0.50], [RW * 0.76, RH * 0.50],
-      [RW * 0.20, RH * 0.56], [RW * 0.80, RH * 0.56],
+      [RW * 0.24, RH * 0.40], [RW * 0.68, RH * 0.40],
+      [RW * 0.26, RH * 0.34], [RW * 0.66, RH * 0.34],
+      [RW * 0.24, RH * 0.50], [RW * 0.66, RH * 0.50],
+      [RW * 0.20, RH * 0.56], [RW * 0.60, RH * 0.56],
     ];
     const key = keys[Phaser.Math.Between(0, keys.length - 1)];
     let spot = null;
@@ -1664,17 +1664,38 @@ export class Play extends Phaser.Scene {
     if (!spot) {
       const cam = this.cameras.main;
       const scrollY = Math.max(0, RH / 2 - cam.height / 2);
-      for (let i = 0; i < 240; i += 1) {
-        const x = Phaser.Math.Between(TILE * 2, RW - TILE * 2);
-        const y = Phaser.Math.Between(TILE * 2, RH - TILE * 2);
-        const sy = y - scrollY;
-        if (sy < 145 || sy > cam.height - 132) continue;
-        if (this.isWallArea(x, y, 48)) continue;
-        if (Math.abs(x - RW / 2) < 100 && Math.abs(y - RH / 2) < 100) continue;
-        if (this.props.some((p) => p.spr && Phaser.Math.Distance.Between(x, y, p.spr.x, p.spr.y) < 96)) continue;
-        if (this.decor.some((d) => Phaser.Math.Distance.Between(x, y, d.x, d.y) < 100)) continue;
-        spot = { x, y };
-        break;
+      // 只扫房间左侧 2/3：右侧在 960 视口下容易贴边裁切；收集全部可用点后随机取一个，避免每关都挤在最左。
+      const maxX = RW * 0.68;
+      const candidates = [];
+      for (let y = TILE * 3; y <= RH - TILE * 3; y += 16) {
+        for (let x = TILE * 4; x <= maxX; x += 16) {
+          const sy = y - scrollY;
+          if (sy < 145 || sy > cam.height - 132) continue;
+          if (this.isWallArea(x, y, 48)) continue;
+          if (Math.abs(x - RW / 2) < 100 && Math.abs(y - RH / 2) < 100) continue;
+          if (this.props.some((p) => p.spr && Phaser.Math.Distance.Between(x, y, p.spr.x, p.spr.y) < 96)) continue;
+          if (this.decor.some((d) => Phaser.Math.Distance.Between(x, y, d.x, d.y) < 100)) continue;
+          candidates.push({ x, y });
+        }
+      }
+      if (candidates.length) spot = candidates[Phaser.Math.Between(0, candidates.length - 1)];
+      else {
+        // 极窄房型里连 96px 空隙都排不下时，退一步只保墙 / HUD / 出生中心，选离已有摆件最远的点。
+        let best = null;
+        let bestClear = -1;
+        for (let y = TILE * 3; y <= RH - TILE * 3; y += 16) {
+          for (let x = TILE * 4; x <= maxX; x += 16) {
+            const sy = y - scrollY;
+            if (sy < 145 || sy > cam.height - 132) continue;
+            if (this.isWallArea(x, y, 48)) continue;
+            if (Math.abs(x - RW / 2) < 100 && Math.abs(y - RH / 2) < 100) continue;
+            let clear = 999;
+            for (const p of this.props) if (p.spr) clear = Math.min(clear, Phaser.Math.Distance.Between(x, y, p.spr.x, p.spr.y));
+            for (const d of this.decor) clear = Math.min(clear, Phaser.Math.Distance.Between(x, y, d.x, d.y));
+            if (clear > bestClear) { bestClear = clear; best = { x, y }; }
+          }
+        }
+        if (best) spot = best;
       }
     }
     if (!spot) return;
