@@ -244,6 +244,7 @@ const img = {
   bambooRest: join(ROOT, 'assets/01-primary/world/bamboo-rest-fire.png'),
   /* G5-21 四章 Boss 场印记：128×128 单帧，各自主题 */
   bossSealBamboo: join(ROOT, 'assets/01-primary/world/boss-seal-bamboo.png'),
+  bossSealFort: join(ROOT, 'assets/01-primary/world/boss-seal-fort.png'),
   bossSealDesert: join(ROOT, 'assets/01-primary/world/boss-seal-desert.png'),
   bossSealSunken: join(ROOT, 'assets/01-primary/world/boss-seal-sunken.png'),
   bossSealLava: join(ROOT, 'assets/01-primary/world/boss-seal-lava.png'),
@@ -306,7 +307,7 @@ const FRAME = {
   forgeBrazier: [48, 64], forgeBrazierLit: [48, 64],
   desertShrine: [48, 64], sunkenShrine: [48, 64],
   lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], desertShop: [64, 64], bambooShop: [64, 64], bambooRest: [48, 64], sunkenChest: [48, 48],
-  bossSealBamboo: [128, 128], bossSealDesert: [128, 128], bossSealSunken: [128, 128], bossSealLava: [128, 128], bossSealSky: [128, 128],
+  bossSealBamboo: [128, 128], bossSealFort: [128, 128], bossSealDesert: [128, 128], bossSealSunken: [128, 128], bossSealLava: [128, 128], bossSealSky: [128, 128],
   bossDaisBamboo: [256, 256], bossDaisFort: [256, 256], bossDaisDesert: [256, 256], bossDaisSunken: [256, 256], bossDaisLava: [256, 256], bossDaisSky: [256, 256], bossDaisTrial: [256, 256],
   samRedIdle: [96, 96], samRedWalk: [96, 96], samRedSlash: [96, 96],
   samRedCharge: [96, 96], samRedRoar: [96, 96],

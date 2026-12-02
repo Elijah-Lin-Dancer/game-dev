@@ -37,6 +37,7 @@ const GUIDE_PROFILE = {
 /* G5-21：各章 Boss 房中央的地面符印；只做视觉，不占用碰撞格。final 用 sky 星火环。 */
 const BOSS_SEAL = {
   bamboo: 'bossSealBamboo',
+  fort: 'bossSealFort',
   desert: 'bossSealDesert',
   sunken: 'bossSealSunken',
   lava: 'bossSealLava',
@@ -725,7 +726,7 @@ export class Play extends Phaser.Scene {
       const daisKey = this.spec ? bossDaisKeyFor(this.spec) : null;
       if (daisKey) {
         const dais = this.add.image(RW / 2, RH / 2, daisKey)
-          .setScale(1.2).setAlpha(0.88).setDepth(0.36);
+          .setScale(1.2).setAlpha(theme === 'fort' ? 0.74 : 0.88).setDepth(0.36);
         wrap.add(dais);
         this.bossDais = dais;
       }
@@ -733,11 +734,11 @@ export class Play extends Phaser.Scene {
       const sealKey = this.spec ? BOSS_SEAL[this.spec.chapterId] : null;
       if (sealKey) {
         const seal = this.add.image(RW / 2, RH / 2, sealKey)
-          .setScale(1.6).setAlpha(0.52).setDepth(0.45);
+          .setScale(1.6).setAlpha(theme === 'fort' ? 0.60 : 0.52).setDepth(0.45);
         wrap.add(seal);
         this.bossSeal = seal;
         this.tweens.add({
-          targets: seal, alpha: 0.72, duration: 1700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
+          targets: seal, alpha: theme === 'fort' ? 0.78 : 0.72, duration: 1700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
         });
       }
     }

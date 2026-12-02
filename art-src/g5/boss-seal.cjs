@@ -1,7 +1,7 @@
 /* G5-21 四章 Boss 场印记：平铺在 Boss 房中央的群系符印。
  * ink-studio 离线源，固定 seed；只产出透明 RGBA，不接运行时 3D。
  * 设计目标：不改变碰撞 / 刷怪 / 攻击，只给每个 Boss 房一个一眼能认出的地面符号。
- * 五个变体：bamboo 竹节环、desert 日盘沙纹、sunken 潮汐螺线、lava 熔核裂纹、sky 星火环。
+ * 六个变体：bamboo 竹节环、desert 日盘沙纹、sunken 潮汐螺线、lava 熔核裂纹、sky 星火环、fort 铁箍断环。
  */
 module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => {
   const BASE = [
@@ -14,8 +14,9 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => {
     sunken: [0x0c2630, 0x123a46, 0x1e5666, 0x2e7a88, 0x4aa0a8, 0x80c8c8, 0xc8f0e8, 0xe0ffff],
     lava: [0x2a0a04, 0x4a1206, 0x6e1c08, 0x9a2a0c, 0xc84612, 0xf06a20, 0xffb050, 0xffe0a0],
     sky: [0x14102a, 0x241a44, 0x3a2a66, 0x5a3a8a, 0x7a52b0, 0xa078d0, 0xd0b0f0, 0xf0e0ff],
+    fort: [0x1a1411, 0x2a211a, 0x4a3020, 0x7a4020, 0xa84a20, 0xd8662a, 0xf0a060, 0xffd090],
   };
-  const SEEDS = { bamboo: 7301, desert: 7302, sunken: 7303, lava: 7304, sky: 7305 };
+  const SEEDS = { bamboo: 7301, desert: 7302, sunken: 7303, lava: 7304, sky: 7305, fort: 7306 };
 
   function matsFor(theme) {
     const t = THEME[theme] || THEME.lava;
@@ -62,7 +63,7 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => {
   }
 
   function emblem(S, theme, M) {
-    const { ringHot, accent, glow, cream, stoneHi, white } = M;
+    const { dark, stone, ringHot, accent, glow, cream, stoneHi, white } = M;
     if (theme === 'bamboo') {
       // 三根竹节从中心向外，末端压三片竹叶；中心留一枚浅色竹节钉。
       for (let i = 0; i < 3; i += 1) {
@@ -127,6 +128,29 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => {
       for (let i = 0; i < 8; i += 1) {
         const a = i * Math.PI / 4 + 0.2;
         S.box([Math.cos(a) * 0.82, 0.04, Math.sin(a) * 0.82], [0.035, 0.010, 0.035], accent, { res: 0.006 });
+      }
+    } else if (theme === 'fort') {
+      // 旧堡铁印：四段断开的黑铁环、四枚斜角铁钉、中央锈红方孔。
+      // 不做完整法阵，像从旧门板上拆下来的一块铁箍。
+      for (let i = 0; i < 4; i += 1) {
+        const a0 = i * Math.PI / 2 + 0.10;
+        arc(S, 0.72, a0, a0 + 0.92, ringHot, 0.026, 0.045);
+        const a = i * Math.PI / 2 + Math.PI / 4 + 0.18;
+        S.box([Math.cos(a) * 0.60, 0.053, Math.sin(a) * 0.60], [0.075, 0.020, 0.075],
+          i % 2 ? accent : glow, { res: 0.008 });
+      }
+      // 四枚朝内的铁钉，短而断，避开中心方孔。
+      radial(S, 4, 0.50, 0.31, glow, 0.034, 0.060, 0.10);
+      // 中央暗铁方板、锈红边、黑孔；两道余烬裂缝。
+      S.box([0, 0.056, 0], [0.36, 0.018, 0.36], stone, { res: 0.010 });
+      S.box([0, 0.069, 0], [0.24, 0.014, 0.24], glow, { res: 0.008 });
+      S.box([0, 0.080, 0], [0.11, 0.010, 0.11], dark, { res: 0.006 });
+      S.tube([[-0.13, 0.083, 0.02], [0.13, 0.083, -0.02]], 0.014, 0.005, glow, { res: 0.005 });
+      S.tube([[0.02, 0.083, -0.13], [-0.02, 0.083, 0.13]], 0.012, 0.005, accent, { res: 0.005 });
+      // 四角浅铁钉帽，作为 128px 缩放后的读点。
+      for (let i = 0; i < 4; i += 1) {
+        const a = i * Math.PI / 2 + 0.78;
+        S.box([Math.cos(a) * 0.86, 0.048, Math.sin(a) * 0.86], [0.038, 0.012, 0.038], cream, { res: 0.006 });
       }
     } else {
       // 星火：八道长短星芒 + 外圈轨道 + 中心白核。
