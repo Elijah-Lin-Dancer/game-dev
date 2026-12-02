@@ -11,9 +11,9 @@
   },
   "site": "https://elijah-lin-dancer.github.io/game-dev/",
   "expected": {
-    "game": "game.3d1fcd48.js",
+    "game": "game.3937f716.js",
     "assets": "assets.018b0549.js",
-    "fontBytes": 133888
+    "fontBytes": 133892
   },
   "screenshots": [
     "docs/revamp/b30-font/font-online-title-960.png",
@@ -24,7 +24,7 @@
   "entry": {
     "scripts": [
       "./dist/assets.018b0549.js",
-      "./dist/game.3d1fcd48.js"
+      "./dist/game.3937f716.js"
     ],
     "chapters": 6,
     "stages": 36,
@@ -37,7 +37,7 @@
   },
   "font": {
     "status": 200,
-    "bytes": 133888
+    "bytes": 133892
   },
   "errors": [],
   "passed": true

@@ -1,0 +1,1989 @@
+{
+  "batch": "G5-30",
+  "mode": "pages-playwright-fort-wreck-edge",
+  "url": "https://elijah-lin-dancer.github.io/game-dev/index.html?debug=1&g530=p1",
+  "viewports": [
+    [
+      960,
+      540
+    ]
+  ],
+  "fort": [
+    {
+      "stage": 1,
+      "viewport": [
+        960,
+        540
+      ],
+      "plan": [
+        "0:battle",
+        "1:battle",
+        "2:rest",
+        "3:battle",
+        "4:gate",
+        "5:rest",
+        "6:boss"
+      ],
+      "rooms": [
+        {
+          "idx": 0,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisChain",
+              "x": 535,
+              "y": 418,
+              "xExact": 534.5999999999999,
+              "yExact": 418,
+              "s": 1.06,
+              "a": 0.94,
+              "depth": 0.5018,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            }
+          ],
+          "props": [
+            {
+              "k": "npc",
+              "t": "guide",
+              "x": 370,
+              "y": 109
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:1",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 1,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisChain",
+              "x": 538,
+              "y": 487,
+              "xExact": 538.24,
+              "yExact": 487.2,
+              "s": 1.06,
+              "a": 0.94,
+              "depth": 0.5087200000000001,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortDebrisBlade",
+              "x": 201,
+              "y": 509,
+              "xExact": 201.04000000000002,
+              "yExact": 509.2,
+              "s": 1.16,
+              "a": 0.94,
+              "depth": 0.51092,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            }
+          ],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:1",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 2,
+          "type": "rest",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "rest",
+              "t": "rest",
+              "x": 149,
+              "y": 164
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:1",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 3,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisRubble",
+              "x": 535,
+              "y": 499,
+              "xExact": 535.24,
+              "yExact": 499.2,
+              "s": 1.08,
+              "a": 0.94,
+              "depth": 0.50992,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortDebrisHelm",
+              "x": 224,
+              "y": 502,
+              "xExact": 224.04000000000002,
+              "yExact": 502.2,
+              "s": 0.96,
+              "a": 0.94,
+              "depth": 0.51022,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortWreckRack",
+              "x": 160,
+              "y": 400,
+              "xExact": 160,
+              "yExact": 400,
+              "s": 1,
+              "a": 0.94,
+              "depth": 0.48,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": true,
+              "sw": 96,
+              "sh": 96
+            }
+          ],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:1",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 4,
+          "type": "gate",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "gate",
+              "t": "gate",
+              "x": 73,
+              "y": 133
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:1",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 5,
+          "type": "rest",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "rest",
+              "t": "rest",
+              "x": 500,
+              "y": 649
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:1",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 6,
+          "type": "boss",
+          "isBoss": true,
+          "decor": [],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:1",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "stage": 2,
+      "viewport": [
+        960,
+        540
+      ],
+      "plan": [
+        "0:battle",
+        "1:battle",
+        "2:rest",
+        "3:battle",
+        "4:gate",
+        "5:rest",
+        "6:boss"
+      ],
+      "rooms": [
+        {
+          "idx": 0,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisRubble",
+              "x": 213,
+              "y": 505,
+              "xExact": 213.04000000000002,
+              "yExact": 505.2,
+              "s": 1.08,
+              "a": 0.94,
+              "depth": 0.51052,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            }
+          ],
+          "props": [
+            {
+              "k": "npc",
+              "t": "guide",
+              "x": 101,
+              "y": 460
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:2",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 1,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisHelm",
+              "x": 527,
+              "y": 497,
+              "xExact": 527.24,
+              "yExact": 497.2,
+              "s": 0.96,
+              "a": 0.94,
+              "depth": 0.5097200000000001,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortDebrisBlade",
+              "x": 226,
+              "y": 488,
+              "xExact": 226.04000000000002,
+              "yExact": 488.2,
+              "s": 1.16,
+              "a": 0.94,
+              "depth": 0.50882,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            }
+          ],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:2",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 2,
+          "type": "rest",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "rest",
+              "t": "rest",
+              "x": 50,
+              "y": 200
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:2",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 3,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisBlade",
+              "x": 540,
+              "y": 491,
+              "xExact": 540.24,
+              "yExact": 491.2,
+              "s": 1.16,
+              "a": 0.94,
+              "depth": 0.50912,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortDebrisHelm",
+              "x": 222,
+              "y": 509,
+              "xExact": 222.04000000000002,
+              "yExact": 509.2,
+              "s": 0.96,
+              "a": 0.94,
+              "depth": 0.51092,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortWreckCart",
+              "x": 192,
+              "y": 400,
+              "xExact": 192,
+              "yExact": 400,
+              "s": 1,
+              "a": 0.94,
+              "depth": 0.48,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": true,
+              "sw": 96,
+              "sh": 96
+            }
+          ],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:2",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 4,
+          "type": "gate",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "gate",
+              "t": "gate",
+              "x": 595,
+              "y": 65
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:2",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 5,
+          "type": "rest",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "rest",
+              "t": "rest",
+              "x": 251,
+              "y": 783
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:2",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 6,
+          "type": "boss",
+          "isBoss": true,
+          "decor": [],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:2",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "stage": 3,
+      "viewport": [
+        960,
+        540
+      ],
+      "plan": [
+        "0:battle",
+        "1:battle",
+        "2:rest",
+        "3:battle",
+        "4:gate",
+        "5:rest",
+        "6:boss"
+      ],
+      "rooms": [
+        {
+          "idx": 0,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisChain",
+              "x": 233,
+              "y": 503,
+              "xExact": 233.04000000000002,
+              "yExact": 503.2,
+              "s": 1.06,
+              "a": 0.94,
+              "depth": 0.51032,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            }
+          ],
+          "props": [
+            {
+              "k": "npc",
+              "t": "guide",
+              "x": 541,
+              "y": 333
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:3",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 1,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisHelm",
+              "x": 539,
+              "y": 501,
+              "xExact": 539.24,
+              "yExact": 501.2,
+              "s": 0.96,
+              "a": 0.94,
+              "depth": 0.51012,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortDebrisBlade",
+              "x": 212,
+              "y": 505,
+              "xExact": 212.04000000000002,
+              "yExact": 505.2,
+              "s": 1.16,
+              "a": 0.94,
+              "depth": 0.51052,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            }
+          ],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:3",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 2,
+          "type": "rest",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "rest",
+              "t": "rest",
+              "x": 532,
+              "y": 682
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:3",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 3,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisHelm",
+              "x": 526,
+              "y": 507,
+              "xExact": 526.24,
+              "yExact": 507.2,
+              "s": 0.96,
+              "a": 0.94,
+              "depth": 0.5107200000000001,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortDebrisBlade",
+              "x": 200,
+              "y": 510,
+              "xExact": 200.04000000000002,
+              "yExact": 510.2,
+              "s": 1.16,
+              "a": 0.94,
+              "depth": 0.51102,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortWreckMill",
+              "x": 144,
+              "y": 416,
+              "xExact": 144,
+              "yExact": 416,
+              "s": 1,
+              "a": 0.94,
+              "depth": 0.48160000000000003,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": true,
+              "sw": 96,
+              "sh": 96
+            }
+          ],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:3",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 4,
+          "type": "gate",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "gate",
+              "t": "gate",
+              "x": 654,
+              "y": 291
+            }
+          ],
+          "player": {
+            "x": 398,
+            "y": 436
+          },
+          "stageKey": "fort:3",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 5,
+          "type": "rest",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "rest",
+              "t": "rest",
+              "x": 604,
+              "y": 390
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:3",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 6,
+          "type": "boss",
+          "isBoss": true,
+          "decor": [],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:3",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "stage": 4,
+      "viewport": [
+        960,
+        540
+      ],
+      "plan": [
+        "0:battle",
+        "1:battle",
+        "2:rest",
+        "3:battle",
+        "4:gate",
+        "5:rest",
+        "6:boss"
+      ],
+      "rooms": [
+        {
+          "idx": 0,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisBlade",
+              "x": 520,
+              "y": 405,
+              "xExact": 519.5999999999999,
+              "yExact": 405,
+              "s": 1.16,
+              "a": 0.94,
+              "depth": 0.5005000000000001,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            }
+          ],
+          "props": [
+            {
+              "k": "npc",
+              "t": "guide",
+              "x": 577,
+              "y": 342
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:4",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 1,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisHelm",
+              "x": 198,
+              "y": 439,
+              "xExact": 198.32,
+              "yExact": 438.64,
+              "s": 0.96,
+              "a": 0.94,
+              "depth": 0.503864,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            }
+          ],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:4",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 2,
+          "type": "rest",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "rest",
+              "t": "rest",
+              "x": 287,
+              "y": 613
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:4",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 3,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisRubble",
+              "x": 535,
+              "y": 498,
+              "xExact": 535.24,
+              "yExact": 498.2,
+              "s": 1.08,
+              "a": 0.94,
+              "depth": 0.50982,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortDebrisBlade",
+              "x": 555,
+              "y": 405,
+              "xExact": 554.5999999999999,
+              "yExact": 405,
+              "s": 1.16,
+              "a": 0.94,
+              "depth": 0.5005000000000001,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortWreckRack",
+              "x": 172,
+              "y": 413,
+              "xExact": 172.32,
+              "yExact": 413,
+              "s": 1,
+              "a": 0.94,
+              "depth": 0.4813,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": true,
+              "sw": 96,
+              "sh": 96
+            }
+          ],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:4",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 4,
+          "type": "gate",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "gate",
+              "t": "gate",
+              "x": 507,
+              "y": 604
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:4",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 5,
+          "type": "rest",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "rest",
+              "t": "rest",
+              "x": 710,
+              "y": 158
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:4",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 6,
+          "type": "boss",
+          "isBoss": true,
+          "decor": [],
+          "props": [],
+          "player": {
+            "x": 381,
+            "y": 414
+          },
+          "stageKey": "fort:4",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "stage": 5,
+      "viewport": [
+        960,
+        540
+      ],
+      "plan": [
+        "0:battle",
+        "1:battle",
+        "2:rest",
+        "3:battle",
+        "4:gate",
+        "5:rest",
+        "6:boss"
+      ],
+      "rooms": [
+        {
+          "idx": 0,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisRubble",
+              "x": 530,
+              "y": 405,
+              "xExact": 529.5999999999999,
+              "yExact": 405,
+              "s": 1.08,
+              "a": 0.94,
+              "depth": 0.5005000000000001,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            }
+          ],
+          "props": [
+            {
+              "k": "npc",
+              "t": "guide",
+              "x": 73,
+              "y": 682
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:5",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 1,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisChain",
+              "x": 526,
+              "y": 508,
+              "xExact": 526.24,
+              "yExact": 508.2,
+              "s": 1.06,
+              "a": 0.94,
+              "depth": 0.51082,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortDebrisHelm",
+              "x": 597,
+              "y": 429,
+              "xExact": 596.6800000000001,
+              "yExact": 428.64,
+              "s": 0.96,
+              "a": 0.94,
+              "depth": 0.502864,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            }
+          ],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:5",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 2,
+          "type": "rest",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "rest",
+              "t": "rest",
+              "x": 671,
+              "y": 171
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:5",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 3,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisHelm",
+              "x": 538,
+              "y": 501,
+              "xExact": 538.24,
+              "yExact": 501.2,
+              "s": 0.96,
+              "a": 0.94,
+              "depth": 0.51012,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortDebrisRubble",
+              "x": 219,
+              "y": 510,
+              "xExact": 219.04000000000002,
+              "yExact": 510.2,
+              "s": 1.08,
+              "a": 0.94,
+              "depth": 0.51102,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortWreckCart",
+              "x": 256,
+              "y": 416,
+              "xExact": 256,
+              "yExact": 416,
+              "s": 1,
+              "a": 0.94,
+              "depth": 0.48160000000000003,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": true,
+              "sw": 96,
+              "sh": 96
+            }
+          ],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:5",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 4,
+          "type": "gate",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "gate",
+              "t": "gate",
+              "x": 535,
+              "y": 53
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:5",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 5,
+          "type": "rest",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "rest",
+              "t": "rest",
+              "x": 274,
+              "y": 85
+            }
+          ],
+          "player": {
+            "x": 386,
+            "y": 420
+          },
+          "stageKey": "fort:5",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 6,
+          "type": "boss",
+          "isBoss": true,
+          "decor": [],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:5",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "stage": 6,
+      "viewport": [
+        960,
+        540
+      ],
+      "plan": [
+        "0:battle",
+        "1:battle",
+        "2:rest",
+        "3:battle",
+        "4:gate",
+        "5:rest",
+        "6:boss"
+      ],
+      "rooms": [
+        {
+          "idx": 0,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisRubble",
+              "x": 233,
+              "y": 506,
+              "xExact": 233.04000000000002,
+              "yExact": 506.2,
+              "s": 1.08,
+              "a": 0.94,
+              "depth": 0.5106200000000001,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            }
+          ],
+          "props": [
+            {
+              "k": "npc",
+              "t": "guide",
+              "x": 522,
+              "y": 522
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:6",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 1,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisBlade",
+              "x": 510,
+              "y": 509,
+              "xExact": 510.24,
+              "yExact": 509.2,
+              "s": 1.16,
+              "a": 0.94,
+              "depth": 0.51092,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortDebrisHelm",
+              "x": 588,
+              "y": 429,
+              "xExact": 587.6800000000001,
+              "yExact": 428.64,
+              "s": 0.96,
+              "a": 0.94,
+              "depth": 0.502864,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            }
+          ],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:6",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 2,
+          "type": "rest",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "rest",
+              "t": "rest",
+              "x": 286,
+              "y": 701
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:6",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 3,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisRubble",
+              "x": 524,
+              "y": 493,
+              "xExact": 524.24,
+              "yExact": 493.2,
+              "s": 1.08,
+              "a": 0.94,
+              "depth": 0.50932,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortDebrisHelm",
+              "x": 200,
+              "y": 498,
+              "xExact": 200.04000000000002,
+              "yExact": 498.2,
+              "s": 0.96,
+              "a": 0.94,
+              "depth": 0.50982,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortWreckMill",
+              "x": 176,
+              "y": 384,
+              "xExact": 176,
+              "yExact": 384,
+              "s": 1,
+              "a": 0.94,
+              "depth": 0.4784,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": true,
+              "sw": 96,
+              "sh": 96
+            }
+          ],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:6",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 4,
+          "type": "gate",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "gate",
+              "t": "gate",
+              "x": 378,
+              "y": 227
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "fort:6",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 5,
+          "type": "rest",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "rest",
+              "t": "rest",
+              "x": 585,
+              "y": 509
+            }
+          ],
+          "player": {
+            "x": 398,
+            "y": 404
+          },
+          "stageKey": "fort:6",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 6,
+          "type": "boss",
+          "isBoss": true,
+          "decor": [],
+          "props": [],
+          "player": {
+            "x": 385,
+            "y": 415
+          },
+          "stageKey": "fort:6",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "special": [
+    {
+      "special": "cellar",
+      "viewport": [
+        960,
+        540
+      ],
+      "plan": [
+        "0:battle",
+        "1:battle",
+        "2:boss"
+      ],
+      "rooms": [
+        {
+          "idx": 0,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisHelm",
+              "x": 552,
+              "y": 418,
+              "xExact": 551.5999999999999,
+              "yExact": 418,
+              "s": 0.96,
+              "a": 0.94,
+              "depth": 0.5018,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            }
+          ],
+          "props": [
+            {
+              "k": "npc",
+              "t": "guide",
+              "x": 237,
+              "y": 166
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "sp_cellar:1",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 1,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisHelm",
+              "x": 522,
+              "y": 492,
+              "xExact": 522.24,
+              "yExact": 492.2,
+              "s": 0.96,
+              "a": 0.94,
+              "depth": 0.50922,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortDebrisChain",
+              "x": 224,
+              "y": 509,
+              "xExact": 224.04000000000002,
+              "yExact": 509.2,
+              "s": 1.06,
+              "a": 0.94,
+              "depth": 0.51092,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            }
+          ],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "sp_cellar:1",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 2,
+          "type": "boss",
+          "isBoss": true,
+          "decor": [],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "sp_cellar:1",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "special": "fists",
+      "viewport": [
+        960,
+        540
+      ],
+      "plan": [
+        "0:battle",
+        "1:battle",
+        "2:battle",
+        "3:battle",
+        "4:boss"
+      ],
+      "rooms": [
+        {
+          "idx": 0,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisHelm",
+              "x": 214,
+              "y": 498,
+              "xExact": 214.04000000000002,
+              "yExact": 498.2,
+              "s": 0.96,
+              "a": 0.94,
+              "depth": 0.50982,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            }
+          ],
+          "props": [
+            {
+              "k": "npc",
+              "t": "guide",
+              "x": 313,
+              "y": 603
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "sp_fists:1",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 1,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisHelm",
+              "x": 504,
+              "y": 503,
+              "xExact": 504.24,
+              "yExact": 503.2,
+              "s": 0.96,
+              "a": 0.94,
+              "depth": 0.51032,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortDebrisRubble",
+              "x": 592,
+              "y": 444,
+              "xExact": 591.6800000000001,
+              "yExact": 443.64,
+              "s": 1.08,
+              "a": 0.94,
+              "depth": 0.504364,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            }
+          ],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "sp_fists:1",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 2,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisBlade",
+              "x": 210,
+              "y": 490,
+              "xExact": 210.04000000000002,
+              "yExact": 490.2,
+              "s": 1.16,
+              "a": 0.94,
+              "depth": 0.50902,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortDebrisChain",
+              "x": 220,
+              "y": 389,
+              "xExact": 220.39999999999998,
+              "yExact": 389.36,
+              "s": 1.06,
+              "a": 0.94,
+              "depth": 0.49893600000000005,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            }
+          ],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "sp_fists:1",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 3,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [
+            {
+              "k": "fortDebrisBlade",
+              "x": 506,
+              "y": 498,
+              "xExact": 506.24,
+              "yExact": 498.2,
+              "s": 1.16,
+              "a": 0.94,
+              "depth": 0.50982,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortDebrisHelm",
+              "x": 200,
+              "y": 489,
+              "xExact": 200.04000000000002,
+              "yExact": 489.2,
+              "s": 0.96,
+              "a": 0.94,
+              "depth": 0.50892,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": false,
+              "sw": 64,
+              "sh": 64
+            },
+            {
+              "k": "fortWreckCart",
+              "x": 128,
+              "y": 416,
+              "xExact": 128,
+              "yExact": 416,
+              "s": 1,
+              "a": 0.94,
+              "depth": 0.48160000000000003,
+              "visible": true,
+              "wall": false,
+              "wallArea": false,
+              "heavy": true,
+              "sw": 96,
+              "sh": 96
+            }
+          ],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "sp_fists:1",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 4,
+          "type": "boss",
+          "isBoss": true,
+          "decor": [],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "sp_fists:1",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "nonFort": [
+    {
+      "chapter": "bamboo",
+      "stage": 2,
+      "viewport": [
+        960,
+        540
+      ],
+      "plan": [
+        "0:battle",
+        "1:battle",
+        "2:shop",
+        "3:rest",
+        "4:boss"
+      ],
+      "rooms": [
+        {
+          "idx": 0,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "npc",
+              "t": "guide",
+              "x": 193,
+              "y": 739
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "bamboo:2",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 1,
+          "type": "battle",
+          "isBoss": false,
+          "decor": [],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "bamboo:2",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 2,
+          "type": "shop",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "npc",
+              "t": "vendor",
+              "x": 252,
+              "y": 596
+            },
+            {
+              "k": "shelf",
+              "t": "weapon",
+              "x": 208,
+              "y": 588
+            },
+            {
+              "k": "shelf",
+              "t": "heal",
+              "x": 252,
+              "y": 588
+            },
+            {
+              "k": "shelf",
+              "t": "key",
+              "x": 296,
+              "y": 588
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "bamboo:2",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 3,
+          "type": "rest",
+          "isBoss": false,
+          "decor": [],
+          "props": [
+            {
+              "k": "rest",
+              "t": "rest",
+              "x": 323,
+              "y": 602
+            }
+          ],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "bamboo:2",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        },
+        {
+          "idx": 4,
+          "type": "boss",
+          "isBoss": true,
+          "decor": [],
+          "props": [],
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "stageKey": "bamboo:2",
+          "roomW": 768,
+          "roomH": 832,
+          "errors": []
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
