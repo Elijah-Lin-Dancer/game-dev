@@ -69,3 +69,4 @@
 - `boss-dais-{bamboo,fort,desert,sunken,lava,sky,trial}.png` — G5-22/24/25 各章 / 特殊关 Boss 场群系石台 7 张 256×256，ink-studio 3D 像素自绘；工具 MIT，成品自制。
 
 - `fort-debris-{blade,chain,helm,rubble}.png` — G5-28 旧堡战斗房地面杂物 4 张 64×64，ink-studio 3D 像素自绘；工具 MIT，成品自制。
+- `fort-wreck-{cart,rack,mill}.png` — G5-29 旧堡战斗房重型残骸 3 张 96×96，ink-studio 3D 像素自绘；工具 MIT，成品自制。

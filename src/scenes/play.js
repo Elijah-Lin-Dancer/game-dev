@@ -1615,15 +1615,49 @@ export class Play extends Phaser.Scene {
       return;
     }
 
-    // G5-28：旧堡普通 / 精英战斗房补低矮地面杂物；不占碰撞格、不进 props，不参与交互扫描。
+    // G5-28：旧堡普通 / 精英战斗房补低矮地面杂物；G5-29 给旧堡最深战斗房再加一件 96px 重型残骸。
     if (fortTheme && (t === 'battle' || t === 'elite')) this.spawnFortDebris(room);
+    if (fortTheme && t === 'battle' && room.idx === 3) this.spawnFortWreck(room);
+  }
+
+  /* G5-29：旧堡最深战斗房的重型残骸。只放 1 件 96×96 大物，仍不占碰撞格、不进 props。 */
+  spawnFortWreck(room) {
+    const keys = ['fortWreckCart', 'fortWreckRack', 'fortWreckMill'];
+    const scales = { fortWreckCart: 1.0, fortWreckRack: 1.0, fortWreckMill: 1.0 };
+    const anchors = [
+      [RW * 0.34, RH * 0.40], [RW * 0.66, RH * 0.40],
+      [RW * 0.30, RH * 0.44], [RW * 0.70, RH * 0.44],
+      [RW * 0.24, RH * 0.40], [RW * 0.76, RH * 0.40],
+      [RW * 0.26, RH * 0.34], [RW * 0.74, RH * 0.34],
+    ];
+    const key = keys[Phaser.Math.Between(0, keys.length - 1)];
+    let spot = null;
+    const start = (room.idx * 3 + 1) % anchors.length;
+    for (let k = 0; k < anchors.length; k += 1) {
+      const a = anchors[(start + k) % anchors.length];
+      const x = a[0] + Phaser.Math.Between(-14, 14);
+      const y = a[1] + Phaser.Math.Between(-10, 10);
+      if (this.isWall(x, y, 48)) continue;
+      if (Math.abs(x - RW / 2) < 100 && Math.abs(y - RH / 2) < 100) continue;
+      if (this.props.some((p) => p.spr && Phaser.Math.Distance.Between(x, y, p.spr.x, p.spr.y) < 96)) continue;
+      if (this.decor.some((d) => Phaser.Math.Distance.Between(x, y, d.x, d.y) < 120)) continue;
+      spot = { x, y };
+      break;
+    }
+    if (!spot) return;
+    const spr = this.add.image(spot.x, spot.y, key).setDepth(0.44 + spot.y / 10000).setAlpha(0.94);
+    spr.setScale(scales[key]);
+    if (Phaser.Math.Between(0, 1)) spr.setFlipX(true);
+    this.roomWrap.add(spr);
+    this.decor.push({ key, spr, x: spot.x, y: spot.y, scale: scales[key], heavy: true });
   }
 
   /* G5-28：旧堡战斗房地面杂物。摆放时只避开玩家、已有摆件和其它杂物，不阻挡走位。 */
   spawnFortDebris(room) {
     const keys = ['fortDebrisBlade', 'fortDebrisChain', 'fortDebrisHelm', 'fortDebrisRubble'];
     const scales = { fortDebrisBlade: 1.16, fortDebrisChain: 1.06, fortDebrisHelm: 0.96, fortDebrisRubble: 1.08 };
-    const count = room.idx === 0 ? 1 : (room.type === 'elite' ? 3 : 2);
+    // G5-29：最深战斗房已有 1 件 96px 大物，普通杂物压到 2 件，避免堆叠。
+    const count = room.idx === 0 ? 1 : 2;
     const picked = [];
     for (let i = 0; i < count; i += 1) {
       const avail = keys.filter((k) => picked.indexOf(k) < 0);

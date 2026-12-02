@@ -229,6 +229,10 @@ const img = {
   fortDebrisChain: join(ROOT, 'assets/01-primary/world/fort-debris-chain.png'),
   fortDebrisHelm: join(ROOT, 'assets/01-primary/world/fort-debris-helm.png'),
   fortDebrisRubble: join(ROOT, 'assets/01-primary/world/fort-debris-rubble.png'),
+  /* G5-29 旧堡战斗房重型残骸：96×96 单帧，透明底、无碰撞 */
+  fortWreckCart: join(ROOT, 'assets/01-primary/world/fort-wreck-cart.png'),
+  fortWreckRack: join(ROOT, 'assets/01-primary/world/fort-wreck-rack.png'),
+  fortWreckMill: join(ROOT, 'assets/01-primary/world/fort-wreck-mill.png'),
   /* G5-9 熔炉核心火盆：未燃单帧 + 4 帧燃烧 */
   forgeBrazier: join(ROOT, 'assets/01-primary/world/forge-brazier.png'),
   forgeBrazierLit: join(ROOT, 'assets/01-primary/world/forge-brazier-lit.png'),
@@ -311,6 +315,7 @@ const FRAME = {
   fortFloor: [256, 256], fortWall: [32, 32], fortShadow: [32, 32],
   fortGate: [48, 64], fortRest: [48, 64],
   fortDebrisBlade: [64, 64], fortDebrisChain: [64, 64], fortDebrisHelm: [64, 64], fortDebrisRubble: [64, 64],
+  fortWreckCart: [96, 96], fortWreckRack: [96, 96], fortWreckMill: [96, 96],
   forgeBrazier: [48, 64], forgeBrazierLit: [48, 64],
   desertShrine: [48, 64], sunkenShrine: [48, 64],
   lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], desertShop: [64, 64], bambooShop: [64, 64], bambooRest: [48, 64], sunkenChest: [48, 48],
