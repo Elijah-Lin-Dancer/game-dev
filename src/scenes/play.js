@@ -1455,6 +1455,16 @@ export class Play extends Phaser.Scene {
     return false;
   }
 
+  /* 96px 大物按整块面积查墙：isWall 只查四角，长条墙可能从侧边穿进来。 */
+  isWallArea(px, py, half) {
+    for (let ox = -half; ox <= half; ox += 16) {
+      for (let oy = -half; oy <= half; oy += 16) {
+        if (this.isWall(px + ox, py + oy, 8)) return true;
+      }
+    }
+    return false;
+  }
+
   /* 远程怪必须看得见玩家才开火：否则骷髅/蜘蛛会隔墙磨血，玩家却打不到它。 */
   lineOfSight(x1, y1, x2, y2) {
     const dist = Phaser.Math.Distance.Between(x1, y1, x2, y2);
@@ -1639,7 +1649,7 @@ export class Play extends Phaser.Scene {
       const a = anchors[(start + k) % anchors.length];
       const x = a[0] + Phaser.Math.Between(-14, 14);
       const y = a[1] + Phaser.Math.Between(-10, 10);
-      if (this.isWall(x, y, 58)) continue;
+      if (this.isWallArea(x, y, 48)) continue;
       // 96px 大物不能钻到顶部 HUD：按房间/视口推玩家居中时的屏幕 Y。
       const cam = this.cameras.main;
       const scrollY = Math.max(0, RH / 2 - cam.height / 2);
@@ -1659,7 +1669,7 @@ export class Play extends Phaser.Scene {
         const y = Phaser.Math.Between(TILE * 2, RH - TILE * 2);
         const sy = y - scrollY;
         if (sy < 145 || sy > cam.height - 132) continue;
-        if (this.isWall(x, y, 58)) continue;
+        if (this.isWallArea(x, y, 48)) continue;
         if (Math.abs(x - RW / 2) < 100 && Math.abs(y - RH / 2) < 100) continue;
         if (this.props.some((p) => p.spr && Phaser.Math.Distance.Between(x, y, p.spr.x, p.spr.y) < 96)) continue;
         if (this.decor.some((d) => Phaser.Math.Distance.Between(x, y, d.x, d.y) < 100)) continue;
