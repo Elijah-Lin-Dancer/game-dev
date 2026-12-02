@@ -160,6 +160,7 @@ export class Play extends Phaser.Scene {
     this.talking = false;
     this.panelOpen = false;
     this.props = [];
+    this.decor = [];
     this.zones = [];          // 毒雾等地面持续区域
     this.fireRain = [];       // 熔岩火雨预警圈
     this.fireRainT = 0;
@@ -309,6 +310,7 @@ export class Play extends Phaser.Scene {
         dropW: (id) => this.dropItem(this.player.x + 22, this.player.y + 8, 'weapon', null, id || 'bigsword'),
         bolts: () => this.bolts.map((b) => [Math.round(b.spr.x), Math.round(b.spr.y), b.pierce]),
         props: () => this.props.map((p) => ({ k: p.kind, t: p.type, x: Math.round(p.spr.x), y: Math.round(p.spr.y), used: p.used })),
+        decor: () => this.decor.map((d) => ({ k: d.key, x: Math.round(d.x), y: Math.round(d.y), s: d.scale })),
         dlg: () => (this.dlg ? { i: this.dlg.i, n: this.dlg.lines.length, line: this.dlg.lines[this.dlg.i], done: !this.dlg.timer } : null),
         panel: () => (this.panel ? { type: (this.panel.prop && this.panel.prop.type) || (this.panel.cards ? 'talent' : '?'), opts: this.panel.options.map((o) => o.label) } : null),
         advance: () => this.dlgAdvance(),
@@ -510,6 +512,7 @@ export class Play extends Phaser.Scene {
     setMood(room.isBoss ? 'fight' : (t === 'shop' ? 'shop' : (t === 'rest' ? 'cave' : 'dungeon')));
     this.props.forEach((p) => p.spr && p.spr.destroy());
     this.props = [];
+    this.decor = [];
     this.closePanel();
 
     this.entry = fromDir ? OPPOSITE[fromDir] : null;
@@ -1516,6 +1519,8 @@ export class Play extends Phaser.Scene {
     const t = room.type || 'battle';
     // G5-7 的旧堡专属摆件只应作用于 fort；其他章节的 rest / gate 仍用通用件。
     const fortRoom = this.spec && this.spec.chapterId === 'fort';
+    // G5-28：主线旧堡与 cellar / fists 这类旧堡主题特殊关都补地面杂物；gate / rest 仍走原 fortRoom 判定。
+    const fortTheme = this.spec && this.spec.chapter && this.spec.chapter.theme === 'fort';
     const lavaRoom = this.spec && this.spec.chapterId === 'lava';
     const sunkenRoom = this.spec && this.spec.chapterId === 'sunken';
     const desertRoom = this.spec && this.spec.chapterId === 'desert';
@@ -1608,6 +1613,47 @@ export class Play extends Phaser.Scene {
         p.spr.setScale(3).play('campfire-burn');
       }
       return;
+    }
+
+    // G5-28：旧堡普通 / 精英战斗房补低矮地面杂物；不占碰撞格、不进 props，不参与交互扫描。
+    if (fortTheme && (t === 'battle' || t === 'elite')) this.spawnFortDebris(room);
+  }
+
+  /* G5-28：旧堡战斗房地面杂物。摆放时只避开玩家、已有摆件和其它杂物，不阻挡走位。 */
+  spawnFortDebris(room) {
+    const keys = ['fortDebrisBlade', 'fortDebrisChain', 'fortDebrisHelm', 'fortDebrisRubble'];
+    const scales = { fortDebrisBlade: 1.16, fortDebrisChain: 1.06, fortDebrisHelm: 0.96, fortDebrisRubble: 1.08 };
+    const count = room.idx === 0 ? 1 : (room.type === 'elite' ? 3 : 2);
+    const picked = [];
+    for (let i = 0; i < count; i += 1) {
+      const avail = keys.filter((k) => picked.indexOf(k) < 0);
+      if (!avail.length) break;
+      // 用固定安全锚点而不是全图随机：装饰只落在镜头中部，不钻 HUD、不贴墙。
+      const anchors = [
+        [RW * 0.28, RH * 0.60], [RW * 0.70, RH * 0.50], [RW * 0.30, RH * 0.48],
+        [RW * 0.68, RH * 0.60],
+      ];
+      let spot = null;
+      const start = (room.idx * 3 + i * 2) % anchors.length;
+      for (let k = 0; k < anchors.length; k += 1) {
+        const a = anchors[(start + k) % anchors.length];
+        const x = a[0] + Phaser.Math.Between(-18, 18);
+        const y = a[1] + Phaser.Math.Between(-12, 12);
+        if (this.isWall(x, y, 30)) continue;
+        if (Math.abs(x - RW / 2) < 70 && Math.abs(y - RH / 2) < 70) continue;
+        if (this.props.some((p) => p.spr && Phaser.Math.Distance.Between(x, y, p.spr.x, p.spr.y) < 66)) continue;
+        if (this.decor.some((d) => Phaser.Math.Distance.Between(x, y, d.x, d.y) < 92)) continue;
+        spot = { x, y };
+        break;
+      }
+      if (!spot) continue;
+      const key = avail[Phaser.Math.Between(0, avail.length - 1)];
+      const spr = this.add.image(spot.x, spot.y, key).setDepth(0.46 + spot.y / 10000).setAlpha(0.94);
+      spr.setScale(scales[key]);
+      if (Phaser.Math.Between(0, 1)) spr.setFlipX(true);
+      this.roomWrap.add(spr);
+      this.decor.push({ key, spr, x: spot.x, y: spot.y, scale: scales[key] });
+      picked.push(key);
     }
   }
 

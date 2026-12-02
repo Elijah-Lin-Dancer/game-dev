@@ -67,3 +67,5 @@
 - `bamboo-rest-fire.png` — G5-18 竹炉茶摊 4 帧，ink-studio 3D 像素自绘；工具 MIT，成品自制。
 - `boss-seal-{bamboo,fort,desert,sunken,lava,sky,trial}.png` — G5-21/26/27 各章 Boss 场印记 + 特殊关试炼印 7 张 128×128，ink-studio 3D 像素自绘；工具 MIT，成品自制。
 - `boss-dais-{bamboo,fort,desert,sunken,lava,sky,trial}.png` — G5-22/24/25 各章 / 特殊关 Boss 场群系石台 7 张 256×256，ink-studio 3D 像素自绘；工具 MIT，成品自制。
+
+- `fort-debris-{blade,chain,helm,rubble}.png` — G5-28 旧堡战斗房地面杂物 4 张 64×64，ink-studio 3D 像素自绘；工具 MIT，成品自制。
