@@ -34,7 +34,8 @@ const GUIDE_PROFILE = {
   lava: { asset: 'volcanoSmith', scale: 1.8, name: '熔匠赤砧', intro: '炉火只认铁，不认路。' },
 };
 
-/* G5-21：各章 Boss 房中央的地面符印；只做视觉，不占用碰撞格。final 用 sky 星火环。 */
+/* G5-21：各章 Boss 房中央的地面符印；只做视觉，不占用碰撞格。final 用 sky 星火环。
+ * G5-27：特殊关共用一个“试炼印”，不按来源章节套用六章符印。 */
 const BOSS_SEAL = {
   bamboo: 'bossSealBamboo',
   fort: 'bossSealFort',
@@ -43,6 +44,7 @@ const BOSS_SEAL = {
   lava: 'bossSealLava',
   final: 'bossSealSky',
 };
+const BOSS_SEAL_TRIAL = 'bossSealTrial';
 
 /* G5-22：各章 Boss 房符印下方的群系石台；同样只做视觉，不占碰撞格。 */
 const BOSS_DAIS = {
@@ -731,14 +733,18 @@ export class Play extends Phaser.Scene {
         this.bossDais = dais;
       }
       // G5-21：Boss 场中央符印，压在深色底之上、墙体/角色之下；只做视觉，不占碰撞格。
-      const sealKey = this.spec ? BOSS_SEAL[this.spec.chapterId] : null;
+      // 主线按 chapterId 取章节符印；特殊关没有章节身份，统一使用试炼印。
+      const sealKey = this.spec
+        ? (BOSS_SEAL[this.spec.chapterId] || (this.spec.special ? BOSS_SEAL_TRIAL : null))
+        : null;
       if (sealKey) {
+        const trialSeal = sealKey === BOSS_SEAL_TRIAL;
         const seal = this.add.image(RW / 2, RH / 2, sealKey)
-          .setScale(1.6).setAlpha(theme === 'fort' ? 0.60 : 0.52).setDepth(0.45);
+          .setScale(1.6).setAlpha(trialSeal ? 0.56 : (theme === 'fort' ? 0.60 : 0.52)).setDepth(0.45);
         wrap.add(seal);
         this.bossSeal = seal;
         this.tweens.add({
-          targets: seal, alpha: theme === 'fort' ? 0.78 : 0.72, duration: 1700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
+          targets: seal, alpha: trialSeal ? 0.76 : (theme === 'fort' ? 0.78 : 0.72), duration: 1700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
         });
       }
     }

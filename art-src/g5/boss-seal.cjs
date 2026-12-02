@@ -1,7 +1,7 @@
 /* G5-21 四章 Boss 场印记：平铺在 Boss 房中央的群系符印。
  * ink-studio 离线源，固定 seed；只产出透明 RGBA，不接运行时 3D。
  * 设计目标：不改变碰撞 / 刷怪 / 攻击，只给每个 Boss 房一个一眼能认出的地面符号。
- * 六个变体：bamboo 竹节环、desert 日盘沙纹、sunken 潮汐螺线、lava 熔核裂纹、sky 星火环、fort 铁箍断环。
+ * 七个变体：bamboo 竹节环、desert 日盘沙纹、sunken 潮汐螺线、lava 熔核裂纹、sky 星火环、fort 铁箍断环、trial 试炼断链。
  */
 module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => {
   const BASE = [
@@ -15,8 +15,9 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => {
     lava: [0x2a0a04, 0x4a1206, 0x6e1c08, 0x9a2a0c, 0xc84612, 0xf06a20, 0xffb050, 0xffe0a0],
     sky: [0x14102a, 0x241a44, 0x3a2a66, 0x5a3a8a, 0x7a52b0, 0xa078d0, 0xd0b0f0, 0xf0e0ff],
     fort: [0x1a1411, 0x2a211a, 0x4a3020, 0x7a4020, 0xa84a20, 0xd8662a, 0xf0a060, 0xffd090],
+    trial: [0x20262a, 0x364248, 0x6a7a78, 0xa8b8b0, 0xa83a18, 0xe06a2a, 0xd8c090, 0xf5e6b8],
   };
-  const SEEDS = { bamboo: 7301, desert: 7302, sunken: 7303, lava: 7304, sky: 7305, fort: 7306 };
+  const SEEDS = { bamboo: 7301, desert: 7302, sunken: 7303, lava: 7304, sky: 7305, fort: 7306, trial: 7307 };
 
   function matsFor(theme) {
     const t = THEME[theme] || THEME.lava;
@@ -152,6 +153,28 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => {
         const a = i * Math.PI / 2 + 0.78;
         S.box([Math.cos(a) * 0.86, 0.048, Math.sin(a) * 0.86], [0.038, 0.012, 0.038], cream, { res: 0.006 });
       }
+    } else if (theme === 'trial') {
+      // 试炼印：六段断链 + 六枚朝内矛钉 + 中央空心菱核。
+      // 和六章符印分开：它不是群系印记，是所有特殊关共用的“试炼”标记。
+      for (let i = 0; i < 6; i += 1) {
+        const a0 = i * Math.PI / 3 + 0.12;
+        arc(S, 0.72, a0, a0 + 0.34, ringHot, 0.024, 0.045);
+        const a = i * Math.PI / 3 + Math.PI / 6;
+        S.box([Math.cos(a) * 0.86, 0.048, Math.sin(a) * 0.86], [0.055, 0.012, 0.055], cream, { res: 0.006 });
+        S.tube([[Math.cos(a) * 0.58, 0.052, Math.sin(a) * 0.58],
+          [Math.cos(a) * 0.32, 0.052, Math.sin(a) * 0.32]], 0.030, 0.006, accent, { res: 0.006 });
+        S.box([Math.cos(a) * 0.30, 0.060, Math.sin(a) * 0.30], [0.045, 0.012, 0.045], glow, { res: 0.006 });
+      }
+      // 中央空心菱核：四段骨白描边，内部留黑孔，中心一枚余烬点。
+      const d = [[0, 0.22], [0.22, 0], [0, -0.22], [-0.22, 0], [0, 0.22]];
+      for (let i = 0; i < 4; i += 1) {
+        S.tube([[d[i][0], 0.058, d[i][1]], [d[i + 1][0], 0.058, d[i + 1][1]]],
+          0.024, 0.006, glow, { res: 0.005 });
+      }
+      S.box([0, 0.064, 0], [0.10, 0.006, 0.10], dark, { res: 0.006 });
+      S.ball([0, 0.078, 0], [0.042, 0.010, 0.042], accent, { res: 0.006 });
+      // 六道短刻痕，补足 128px 缩放后的方向感。
+      radial(S, 6, 0.44, 0.52, stoneHi, 0.012, 0.056, Math.PI / 6);
     } else {
       // 星火：八道长短星芒 + 外圈轨道 + 中心白核。
       radial(S, 8, 0.40, 0.92, ringHot, 0.024, 0.05, Math.PI / 8);

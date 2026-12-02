@@ -1,4 +1,4 @@
-/* 群系 Boss 场印记渲染：6 个 128×128 透明 RGBA。
+/* Boss 场印记渲染：7 个 128×128 透明 RGBA（六章 + 特殊关试炼印）。
  * 复现：INK_STUDIO=... node art-src/g5/render-boss-seal.cjs
  */
 const fs = require('node:fs');
@@ -18,6 +18,7 @@ const VARIANTS = {
   lava: { glow: [255, 100, 40] },
   sky: { glow: [200, 170, 255] },
   fort: { glow: [230, 120, 60] },
+  trial: { glow: [210, 190, 140] },
 };
 
 const SIZE = 128;
