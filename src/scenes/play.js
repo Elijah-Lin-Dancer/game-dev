@@ -1629,6 +1629,8 @@ export class Play extends Phaser.Scene {
       [RW * 0.30, RH * 0.44], [RW * 0.70, RH * 0.44],
       [RW * 0.24, RH * 0.40], [RW * 0.76, RH * 0.40],
       [RW * 0.26, RH * 0.34], [RW * 0.74, RH * 0.34],
+      [RW * 0.24, RH * 0.50], [RW * 0.76, RH * 0.50],
+      [RW * 0.20, RH * 0.56], [RW * 0.80, RH * 0.56],
     ];
     const key = keys[Phaser.Math.Between(0, keys.length - 1)];
     let spot = null;
@@ -1637,12 +1639,33 @@ export class Play extends Phaser.Scene {
       const a = anchors[(start + k) % anchors.length];
       const x = a[0] + Phaser.Math.Between(-14, 14);
       const y = a[1] + Phaser.Math.Between(-10, 10);
-      if (this.isWall(x, y, 48)) continue;
+      if (this.isWall(x, y, 58)) continue;
+      // 96px 大物不能钻到顶部 HUD：按房间/视口推玩家居中时的屏幕 Y。
+      const cam = this.cameras.main;
+      const scrollY = Math.max(0, RH / 2 - cam.height / 2);
+      if (y - scrollY < 145) continue;
       if (Math.abs(x - RW / 2) < 100 && Math.abs(y - RH / 2) < 100) continue;
       if (this.props.some((p) => p.spr && Phaser.Math.Distance.Between(x, y, p.spr.x, p.spr.y) < 96)) continue;
       if (this.decor.some((d) => Phaser.Math.Distance.Between(x, y, d.x, d.y) < 120)) continue;
       spot = { x, y };
       break;
+    }
+    // 锚点全被墙 / 小杂物占住时，在房间中部再扫一圈，保证每关最深战斗房都有 1 件大物。
+    if (!spot) {
+      const cam = this.cameras.main;
+      const scrollY = Math.max(0, RH / 2 - cam.height / 2);
+      for (let i = 0; i < 240; i += 1) {
+        const x = Phaser.Math.Between(TILE * 2, RW - TILE * 2);
+        const y = Phaser.Math.Between(TILE * 2, RH - TILE * 2);
+        const sy = y - scrollY;
+        if (sy < 145 || sy > cam.height - 132) continue;
+        if (this.isWall(x, y, 58)) continue;
+        if (Math.abs(x - RW / 2) < 100 && Math.abs(y - RH / 2) < 100) continue;
+        if (this.props.some((p) => p.spr && Phaser.Math.Distance.Between(x, y, p.spr.x, p.spr.y) < 96)) continue;
+        if (this.decor.some((d) => Phaser.Math.Distance.Between(x, y, d.x, d.y) < 100)) continue;
+        spot = { x, y };
+        break;
+      }
     }
     if (!spot) return;
     const spr = this.add.image(spot.x, spot.y, key).setDepth(0.44 + spot.y / 10000).setAlpha(0.94);
@@ -1666,6 +1689,7 @@ export class Play extends Phaser.Scene {
       const anchors = [
         [RW * 0.28, RH * 0.60], [RW * 0.70, RH * 0.50], [RW * 0.30, RH * 0.48],
         [RW * 0.68, RH * 0.60],
+        [RW * 0.24, RH * 0.52], [RW * 0.76, RH * 0.52],
       ];
       let spot = null;
       const start = (room.idx * 3 + i * 2) % anchors.length;
