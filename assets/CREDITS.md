@@ -70,3 +70,4 @@
 
 - `fort-debris-{blade,chain,helm,rubble}.png` — G5-28 旧堡战斗房地面杂物 4 张 64×64，ink-studio 3D 像素自绘；工具 MIT，成品自制。
 - `fort-wreck-{cart,rack,mill}.png` — G5-29 旧堡战斗房重型残骸 3 张 96×96，ink-studio 3D 像素自绘；工具 MIT，成品自制。
+- `fort-camp-{torch,bedroll,pot}.png` — G5-31 旧堡 gate / rest 房门侧火把、铺盖卷、吊锅 3 张 64×64，ink-studio 3D 像素自绘；工具 MIT，成品自制。

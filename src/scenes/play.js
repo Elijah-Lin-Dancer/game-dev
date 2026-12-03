@@ -1600,6 +1600,7 @@ export class Play extends Phaser.Scene {
         p.spr.setScale(2.6).setTint(0xffd479);
         this.tweens.add({ targets: p.spr, alpha: 0.72, duration: 720, yoyo: true, repeat: -1 });
       }
+      if (fortRoom) this.spawnFortGateTorch(room);
       return;
     }
 
@@ -1612,6 +1613,7 @@ export class Play extends Phaser.Scene {
       if (fortRoom) {
         const p = put('rest', 'rest', spot.x, spot.y, 'fortRest', true);
         p.spr.setScale(1.6).play('fort-rest-burn');
+        this.spawnFortCamp(room);
       } else if (lavaRoom) {
         const p = put('rest', 'rest', spot.x, spot.y, 'lavaRest', true);
         p.spr.setScale(1.5).play('lava-rest-burn');
@@ -1628,6 +1630,78 @@ export class Play extends Phaser.Scene {
     // G5-28：旧堡普通 / 精英战斗房补低矮地面杂物；G5-29 给旧堡最深战斗房再加一件 96px 重型残骸。
     if (fortTheme && (t === 'battle' || t === 'elite')) this.spawnFortDebris(room);
     if (fortTheme && (t === 'battle' || t === 'elite') && room.idx === 3) this.spawnFortWreck(room);
+  }
+
+  /* G5-31 共用的 decor 落点：先试手工锚点，再按可见区域网格兜底；side<0 只取左半，side>0 只取右半。 */
+  findFortDecorSpot(anchors, side, room, i, margin = 34) {
+    const cam = this.cameras.main;
+    const scrollY = Math.max(0, RH / 2 - cam.height / 2);
+    const ok = (x, y) => {
+      // 640 视口下房间两侧会被裁掉；所有小件统一留在 14%–84% 的安全横带内。
+      if (x < RW * 0.14 || x > RW * 0.84) return false;
+      if (this.isWallArea(x, y, margin)) return false;
+      if (y - scrollY < 150 || y - scrollY > cam.height - 130) return false;
+      if (Math.abs(x - RW / 2) < 80 && Math.abs(y - RH / 2) < 80) return false;
+      if (this.props.some((p) => p.spr && Phaser.Math.Distance.Between(x, y, p.spr.x, p.spr.y) < 64)) return false;
+      if (this.decor.some((d) => Phaser.Math.Distance.Between(x, y, d.x, d.y) < 84)) return false;
+      return true;
+    };
+    const start = (room.idx * 3 + i) % Math.max(1, anchors.length);
+    for (let k = 0; k < anchors.length; k += 1) {
+      const a = anchors[(start + k) % anchors.length];
+      const x = a[0] + Phaser.Math.Between(-8, 8);
+      const y = a[1] + Phaser.Math.Between(-8, 8);
+      if (ok(x, y)) return { x, y };
+    }
+    // 锚点全被墙 / 床铺 / 机关占住时，按 16px 网格收集候选；先按偏好侧找，再退回全房。
+    for (const pass of [side, 0]) {
+      const candidates = [];
+      for (let y = TILE * 3; y <= RH - TILE * 3; y += 16) {
+        for (let x = TILE * 3; x <= RW - TILE * 3; x += 16) {
+          if (pass < 0 && x >= RW / 2) continue;
+          if (pass > 0 && x <= RW / 2) continue;
+          if (ok(x, y)) candidates.push({ x, y });
+        }
+      }
+      if (candidates.length) return candidates[(room.idx * 5 + i * 3 + Phaser.Math.Between(0, 2)) % candidates.length];
+    }
+    return null;
+  }
+
+  /* G5-31：旧堡 gate 房两侧的立式火把。只做 decor，不挡门、不接交互。 */
+  spawnFortGateTorch(room) {
+    const sides = [
+      { side: -1, anchors: [[RW * 0.18, RH * 0.55], [RW * 0.26, RH * 0.55], [RW * 0.30, RH * 0.50], [RW * 0.22, RH * 0.48], [RW * 0.16, RH * 0.58], [RW * 0.12, RH * 0.52]] },
+      { side: 1, anchors: [[RW * 0.82, RH * 0.55], [RW * 0.78, RH * 0.55], [RW * 0.74, RH * 0.50], [RW * 0.80, RH * 0.48], [RW * 0.82, RH * 0.58], [RW * 0.76, RH * 0.52]] },
+    ];
+    for (let i = 0; i < 2; i += 1) {
+      const s = sides[i];
+      const spot = this.findFortDecorSpot(s.anchors, s.side, room, i, 34);
+      if (!spot) continue;
+      const spr = this.add.image(spot.x, spot.y, 'fortTorch').setDepth(0.45 + spot.y / 10000).setAlpha(0.94);
+      spr.setScale(0.95);
+      spr.setFlipX(i === 1);
+      this.roomWrap.add(spr);
+      this.decor.push({ key: 'fortTorch', spr, x: spot.x, y: spot.y, scale: 0.95 });
+    }
+  }
+
+  /* G5-31：旧堡 rest 房的铺盖卷 + 吊锅。两件都只做 decor，篝火本身仍是可交互的 fortRest。 */
+  spawnFortCamp(room) {
+    const items = [
+      { key: 'fortBedroll', side: -1, scale: 0.95, anchors: [[RW * 0.20, RH * 0.54], [RW * 0.24, RH * 0.56], [RW * 0.18, RH * 0.50], [RW * 0.30, RH * 0.52], [RW * 0.26, RH * 0.58], [RW * 0.22, RH * 0.46]] },
+      { key: 'fortCampPot', side: 1, scale: 0.95, anchors: [[RW * 0.80, RH * 0.54], [RW * 0.78, RH * 0.56], [RW * 0.74, RH * 0.50], [RW * 0.70, RH * 0.52], [RW * 0.82, RH * 0.54], [RW * 0.64, RH * 0.46]] },
+    ];
+    for (let i = 0; i < items.length; i += 1) {
+      const item = items[i];
+      const spot = this.findFortDecorSpot(item.anchors, item.side, room, i, 34);
+      if (!spot) continue;
+      const spr = this.add.image(spot.x, spot.y, item.key).setDepth(0.45 + spot.y / 10000).setAlpha(0.94);
+      spr.setScale(item.scale);
+      if (item.side > 0) spr.setFlipX(true);
+      this.roomWrap.add(spr);
+      this.decor.push({ key: item.key, spr, x: spot.x, y: spot.y, scale: item.scale });
+    }
   }
 
   /* G5-29：旧堡最深战斗房的重型残骸。只放 1 件 96×96 大物，仍不占碰撞格、不进 props。 */
