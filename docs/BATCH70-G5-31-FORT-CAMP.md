@@ -158,3 +158,9 @@ if (fortRoom) this.spawnFortCamp(room);
 - 本地截图：`docs/revamp/playtest/g531-960-*`、`g531-640-*`、`g531-844-*`
 - Pages 截图：`docs/revamp/playtest/g531-pages-960-*`、`g531-pages-640-*`、`g531-pages-844-*`
 - 功能提交：`29364e9 feat(g5): G5-31 fort gate torch and rest camp props`（已 push）
+
+## 9. 飞书归档
+
+- 报告：https://my.feishu.cn/file/I8Sibc7TloBbgGxK8Phc9mdGnAc
+- `file_token`：`I8Sibc7TloBbgGxK8Phc9mdGnAc`
+- 覆盖更新时沿用同一 `file_token`，保留原链接。
