@@ -1,0 +1,5271 @@
+{
+  "batch": "G5-32",
+  "mode": "local",
+  "base": "http://127.0.0.1:45001",
+  "generatedAt": "2026-12-03T08:35:10.971Z",
+  "viewports": [
+    {
+      "viewport": "960x540",
+      "stages": 6,
+      "rooms": 42,
+      "gateRooms": 6,
+      "restRooms": 12,
+      "gate": 6,
+      "torch": 12,
+      "bedroll": 12,
+      "pot": 12,
+      "errors": 0,
+      "roomErrors": 0,
+      "screenshots": [
+        "g532-960-fort-1-rest-3.png",
+        "g532-960-fort-1-gate-5.png",
+        "g532-960-fort-1-rest-6.png",
+        "g532-960-fort-2-rest-3.png",
+        "g532-960-fort-2-gate-5.png",
+        "g532-960-fort-2-rest-6.png",
+        "g532-960-fort-3-rest-3.png",
+        "g532-960-fort-3-gate-5.png",
+        "g532-960-fort-3-rest-6.png",
+        "g532-960-fort-4-rest-3.png",
+        "g532-960-fort-4-gate-5.png",
+        "g532-960-fort-4-rest-6.png",
+        "g532-960-fort-5-rest-3.png",
+        "g532-960-fort-5-gate-5.png",
+        "g532-960-fort-5-rest-6.png",
+        "g532-960-fort-6-rest-3.png",
+        "g532-960-fort-6-gate-5.png",
+        "g532-960-fort-6-rest-6.png"
+      ],
+      "roomRecords": [
+        {
+          "stage": "fort:1",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 246,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416,
+            "sx": 320,
+            "sy": 170
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 249,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 167
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 320,
+              "y": 445,
+              "b": {
+                "x": 154,
+                "y": 93,
+                "w": 77,
+                "h": 102,
+                "right": 230,
+                "bottom": 195
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 215,
+              "y": 449,
+              "b": {
+                "x": 57,
+                "y": 169,
+                "w": 61,
+                "h": 61,
+                "right": 117,
+                "bottom": 229
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 425,
+              "y": 447,
+              "b": {
+                "x": 267,
+                "y": 167,
+                "w": 61,
+                "h": 61,
+                "right": 327,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 320,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 167
+          },
+          "gate": [
+            {
+              "k": "gate",
+              "x": 320,
+              "y": 434,
+              "b": {
+                "x": 291,
+                "y": 109,
+                "w": 58,
+                "h": 77,
+                "right": 349,
+                "bottom": 185
+              }
+            }
+          ],
+          "rest": [],
+          "torches": [
+            {
+              "k": "fortTorch",
+              "x": 144,
+              "y": 496,
+              "b": {
+                "x": 114,
+                "y": 217,
+                "w": 61,
+                "h": 61,
+                "right": 174,
+                "bottom": 278
+              }
+            },
+            {
+              "k": "fortTorch",
+              "x": 405,
+              "y": 439,
+              "b": {
+                "x": 375,
+                "y": 160,
+                "w": 61,
+                "h": 61,
+                "right": 435,
+                "bottom": 221
+              }
+            }
+          ],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 448,
+              "y": 445,
+              "b": {
+                "x": 410,
+                "y": 92,
+                "w": 77,
+                "h": 102,
+                "right": 486,
+                "bottom": 195
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 343,
+              "y": 449,
+              "b": {
+                "x": 313,
+                "y": 168,
+                "w": 61,
+                "h": 61,
+                "right": 373,
+                "bottom": 229
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 553,
+              "y": 447,
+              "b": {
+                "x": 523,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 583,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 320,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416,
+            "sx": 320,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 165
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 448,
+              "y": 445,
+              "b": {
+                "x": 410,
+                "y": 92,
+                "w": 77,
+                "h": 102,
+                "right": 486,
+                "bottom": 194
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 362,
+              "y": 465,
+              "b": {
+                "x": 332,
+                "y": 184,
+                "w": 61,
+                "h": 61,
+                "right": 392,
+                "bottom": 245
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 553,
+              "y": 447,
+              "b": {
+                "x": 523,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 583,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 320,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 128,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 165
+          },
+          "gate": [
+            {
+              "k": "gate",
+              "x": 448,
+              "y": 434,
+              "b": {
+                "x": 291,
+                "y": 107,
+                "w": 58,
+                "h": 77,
+                "right": 349,
+                "bottom": 183
+              }
+            }
+          ],
+          "rest": [],
+          "torches": [
+            {
+              "k": "fortTorch",
+              "x": 352,
+              "y": 433,
+              "b": {
+                "x": 194,
+                "y": 152,
+                "w": 61,
+                "h": 61,
+                "right": 254,
+                "bottom": 213
+              }
+            },
+            {
+              "k": "fortTorch",
+              "x": 540,
+              "y": 444,
+              "b": {
+                "x": 382,
+                "y": 163,
+                "w": 61,
+                "h": 61,
+                "right": 442,
+                "bottom": 224
+              }
+            }
+          ],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 320,
+              "y": 445,
+              "b": {
+                "x": 154,
+                "y": 92,
+                "w": 77,
+                "h": 102,
+                "right": 230,
+                "bottom": 195
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 215,
+              "y": 449,
+              "b": {
+                "x": 57,
+                "y": 168,
+                "w": 61,
+                "h": 61,
+                "right": 117,
+                "bottom": 229
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 425,
+              "y": 447,
+              "b": {
+                "x": 267,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 327,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 320,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416,
+            "sx": 320,
+            "sy": 165
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 165
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 448,
+              "y": 445,
+              "b": {
+                "x": 410,
+                "y": 92,
+                "w": 77,
+                "h": 102,
+                "right": 486,
+                "bottom": 194
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 343,
+              "y": 449,
+              "b": {
+                "x": 313,
+                "y": 168,
+                "w": 61,
+                "h": 61,
+                "right": 373,
+                "bottom": 229
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 553,
+              "y": 447,
+              "b": {
+                "x": 523,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 583,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80,
+            "sx": 320,
+            "sy": 80
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 128,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 165
+          },
+          "gate": [
+            {
+              "k": "gate",
+              "x": 448,
+              "y": 434,
+              "b": {
+                "x": 291,
+                "y": 107,
+                "w": 58,
+                "h": 77,
+                "right": 349,
+                "bottom": 183
+              }
+            }
+          ],
+          "rest": [],
+          "torches": [
+            {
+              "k": "fortTorch",
+              "x": 359,
+              "y": 440,
+              "b": {
+                "x": 201,
+                "y": 159,
+                "w": 61,
+                "h": 61,
+                "right": 261,
+                "bottom": 220
+              }
+            },
+            {
+              "k": "fortTorch",
+              "x": 544,
+              "y": 496,
+              "b": {
+                "x": 386,
+                "y": 215,
+                "w": 61,
+                "h": 61,
+                "right": 446,
+                "bottom": 276
+              }
+            }
+          ],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 320,
+              "y": 445,
+              "b": {
+                "x": 154,
+                "y": 92,
+                "w": 77,
+                "h": 102,
+                "right": 230,
+                "bottom": 195
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 215,
+              "y": 449,
+              "b": {
+                "x": 57,
+                "y": 168,
+                "w": 61,
+                "h": 61,
+                "right": 117,
+                "bottom": 229
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 425,
+              "y": 447,
+              "b": {
+                "x": 267,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 327,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80,
+            "sx": 320,
+            "sy": 80
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416,
+            "sx": 320,
+            "sy": 165
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 165
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 320,
+              "y": 445,
+              "b": {
+                "x": 154,
+                "y": 92,
+                "w": 77,
+                "h": 102,
+                "right": 230,
+                "bottom": 194
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 234,
+              "y": 465,
+              "b": {
+                "x": 76,
+                "y": 184,
+                "w": 61,
+                "h": 61,
+                "right": 136,
+                "bottom": 245
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 425,
+              "y": 447,
+              "b": {
+                "x": 267,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 327,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 320,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [
+            {
+              "k": "gate",
+              "x": 320,
+              "y": 434,
+              "b": {
+                "x": 291,
+                "y": 107,
+                "w": 58,
+                "h": 77,
+                "right": 349,
+                "bottom": 184
+              }
+            }
+          ],
+          "rest": [],
+          "torches": [
+            {
+              "k": "fortTorch",
+              "x": 225,
+              "y": 438,
+              "b": {
+                "x": 195,
+                "y": 158,
+                "w": 61,
+                "h": 61,
+                "right": 255,
+                "bottom": 219
+              }
+            },
+            {
+              "k": "fortTorch",
+              "x": 398,
+              "y": 436,
+              "b": {
+                "x": 368,
+                "y": 156,
+                "w": 61,
+                "h": 61,
+                "right": 428,
+                "bottom": 217
+              }
+            }
+          ],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 448,
+              "y": 445,
+              "b": {
+                "x": 410,
+                "y": 93,
+                "w": 77,
+                "h": 102,
+                "right": 486,
+                "bottom": 195
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 343,
+              "y": 449,
+              "b": {
+                "x": 313,
+                "y": 169,
+                "w": 61,
+                "h": 61,
+                "right": 373,
+                "bottom": 229
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 534,
+              "y": 463,
+              "b": {
+                "x": 504,
+                "y": 183,
+                "w": 61,
+                "h": 61,
+                "right": 564,
+                "bottom": 243
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 320,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416,
+            "sx": 320,
+            "sy": 165
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 320,
+              "y": 445,
+              "b": {
+                "x": 154,
+                "y": 92,
+                "w": 77,
+                "h": 102,
+                "right": 230,
+                "bottom": 195
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 215,
+              "y": 449,
+              "b": {
+                "x": 57,
+                "y": 168,
+                "w": 61,
+                "h": 61,
+                "right": 117,
+                "bottom": 229
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 425,
+              "y": 447,
+              "b": {
+                "x": 267,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 327,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 320,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 257,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 61,
+            "y": 431,
+            "sx": 61,
+            "sy": 175
+          },
+          "gate": [
+            {
+              "k": "gate",
+              "x": 320,
+              "y": 434,
+              "b": {
+                "x": 291,
+                "y": 101,
+                "w": 58,
+                "h": 77,
+                "right": 349,
+                "bottom": 177
+              }
+            }
+          ],
+          "rest": [],
+          "torches": [
+            {
+              "k": "fortTorch",
+              "x": 320,
+              "y": 480,
+              "b": {
+                "x": 290,
+                "y": 193,
+                "w": 61,
+                "h": 61,
+                "right": 350,
+                "bottom": 254
+              }
+            },
+            {
+              "k": "fortTorch",
+              "x": 404,
+              "y": 438,
+              "b": {
+                "x": 374,
+                "y": 151,
+                "w": 61,
+                "h": 61,
+                "right": 434,
+                "bottom": 212
+              }
+            }
+          ],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 253,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 74,
+            "y": 421,
+            "sx": 74,
+            "sy": 168
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 448,
+              "y": 445,
+              "b": {
+                "x": 410,
+                "y": 89,
+                "w": 77,
+                "h": 102,
+                "right": 486,
+                "bottom": 191
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 343,
+              "y": 449,
+              "b": {
+                "x": 313,
+                "y": 165,
+                "w": 61,
+                "h": 61,
+                "right": 373,
+                "bottom": 226
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 553,
+              "y": 447,
+              "b": {
+                "x": 523,
+                "y": 163,
+                "w": 61,
+                "h": 61,
+                "right": 583,
+                "bottom": 224
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 320,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416,
+            "sx": 320,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 165
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 448,
+              "y": 445,
+              "b": {
+                "x": 410,
+                "y": 92,
+                "w": 77,
+                "h": 102,
+                "right": 486,
+                "bottom": 194
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 343,
+              "y": 449,
+              "b": {
+                "x": 313,
+                "y": 168,
+                "w": 61,
+                "h": 61,
+                "right": 373,
+                "bottom": 229
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 553,
+              "y": 447,
+              "b": {
+                "x": 523,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 583,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80,
+            "sx": 320,
+            "sy": 80
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 128,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 165
+          },
+          "gate": [
+            {
+              "k": "gate",
+              "x": 448,
+              "y": 434,
+              "b": {
+                "x": 291,
+                "y": 107,
+                "w": 58,
+                "h": 77,
+                "right": 349,
+                "bottom": 183
+              }
+            }
+          ],
+          "rest": [],
+          "torches": [
+            {
+              "k": "fortTorch",
+              "x": 355,
+              "y": 442,
+              "b": {
+                "x": 197,
+                "y": 161,
+                "w": 61,
+                "h": 61,
+                "right": 257,
+                "bottom": 222
+              }
+            },
+            {
+              "k": "fortTorch",
+              "x": 528,
+              "y": 447,
+              "b": {
+                "x": 370,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 430,
+                "bottom": 227
+              }
+            }
+          ],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 320,
+              "y": 445,
+              "b": {
+                "x": 154,
+                "y": 92,
+                "w": 77,
+                "h": 102,
+                "right": 230,
+                "bottom": 195
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 215,
+              "y": 449,
+              "b": {
+                "x": 57,
+                "y": 168,
+                "w": 61,
+                "h": 61,
+                "right": 117,
+                "bottom": 229
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 425,
+              "y": 447,
+              "b": {
+                "x": 267,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 327,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80,
+            "sx": 320,
+            "sy": 80
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "viewport": "640x360",
+      "stages": 6,
+      "rooms": 42,
+      "gateRooms": 6,
+      "restRooms": 12,
+      "gate": 6,
+      "torch": 12,
+      "bedroll": 12,
+      "pot": 12,
+      "errors": 0,
+      "roomErrors": 0,
+      "screenshots": [
+        "g532-640-fort-1-rest-3.png",
+        "g532-640-fort-1-gate-5.png",
+        "g532-640-fort-1-rest-6.png",
+        "g532-640-fort-2-rest-3.png",
+        "g532-640-fort-2-gate-5.png",
+        "g532-640-fort-2-rest-6.png",
+        "g532-640-fort-3-rest-3.png",
+        "g532-640-fort-3-gate-5.png",
+        "g532-640-fort-3-rest-6.png",
+        "g532-640-fort-4-rest-3.png",
+        "g532-640-fort-4-gate-5.png",
+        "g532-640-fort-4-rest-6.png",
+        "g532-640-fort-5-rest-3.png",
+        "g532-640-fort-5-gate-5.png",
+        "g532-640-fort-5-rest-6.png",
+        "g532-640-fort-6-rest-3.png",
+        "g532-640-fort-6-gate-5.png",
+        "g532-640-fort-6-rest-6.png"
+      ],
+      "roomRecords": [
+        {
+          "stage": "fort:1",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 245,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416,
+            "sx": 320,
+            "sy": 171
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 249,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 167
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 249,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 167
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 320,
+              "y": 445,
+              "b": {
+                "x": 154,
+                "y": 93,
+                "w": 77,
+                "h": 102,
+                "right": 230,
+                "bottom": 196
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 234,
+              "y": 465,
+              "b": {
+                "x": 76,
+                "y": 185,
+                "w": 61,
+                "h": 61,
+                "right": 136,
+                "bottom": 246
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 425,
+              "y": 447,
+              "b": {
+                "x": 267,
+                "y": 167,
+                "w": 61,
+                "h": 61,
+                "right": 327,
+                "bottom": 228
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 320,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [
+            {
+              "k": "gate",
+              "x": 320,
+              "y": 434,
+              "b": {
+                "x": 291,
+                "y": 107,
+                "w": 58,
+                "h": 77,
+                "right": 349,
+                "bottom": 184
+              }
+            }
+          ],
+          "rest": [],
+          "torches": [
+            {
+              "k": "fortTorch",
+              "x": 226,
+              "y": 442,
+              "b": {
+                "x": 196,
+                "y": 162,
+                "w": 61,
+                "h": 61,
+                "right": 256,
+                "bottom": 223
+              }
+            },
+            {
+              "k": "fortTorch",
+              "x": 402,
+              "y": 444,
+              "b": {
+                "x": 372,
+                "y": 164,
+                "w": 61,
+                "h": 61,
+                "right": 432,
+                "bottom": 225
+              }
+            }
+          ],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 165
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 448,
+              "y": 445,
+              "b": {
+                "x": 410,
+                "y": 92,
+                "w": 77,
+                "h": 102,
+                "right": 486,
+                "bottom": 194
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 343,
+              "y": 449,
+              "b": {
+                "x": 313,
+                "y": 168,
+                "w": 61,
+                "h": 61,
+                "right": 373,
+                "bottom": 229
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 553,
+              "y": 447,
+              "b": {
+                "x": 523,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 583,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 320,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416,
+            "sx": 320,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 248,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 168
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 320,
+              "y": 445,
+              "b": {
+                "x": 154,
+                "y": 94,
+                "w": 77,
+                "h": 102,
+                "right": 230,
+                "bottom": 197
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 215,
+              "y": 449,
+              "b": {
+                "x": 57,
+                "y": 170,
+                "w": 61,
+                "h": 61,
+                "right": 117,
+                "bottom": 231
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 425,
+              "y": 447,
+              "b": {
+                "x": 267,
+                "y": 168,
+                "w": 61,
+                "h": 61,
+                "right": 327,
+                "bottom": 229
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80,
+            "sx": 320,
+            "sy": 80
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [
+            {
+              "k": "gate",
+              "x": 320,
+              "y": 434,
+              "b": {
+                "x": 291,
+                "y": 107,
+                "w": 58,
+                "h": 77,
+                "right": 349,
+                "bottom": 184
+              }
+            }
+          ],
+          "rest": [],
+          "torches": [
+            {
+              "k": "fortTorch",
+              "x": 232,
+              "y": 444,
+              "b": {
+                "x": 202,
+                "y": 163,
+                "w": 61,
+                "h": 61,
+                "right": 262,
+                "bottom": 224
+              }
+            },
+            {
+              "k": "fortTorch",
+              "x": 410,
+              "y": 443,
+              "b": {
+                "x": 380,
+                "y": 162,
+                "w": 61,
+                "h": 61,
+                "right": 440,
+                "bottom": 223
+              }
+            }
+          ],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 448,
+              "y": 445,
+              "b": {
+                "x": 410,
+                "y": 92,
+                "w": 77,
+                "h": 102,
+                "right": 486,
+                "bottom": 195
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 343,
+              "y": 449,
+              "b": {
+                "x": 313,
+                "y": 168,
+                "w": 61,
+                "h": 61,
+                "right": 373,
+                "bottom": 229
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 553,
+              "y": 447,
+              "b": {
+                "x": 523,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 583,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80,
+            "sx": 320,
+            "sy": 80
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416,
+            "sx": 320,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 320,
+              "y": 445,
+              "b": {
+                "x": 154,
+                "y": 92,
+                "w": 77,
+                "h": 102,
+                "right": 230,
+                "bottom": 195
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 234,
+              "y": 465,
+              "b": {
+                "x": 76,
+                "y": 184,
+                "w": 61,
+                "h": 61,
+                "right": 136,
+                "bottom": 245
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 425,
+              "y": 447,
+              "b": {
+                "x": 267,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 327,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 320,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [
+            {
+              "k": "gate",
+              "x": 320,
+              "y": 434,
+              "b": {
+                "x": 291,
+                "y": 107,
+                "w": 58,
+                "h": 77,
+                "right": 349,
+                "bottom": 184
+              }
+            }
+          ],
+          "rest": [],
+          "torches": [
+            {
+              "k": "fortTorch",
+              "x": 352,
+              "y": 496,
+              "b": {
+                "x": 322,
+                "y": 215,
+                "w": 61,
+                "h": 61,
+                "right": 382,
+                "bottom": 276
+              }
+            },
+            {
+              "k": "fortTorch",
+              "x": 411,
+              "y": 434,
+              "b": {
+                "x": 381,
+                "y": 153,
+                "w": 61,
+                "h": 61,
+                "right": 441,
+                "bottom": 214
+              }
+            }
+          ],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 320,
+              "y": 459,
+              "b": {
+                "x": 282,
+                "y": 107,
+                "w": 77,
+                "h": 102,
+                "right": 358,
+                "bottom": 209
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 215,
+              "y": 463,
+              "b": {
+                "x": 185,
+                "y": 183,
+                "w": 61,
+                "h": 61,
+                "right": 245,
+                "bottom": 243
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 425,
+              "y": 461,
+              "b": {
+                "x": 395,
+                "y": 181,
+                "w": 61,
+                "h": 61,
+                "right": 455,
+                "bottom": 241
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 320,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416,
+            "sx": 320,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 165
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 448,
+              "y": 445,
+              "b": {
+                "x": 410,
+                "y": 92,
+                "w": 77,
+                "h": 102,
+                "right": 486,
+                "bottom": 194
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 362,
+              "y": 465,
+              "b": {
+                "x": 332,
+                "y": 184,
+                "w": 61,
+                "h": 61,
+                "right": 392,
+                "bottom": 245
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 553,
+              "y": 447,
+              "b": {
+                "x": 523,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 583,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80,
+            "sx": 320,
+            "sy": 80
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 128,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 165
+          },
+          "gate": [
+            {
+              "k": "gate",
+              "x": 448,
+              "y": 434,
+              "b": {
+                "x": 291,
+                "y": 107,
+                "w": 58,
+                "h": 77,
+                "right": 349,
+                "bottom": 183
+              }
+            }
+          ],
+          "rest": [],
+          "torches": [
+            {
+              "k": "fortTorch",
+              "x": 346,
+              "y": 443,
+              "b": {
+                "x": 188,
+                "y": 162,
+                "w": 61,
+                "h": 61,
+                "right": 248,
+                "bottom": 223
+              }
+            },
+            {
+              "k": "fortTorch",
+              "x": 528,
+              "y": 496,
+              "b": {
+                "x": 370,
+                "y": 215,
+                "w": 61,
+                "h": 61,
+                "right": 430,
+                "bottom": 276
+              }
+            }
+          ],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 320,
+              "y": 445,
+              "b": {
+                "x": 154,
+                "y": 93,
+                "w": 77,
+                "h": 102,
+                "right": 230,
+                "bottom": 195
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 215,
+              "y": 449,
+              "b": {
+                "x": 57,
+                "y": 169,
+                "w": 61,
+                "h": 61,
+                "right": 117,
+                "bottom": 229
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 425,
+              "y": 447,
+              "b": {
+                "x": 267,
+                "y": 167,
+                "w": 61,
+                "h": 61,
+                "right": 327,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80,
+            "sx": 320,
+            "sy": 80
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416,
+            "sx": 320,
+            "sy": 165
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 448,
+              "y": 445,
+              "b": {
+                "x": 410,
+                "y": 92,
+                "w": 77,
+                "h": 102,
+                "right": 486,
+                "bottom": 195
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 343,
+              "y": 449,
+              "b": {
+                "x": 313,
+                "y": 168,
+                "w": 61,
+                "h": 61,
+                "right": 373,
+                "bottom": 229
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 553,
+              "y": 447,
+              "b": {
+                "x": 523,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 583,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80,
+            "sx": 320,
+            "sy": 80
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 128,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 165
+          },
+          "gate": [
+            {
+              "k": "gate",
+              "x": 448,
+              "y": 434,
+              "b": {
+                "x": 291,
+                "y": 107,
+                "w": 58,
+                "h": 77,
+                "right": 349,
+                "bottom": 183
+              }
+            }
+          ],
+          "rest": [],
+          "torches": [
+            {
+              "k": "fortTorch",
+              "x": 362,
+              "y": 430,
+              "b": {
+                "x": 204,
+                "y": 149,
+                "w": 61,
+                "h": 61,
+                "right": 264,
+                "bottom": 210
+              }
+            },
+            {
+              "k": "fortTorch",
+              "x": 540,
+              "y": 443,
+              "b": {
+                "x": 382,
+                "y": 162,
+                "w": 61,
+                "h": 61,
+                "right": 442,
+                "bottom": 223
+              }
+            }
+          ],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 320,
+              "y": 445,
+              "b": {
+                "x": 154,
+                "y": 92,
+                "w": 77,
+                "h": 102,
+                "right": 230,
+                "bottom": 195
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 215,
+              "y": 449,
+              "b": {
+                "x": 57,
+                "y": 168,
+                "w": 61,
+                "h": 61,
+                "right": 117,
+                "bottom": 229
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 425,
+              "y": 447,
+              "b": {
+                "x": 267,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 327,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80,
+            "sx": 320,
+            "sy": 80
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416,
+            "sx": 320,
+            "sy": 165
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 560,
+            "sy": 165
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 320,
+              "y": 445,
+              "b": {
+                "x": 154,
+                "y": 92,
+                "w": 77,
+                "h": 102,
+                "right": 230,
+                "bottom": 194
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 215,
+              "y": 449,
+              "b": {
+                "x": 57,
+                "y": 168,
+                "w": 61,
+                "h": 61,
+                "right": 117,
+                "bottom": 229
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 425,
+              "y": 447,
+              "b": {
+                "x": 267,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 327,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80,
+            "sx": 320,
+            "sy": 80
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 165
+          },
+          "gate": [
+            {
+              "k": "gate",
+              "x": 320,
+              "y": 434,
+              "b": {
+                "x": 291,
+                "y": 107,
+                "w": 58,
+                "h": 77,
+                "right": 349,
+                "bottom": 183
+              }
+            }
+          ],
+          "rest": [],
+          "torches": [
+            {
+              "k": "fortTorch",
+              "x": 227,
+              "y": 439,
+              "b": {
+                "x": 197,
+                "y": 158,
+                "w": 61,
+                "h": 61,
+                "right": 257,
+                "bottom": 219
+              }
+            },
+            {
+              "k": "fortTorch",
+              "x": 409,
+              "y": 434,
+              "b": {
+                "x": 379,
+                "y": 153,
+                "w": 61,
+                "h": 61,
+                "right": 439,
+                "bottom": 214
+              }
+            }
+          ],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 448,
+              "y": 445,
+              "b": {
+                "x": 410,
+                "y": 92,
+                "w": 77,
+                "h": 102,
+                "right": 486,
+                "bottom": 195
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 343,
+              "y": 449,
+              "b": {
+                "x": 313,
+                "y": 168,
+                "w": 61,
+                "h": 61,
+                "right": 373,
+                "bottom": 229
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 553,
+              "y": 447,
+              "b": {
+                "x": 523,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 583,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80,
+            "sx": 320,
+            "sy": 80
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "viewport": "844x390",
+      "stages": 6,
+      "rooms": 42,
+      "gateRooms": 6,
+      "restRooms": 12,
+      "gate": 6,
+      "torch": 12,
+      "bedroll": 12,
+      "pot": 12,
+      "errors": 0,
+      "roomErrors": 0,
+      "screenshots": [
+        "g532-844-fort-1-rest-3.png",
+        "g532-844-fort-1-gate-5.png",
+        "g532-844-fort-1-rest-6.png",
+        "g532-844-fort-2-rest-3.png",
+        "g532-844-fort-2-gate-5.png",
+        "g532-844-fort-2-rest-6.png",
+        "g532-844-fort-3-rest-3.png",
+        "g532-844-fort-3-gate-5.png",
+        "g532-844-fort-3-rest-6.png",
+        "g532-844-fort-4-rest-3.png",
+        "g532-844-fort-4-gate-5.png",
+        "g532-844-fort-4-rest-6.png",
+        "g532-844-fort-5-rest-3.png",
+        "g532-844-fort-5-gate-5.png",
+        "g532-844-fort-5-rest-6.png",
+        "g532-844-fort-6-rest-3.png",
+        "g532-844-fort-6-gate-5.png",
+        "g532-844-fort-6-rest-6.png"
+      ],
+      "roomRecords": [
+        {
+          "stage": "fort:1",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 244,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416,
+            "sx": 384,
+            "sy": 172
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 248,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 688,
+            "sy": 168
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 248,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 688,
+            "sy": 168
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 234,
+              "y": 445,
+              "b": {
+                "x": 195,
+                "y": 94,
+                "w": 77,
+                "h": 102,
+                "right": 272,
+                "bottom": 197
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 129,
+              "y": 449,
+              "b": {
+                "x": 98,
+                "y": 170,
+                "w": 61,
+                "h": 61,
+                "right": 159,
+                "bottom": 231
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 339,
+              "y": 447,
+              "b": {
+                "x": 308,
+                "y": 168,
+                "w": 61,
+                "h": 61,
+                "right": 369,
+                "bottom": 229
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 472,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 384,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 167
+          },
+          "gate": [
+            {
+              "k": "gate",
+              "x": 390,
+              "y": 434,
+              "b": {
+                "x": 361,
+                "y": 109,
+                "w": 58,
+                "h": 77,
+                "right": 418,
+                "bottom": 185
+              }
+            }
+          ],
+          "rest": [],
+          "torches": [
+            {
+              "k": "fortTorch",
+              "x": 291,
+              "y": 438,
+              "b": {
+                "x": 260,
+                "y": 159,
+                "w": 61,
+                "h": 61,
+                "right": 321,
+                "bottom": 220
+              }
+            },
+            {
+              "k": "fortTorch",
+              "x": 672,
+              "y": 400,
+              "b": {
+                "x": 642,
+                "y": 121,
+                "w": 61,
+                "h": 61,
+                "right": 702,
+                "bottom": 182
+              }
+            }
+          ],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 234,
+              "y": 445,
+              "b": {
+                "x": 195,
+                "y": 93,
+                "w": 77,
+                "h": 102,
+                "right": 272,
+                "bottom": 195
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 164,
+              "y": 481,
+              "b": {
+                "x": 133,
+                "y": 201,
+                "w": 61,
+                "h": 61,
+                "right": 194,
+                "bottom": 261
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 339,
+              "y": 447,
+              "b": {
+                "x": 308,
+                "y": 167,
+                "w": 61,
+                "h": 61,
+                "right": 369,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 0,
+            "y": 472,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 384,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416,
+            "sx": 384,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 688,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 688,
+            "sy": 167
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 234,
+              "y": 445,
+              "b": {
+                "x": 195,
+                "y": 93,
+                "w": 77,
+                "h": 102,
+                "right": 272,
+                "bottom": 196
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 129,
+              "y": 449,
+              "b": {
+                "x": 98,
+                "y": 169,
+                "w": 61,
+                "h": 61,
+                "right": 159,
+                "bottom": 230
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 339,
+              "y": 447,
+              "b": {
+                "x": 308,
+                "y": 167,
+                "w": 61,
+                "h": 61,
+                "right": 369,
+                "bottom": 228
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 0,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80,
+            "sx": 384,
+            "sy": 80
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 167
+          },
+          "gate": [
+            {
+              "k": "gate",
+              "x": 390,
+              "y": 434,
+              "b": {
+                "x": 361,
+                "y": 108,
+                "w": 58,
+                "h": 77,
+                "right": 418,
+                "bottom": 185
+              }
+            }
+          ],
+          "rest": [],
+          "torches": [
+            {
+              "k": "fortTorch",
+              "x": 296,
+              "y": 429,
+              "b": {
+                "x": 265,
+                "y": 149,
+                "w": 61,
+                "h": 61,
+                "right": 326,
+                "bottom": 210
+              }
+            },
+            {
+              "k": "fortTorch",
+              "x": 470,
+              "y": 446,
+              "b": {
+                "x": 439,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 500,
+                "bottom": 227
+              }
+            }
+          ],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 248,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 168
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 545,
+              "y": 445,
+              "b": {
+                "x": 507,
+                "y": 94,
+                "w": 77,
+                "h": 102,
+                "right": 584,
+                "bottom": 197
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 440,
+              "y": 449,
+              "b": {
+                "x": 410,
+                "y": 170,
+                "w": 61,
+                "h": 61,
+                "right": 471,
+                "bottom": 231
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 650,
+              "y": 447,
+              "b": {
+                "x": 620,
+                "y": 168,
+                "w": 61,
+                "h": 61,
+                "right": 681,
+                "bottom": 229
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 0,
+            "y": 0,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80,
+            "sx": 384,
+            "sy": 80
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416,
+            "sx": 384,
+            "sy": 167
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 167
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 167
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 545,
+              "y": 445,
+              "b": {
+                "x": 507,
+                "y": 93,
+                "w": 77,
+                "h": 102,
+                "right": 584,
+                "bottom": 196
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 440,
+              "y": 449,
+              "b": {
+                "x": 410,
+                "y": 169,
+                "w": 61,
+                "h": 61,
+                "right": 471,
+                "bottom": 230
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 650,
+              "y": 447,
+              "b": {
+                "x": 620,
+                "y": 167,
+                "w": 61,
+                "h": 61,
+                "right": 681,
+                "bottom": 228
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 472,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 384,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 688,
+            "sy": 167
+          },
+          "gate": [
+            {
+              "k": "gate",
+              "x": 390,
+              "y": 434,
+              "b": {
+                "x": 361,
+                "y": 108,
+                "w": 58,
+                "h": 77,
+                "right": 418,
+                "bottom": 185
+              }
+            }
+          ],
+          "rest": [],
+          "torches": [
+            {
+              "k": "fortTorch",
+              "x": 297,
+              "y": 438,
+              "b": {
+                "x": 266,
+                "y": 158,
+                "w": 61,
+                "h": 61,
+                "right": 327,
+                "bottom": 219
+              }
+            },
+            {
+              "k": "fortTorch",
+              "x": 477,
+              "y": 443,
+              "b": {
+                "x": 446,
+                "y": 163,
+                "w": 61,
+                "h": 61,
+                "right": 507,
+                "bottom": 224
+              }
+            }
+          ],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 688,
+            "sy": 167
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 234,
+              "y": 445,
+              "b": {
+                "x": 195,
+                "y": 93,
+                "w": 77,
+                "h": 102,
+                "right": 272,
+                "bottom": 196
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 129,
+              "y": 449,
+              "b": {
+                "x": 98,
+                "y": 169,
+                "w": 61,
+                "h": 61,
+                "right": 159,
+                "bottom": 230
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 339,
+              "y": 447,
+              "b": {
+                "x": 308,
+                "y": 167,
+                "w": 61,
+                "h": 61,
+                "right": 369,
+                "bottom": 228
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 0,
+            "y": 472,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 384,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416,
+            "sx": 384,
+            "sy": 167
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 167
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 234,
+              "y": 445,
+              "b": {
+                "x": 195,
+                "y": 93,
+                "w": 77,
+                "h": 102,
+                "right": 272,
+                "bottom": 195
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 164,
+              "y": 481,
+              "b": {
+                "x": 133,
+                "y": 201,
+                "w": 61,
+                "h": 61,
+                "right": 194,
+                "bottom": 261
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 339,
+              "y": 447,
+              "b": {
+                "x": 308,
+                "y": 167,
+                "w": 61,
+                "h": 61,
+                "right": 369,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 472,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 384,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 688,
+            "sy": 167
+          },
+          "gate": [
+            {
+              "k": "gate",
+              "x": 390,
+              "y": 434,
+              "b": {
+                "x": 361,
+                "y": 108,
+                "w": 58,
+                "h": 77,
+                "right": 418,
+                "bottom": 185
+              }
+            }
+          ],
+          "rest": [],
+          "torches": [
+            {
+              "k": "fortTorch",
+              "x": 301,
+              "y": 430,
+              "b": {
+                "x": 270,
+                "y": 150,
+                "w": 61,
+                "h": 61,
+                "right": 331,
+                "bottom": 211
+              }
+            },
+            {
+              "k": "fortTorch",
+              "x": 468,
+              "y": 441,
+              "b": {
+                "x": 437,
+                "y": 161,
+                "w": 61,
+                "h": 61,
+                "right": 498,
+                "bottom": 222
+              }
+            }
+          ],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 688,
+            "sy": 167
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 390,
+              "y": 459,
+              "b": {
+                "x": 351,
+                "y": 108,
+                "w": 77,
+                "h": 102,
+                "right": 428,
+                "bottom": 210
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 308,
+              "y": 441,
+              "b": {
+                "x": 277,
+                "y": 162,
+                "w": 61,
+                "h": 61,
+                "right": 338,
+                "bottom": 222
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 495,
+              "y": 461,
+              "b": {
+                "x": 464,
+                "y": 182,
+                "w": 61,
+                "h": 61,
+                "right": 525,
+                "bottom": 242
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 0,
+            "y": 472,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 384,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416,
+            "sx": 384,
+            "sy": 167
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 688,
+            "sy": 167
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 688,
+            "sy": 167
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 234,
+              "y": 445,
+              "b": {
+                "x": 195,
+                "y": 93,
+                "w": 77,
+                "h": 102,
+                "right": 272,
+                "bottom": 196
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 129,
+              "y": 449,
+              "b": {
+                "x": 98,
+                "y": 169,
+                "w": 61,
+                "h": 61,
+                "right": 159,
+                "bottom": 230
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 339,
+              "y": 447,
+              "b": {
+                "x": 308,
+                "y": 167,
+                "w": 61,
+                "h": 61,
+                "right": 369,
+                "bottom": 228
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 0,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80,
+            "sx": 384,
+            "sy": 80
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 234,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 76,
+            "y": 389,
+            "sx": 76,
+            "sy": 155
+          },
+          "gate": [
+            {
+              "k": "gate",
+              "x": 390,
+              "y": 434,
+              "b": {
+                "x": 361,
+                "y": 123,
+                "w": 58,
+                "h": 77,
+                "right": 418,
+                "bottom": 200
+              }
+            }
+          ],
+          "rest": [],
+          "torches": [
+            {
+              "k": "fortTorch",
+              "x": 289,
+              "y": 431,
+              "b": {
+                "x": 258,
+                "y": 166,
+                "w": 61,
+                "h": 61,
+                "right": 319,
+                "bottom": 227
+              }
+            },
+            {
+              "k": "fortTorch",
+              "x": 467,
+              "y": 441,
+              "b": {
+                "x": 436,
+                "y": 176,
+                "w": 61,
+                "h": 61,
+                "right": 497,
+                "bottom": 237
+              }
+            }
+          ],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 167
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 545,
+              "y": 445,
+              "b": {
+                "x": 507,
+                "y": 93,
+                "w": 77,
+                "h": 102,
+                "right": 584,
+                "bottom": 196
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 440,
+              "y": 449,
+              "b": {
+                "x": 410,
+                "y": 169,
+                "w": 61,
+                "h": 61,
+                "right": 471,
+                "bottom": 230
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 650,
+              "y": 447,
+              "b": {
+                "x": 620,
+                "y": 167,
+                "w": 61,
+                "h": 61,
+                "right": 681,
+                "bottom": 228
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 0,
+            "y": 0,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80,
+            "sx": 384,
+            "sy": 80
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416,
+            "sx": 384,
+            "sy": 167
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 688,
+            "sy": 167
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416,
+            "sx": 688,
+            "sy": 167
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 234,
+              "y": 445,
+              "b": {
+                "x": 195,
+                "y": 93,
+                "w": 77,
+                "h": 102,
+                "right": 272,
+                "bottom": 196
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 129,
+              "y": 449,
+              "b": {
+                "x": 98,
+                "y": 169,
+                "w": 61,
+                "h": 61,
+                "right": 159,
+                "bottom": 230
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 339,
+              "y": 447,
+              "b": {
+                "x": 308,
+                "y": 167,
+                "w": 61,
+                "h": 61,
+                "right": 369,
+                "bottom": 228
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 472,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 384,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [
+            {
+              "k": "gate",
+              "x": 390,
+              "y": 434,
+              "b": {
+                "x": 361,
+                "y": 107,
+                "w": 58,
+                "h": 77,
+                "right": 418,
+                "bottom": 184
+              }
+            }
+          ],
+          "rest": [],
+          "torches": [
+            {
+              "k": "fortTorch",
+              "x": 293,
+              "y": 429,
+              "b": {
+                "x": 262,
+                "y": 148,
+                "w": 61,
+                "h": 61,
+                "right": 323,
+                "bottom": 209
+              }
+            },
+            {
+              "k": "fortTorch",
+              "x": 481,
+              "y": 434,
+              "b": {
+                "x": 450,
+                "y": 153,
+                "w": 61,
+                "h": 61,
+                "right": 511,
+                "bottom": 214
+              }
+            }
+          ],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416,
+            "sx": 80,
+            "sy": 166
+          },
+          "gate": [],
+          "rest": [
+            {
+              "k": "rest",
+              "x": 545,
+              "y": 445,
+              "b": {
+                "x": 507,
+                "y": 93,
+                "w": 77,
+                "h": 102,
+                "right": 584,
+                "bottom": 195
+              }
+            }
+          ],
+          "torches": [],
+          "bedrolls": [
+            {
+              "k": "fortBedroll",
+              "x": 440,
+              "y": 449,
+              "b": {
+                "x": 410,
+                "y": 169,
+                "w": 61,
+                "h": 61,
+                "right": 471,
+                "bottom": 229
+              }
+            }
+          ],
+          "pots": [
+            {
+              "k": "fortCampPot",
+              "x": 650,
+              "y": 447,
+              "b": {
+                "x": 620,
+                "y": 167,
+                "w": 61,
+                "h": 61,
+                "right": 681,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 0,
+            "y": 472,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752,
+            "sx": 384,
+            "sy": 280
+          },
+          "gate": [],
+          "rest": [],
+          "torches": [],
+          "bedrolls": [],
+          "pots": [],
+          "issues": []
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "errors": [],
+  "passed": true,
+  "summary": {
+    "stages": 18,
+    "rooms": 126,
+    "gateRooms": 18,
+    "restRooms": 36,
+    "screenshots": 54
+  }
+}

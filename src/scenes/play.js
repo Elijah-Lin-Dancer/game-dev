@@ -519,7 +519,7 @@ export class Play extends Phaser.Scene {
     this.paintFloorAndWalls(room);
     if (this.markSeen) this.markSeen('rooms', t);
     this.spawnRoomEnemies(room);
-    this.spawnRoomProps(room);
+    this.spawnRoomProps(room, fromDir);
     (room.dropState || []).forEach((d) => this.dropItem(d.x, d.y, d.kind, d.up, d.id));
 
     // 从哪个门进来，就落在对面的门口
@@ -1484,7 +1484,7 @@ export class Play extends Phaser.Scene {
   }
 
   /* ---------- 叙事：NPC、房间事件、周目 ---------- */
-  spawnRoomProps(room) {
+  spawnRoomProps(room, fromDir = null) {
     const put = (kind, type, x, y, sprite, pb) => {
       const spr = this.add.sprite(x, y, sprite, 0).setScale(2).setDepth(2 + y / 1000);
       spr.setOrigin(0.5, pb ? 1 : 0.5);
@@ -1590,7 +1590,7 @@ export class Play extends Phaser.Scene {
     }
 
     if (t === 'gate') {
-      const spot = this.findFreeSpot(170);
+      const spot = fortRoom ? this.findFortGateSpot(room, fromDir) : this.findFreeSpot(170);
       if (fortRoom) {
         const p = put('gate', 'gate', spot.x, spot.y, 'fortGate', true);
         p.spr.setScale(1.2);
@@ -1600,20 +1600,22 @@ export class Play extends Phaser.Scene {
         p.spr.setScale(2.6).setTint(0xffd479);
         this.tweens.add({ targets: p.spr, alpha: 0.72, duration: 720, yoyo: true, repeat: -1 });
       }
-      if (fortRoom) this.spawnFortGateTorch(room);
+      if (fortRoom) this.spawnFortGateTorch(room, fromDir, spot);
       return;
     }
 
     if (t === 'rest') {
       // G5-18：竹林茶摊的矮炉更高，避开 HUD；其他章节保持原来的自由落点。
-      const spot = bambooRoom
-        ? this.findHudSafeSpot(130, 150, this.cameras.main.width * 0.20, this.cameras.main.width * 0.78)
-        : this.findFreeSpot(120);
+      const spot = fortRoom
+        ? this.findFortRestSpot(room, fromDir)
+        : (bambooRoom
+          ? this.findHudSafeSpot(130, 150, this.cameras.main.width * 0.20, this.cameras.main.width * 0.78)
+          : this.findFreeSpot(120));
       // G5-12：熔岩地心的休息篝火用低矮火山岩火塘；G5-18：竹林用竹炉茶摊；其他章节仍回退通用篝火。
       if (fortRoom) {
         const p = put('rest', 'rest', spot.x, spot.y, 'fortRest', true);
         p.spr.setScale(1.6).play('fort-rest-burn');
-        this.spawnFortCamp(room);
+        this.spawnFortCamp(room, spot, fromDir, spot.camp);
       } else if (lavaRoom) {
         const p = put('rest', 'rest', spot.x, spot.y, 'lavaRest', true);
         p.spr.setScale(1.5).play('lava-rest-burn');
@@ -1632,17 +1634,50 @@ export class Play extends Phaser.Scene {
     if (fortTheme && (t === 'battle' || t === 'elite') && room.idx === 3) this.spawnFortWreck(room);
   }
 
-  /* G5-31 共用的 decor 落点：先试手工锚点，再按可见区域网格兜底；side<0 只取左半，side>0 只取右半。 */
-  findFortDecorSpot(anchors, side, room, i, margin = 34) {
+  /* G5-32：按真实进门方向预测相机落点；道具必须完整落在 HUD 下方和屏幕边缘内。 */
+  playerEntryPos(fromDir) {
+    if (!fromDir) return { x: RW / 2, y: RH / 2 };
+    const back = OPPOSITE[fromDir];
+    if (back === 'l') return { x: TILE * 2.5, y: RH / 2 };
+    if (back === 'r') return { x: RW - TILE * 2.5, y: RH / 2 };
+    if (back === 'u') return { x: RW / 2, y: TILE * 2.5 };
+    return { x: RW / 2, y: RH - TILE * 2.5 };
+  }
+
+  cameraScrollAt(pos) {
     const cam = this.cameras.main;
-    const scrollY = Math.max(0, RH / 2 - cam.height / 2);
+    return {
+      x: Phaser.Math.Clamp(pos.x - cam.width / 2, 0, Math.max(0, RW - cam.width)),
+      y: Phaser.Math.Clamp(pos.y - cam.height / 2, 0, Math.max(0, RH - cam.height)),
+    };
+  }
+
+  screenBoxOk(x, y, w, h, fromDir, bottomOrigin = false) {
+    const cam = this.cameras.main;
+    const scroll = this.cameraScrollAt(this.playerEntryPos(fromDir));
+    const left = x - w / 2 - scroll.x;
+    const right = x + w / 2 - scroll.x;
+    const top = (bottomOrigin ? y - h : y - h / 2) - scroll.y;
+    const bottom = (bottomOrigin ? y : y + h / 2) - scroll.y;
+    return left >= 34 && right <= cam.width - 34 && top >= 86 && bottom <= cam.height - 54;
+  }
+
+  /* G5-32：按真实包围盒避让已有摆件；只看中心距离会让高件（机关 / 篝火）和火把视觉重叠。 */
+  bboxClearOfProps(x, y, w, h, bottomOrigin = false, pad = 4) {
+    const top = (bottomOrigin ? y - h : y - h / 2) - pad;
+    const rect = new Phaser.Geom.Rectangle(x - w / 2 - pad, top, w + pad * 2, h + pad * 2);
+    return !this.props.some((p) => p.spr && p.spr.active &&
+      Phaser.Geom.Intersects.RectangleToRectangle(rect, p.spr.getBounds()));
+  }
+
+  /* G5-31 共用的 decor 落点：先试手工锚点，再按可见区域网格兜底；side<0 只取左半，side>0 只取右半。 */
+  findFortDecorSpot(anchors, side, room, i, margin = 34, fromDir = null) {
+    const entry = this.playerEntryPos(fromDir);
     const ok = (x, y) => {
-      // 640 视口下房间两侧会被裁掉；所有小件统一留在 14%–84% 的安全横带内。
-      if (x < RW * 0.14 || x > RW * 0.84) return false;
+      if (!this.screenBoxOk(x, y, 64, 64, fromDir)) return false;
       if (this.isWallArea(x, y, margin)) return false;
-      if (y - scrollY < 150 || y - scrollY > cam.height - 130) return false;
-      if (Math.abs(x - RW / 2) < 80 && Math.abs(y - RH / 2) < 80) return false;
-      if (this.props.some((p) => p.spr && Phaser.Math.Distance.Between(x, y, p.spr.x, p.spr.y) < 64)) return false;
+      if (Math.abs(x - entry.x) < 80 && Math.abs(y - entry.y) < 80) return false;
+      if (!this.bboxClearOfProps(x, y, 64, 64)) return false;
       if (this.decor.some((d) => Phaser.Math.Distance.Between(x, y, d.x, d.y) < 84)) return false;
       return true;
     };
@@ -1668,15 +1703,122 @@ export class Play extends Phaser.Scene {
     return null;
   }
 
+  /* G5-32：gate 机关本体也必须落在真实进门后的屏内；否则拉杆交互会看不到。 */
+  findFortGateSpot(room, fromDir = null) {
+    const cam = this.cameras.main;
+    const entry = this.playerEntryPos(fromDir);
+    const scroll = this.cameraScrollAt(entry);
+    const reach = this.reachableTiles();
+    const ok = (x, y) => {
+      if (!this.screenBoxOk(x, y, 58, 77, fromDir, true)) return false;
+      if (!reach.has(Math.floor(x / TILE) + ',' + Math.floor(y / TILE))) return false;
+      if (this.isWallArea(x, y, 34)) return false;
+      if (Phaser.Math.Distance.Between(x, y, entry.x, entry.y) < 96) return false;
+      if (!this.bboxClearOfProps(x, y, 58, 77, true)) return false;
+      if (this.decor.some((d) => Phaser.Math.Distance.Between(x, y, d.x, d.y) < 84)) return false;
+      return true;
+    };
+    const back = fromDir ? OPPOSITE[fromDir] : null;
+    const fy = back === 'd' ? 0.47 : 0.55;
+    const fr = [[0.50, fy], [0.34, 0.55], [0.66, 0.55], [0.25, 0.58], [0.75, 0.58]];
+    for (const [fx, yf] of fr) {
+      const x = scroll.x + cam.width * fx;
+      const y = scroll.y + cam.height * yf;
+      if (ok(x, y)) return { x, y };
+    }
+    for (let y = TILE * 3; y <= RH - TILE * 3; y += 16) {
+      for (let x = TILE * 3; x <= RW - TILE * 3; x += 16) {
+        if (ok(x, y)) return { x, y };
+      }
+    }
+    return { x: scroll.x + cam.width * 0.5, y: scroll.y + cam.height * 0.55 };
+  }
+
+  /* G5-32：rest 房篝火优先落在 HUD 下方、屏幕内的中心带；进房方向决定偏向哪一侧。
+   * 先找一个能同时放下铺盖和吊锅的火点，避免火在屏内、两件陈设却被墙挤到屏外。 */
+  findFortCampAt(fire, fromDir = null, reach = null) {
+    const entry = this.playerEntryPos(fromDir);
+    const open = reach || this.reachableTiles();
+    const ok = (x, y) => {
+      if (!this.screenBoxOk(x, y, 64, 64, fromDir)) return false;
+      if (!open.has(Math.floor(x / TILE) + ',' + Math.floor(y / TILE))) return false;
+      if (this.isWallArea(x, y, 34)) return false;
+      if (Math.abs(x - entry.x) < 72 && Math.abs(y - entry.y) < 72) return false;
+      if (!this.bboxClearOfProps(x, y, 64, 64)) return false;
+      if (this.decor.some((d) => Phaser.Math.Distance.Between(x, y, d.x, d.y) < 84)) return false;
+      if (Phaser.Math.Distance.Between(x, y, fire.x, fire.y) < 78) return false;
+      return true;
+    };
+    const bedOffsets = [[-105, 4], [-86, 20], [-122, 2], [-70, 36], [-105, 34], [-82, -18],
+      [105, 4], [86, 20], [122, 2], [70, 36], [105, 34], [82, -18]];
+    const potOffsets = [[105, 2], [86, 18], [122, 0], [70, 34], [105, 30], [82, -18],
+      [-105, 2], [-86, 18], [-122, 0], [-70, 34], [-105, 30], [-82, -18]];
+    let bed = null;
+    for (const [dx, dy] of bedOffsets) {
+      if (ok(fire.x + dx, fire.y + dy)) { bed = { x: fire.x + dx, y: fire.y + dy }; break; }
+    }
+    if (!bed) return null;
+    for (const [dx, dy] of potOffsets) {
+      const p = { x: fire.x + dx, y: fire.y + dy };
+      if (!ok(p.x, p.y)) continue;
+      if (Phaser.Math.Distance.Between(p.x, p.y, bed.x, bed.y) < 92) continue;
+      return { bed, pot: p };
+    }
+    return null;
+  }
+
+  findFortRestSpot(room, fromDir = null) {
+    const cam = this.cameras.main;
+    const entry = this.playerEntryPos(fromDir);
+    const scroll = this.cameraScrollAt(entry);
+    const reach = this.reachableTiles();
+    const okFire = (x, y) => {
+      if (!this.screenBoxOk(x, y, 77, 102, fromDir, true)) return false;
+      if (!reach.has(Math.floor(x / TILE) + ',' + Math.floor(y / TILE))) return false;
+      if (this.isWallArea(x, y, 40)) return false;
+      if (Math.abs(x - entry.x) < 92 && Math.abs(y - entry.y) < 92) return false;
+      if (!this.bboxClearOfProps(x, y, 77, 102, true)) return false;
+      if (this.decor.some((d) => Phaser.Math.Distance.Between(x, y, d.x, d.y) < 88)) return false;
+      return true;
+    };
+    const back = fromDir ? OPPOSITE[fromDir] : null;
+    const prefX = back === 'r' ? 0.30 : (back === 'l' ? 0.70 : 0.50);
+    const fr = [
+      [prefX, 0.58], [1 - prefX, 0.58], [0.50, 0.62],
+      [0.30, 0.55], [0.70, 0.55], [0.25, 0.68], [0.75, 0.68],
+    ];
+    for (const [fx, fy] of fr) {
+      const x = scroll.x + cam.width * fx;
+      const y = scroll.y + cam.height * fy;
+      if (!okFire(x, y)) continue;
+      const camp = this.findFortCampAt({ x, y }, fromDir, reach);
+      if (camp) return { x, y, camp };
+    }
+    let fallback = null;
+    for (let y = TILE * 3; y <= RH - TILE * 3; y += 16) {
+      for (let x = TILE * 3; x <= RW - TILE * 3; x += 16) {
+        if (!okFire(x, y)) continue;
+        if (!fallback) fallback = { x, y, camp: null };
+        const camp = this.findFortCampAt({ x, y }, fromDir, reach);
+        if (camp) return { x, y, camp };
+      }
+    }
+    if (fallback) return fallback;
+    return { x: scroll.x + cam.width * 0.5, y: scroll.y + cam.height * 0.6, camp: null };
+  }
+
   /* G5-31：旧堡 gate 房两侧的立式火把。只做 decor，不挡门、不接交互。 */
-  spawnFortGateTorch(room) {
-    const sides = [
+  spawnFortGateTorch(room, fromDir = null, gate = null) {
+    const sides = gate ? [
+      { side: -1, anchors: [[gate.x - 94, gate.y + 2], [gate.x - 84, gate.y + 6], [gate.x - 102, gate.y - 2], [gate.x - 88, gate.y + 16]] },
+      { side: 1, anchors: [[gate.x + 94, gate.y + 2], [gate.x + 84, gate.y + 6], [gate.x + 102, gate.y - 2], [gate.x + 88, gate.y + 16]] },
+    ] : [
       { side: -1, anchors: [[RW * 0.18, RH * 0.55], [RW * 0.26, RH * 0.55], [RW * 0.30, RH * 0.50], [RW * 0.22, RH * 0.48], [RW * 0.16, RH * 0.58], [RW * 0.12, RH * 0.52]] },
       { side: 1, anchors: [[RW * 0.82, RH * 0.55], [RW * 0.78, RH * 0.55], [RW * 0.74, RH * 0.50], [RW * 0.80, RH * 0.48], [RW * 0.82, RH * 0.58], [RW * 0.76, RH * 0.52]] },
     ];
     for (let i = 0; i < 2; i += 1) {
       const s = sides[i];
-      const spot = this.findFortDecorSpot(s.anchors, s.side, room, i, 34);
+      const spot = this.findFortDecorSpot(s.anchors, s.side, room, i, 34, fromDir);
       if (!spot) continue;
       const spr = this.add.image(spot.x, spot.y, 'fortTorch').setDepth(0.45 + spot.y / 10000).setAlpha(0.94);
       spr.setScale(0.95);
@@ -1686,22 +1828,27 @@ export class Play extends Phaser.Scene {
     }
   }
 
-  /* G5-31：旧堡 rest 房的铺盖卷 + 吊锅。两件都只做 decor，篝火本身仍是可交互的 fortRest。 */
-  spawnFortCamp(room) {
-    const items = [
-      { key: 'fortBedroll', side: -1, scale: 0.95, anchors: [[RW * 0.20, RH * 0.54], [RW * 0.24, RH * 0.56], [RW * 0.18, RH * 0.50], [RW * 0.30, RH * 0.52], [RW * 0.26, RH * 0.58], [RW * 0.22, RH * 0.46]] },
-      { key: 'fortCampPot', side: 1, scale: 0.95, anchors: [[RW * 0.80, RH * 0.54], [RW * 0.78, RH * 0.56], [RW * 0.74, RH * 0.50], [RW * 0.70, RH * 0.52], [RW * 0.82, RH * 0.54], [RW * 0.64, RH * 0.46]] },
-    ];
-    for (let i = 0; i < items.length; i += 1) {
-      const item = items[i];
-      const spot = this.findFortDecorSpot(item.anchors, item.side, room, i, 34);
-      if (!spot) continue;
-      const spr = this.add.image(spot.x, spot.y, item.key).setDepth(0.45 + spot.y / 10000).setAlpha(0.94);
-      spr.setScale(item.scale);
-      if (item.side > 0) spr.setFlipX(true);
+  /* G5-31：旧堡 rest 房的铺盖卷 + 吊锅。两件都只做 decor，篝火本身仍是可交互的 fortRest。
+   * G5-32：优先使用找火点时已经算好的左右两侧落点，确保三件陈设都在屏内。 */
+  spawnFortCamp(room, fire, fromDir = null, camp = null) {
+    const add = (key, pos, side) => {
+      const spr = this.add.image(pos.x, pos.y, key).setDepth(0.45 + pos.y / 10000).setAlpha(0.94);
+      spr.setScale(0.95);
+      if (side > 0) spr.setFlipX(true);
       this.roomWrap.add(spr);
-      this.decor.push({ key: item.key, spr, x: spot.x, y: spot.y, scale: item.scale });
+      this.decor.push({ key, spr, x: pos.x, y: pos.y, scale: 0.95 });
+    };
+    const c = camp || this.findFortCampAt(fire, fromDir);
+    if (c) {
+      add('fortBedroll', c.bed, -1);
+      add('fortCampPot', c.pot, 1);
+      return;
     }
+    // 兜底只放能通过屏幕、墙体和间距检查的一侧；宁可少一件，也不把陈设塞到屏外。
+    const bed = this.findFortDecorSpot([[fire.x - 105, fire.y + 4]], -1, room, 0, 34, fromDir);
+    if (bed) add('fortBedroll', bed, -1);
+    const pot = this.findFortDecorSpot([[fire.x + 105, fire.y + 2]], 1, room, 1, 34, fromDir);
+    if (pot) add('fortCampPot', pot, 1);
   }
 
   /* G5-29：旧堡最深战斗房的重型残骸。只放 1 件 96×96 大物，仍不占碰撞格、不进 props。 */
