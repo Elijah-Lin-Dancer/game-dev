@@ -98,11 +98,12 @@ async function main() {
 
   for (const vp of VIEWPORTS) {
     const { ctx, page, errors } = await openPage(browser, base, vp);
-    const vpOut = { viewport: `${vp.w}x${vp.h}`, stages: 6, rooms: 0, gateRooms: 0, restRooms: 0, gate: 0, torch: 0, bedroll: 0, pot: 0, errors: 0, roomErrors: 0, screenshots: [], roomRecords: [] };
+    const vpOut = { viewport: `${vp.w}x${vp.h}`, stages: 0, rooms: 0, gateRooms: 0, restRooms: 0, gate: 0, torch: 0, bedroll: 0, pot: 0, errors: 0, roomErrors: 0, screenshots: [], roomRecords: [] };
     const stages = IS_PAGES ? (vp.tag === '960' ? [1, 2, 3, 4, 5, 6] : [2]) : [1, 2, 3, 4, 5, 6];
     for (const stage of stages) {
       await startStage(page, stage);
       const plan = await page.evaluate("window.__dbg.plan()");
+      vpOut.stages += 1;
       vpOut.rooms += plan.length;
       for (let i = 0; i < plan.length; i += 1) {
         if (i > 0) {

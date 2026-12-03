@@ -1,6 +1,6 @@
 # BATCH71 · G5-32 旧堡 gate / rest 真实进房可见性
 
-**状态**：功能、三视口本地审计、构建、全量回归完成；文档提交后工作树保持 clean。  
+**状态**：功能、三视口本地审计、Pages 验收、构建、全量回归、飞书归档均已完成；文档提交后工作树保持 clean。  
 **范围**：只修旧堡主线 `fort:1..6` 的 gate / rest 房陈设落点，不改机关 / 篝火的交互、数值、掉落和碰撞。
 
 ## 1. 本轮起点
@@ -60,7 +60,7 @@ this.spawnRoomProps(room, fromDir);
 - 要求可达 tile、`isWallArea(x,y,34)`、距进门点 ≥96、无 prop 包围盒相交；
 - 网格兜底仍保持“先候选、后全房”。
 
-`spawnFortGateTorch(room, fromDir, gate)` 改为以 gate 为中心，左右各取 `gate.x ± 84~102`、`gate.y -2~+16`，形成对称火把；无 gate 时保留旧的绝对锚点兜底。
+`spawnFortGateTorch(room, fromDir, gate)` 改为以 gate 为中心，左右优先各取 `gate.x ± 84~102`、`gate.y -2~+16`；任一侧被墙体占住时，`findFortDecorSpot` 走全房网格兜底，仍保证两件火把可见，但不强求严格对称。无 gate 时保留旧的绝对锚点兜底。
 
 ### 3.3 rest 房
 
@@ -112,7 +112,7 @@ this.spawnRoomProps(room, fromDir);
 ### 5.1 gate 同房对照
 
 左：G5-31，机关本体在屏外，只剩火把与「机关」提示。  
-右：G5-32，机关本体 + 两侧火把完整可见。
+右：G5-32，机关本体 + 两把火把完整可见；该房左侧被墙占住，火把落在右侧，仍不重叠。
 
 ![G5-32 gate before/after](revamp/g5-3d/fort-visibility-gate-before-after.png)
 
@@ -165,6 +165,7 @@ this.spawnRoomProps(room, fromDir);
 - `gate` / `rest` 的交互逻辑、数值、掉落和碰撞没有改动；本批只改出生落点。
 - 自动验收只检查屏幕包围盒、可达、墙体、间距和交互入口，不等同于逐像素人工审美验收。
 - `findFortGateSpot` / `findFortRestSpot` 在极端墙体布局下会走网格兜底，可能出现位置不完全居中；本次六关三视口未出现。
+- gate 两侧火把在墙体挤压时可能落在同侧，但两件都可见、都不与 gate 本体相交；严格对称不是本批硬约束。
 - G5-28 / G5-29 的战斗房 debris / wreck 在垂直进门时仍可能被屏幕边缘裁切，未纳入本批；下一批可单独处理。
 - `gate` 的实际键盘交互路径（`E` → `interact` → `pullGate`）未改；审计用 `__dbg.pull()` 验证机关打开，避免天赋面板遮挡造成的测试假阴性。
 
@@ -178,8 +179,30 @@ this.spawnRoomProps(room, fromDir);
 
 ## 9. Pages 验收
 
->> 待部署后回填。
+站点：`https://elijah-lin-dancer.github.io/game-dev/`  
+审计：`docs/audit/PLAYTEST-FORT-VISIBILITY-PAGES-G5-32.json`
+
+线上入口已切到 `dist/assets.111a2f71.js` + `dist/game.9516a579.js`；`dist/game.9516a579.js` 线上为 407,879 B，字体线上为 133,736 B。
+
+| 视口 | 关卡 | 房间 | gate 房 | rest 房 | gate 本体 | 火把 | 铺盖 | 吊锅 | errors |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 960×540 | 6 | 42 | 6 | 12 | 6 | 12 | 12 | 12 | 0 |
+| 640×360 | 1 | 7 | 1 | 2 | 1 | 2 | 2 | 2 | 0 |
+| 844×390 | 1 | 7 | 1 | 2 | 1 | 2 | 2 | 2 | 0 |
+| **合计** | **8** | **56** | **8** | **16** | **8** | **16** | **16** | **16** | **0** |
+
+`passed: true`，`roomErrors: 0`，`failures: []`，`errors: []`。Pages 截图共 24 张，前缀 `g532-pages-*`。
+
+Pages 回归：
+
+| 检查 | 结果 |
+| --- | --- |
+| `npm run audit:pages` | `passed: true`，6 章 / 36 关 / 36 屏 |
+| `npm run audit:font:pages` | `passed: true`，线上字体 133,736 B |
 
 ## 10. 提交与飞书
 
->> 待提交 / 上传后回填。
+- 功能提交：`ac4541c feat(g5): G5-32 fort gate rest visibility`（已 push）
+- 审计脚本：`tools/audit_fort_visibility.mjs`；本地 / Pages 共用，`BASE_URL` 切换线上
+- 飞书归档：https://my.feishu.cn/file/KJh9bTEERoy2rsxsz77clhx4n2b
+- `file_token`：`KJh9bTEERoy2rsxsz77clhx4n2b`
