@@ -1630,8 +1630,8 @@ export class Play extends Phaser.Scene {
     }
 
     // G5-28：旧堡普通 / 精英战斗房补低矮地面杂物；G5-29 给旧堡最深战斗房再加一件 96px 重型残骸。
-    if (fortTheme && (t === 'battle' || t === 'elite')) this.spawnFortDebris(room);
-    if (fortTheme && (t === 'battle' || t === 'elite') && room.idx === 3) this.spawnFortWreck(room);
+    if (fortTheme && (t === 'battle' || t === 'elite')) this.spawnFortDebris(room, fromDir);
+    if (fortTheme && (t === 'battle' || t === 'elite') && room.idx === 3) this.spawnFortWreck(room, fromDir);
   }
 
   /* G5-32：按真实进门方向预测相机落点；道具必须完整落在 HUD 下方和屏幕边缘内。 */
@@ -1668,6 +1668,13 @@ export class Play extends Phaser.Scene {
     const rect = new Phaser.Geom.Rectangle(x - w / 2 - pad, top, w + pad * 2, h + pad * 2);
     return !this.props.some((p) => p.spr && p.spr.active &&
       Phaser.Geom.Intersects.RectangleToRectangle(rect, p.spr.getBounds()));
+  }
+
+  /* G5-33：战斗房杂物 / 重型残骸也必须避让已有 decor，避免 96px 大物压住小杂物。 */
+  bboxClearOfDecor(x, y, w, h, pad = 4) {
+    const rect = new Phaser.Geom.Rectangle(x - w / 2 - pad, y - h / 2 - pad, w + pad * 2, h + pad * 2);
+    return !this.decor.some((d) => d.spr && d.spr.active &&
+      Phaser.Geom.Intersects.RectangleToRectangle(rect, d.spr.getBounds()));
   }
 
   /* G5-31 共用的 decor 落点：先试手工锚点，再按可见区域网格兜底；side<0 只取左半，side>0 只取右半。 */
@@ -1851,10 +1858,11 @@ export class Play extends Phaser.Scene {
     if (pot) add('fortCampPot', pot, 1);
   }
 
-  /* G5-29：旧堡最深战斗房的重型残骸。只放 1 件 96×96 大物，仍不占碰撞格、不进 props。 */
-  spawnFortWreck(room) {
+  /* G5-29：旧堡最深战斗房的重型残骸；G5-33 按真实进门相机过滤屏幕位置。 */
+  spawnFortWreck(room, fromDir = null) {
     const keys = ['fortWreckCart', 'fortWreckRack', 'fortWreckMill'];
     const scales = { fortWreckCart: 1.0, fortWreckRack: 1.0, fortWreckMill: 1.0 };
+    const entry = this.playerEntryPos(fromDir);
     const anchors = [
       [RW * 0.34, RH * 0.40], [RW * 0.66, RH * 0.40],
       [RW * 0.30, RH * 0.44], [RW * 0.70, RH * 0.44],
@@ -1864,60 +1872,31 @@ export class Play extends Phaser.Scene {
       [RW * 0.20, RH * 0.56], [RW * 0.60, RH * 0.56],
     ];
     const key = keys[Phaser.Math.Between(0, keys.length - 1)];
+    const ok = (x, y) => {
+      if (!this.screenBoxOk(x, y, 96, 96, fromDir)) return false;
+      if (this.isWallArea(x, y, 48)) return false;
+      if (Math.abs(x - entry.x) < 100 && Math.abs(y - entry.y) < 100) return false;
+      if (!this.bboxClearOfProps(x, y, 96, 96)) return false;
+      if (!this.bboxClearOfDecor(x, y, 96, 96, 6)) return false;
+      return true;
+    };
     let spot = null;
     const start = (room.idx * 3 + 1) % anchors.length;
     for (let k = 0; k < anchors.length; k += 1) {
       const a = anchors[(start + k) % anchors.length];
       const x = a[0] + Phaser.Math.Between(-14, 14);
       const y = a[1] + Phaser.Math.Between(-10, 10);
-      if (this.isWallArea(x, y, 48)) continue;
-      // 96px 大物不能钻到顶部 HUD：按房间/视口推玩家居中时的屏幕 Y。
-      const cam = this.cameras.main;
-      const scrollY = Math.max(0, RH / 2 - cam.height / 2);
-      if (y - scrollY < 145) continue;
-      if (Math.abs(x - RW / 2) < 100 && Math.abs(y - RH / 2) < 100) continue;
-      if (this.props.some((p) => p.spr && Phaser.Math.Distance.Between(x, y, p.spr.x, p.spr.y) < 96)) continue;
-      if (this.decor.some((d) => Phaser.Math.Distance.Between(x, y, d.x, d.y) < 120)) continue;
-      spot = { x, y };
-      break;
+      if (ok(x, y)) { spot = { x, y }; break; }
     }
-    // 锚点全被墙 / 小杂物占住时，在房间中部再扫一圈，保证每关最深战斗房都有 1 件大物。
+    // 锚点全被墙 / 小杂物占住时，按 16px 网格找屏幕内、无包围盒冲突的兜底点。
     if (!spot) {
-      const cam = this.cameras.main;
-      const scrollY = Math.max(0, RH / 2 - cam.height / 2);
-      // 只扫房间左侧 2/3：右侧在 960 视口下容易贴边裁切；收集全部可用点后随机取一个，避免每关都挤在最左。
-      const maxX = RW * 0.68;
       const candidates = [];
       for (let y = TILE * 3; y <= RH - TILE * 3; y += 16) {
-        for (let x = TILE * 4; x <= maxX; x += 16) {
-          const sy = y - scrollY;
-          if (sy < 145 || sy > cam.height - 132) continue;
-          if (this.isWallArea(x, y, 48)) continue;
-          if (Math.abs(x - RW / 2) < 100 && Math.abs(y - RH / 2) < 100) continue;
-          if (this.props.some((p) => p.spr && Phaser.Math.Distance.Between(x, y, p.spr.x, p.spr.y) < 96)) continue;
-          if (this.decor.some((d) => Phaser.Math.Distance.Between(x, y, d.x, d.y) < 100)) continue;
-          candidates.push({ x, y });
+        for (let x = TILE * 3; x <= RW - TILE * 3; x += 16) {
+          if (ok(x, y)) candidates.push({ x, y });
         }
       }
       if (candidates.length) spot = candidates[Phaser.Math.Between(0, candidates.length - 1)];
-      else {
-        // 极窄房型里连 96px 空隙都排不下时，退一步只保墙 / HUD / 出生中心，选离已有摆件最远的点。
-        let best = null;
-        let bestClear = -1;
-        for (let y = TILE * 3; y <= RH - TILE * 3; y += 16) {
-          for (let x = TILE * 4; x <= maxX; x += 16) {
-            const sy = y - scrollY;
-            if (sy < 145 || sy > cam.height - 132) continue;
-            if (this.isWallArea(x, y, 48)) continue;
-            if (Math.abs(x - RW / 2) < 100 && Math.abs(y - RH / 2) < 100) continue;
-            let clear = 999;
-            for (const p of this.props) if (p.spr) clear = Math.min(clear, Phaser.Math.Distance.Between(x, y, p.spr.x, p.spr.y));
-            for (const d of this.decor) clear = Math.min(clear, Phaser.Math.Distance.Between(x, y, d.x, d.y));
-            if (clear > bestClear) { bestClear = clear; best = { x, y }; }
-          }
-        }
-        if (best) spot = best;
-      }
     }
     if (!spot) return;
     const spr = this.add.image(spot.x, spot.y, key).setDepth(0.44 + spot.y / 10000).setAlpha(0.94);
@@ -1927,17 +1906,25 @@ export class Play extends Phaser.Scene {
     this.decor.push({ key, spr, x: spot.x, y: spot.y, scale: scales[key], heavy: true });
   }
 
-  /* G5-28：旧堡战斗房地面杂物。摆放时只避开玩家、已有摆件和其它杂物，不阻挡走位。 */
-  spawnFortDebris(room) {
+  /* G5-28：旧堡战斗房地面杂物；G5-33 按真实进门方向过滤屏幕 / HUD / 包围盒。 */
+  spawnFortDebris(room, fromDir = null) {
     const keys = ['fortDebrisBlade', 'fortDebrisChain', 'fortDebrisHelm', 'fortDebrisRubble'];
     const scales = { fortDebrisBlade: 1.16, fortDebrisChain: 1.06, fortDebrisHelm: 0.96, fortDebrisRubble: 1.08 };
     // G5-29：最深战斗房已有 1 件 96px 大物，普通杂物压到 2 件，避免堆叠。
     const count = room.idx === 0 ? 1 : 2;
     const picked = [];
+    const entry = this.playerEntryPos(fromDir);
+    const ok = (x, y) => {
+      if (!this.screenBoxOk(x, y, 64, 64, fromDir)) return false;
+      if (this.isWallArea(x, y, 30)) return false;
+      if (Math.abs(x - entry.x) < 70 && Math.abs(y - entry.y) < 70) return false;
+      if (!this.bboxClearOfProps(x, y, 64, 64)) return false;
+      if (!this.bboxClearOfDecor(x, y, 64, 64)) return false;
+      return true;
+    };
     for (let i = 0; i < count; i += 1) {
       const avail = keys.filter((k) => picked.indexOf(k) < 0);
       if (!avail.length) break;
-      // 用固定安全锚点而不是全图随机：装饰只落在镜头中部，不钻 HUD、不贴墙。
       const anchors = [
         [RW * 0.28, RH * 0.60], [RW * 0.70, RH * 0.50], [RW * 0.30, RH * 0.48],
         [RW * 0.68, RH * 0.60],
@@ -1949,12 +1936,17 @@ export class Play extends Phaser.Scene {
         const a = anchors[(start + k) % anchors.length];
         const x = a[0] + Phaser.Math.Between(-18, 18);
         const y = a[1] + Phaser.Math.Between(-12, 12);
-        if (this.isWall(x, y, 30)) continue;
-        if (Math.abs(x - RW / 2) < 70 && Math.abs(y - RH / 2) < 70) continue;
-        if (this.props.some((p) => p.spr && Phaser.Math.Distance.Between(x, y, p.spr.x, p.spr.y) < 66)) continue;
-        if (this.decor.some((d) => Phaser.Math.Distance.Between(x, y, d.x, d.y) < 92)) continue;
-        spot = { x, y };
-        break;
+        if (ok(x, y)) { spot = { x, y }; break; }
+      }
+      // 锚点被墙 / 大物占住时，在 16px 网格里补找；仍找不到才少放一件。
+      if (!spot) {
+        const candidates = [];
+        for (let y = TILE * 3; y <= RH - TILE * 3; y += 16) {
+          for (let x = TILE * 3; x <= RW - TILE * 3; x += 16) {
+            if (ok(x, y)) candidates.push({ x, y });
+          }
+        }
+        if (candidates.length) spot = candidates[Phaser.Math.Between(0, candidates.length - 1)];
       }
       if (!spot) continue;
       const key = avail[Phaser.Math.Between(0, avail.length - 1)];
