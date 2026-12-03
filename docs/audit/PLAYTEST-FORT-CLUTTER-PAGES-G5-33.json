@@ -1,0 +1,1793 @@
+{
+  "batch": "G5-33",
+  "mode": "pages",
+  "base": "https://elijah-lin-dancer.github.io/game-dev",
+  "generatedAt": "2026-12-03T09:17:50.509Z",
+  "viewports": [
+    {
+      "viewport": "960x540",
+      "stages": 6,
+      "rooms": 42,
+      "battleRooms": 18,
+      "wreckRooms": 6,
+      "wreck": 6,
+      "debris": 30,
+      "errors": 0,
+      "roomErrors": 0,
+      "screenshots": [
+        "g533-pages-960-fort-1-debris-2.png",
+        "g533-pages-960-fort-1-wreck-4.png",
+        "g533-pages-960-fort-2-debris-2.png",
+        "g533-pages-960-fort-2-wreck-4.png",
+        "g533-pages-960-fort-3-debris-2.png",
+        "g533-pages-960-fort-3-wreck-4.png",
+        "g533-pages-960-fort-4-debris-2.png",
+        "g533-pages-960-fort-4-wreck-4.png",
+        "g533-pages-960-fort-5-debris-2.png",
+        "g533-pages-960-fort-5-wreck-4.png",
+        "g533-pages-960-fort-6-debris-2.png",
+        "g533-pages-960-fort-6-wreck-4.png"
+      ],
+      "roomRecords": [
+        {
+          "stage": "fort:1",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 244,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "debris": [
+            {
+              "k": "fortDebrisHelm",
+              "x": 226,
+              "y": 507,
+              "b": {
+                "x": 131,
+                "y": 232,
+                "w": 61,
+                "h": 61,
+                "right": 193,
+                "bottom": 294
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 248,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "debris": [
+            {
+              "k": "fortDebrisChain",
+              "x": 513,
+              "y": 503,
+              "b": {
+                "x": 479,
+                "y": 221,
+                "w": 68,
+                "h": 68,
+                "right": 547,
+                "bottom": 289
+              },
+              "heavy": false
+            },
+            {
+              "k": "fortDebrisRubble",
+              "x": 232,
+              "y": 393,
+              "b": {
+                "x": 198,
+                "y": 111,
+                "w": 69,
+                "h": 69,
+                "right": 267,
+                "bottom": 180
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80
+          },
+          "debris": [
+            {
+              "k": "fortDebrisRubble",
+              "x": 160,
+              "y": 192,
+              "b": {
+                "x": 61,
+                "y": 157,
+                "w": 69,
+                "h": 69,
+                "right": 131,
+                "bottom": 227
+              },
+              "heavy": false
+            },
+            {
+              "k": "fortDebrisBlade",
+              "x": 416,
+              "y": 160,
+              "b": {
+                "x": 315,
+                "y": 123,
+                "w": 74,
+                "h": 74,
+                "right": 389,
+                "bottom": 197
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [
+            {
+              "k": "fortWreckRack",
+              "x": 320,
+              "y": 208,
+              "b": {
+                "x": 208,
+                "y": 160,
+                "w": 96,
+                "h": 96,
+                "right": 304,
+                "bottom": 256
+              },
+              "heavy": true
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 246,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "debris": [
+            {
+              "k": "fortDebrisBlade",
+              "x": 200,
+              "y": 503,
+              "b": {
+                "x": 99,
+                "y": 220,
+                "w": 74,
+                "h": 74,
+                "right": 173,
+                "bottom": 295
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "debris": [
+            {
+              "k": "fortDebrisHelm",
+              "x": 505,
+              "y": 498,
+              "b": {
+                "x": 475,
+                "y": 218,
+                "w": 61,
+                "h": 61,
+                "right": 536,
+                "bottom": 280
+              },
+              "heavy": false
+            },
+            {
+              "k": "fortDebrisChain",
+              "x": 568,
+              "y": 421,
+              "b": {
+                "x": 534,
+                "y": 137,
+                "w": 68,
+                "h": 68,
+                "right": 602,
+                "bottom": 205
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "debris": [
+            {
+              "k": "fortDebrisChain",
+              "x": 240,
+              "y": 656,
+              "b": {
+                "x": 142,
+                "y": 150,
+                "w": 68,
+                "h": 68,
+                "right": 210,
+                "bottom": 218
+              },
+              "heavy": false
+            },
+            {
+              "k": "fortDebrisRubble",
+              "x": 144,
+              "y": 656,
+              "b": {
+                "x": 45,
+                "y": 149,
+                "w": 69,
+                "h": 69,
+                "right": 115,
+                "bottom": 219
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [
+            {
+              "k": "fortWreckRack",
+              "x": 576,
+              "y": 704,
+              "b": {
+                "x": 464,
+                "y": 184,
+                "w": 96,
+                "h": 96,
+                "right": 560,
+                "bottom": 280
+              },
+              "heavy": true
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "debris": [
+            {
+              "k": "fortDebrisRubble",
+              "x": 216,
+              "y": 505,
+              "b": {
+                "x": 117,
+                "y": 220,
+                "w": 69,
+                "h": 69,
+                "right": 187,
+                "bottom": 290
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "debris": [
+            {
+              "k": "fortDebrisChain",
+              "x": 535,
+              "y": 505,
+              "b": {
+                "x": 501,
+                "y": 222,
+                "w": 68,
+                "h": 68,
+                "right": 569,
+                "bottom": 289
+              },
+              "heavy": false
+            },
+            {
+              "k": "fortDebrisRubble",
+              "x": 566,
+              "y": 429,
+              "b": {
+                "x": 531,
+                "y": 144,
+                "w": 69,
+                "h": 69,
+                "right": 600,
+                "bottom": 213
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 66,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 397,
+            "y": 755
+          },
+          "debris": [
+            {
+              "k": "fortDebrisChain",
+              "x": 144,
+              "y": 656,
+              "b": {
+                "x": 44,
+                "y": 150,
+                "w": 68,
+                "h": 68,
+                "right": 112,
+                "bottom": 218
+              },
+              "heavy": false
+            },
+            {
+              "k": "fortDebrisHelm",
+              "x": 608,
+              "y": 624,
+              "b": {
+                "x": 511,
+                "y": 121,
+                "w": 61,
+                "h": 61,
+                "right": 572,
+                "bottom": 183
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [
+            {
+              "k": "fortWreckMill",
+              "x": 384,
+              "y": 608,
+              "b": {
+                "x": 270,
+                "y": 88,
+                "w": 96,
+                "h": 96,
+                "right": 366,
+                "bottom": 184
+              },
+              "heavy": true
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 128,
+            "y": 255,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 716,
+            "y": 422
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "debris": [
+            {
+              "k": "fortDebrisChain",
+              "x": 200,
+              "y": 497,
+              "b": {
+                "x": 102,
+                "y": 213,
+                "w": 68,
+                "h": 68,
+                "right": 170,
+                "bottom": 281
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "debris": [
+            {
+              "k": "fortDebrisBlade",
+              "x": 515,
+              "y": 497,
+              "b": {
+                "x": 478,
+                "y": 210,
+                "w": 74,
+                "h": 74,
+                "right": 552,
+                "bottom": 284
+              },
+              "heavy": false
+            },
+            {
+              "k": "fortDebrisChain",
+              "x": 230,
+              "y": 494,
+              "b": {
+                "x": 196,
+                "y": 210,
+                "w": 68,
+                "h": 68,
+                "right": 264,
+                "bottom": 278
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "debris": [
+            {
+              "k": "fortDebrisChain",
+              "x": 144,
+              "y": 624,
+              "b": {
+                "x": 46,
+                "y": 118,
+                "w": 68,
+                "h": 68,
+                "right": 114,
+                "bottom": 186
+              },
+              "heavy": false
+            },
+            {
+              "k": "fortDebrisBlade",
+              "x": 592,
+              "y": 736,
+              "b": {
+                "x": 491,
+                "y": 227,
+                "w": 74,
+                "h": 74,
+                "right": 565,
+                "bottom": 301
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [
+            {
+              "k": "fortWreckCart",
+              "x": 496,
+              "y": 624,
+              "b": {
+                "x": 384,
+                "y": 104,
+                "w": 96,
+                "h": 96,
+                "right": 480,
+                "bottom": 200
+              },
+              "heavy": true
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 128,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "debris": [
+            {
+              "k": "fortDebrisRubble",
+              "x": 197,
+              "y": 496,
+              "b": {
+                "x": 98,
+                "y": 212,
+                "w": 69,
+                "h": 69,
+                "right": 168,
+                "bottom": 281
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "debris": [
+            {
+              "k": "fortDebrisBlade",
+              "x": 514,
+              "y": 504,
+              "b": {
+                "x": 477,
+                "y": 217,
+                "w": 74,
+                "h": 74,
+                "right": 551,
+                "bottom": 292
+              },
+              "heavy": false
+            },
+            {
+              "k": "fortDebrisRubble",
+              "x": 221,
+              "y": 507,
+              "b": {
+                "x": 186,
+                "y": 223,
+                "w": 69,
+                "h": 69,
+                "right": 256,
+                "bottom": 292
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80
+          },
+          "debris": [
+            {
+              "k": "fortDebrisChain",
+              "x": 560,
+              "y": 128,
+              "b": {
+                "x": 462,
+                "y": 94,
+                "w": 68,
+                "h": 68,
+                "right": 530,
+                "bottom": 162
+              },
+              "heavy": false
+            },
+            {
+              "k": "fortDebrisBlade",
+              "x": 256,
+              "y": 272,
+              "b": {
+                "x": 155,
+                "y": 235,
+                "w": 74,
+                "h": 74,
+                "right": 229,
+                "bottom": 309
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [
+            {
+              "k": "fortWreckMill",
+              "x": 448,
+              "y": 208,
+              "b": {
+                "x": 336,
+                "y": 160,
+                "w": 96,
+                "h": 96,
+                "right": 432,
+                "bottom": 256
+              },
+              "heavy": true
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 128,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 249,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "debris": [
+            {
+              "k": "fortDebrisRubble",
+              "x": 220,
+              "y": 493,
+              "b": {
+                "x": 121,
+                "y": 209,
+                "w": 69,
+                "h": 69,
+                "right": 191,
+                "bottom": 278
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 249,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "debris": [
+            {
+              "k": "fortDebrisChain",
+              "x": 539,
+              "y": 495,
+              "b": {
+                "x": 377,
+                "y": 212,
+                "w": 68,
+                "h": 68,
+                "right": 445,
+                "bottom": 280
+              },
+              "heavy": false
+            },
+            {
+              "k": "fortDebrisBlade",
+              "x": 536,
+              "y": 421,
+              "b": {
+                "x": 370,
+                "y": 135,
+                "w": 74,
+                "h": 74,
+                "right": 445,
+                "bottom": 209
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80
+          },
+          "debris": [
+            {
+              "k": "fortDebrisBlade",
+              "x": 224,
+              "y": 160,
+              "b": {
+                "x": 123,
+                "y": 123,
+                "w": 74,
+                "h": 74,
+                "right": 197,
+                "bottom": 197
+              },
+              "heavy": false
+            },
+            {
+              "k": "fortDebrisRubble",
+              "x": 496,
+              "y": 176,
+              "b": {
+                "x": 397,
+                "y": 141,
+                "w": 69,
+                "h": 69,
+                "right": 467,
+                "bottom": 211
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [
+            {
+              "k": "fortWreckCart",
+              "x": 384,
+              "y": 224,
+              "b": {
+                "x": 272,
+                "y": 176,
+                "w": 96,
+                "h": 96,
+                "right": 368,
+                "bottom": 272
+              },
+              "heavy": true
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "viewport": "640x360",
+      "stages": 1,
+      "rooms": 7,
+      "battleRooms": 3,
+      "wreckRooms": 1,
+      "wreck": 1,
+      "debris": 5,
+      "errors": 0,
+      "roomErrors": 0,
+      "screenshots": [
+        "g533-pages-640-fort-2-debris-2.png",
+        "g533-pages-640-fort-2-wreck-4.png"
+      ],
+      "roomRecords": [
+        {
+          "stage": "fort:2",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 246,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "debris": [
+            {
+              "k": "fortDebrisBlade",
+              "x": 531,
+              "y": 416,
+              "b": {
+                "x": 429,
+                "y": 133,
+                "w": 74,
+                "h": 74,
+                "right": 504,
+                "bottom": 207
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 248,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "debris": [
+            {
+              "k": "fortDebrisBlade",
+              "x": 194,
+              "y": 445,
+              "b": {
+                "x": 157,
+                "y": 159,
+                "w": 74,
+                "h": 74,
+                "right": 231,
+                "bottom": 233
+              },
+              "heavy": false
+            },
+            {
+              "k": "fortDebrisChain",
+              "x": 549,
+              "y": 427,
+              "b": {
+                "x": 515,
+                "y": 145,
+                "w": 68,
+                "h": 68,
+                "right": 583,
+                "bottom": 212
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80
+          },
+          "debris": [
+            {
+              "k": "fortDebrisChain",
+              "x": 576,
+              "y": 144,
+              "b": {
+                "x": 478,
+                "y": 110,
+                "w": 68,
+                "h": 68,
+                "right": 546,
+                "bottom": 178
+              },
+              "heavy": false
+            },
+            {
+              "k": "fortDebrisHelm",
+              "x": 352,
+              "y": 208,
+              "b": {
+                "x": 257,
+                "y": 177,
+                "w": 61,
+                "h": 61,
+                "right": 319,
+                "bottom": 239
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [
+            {
+              "k": "fortWreckMill",
+              "x": 208,
+              "y": 192,
+              "b": {
+                "x": 96,
+                "y": 144,
+                "w": 96,
+                "h": 96,
+                "right": 192,
+                "bottom": 240
+              },
+              "heavy": true
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 128,
+            "y": 250,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "viewport": "844x390",
+      "stages": 1,
+      "rooms": 7,
+      "battleRooms": 3,
+      "wreckRooms": 1,
+      "wreck": 1,
+      "debris": 5,
+      "errors": 0,
+      "roomErrors": 0,
+      "screenshots": [
+        "g533-pages-844-fort-2-debris-2.png",
+        "g533-pages-844-fort-2-wreck-4.png"
+      ],
+      "roomRecords": [
+        {
+          "stage": "fort:2",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 244,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "debris": [
+            {
+              "k": "fortDebrisChain",
+              "x": 540,
+              "y": 412,
+              "b": {
+                "x": 506,
+                "y": 134,
+                "w": 68,
+                "h": 68,
+                "right": 574,
+                "bottom": 202
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 247,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "debris": [
+            {
+              "k": "fortDebrisHelm",
+              "x": 508,
+              "y": 492,
+              "b": {
+                "x": 478,
+                "y": 214,
+                "w": 61,
+                "h": 61,
+                "right": 539,
+                "bottom": 276
+              },
+              "heavy": false
+            },
+            {
+              "k": "fortDebrisChain",
+              "x": 594,
+              "y": 426,
+              "b": {
+                "x": 560,
+                "y": 144,
+                "w": 68,
+                "h": 68,
+                "right": 628,
+                "bottom": 212
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 248,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 472,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "debris": [
+            {
+              "k": "fortDebrisBlade",
+              "x": 304,
+              "y": 672,
+              "b": {
+                "x": 267,
+                "y": 163,
+                "w": 74,
+                "h": 74,
+                "right": 341,
+                "bottom": 237
+              },
+              "heavy": false
+            },
+            {
+              "k": "fortDebrisChain",
+              "x": 320,
+              "y": 592,
+              "b": {
+                "x": 286,
+                "y": 86,
+                "w": 68,
+                "h": 68,
+                "right": 354,
+                "bottom": 154
+              },
+              "heavy": false
+            }
+          ],
+          "wreck": [
+            {
+              "k": "fortWreckMill",
+              "x": 128,
+              "y": 720,
+              "b": {
+                "x": 80,
+                "y": 200,
+                "w": 96,
+                "h": 96,
+                "right": 176,
+                "bottom": 296
+              },
+              "heavy": true
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 249,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 0,
+            "y": 472,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "debris": [],
+          "wreck": [],
+          "issues": []
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "errors": [],
+  "passed": true,
+  "summary": {
+    "stages": 8,
+    "rooms": 56,
+    "battleRooms": 24,
+    "wreckRooms": 8,
+    "wreck": 8,
+    "debris": 40,
+    "screenshots": 16
+  }
+}
