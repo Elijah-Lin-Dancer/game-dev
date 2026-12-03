@@ -1,0 +1,77 @@
+{
+  "batch": "G5-31",
+  "site": "https://elijah-lin-dancer.github.io/game-dev/",
+  "generatedAt": "2026-12-03T02:08:56.488Z",
+  "viewports": [
+    {
+      "viewport": "960x540",
+      "stages": 6,
+      "rooms": 42,
+      "gateRooms": 6,
+      "restRooms": 12,
+      "torch": 12,
+      "bedroll": 12,
+      "pot": 12,
+      "newDecor": 36,
+      "errors": 0,
+      "roomErrors": 0,
+      "screenshots": [
+        "g531-pages-960-fort-1-rest-2.png",
+        "g531-pages-960-fort-1-gate-4.png",
+        "g531-pages-960-fort-1-rest-5.png",
+        "g531-pages-960-fort-2-rest-2.png",
+        "g531-pages-960-fort-2-gate-4.png",
+        "g531-pages-960-fort-2-rest-5.png",
+        "g531-pages-960-fort-3-rest-2.png",
+        "g531-pages-960-fort-3-gate-4.png",
+        "g531-pages-960-fort-3-rest-5.png",
+        "g531-pages-960-fort-4-rest-2.png",
+        "g531-pages-960-fort-4-gate-4.png",
+        "g531-pages-960-fort-4-rest-5.png",
+        "g531-pages-960-fort-5-rest-2.png",
+        "g531-pages-960-fort-5-gate-4.png",
+        "g531-pages-960-fort-5-rest-5.png",
+        "g531-pages-960-fort-6-rest-2.png",
+        "g531-pages-960-fort-6-gate-4.png",
+        "g531-pages-960-fort-6-rest-5.png"
+      ]
+    },
+    {
+      "viewport": "640x360",
+      "stages": 1,
+      "rooms": 7,
+      "gateRooms": 1,
+      "restRooms": 2,
+      "torch": 2,
+      "bedroll": 2,
+      "pot": 2,
+      "newDecor": 6,
+      "errors": 0,
+      "roomErrors": 0,
+      "screenshots": [
+        "g531-pages-640-fort-2-rest-2.png",
+        "g531-pages-640-fort-2-gate-4.png"
+      ]
+    },
+    {
+      "viewport": "844x390",
+      "stages": 1,
+      "rooms": 7,
+      "gateRooms": 1,
+      "restRooms": 2,
+      "torch": 2,
+      "bedroll": 2,
+      "pot": 2,
+      "newDecor": 6,
+      "errors": 0,
+      "roomErrors": 0,
+      "screenshots": [
+        "g531-pages-844-fort-2-rest-2.png",
+        "g531-pages-844-fort-2-gate-4.png"
+      ]
+    }
+  ],
+  "failures": [],
+  "errors": 0,
+  "passed": true
+}

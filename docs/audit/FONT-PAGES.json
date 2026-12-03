@@ -23,8 +23,8 @@
   ],
   "entry": {
     "scripts": [
-      "./dist/assets.018b0549.js",
-      "./dist/game.3937f716.js"
+      "./dist/assets.111a2f71.js",
+      "./dist/game.4c1ad41a.js"
     ],
     "chapters": 6,
     "stages": 36,
@@ -37,11 +37,8 @@
   },
   "font": {
     "status": 200,
-    "bytes": 133892
+    "bytes": 133948
   },
-  "errors": [
-    "entry scripts ./dist/assets.018b0549.js,./dist/game.3937f716.js",
-    "font bytes {\"status\":200,\"bytes\":133892}"
-  ],
-  "passed": false
+  "errors": [],
+  "passed": true
 }
