@@ -1517,20 +1517,24 @@ export class Play extends Phaser.Scene {
 
     // 第一间一定有引路人（开局就把规则讲清楚）
     // G5-20：兰竹 / 沙海 / 沉水 / 熔岩各用既有群系 NPC 立绘；其他章节仍回退 villager。
+    // G5-34：旧堡首房也按真实进门相机落屏，避免引路人被推到屏幕下方。
     const guideProfile = this.spec ? GUIDE_PROFILE[this.spec.chapterId] : null;
+    const fortRoom = this.spec && this.spec.chapterId === 'fort';
+    // G5-28：主线旧堡与 cellar / fists 这类旧堡主题特殊关都补地面杂物；gate / rest 仍走 fortTheme 判定。
+    const fortTheme = this.spec && this.spec.chapter && this.spec.chapter.theme === 'fort';
     if (room.idx === 0) {
-      const spot = guideProfile
+      const guideSpot = fortTheme && !guideProfile
+        ? this.findFortGuideSpot(room, fromDir)
+        : null;
+      const spot = guideSpot || (guideProfile
         ? this.findHudSafeSpot(130, 170, this.cameras.main.width * 0.20, this.cameras.main.width * 0.78)
-        : this.findFreeSpot(120);
+        : this.findFreeSpot(120));
       const p = put('npc', 'guide', spot.x, spot.y, guideProfile ? guideProfile.asset : 'villager');
       if (guideProfile) p.spr.setScale(guideProfile.scale);
     }
 
     const t = room.type || 'battle';
     // G5-7 的旧堡专属摆件只应作用于 fort；其他章节的 rest / gate 仍用通用件。
-    const fortRoom = this.spec && this.spec.chapterId === 'fort';
-    // G5-28：主线旧堡与 cellar / fists 这类旧堡主题特殊关都补地面杂物；gate / rest 仍走原 fortRoom 判定。
-    const fortTheme = this.spec && this.spec.chapter && this.spec.chapter.theme === 'fort';
     const lavaRoom = this.spec && this.spec.chapterId === 'lava';
     const sunkenRoom = this.spec && this.spec.chapterId === 'sunken';
     const desertRoom = this.spec && this.spec.chapterId === 'desert';
@@ -1675,6 +1679,43 @@ export class Play extends Phaser.Scene {
     const rect = new Phaser.Geom.Rectangle(x - w / 2 - pad, y - h / 2 - pad, w + pad * 2, h + pad * 2);
     return !this.decor.some((d) => d.spr && d.spr.active &&
       Phaser.Geom.Intersects.RectangleToRectangle(rect, d.spr.getBounds()));
+  }
+
+  /* G5-34：旧堡首房引路人也按真实进门相机落屏；小屋 / 特殊关都走同一套锚点 + 网格兜底。 */
+  findFortGuideSpot(room, fromDir = null) {
+    const entry = this.playerEntryPos(fromDir);
+    const cam = this.cameras.main;
+    const scroll = this.cameraScrollAt(entry);
+    const ok = (x, y) => {
+      if (!this.screenBoxOk(x, y, 32, 32, fromDir)) return false;
+      // 顶部 86px 只是硬边界；左侧武器 HUD 还会压住 x<120、y<150 的引路人。
+      const sx = x - scroll.x;
+      const sy = y - scroll.y;
+      if (sx < 120 || sy < 150) return false;
+      if (this.isWallArea(x, y, 28)) return false;
+      if (Math.abs(x - entry.x) < 70 && Math.abs(y - entry.y) < 70) return false;
+      if (!this.bboxClearOfProps(x, y, 32, 32)) return false;
+      if (!this.bboxClearOfDecor(x, y, 32, 32)) return false;
+      return true;
+    };
+    const anchors = [
+      [RW * 0.30, RH * 0.55], [RW * 0.70, RH * 0.55],
+      [RW * 0.28, RH * 0.62], [RW * 0.72, RH * 0.62],
+      [RW * 0.50, RH * 0.50], [RW * 0.50, RH * 0.60],
+    ];
+    const start = (room.idx * 2 + 1) % anchors.length;
+    for (let k = 0; k < anchors.length; k += 1) {
+      const a = anchors[(start + k) % anchors.length];
+      const x = a[0] + Phaser.Math.Between(-10, 10);
+      const y = a[1] + Phaser.Math.Between(-8, 8);
+      if (ok(x, y)) return { x, y };
+    }
+    for (let y = TILE * 3; y <= RH - TILE * 3; y += 16) {
+      for (let x = TILE * 3; x <= RW - TILE * 3; x += 16) {
+        if (ok(x, y)) return { x, y };
+      }
+    }
+    return null;
   }
 
   /* G5-31 共用的 decor 落点：先试手工锚点，再按可见区域网格兜底；side<0 只取左半，side>0 只取右半。 */
