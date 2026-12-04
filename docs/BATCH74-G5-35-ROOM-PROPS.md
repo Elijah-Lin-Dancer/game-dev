@@ -78,11 +78,27 @@ G5-35 已修复功能房摆件**按真实门方向进门后整组落到屏幕外
 
 修复后代表 bbox（960）：沙漠 1 关商店 vendor `[368,168,…,251]`、沉水 2 关石龛 `[432,176,…,262]`、熔岩 1 关篝火 `[179,158,…,254]`、竹林 1 关摊主 `[336,120,…,216]`。
 
-### 4.2 截图
+### 4.2 Pages
+
+线上入口 `https://elijah-lin-dancer.github.io/game-dev/`，索引已切到 `dist/game.cdf48e8f.js`。
+
+| 视口 | 章节 | 关 | 房 | 功能房 | 摆件 | 错误 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 960×540（全量） | 6 | 36 | 271 | 85 | 148 | 0 |
+| 640×360（每章首关抽样） | 6 | 6 | 38 | 12 | 21 | 0 |
+| 844×390（每章首关抽样） | 6 | 6 | 38 | 12 | 21 | 0 |
+| **合计** | **18** | **48** | **347** | **109** | **190** | **0** |
+
+`PASS=true`、19 张 `g535-pages-*.png`；JSON：`docs/audit/PLAYTEST-ROOM-PROPS-PAGES-G5-35.json`。
+
+首次线上跑曾在入口 `waitForFunction` 超时——推送到 Pages 部署生效之间存在窗口，旧 `index.html` 指向已删除的旧 bundle。已在 `openPage` 加入 3 次重试（4s 间隔），复跑全绿；这是审计脚本的可用性修补，不影响游戏运行时。
+
+### 4.3 截图
 
 - 960：`g535-960-{bamboo-1-shop-3, bamboo-1-rest-4, desert-1-shrine-5, desert-1-shop-6, fort-1-rest-3, fort-1-rest-6, sunken-1-shrine-7, sunken-1-treasure-6, lava-1-shop-8, lava-1-rest-9, lava-1-treasure-7}.png`
 - 640：`g535-640-{bamboo-1-shop-3, desert-1-shop-6, sunken-1-shrine-7, lava-1-rest-9}.png`
 - 844：`g535-844-{bamboo-1-shop-3, desert-1-shop-6, sunken-1-shrine-7, lava-1-rest-9}.png`
+- Pages：`g535-pages-960-*` 11 张、`g535-pages-640-*` / `g535-pages-844-*` 各 4 张
 - 修复前证据：`g535-before-960-{bamboo-1-shop, desert-1-shop, desert-2-guide, lava-1-rest, sunken-2-shrine}.png`
 
 ## 5. 视觉
@@ -111,6 +127,7 @@ G5-35 已修复功能房摆件**按真实门方向进门后整组落到屏幕外
 | 回归项 | 结果 |
 | --- | --- |
 | `npm run audit:room-props` | 3 视口 / 813 房 / 255 功能房 / 444 摆件 / 0 错误 / PASS |
+| `BASE_URL=… npm run audit:room-props`（Pages） | 347 房 / 109 功能房 / 190 摆件 / 0 错误 / PASS |
 | `npm run smoke` | 9/9 PASS |
 | `npm run audit` | 49/49 关、108/108 屏、Boss 6、transitions 35 / OK |
 | `npm run audit:fort-clutter` | 126 房 / 54 战斗房 / 18 wreck 房 / 90 debris / 16 截图 / PASS |
@@ -122,7 +139,7 @@ G5-35 已修复功能房摆件**按真实门方向进门后整组落到屏幕外
 ## 8. 提交与部署
 
 - 提交：见 `git log`（`fix(g5): G5-35 ...`）；
-- Pages：`https://elijah-lin-dancer.github.io/game-dev/`，入口切到 `dist/game.cdf48e8f.js` 后跑线上复核；
+- Pages：`https://elijah-lin-dancer.github.io/game-dev/`，入口已切到 `dist/game.cdf48e8f.js`，线上三视口审计 `PASS=true`；
 - 飞书：报告归档链接见当批交付消息。
 
 ## 9. 边界

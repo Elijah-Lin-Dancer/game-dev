@@ -57,7 +57,19 @@ async function openPage(browser, base, vp) {
   const errors = [];
   page.on('pageerror', (e) => errors.push('PAGEERR ' + e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push('CONSOLE ' + m.text()); });
-  await page.goto(`${base}/index.html?debug=1`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+  // Pages 部署窗口里入口可能短暂 404（旧 index 指向已删除的 bundle）；
+  // 这里最多重试 3 次，避免整轮审计被一次部署抖动打断。
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    await page.goto(`${base}/index.html?debug=1`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    try {
+      await wait(page, () => !!window.__game && !!window.__chaptersData);
+      break;
+    } catch (err) {
+      if (attempt === 3) throw err;
+      await page.waitForTimeout(4000);
+      await page.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
+    }
+  }
   await wait(page, () => window.__game && window.__chaptersData);
   await page.evaluate("localStorage.clear()");
   await page.reload({ waitUntil: 'domcontentloaded' });
