@@ -1,0 +1,1333 @@
+{
+  "batch": "G5-34",
+  "mode": "pages",
+  "base": "https://elijah-lin-dancer.github.io/game-dev",
+  "generatedAt": "2026-12-04T09:48:37.367Z",
+  "viewports": [
+    {
+      "viewport": "960x540",
+      "stages": 6,
+      "rooms": 42,
+      "guides": 6,
+      "firstRoomGuides": 6,
+      "specialRuns": 2,
+      "specialRooms": 8,
+      "specialGuides": 2,
+      "errors": 0,
+      "roomErrors": 0,
+      "screenshots": [
+        "g534-pages-960-fort-1-guide-1.png",
+        "g534-pages-960-fort-2-guide-1.png",
+        "g534-pages-960-fort-3-guide-1.png",
+        "g534-pages-960-fort-4-guide-1.png",
+        "g534-pages-960-fort-5-guide-1.png",
+        "g534-pages-960-fort-6-guide-1.png",
+        "g534-pages-960-special-cellar-guide-1.png",
+        "g534-pages-960-special-fists-guide-1.png"
+      ],
+      "roomRecords": [
+        {
+          "stage": "fort:1",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 247,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "guides": [
+            {
+              "k": "npc",
+              "type": "guide",
+              "b": {
+                "x": 456,
+                "y": 193,
+                "w": 32,
+                "h": 32,
+                "right": 488,
+                "bottom": 225
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 128,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "guides": [
+            {
+              "k": "npc",
+              "type": "guide",
+              "b": {
+                "x": 452,
+                "y": 192,
+                "w": 32,
+                "h": 32,
+                "right": 484,
+                "bottom": 224
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "guides": [
+            {
+              "k": "npc",
+              "type": "guide",
+              "b": {
+                "x": 132,
+                "y": 240,
+                "w": 32,
+                "h": 32,
+                "right": 164,
+                "bottom": 272
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 128,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "guides": [
+            {
+              "k": "npc",
+              "type": "guide",
+              "b": {
+                "x": 454,
+                "y": 196,
+                "w": 32,
+                "h": 32,
+                "right": 486,
+                "bottom": 228
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 80
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "guides": [
+            {
+              "k": "npc",
+              "type": "guide",
+              "b": {
+                "x": 468,
+                "y": 183,
+                "w": 32,
+                "h": 32,
+                "right": 500,
+                "bottom": 215
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "guides": [
+            {
+              "k": "npc",
+              "type": "guide",
+              "b": {
+                "x": 456,
+                "y": 195,
+                "w": 32,
+                "h": 32,
+                "right": 488,
+                "bottom": 227
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "guides": [],
+          "issues": []
+        }
+      ],
+      "specialRecords": [
+        {
+          "special": "cellar",
+          "plan": [
+            "0:battle",
+            "1:battle",
+            "2:boss"
+          ],
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "guides": [
+            {
+              "k": "npc",
+              "type": "guide",
+              "b": {
+                "x": 459,
+                "y": 188,
+                "w": 32,
+                "h": 32,
+                "right": 491,
+                "bottom": 220
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "special": "fists",
+          "plan": [
+            "0:battle",
+            "1:battle",
+            "2:battle",
+            "3:battle",
+            "4:boss"
+          ],
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "guides": [
+            {
+              "k": "npc",
+              "type": "guide",
+              "b": {
+                "x": 132,
+                "y": 243,
+                "w": 32,
+                "h": 32,
+                "right": 164,
+                "bottom": 275
+              }
+            }
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "viewport": "640x360",
+      "stages": 1,
+      "rooms": 7,
+      "guides": 1,
+      "firstRoomGuides": 1,
+      "specialRuns": 2,
+      "specialRooms": 8,
+      "specialGuides": 2,
+      "errors": 0,
+      "roomErrors": 0,
+      "screenshots": [
+        "g534-pages-640-fort-2-guide-1.png"
+      ],
+      "roomRecords": [
+        {
+          "stage": "fort:2",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 247,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "guides": [
+            {
+              "k": "npc",
+              "type": "guide",
+              "b": {
+                "x": 466,
+                "y": 201,
+                "w": 32,
+                "h": 32,
+                "right": 498,
+                "bottom": 233
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "guides": [],
+          "issues": []
+        }
+      ],
+      "specialRecords": [
+        {
+          "special": "cellar",
+          "plan": [
+            "0:battle",
+            "1:battle",
+            "2:boss"
+          ],
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 251,
+            "w": 640,
+            "h": 360
+          },
+          "guides": [
+            {
+              "k": "npc",
+              "type": "guide",
+              "b": {
+                "x": 450,
+                "y": 197,
+                "w": 32,
+                "h": 32,
+                "right": 482,
+                "bottom": 229
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "special": "fists",
+          "plan": [
+            "0:battle",
+            "1:battle",
+            "2:battle",
+            "3:battle",
+            "4:boss"
+          ],
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 252,
+            "w": 640,
+            "h": 360
+          },
+          "guides": [
+            {
+              "k": "npc",
+              "type": "guide",
+              "b": {
+                "x": 460,
+                "y": 191,
+                "w": 32,
+                "h": 32,
+                "right": 492,
+                "bottom": 223
+              }
+            }
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "viewport": "844x390",
+      "stages": 1,
+      "rooms": 7,
+      "guides": 1,
+      "firstRoomGuides": 1,
+      "specialRuns": 2,
+      "specialRooms": 8,
+      "specialGuides": 2,
+      "errors": 0,
+      "roomErrors": 0,
+      "screenshots": [
+        "g534-pages-844-fort-2-guide-1.png"
+      ],
+      "roomRecords": [
+        {
+          "stage": "fort:2",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 247,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 416
+          },
+          "guides": [
+            {
+              "k": "npc",
+              "type": "guide",
+              "b": {
+                "x": 518,
+                "y": 199,
+                "w": 32,
+                "h": 32,
+                "right": 550,
+                "bottom": 231
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 251,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 251,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 688,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 472,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 252,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 251,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 80,
+            "y": 416
+          },
+          "guides": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 0,
+            "y": 472,
+            "w": 779,
+            "h": 360
+          },
+          "player": {
+            "x": 384,
+            "y": 752
+          },
+          "guides": [],
+          "issues": []
+        }
+      ],
+      "specialRecords": [
+        {
+          "special": "cellar",
+          "plan": [
+            "0:battle",
+            "1:battle",
+            "2:boss"
+          ],
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 251,
+            "w": 779,
+            "h": 360
+          },
+          "guides": [
+            {
+              "k": "npc",
+              "type": "guide",
+              "b": {
+                "x": 532,
+                "y": 183,
+                "w": 32,
+                "h": 32,
+                "right": 564,
+                "bottom": 215
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "special": "fists",
+          "plan": [
+            "0:battle",
+            "1:battle",
+            "2:battle",
+            "3:battle",
+            "4:boss"
+          ],
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 251,
+            "w": 779,
+            "h": 360
+          },
+          "guides": [
+            {
+              "k": "npc",
+              "type": "guide",
+              "b": {
+                "x": 513,
+                "y": 192,
+                "w": 32,
+                "h": 32,
+                "right": 545,
+                "bottom": 224
+              }
+            }
+          ],
+          "issues": []
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "errors": [],
+  "passed": true,
+  "summary": {
+    "stages": 8,
+    "rooms": 56,
+    "firstRoomGuides": 8,
+    "guides": 8,
+    "specialRuns": 6,
+    "specialRooms": 24,
+    "specialGuides": 6,
+    "screenshots": 10
+  }
+}
