@@ -140,7 +140,7 @@ G5-35 已修复功能房摆件**按真实门方向进门后整组落到屏幕外
 
 - 提交：见 `git log`（`fix(g5): G5-35 ...`）；
 - Pages：`https://elijah-lin-dancer.github.io/game-dev/`，入口已切到 `dist/game.cdf48e8f.js`，线上三视口审计 `PASS=true`；
-- 飞书：报告归档链接见当批交付消息。
+- 飞书：`https://my.feishu.cn/file/EmePbojdRoRjP1xs0nacO2TFnmh`（`file_token=EmePbojdRoRjP1xs0nacO2TFnmh`）。
 
 ## 9. 边界
 
