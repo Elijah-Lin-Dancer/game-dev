@@ -1498,7 +1498,8 @@ export class Play extends Phaser.Scene {
 
     // 熔炉核心：前 3 间各放一处火盆；本房未点燃时门锁住，点完才放行
     if (this.brazierTotal && room.idx < this.brazierTotal) {
-      const spot = this.findFreeSpot(150);
+      // G5-35：火盆也要按真实进门相机落屏，否则从下方门进熔炉房会看不到要点的那盏。
+      const spot = this.findRoomPropSpot(room, fromDir, 96, 96, { needReach: true, padTop: 6 });
       const forgeBrazier = this.spec && this.spec.special && this.spec.special.id === 'forge';
       const lit = !!room.brazierUsed;
       const p = put('brazier', 'brazier', spot.x, spot.y,
@@ -1541,21 +1542,30 @@ export class Play extends Phaser.Scene {
     const bambooRoom = this.spec && this.spec.chapterId === 'bamboo';
 
     if (t === 'treasure') {
-      // 宝箱是 48×48 的大件，靠 HUD 会被顶栏压住；把落点压到 HUD 以下。
-      const spot = this.findHudSafeSpot(120);
-      // G5-13：熔岩地心的宝箱用黑石熔核匣；G5-15：沉水神殿用贝壳沉石匣；其他章节仍用通用木箱。
+      // 宝箱是 48×48 的大件；G5-35 起按真实进门相机把整件压进 HUD 以下与屏幕左右边内。
       const chestTex = lavaRoom ? 'lavaChest' : (sunkenRoom ? 'sunkenChest' : 'chest');
+      const chestSide = lavaRoom ? 77 : (sunkenRoom ? 82 : 125);
+      const spot = this.findRoomPropSpot(room, fromDir, chestSide, chestSide, { needReach: true, padTop: 6 });
       const p = put('chest', 'treasure', spot.x, spot.y, chestTex, true);
       p.spr.setScale(lavaRoom ? 1.6 : (sunkenRoom ? 1.7 : 2.6));
       return;
     }
 
     if (t === 'shop') {
-      // 商店件更高，屏幕顶部至少要留 170px，避免吊牌被 HUD 切掉。
+      // 商店是「摊主 + 三件货」的整组：摊主 83–96px 高，通用摊的货架还会往下挂 50px。
       // G5-17：竹林茶摊额外避开左侧武器栏 / 右侧累计金币，否则 960 下会钻到 HUD 下面。
-      const spot = bambooRoom
-        ? this.findHudSafeSpot(150, 170, this.cameras.main.width * 0.20, this.cameras.main.width * 0.78)
-        : this.findHudSafeSpot(150, 170);
+      // G5-35：整组按真实进门相机落屏，不再只看摊主中心点。
+      const shelfShopSize = lavaRoom || desertRoom || bambooRoom;
+      const vendorH = bambooRoom ? 96 : (lavaRoom || desertRoom ? 83 : 64);
+      const clusterW = shelfShopSize ? 176 : 168;
+      const spot = this.findRoomPropSpot(room, fromDir, clusterW, vendorH, {
+        needReach: true,
+        padTop: 8,
+        padBottom: shelfShopSize ? 12 : 58,
+        anchors: bambooRoom
+          ? [[RW * 0.30, RH * 0.60], [RW * 0.70, RH * 0.60], [RW * 0.50, RH * 0.56]]
+          : undefined,
+      });
       // G5-14：熔岩地心用「熔渣铺」；G5-16：沙海用「沙海行商」；G5-17：竹林用「竹棚茶摊」；其他章节仍用 villager2 蓝染。
       if (lavaRoom) {
         put('npc', 'vendor', spot.x, spot.y, 'lavaShop', true).spr.setScale(1.3);
@@ -1583,10 +1593,13 @@ export class Play extends Phaser.Scene {
     }
 
     if (t === 'shrine') {
-      const spot = this.findFreeSpot(150);
       // G5-11：沙漠 / 沉水神殿的专属石龛；其他章节仍回退通用雕像。
       const shrineTex = this.spec && this.spec.chapterId === 'desert' ? 'desertShrine'
         : this.spec && this.spec.chapterId === 'sunken' ? 'sunkenShrine' : null;
+      // G5-35：石龛是 128px 级大件，按真实进门相机整件落屏。
+      const spot = shrineTex
+        ? this.findRoomPropSpot(room, fromDir, 65, 86, { needReach: true, padTop: 4 })
+        : this.findRoomPropSpot(room, fromDir, 128, 128, { needReach: true, padTop: 6 });
       const p = put('event', 'shrine', spot.x, spot.y, shrineTex || 'statue', true);
       if (shrineTex) p.spr.setScale(1.35);
       else p.spr.setTint(0x9fd8d0);
@@ -1609,12 +1622,10 @@ export class Play extends Phaser.Scene {
     }
 
     if (t === 'rest') {
-      // G5-18：竹林茶摊的矮炉更高，避开 HUD；其他章节保持原来的自由落点。
+      // G5-35：非旧堡休息点也按真实进门相机落屏；旧堡继续走 G5-31 的营地专用落点。
       const spot = fortRoom
         ? this.findFortRestSpot(room, fromDir)
-        : (bambooRoom
-          ? this.findHudSafeSpot(130, 150, this.cameras.main.width * 0.20, this.cameras.main.width * 0.78)
-          : this.findFreeSpot(120));
+        : this.findRoomPropSpot(room, fromDir, 77, 102, { needReach: true, padTop: 8 });
       // G5-12：熔岩地心的休息篝火用低矮火山岩火塘；G5-18：竹林用竹炉茶摊；其他章节仍回退通用篝火。
       if (fortRoom) {
         const p = put('rest', 'rest', spot.x, spot.y, 'fortRest', true);
@@ -1716,6 +1727,53 @@ export class Play extends Phaser.Scene {
       }
     }
     return null;
+  }
+
+  /* G5-35：通用功能房摆件落点。和 G5-31/32/33/34 同一套口径：
+   * 用真实进门方向的相机预测，把整件（含吊牌 / 货架 / 火苗）压进 HUD 下方与屏幕左右边内。 */
+  findRoomPropSpot(room, fromDir = null, w = 64, h = 64, opts = {}) {
+    const cam = this.cameras.main;
+    const entry = this.playerEntryPos(fromDir);
+    const scroll = fromDir ? this.cameraScrollAt(entry) : { x: cam.scrollX, y: cam.scrollY };
+    const padTop = opts.padTop || 0;
+    const padBottom = opts.padBottom || 0;
+    const margin = opts.margin || 34;
+    const gap = opts.entryGap || 96;
+    const reach = opts.needReach ? this.reachableTiles() : null;
+    const ok = (x, y) => {
+      const sx = x - scroll.x;
+      const sy = y - scroll.y;
+      if (sx - w / 2 < margin || sx + w / 2 > cam.width - margin) return false;
+      if (sy - h - padTop < 86) return false;
+      if (sy + padBottom > cam.height - 54) return false;
+      if (this.isWallArea(x, y, Math.max(28, Math.round(Math.min(w, h) / 2)))) return false;
+      if (Math.abs(x - entry.x) < gap && Math.abs(y - entry.y) < gap) return false;
+      if (!this.bboxClearOfProps(x, y, w, h, true)) return false;
+      if (!this.bboxClearOfDecor(x, y, w, h)) return false;
+      if (reach && !reach.has(Math.floor(x / TILE) + ',' + Math.floor(y / TILE))) return false;
+      return true;
+    };
+    const anchors = opts.anchors || [
+      [RW * 0.30, RH * 0.60], [RW * 0.70, RH * 0.60], [RW * 0.50, RH * 0.55],
+      [RW * 0.26, RH * 0.74], [RW * 0.74, RH * 0.74], [RW * 0.50, RH * 0.78],
+    ];
+    const start = (room.idx * 3 + 1) % anchors.length;
+    for (let k = 0; k < anchors.length; k += 1) {
+      const a = anchors[(start + k) % anchors.length];
+      if (ok(a[0], a[1])) return { x: a[0], y: a[1] };
+    }
+    // 锚点被墙 / 进门口 / 已有摆件占住时，按 16px 网格兜底；取靠下的候选，让摆件更贴地面。
+    const candidates = [];
+    for (let y = TILE * 3 + h; y <= RH - TILE * 3; y += 16) {
+      for (let x = TILE * 3 + w / 2; x <= RW - TILE * 3 - w / 2; x += 16) {
+        if (ok(x, y)) candidates.push({ x, y });
+      }
+    }
+    if (candidates.length) {
+      const pool = candidates.slice(-Math.max(1, Math.ceil(candidates.length * 0.35)));
+      return pool[Phaser.Math.Between(0, pool.length - 1)];
+    }
+    return { x: RW / 2, y: RH * 0.55 };
   }
 
   /* G5-31 共用的 decor 落点：先试手工锚点，再按可见区域网格兜底；side<0 只取左半，side>0 只取右半。 */

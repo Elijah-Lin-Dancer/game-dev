@@ -17,7 +17,8 @@
     "audit:font:pwa": "node tools/audit_font_pwa.mjs",
     "audit:fort-visibility": "node tools/audit_fort_visibility.mjs",
     "audit:fort-clutter": "node tools/audit_fort_battle_clutter.mjs",
-    "audit:fort-guides": "node tools/audit_fort_guides.mjs"
+    "audit:fort-guides": "node tools/audit_fort_guides.mjs",
+    "audit:room-props": "node tools/audit_room_props.mjs"
   },
   "dependencies": {
     "esbuild": "^0.24.2"
