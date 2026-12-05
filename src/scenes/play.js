@@ -28,6 +28,13 @@ const TYPE_NAME = { battle: '战斗', elite: '精英', treasure: '宝箱', shop:
 
 /* G5-38：各章石龛专属件。图集里早就画好了 snowShrine / mireShrine / volcanoForge，
  * 之前只有 desert / sunken 接线，其余章节一直回退通用雕像。竹林暂无专属件，仍走雕像。 */
+/* G5-41：章节地形套件（地面板 / 16 帧墙体 / 墙脚阴影）。目前旧堡与沙海接入，
+ * 未列入的主题继续走 floorDungeon + 染色，碰撞与门位完全不变。 */
+const TERRAIN_KIT = {
+  fort: { floor: 'fortFloor', wall: 'fortWall', shadow: 'fortShadow', lockTint: 0xc08a6a },
+  desert: { floor: 'desertFloor', wall: 'desertWall', shadow: 'desertShadow', lockTint: 0xd9a86e },
+};
+
 const SHRINE_PROFILE = {
   desert: { tex: 'desertShrine', scale: 1.35, w: 65, h: 86 },
   sunken: { tex: 'sunkenShrine', scale: 1.35, w: 65, h: 86 },
@@ -633,20 +640,20 @@ export class Play extends Phaser.Scene {
       .setAlpha(alpha[theme] || 0.85);
   }
 
-  /* G5-3 / G5-6：墙体贴图。16 帧四邻接 autotile，不改碰撞 / 门锁 / 刷怪。 */
-  paintFortWalls(wrap, cells) {
+  /* G5-3 / G5-6 / G5-41：章节墙体贴图。16 帧四邻接 autotile，不改碰撞 / 门锁 / 刷怪。 */
+  paintTerrainWalls(wrap, cells, kit) {
     // G5-6：16 帧四邻接墙体。N=1 E=2 S=4 W=8，与 art-src/g5/fort-terrain.cjs 的顺序一致。
     for (const [x, y] of cells) {
       const n = this.walls.has(x + ',' + (y - 1)) ? 1 : 0;
       const e = this.walls.has((x + 1) + ',' + y) ? 2 : 0;
       const s = this.walls.has(x + ',' + (y + 1)) ? 4 : 0;
       const w = this.walls.has((x - 1) + ',' + y) ? 8 : 0;
-      wrap.add(this.add.image(x * TILE + TILE / 2, y * TILE + TILE / 2, 'fortWall', n | e | s | w));
+      wrap.add(this.add.image(x * TILE + TILE / 2, y * TILE + TILE / 2, kit.wall, n | e | s | w));
     }
     // 墙体南侧投到下一格地面；门洞未锁前也算空地，和实际可走区域一致。
     for (const [x, y] of cells) {
       if (y + 1 >= ROWS || this.walls.has(x + ',' + (y + 1))) continue;
-      wrap.add(this.add.image(x * TILE, (y + 1) * TILE, 'fortShadow')
+      wrap.add(this.add.image(x * TILE, (y + 1) * TILE, kit.shadow)
         .setOrigin(0, 0).setAlpha(0.55).setDepth(0.52));
     }
   }
@@ -663,12 +670,13 @@ export class Play extends Phaser.Scene {
       ? (THEME_SET.indexOf(this.chapterTheme) >= 0 ? this.chapterTheme : 'dungeon')
       : ((room.isBoss || room.idx >= Math.ceil(this.roomTotal / 2) || this.cycle >= 2) ? 'dungeon' : 'field');
     this.theme = theme;
-    const fortTerrain = theme === 'fort';
+    const kit = TERRAIN_KIT[theme] || null;
+    const fortTerrain = !!kit;
     const stone = theme !== 'field';
     let floor;
     if (fortTerrain) {
-      // G5-3：8×8 地面变体板，整块 256×256 作为可平铺纹理，32px 格子不变。
-      floor = this.add.tileSprite(0, 0, RW, RH, 'fortFloor', 0).setOrigin(0);
+      // G5-3 / G5-41：8×8 地面变体板，整块 256×256 作为可平铺纹理，32px 格子不变。
+      floor = this.add.tileSprite(0, 0, RW, RH, kit.floor, 0).setOrigin(0);
     } else {
       const floorKey = stone ? 'floorDungeon' : 'field';
       // 石砖房用 Interior 花砖（322）作底；旧堡/沙海/水殿再压一层主题色
@@ -676,15 +684,15 @@ export class Play extends Phaser.Scene {
       floor = this.add.tileSprite(0, 0, RW, RH, floorKey, floorFrame).setOrigin(0);
     }
     wrap.add(floor);
-    if (!fortTerrain && (theme === 'desert' || theme === 'water' || theme === 'lava' || theme === 'sky')) {
-      const TINT = { desert: 0xf2cf9a, water: 0x9fd8e8, lava: 0xffb08a, sky: 0x7060a8 };
-      const GLOW = { desert: 0xffc060, water: 0x3a9fd0, lava: 0xff4a20, sky: 0x7a5aff };
+    if (!fortTerrain && (theme === 'water' || theme === 'lava' || theme === 'sky')) {
+      const TINT = { water: 0x9fd8e8, lava: 0xffb08a, sky: 0x7060a8 };
+      const GLOW = { water: 0x3a9fd0, lava: 0xff4a20, sky: 0x7a5aff };
       floor.setTint(TINT[theme]);
       const warm = this.add.rectangle(0, 0, RW, RH, GLOW[theme], theme === 'water' ? 0.2 : (theme === 'lava' ? 0.24 : 0.14)).setOrigin(0)
         .setBlendMode(Phaser.BlendModes.ADD).setDepth(0.15);
       wrap.add(warm);
     }
-    if (fortTerrain) {
+    if (theme === 'fort') {
       // 只留很薄的一层暖光，避免新地板被旧主题染色洗平。
       wrap.add(this.add.rectangle(0, 0, RW, RH, 0xff8a50, 0.06).setOrigin(0)
         .setBlendMode(Phaser.BlendModes.ADD).setDepth(0.15));
@@ -700,7 +708,7 @@ export class Play extends Phaser.Scene {
       const dx = Phaser.Math.Between(TILE * 3, RW - TILE * 3);
       const dy = Phaser.Math.Between(TILE * 3, RH - TILE * 3);
       wrap.add(this.add.image(dx, dy, 'floorDetail', decals[i % decals.length])
-        .setAlpha(theme === 'field' ? 0.4 : (fortTerrain ? 0.32 : 0.55)).setTint(theme === 'lava' ? 0xff7a4a : 0xffffff).setDepth(0.4));
+        .setAlpha(theme === 'field' ? 0.4 : (fortTerrain ? (theme === 'desert' ? 0.34 : 0.32) : 0.55)).setTint(theme === 'lava' ? 0xff7a4a : 0xffffff).setDepth(0.4));
     }
     if (theme === 'lava') {
       // 熔岩裂纹：用同一套地板贴花染橙并加法叠亮，避免再引一张外部底图
@@ -820,8 +828,8 @@ export class Play extends Phaser.Scene {
       const lock = this.add.container(0, 0);
       cells.forEach(([x, y]) => {
         if (fortTerrain) {
-          lock.add(this.add.image(x * TILE + TILE / 2, y * TILE + TILE / 2, 'fortWall',
-            ((x * 7 + y * 11) % 4 + 4) % 4).setTint(0xc08a6a));
+          lock.add(this.add.image(x * TILE + TILE / 2, y * TILE + TILE / 2, kit.wall,
+            ((x * 7 + y * 11) % 4 + 4) % 4).setTint(kit.lockTint));
         } else {
           wallRect(lock, x, y, 0x5c5648);
         }
@@ -850,7 +858,7 @@ export class Play extends Phaser.Scene {
       this.bossObstacles.push({ bx, by, x: bx * TILE, y: by * TILE, w: TILE * 2, h: TILE * 2 });
       placed++;
     }
-    if (fortTerrain) this.paintFortWalls(wrap, fortWallCells);
+    if (fortTerrain) this.paintTerrainWalls(wrap, fortWallCells, kit);
     /* 伪光照：屏幕暗角（贴图压在 HUD 下面，避免把血量/文字也压黑）+ 墙角火把 + 石砖房光柱 + 灰尘粒子 */
     this.buildVignette(theme);
     const fx = this.add.container(0, 0).setDepth(615);

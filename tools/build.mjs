@@ -128,6 +128,10 @@ const img = {
   samBlueCharge: join(ROOT, 'assets/01-primary/world/sam-blue-charge.png'),
   samBlueRoar: join(ROOT, 'assets/01-primary/world/sam-blue-roar.png'),
   /* G5-3：旧堡地形套件，32px 地面板 / 墙体 / 墙脚阴影 */
+  /* G5-41 沙海地形套件：256×256 地面板 / 16 帧墙体 / 墙脚阴影 */
+  desertFloor: join(ROOT, 'docs/revamp/g5-3d/desert-floor.png'),
+  desertWall: join(ROOT, 'docs/revamp/g5-3d/desert-wall.png'),
+  desertShadow: join(ROOT, 'docs/revamp/g5-3d/desert-shadow.png'),
   fortFloor: join(ROOT, 'assets/01-primary/world/fort-floor.png'),
   fortWall: join(ROOT, 'assets/01-primary/world/fort-wall.png'),
   fortShadow: join(ROOT, 'assets/01-primary/world/fort-shadow.png'),
@@ -319,6 +323,7 @@ const FRAME = {
   samBlueIdle: [96, 96], samBlueWalk: [96, 96], samBlueSlash: [96, 96],
   samBlueCharge: [96, 96], samBlueRoar: [96, 96],
   fortFloor: [256, 256], fortWall: [32, 32], fortShadow: [32, 32],
+  desertFloor: [256, 256], desertWall: [32, 32], desertShadow: [32, 32],
   fortGate: [48, 64], fortRest: [48, 64],
   fortDebrisBlade: [64, 64], fortDebrisChain: [64, 64], fortDebrisHelm: [64, 64], fortDebrisRubble: [64, 64],
   fortWreckCart: [96, 96], fortWreckRack: [96, 96], fortWreckMill: [96, 96],
