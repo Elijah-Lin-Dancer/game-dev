@@ -63,6 +63,8 @@ G5-38 收口「石龛只有沙漠 / 沉水两章有专属件」的缺口：
 | `npm run audit:font` | CHARS 1452 / CMAP 3939 / MISSING 0 | GLYPHS OK |
 | `npm run build:single` | 单文件自测 | 2135 KB 通过 |
 
+| Pages 线上复核（`tools/probe_pages_shrines.mjs`） | 线上入口 bamboo / lava 第 1 关石龛 | PASS：`bambooShrine`（屏内 70,161）/ `lavaShrine`（198,163），均 65×86 |
+
 > 说明：本轮只改了竹林 / 熔岩的房型与石龛贴图，其余章节的房间、贴图、落点均未动，因此 640 / 844 采用「改动章节全跑 + 其余沿用 G5-35 基线」的切片策略，脚本新增 `VP` / `CH` 切片参数，切片结果写独立 JSON，不覆盖 G5-35 全量基线。
 
 ## 5. 实拍
@@ -74,6 +76,7 @@ G5-38 收口「石龛只有沙漠 / 沉水两章有专属件」的缺口：
 | `docs/revamp/playtest/g538-shrine-bamboo-choice.png` | 竹林石龛三选一面板 |
 | `docs/revamp/playtest/g538-shrine-lava.png` | 熔岩第 1 关石龛本体（屏内 70,164） |
 | `docs/revamp/playtest/g538-shrine-desert.png` / `-sunken.png` | 既有两章回归（贴图未变） |
+| `docs/revamp/playtest/g538-pages-shrine-{bamboo,lava}.png` | Pages 线上入口实拍 |
 
 石龛房进入即弹三选一；`Digit1` 选择后血量 / 词条即时生效（截图 HP 20/20 → 17/17，对应「狂战 +2 攻 / -3 血上限」）。
 
@@ -96,7 +99,7 @@ G5-38 收口「石龛只有沙漠 / 沉水两章有专属件」的缺口：
 - 素材：`docs/revamp/g5-3d/bamboo-shrine.png`、`lava-shrine.png`、`shrine-set-4.png`
 - 模型：`art-src/g5/shrine.cjs`、`art-src/g5/render-shrine.cjs`
 - 图集 / 运行时：`tools/build.mjs`、`src/scenes/play.js`、`web/data/chapters.json`
-- 取证：`tools/shots_shrines.mjs`、`docs/revamp/playtest/g538-*.png`
-- 审计：`docs/audit/PLAYTEST-ROOM-PROPS-G5-35-vp960-chbamboo-lava.json`、`...-vp844-chbamboo-lava.json`、`...-vp640-chbamboo-lava.json`
+- 取证：`tools/shots_shrines.mjs`、`tools/probe_pages_shrines.mjs`、`docs/revamp/playtest/g538-*.png`
+- 审计：`docs/audit/PLAYTEST-ROOM-PROPS-G5-35-vp960-chbamboo-lava.json`、`...-vp844-chbamboo-lava.json`、`...-vp640-chbamboo-lava.json`、`docs/audit/PLAYTEST-SHRINES-G5-38-PAGES.json`
 - 审计脚本改动：`tools/audit_room_props.mjs`（`VP` / `CH` 切片 + 独立落盘）
 - 报告：本文件

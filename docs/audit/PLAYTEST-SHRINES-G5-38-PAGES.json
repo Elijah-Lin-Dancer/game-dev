@@ -1,0 +1,60 @@
+{
+  "batch": "G5-38",
+  "base": "https://elijah-lin-dancer.github.io/game-dev",
+  "generatedAt": "2026-12-05T10:22:04.271Z",
+  "entry": [
+    "boot",
+    "title",
+    "hall",
+    "map",
+    "select",
+    "play",
+    "world",
+    "story"
+  ],
+  "chapters": [
+    {
+      "chapter": "bamboo",
+      "plan": [
+        "0:battle",
+        "1:shrine",
+        "2:shop",
+        "3:rest",
+        "4:boss"
+      ],
+      "idx": 1,
+      "tex": "bambooShrine",
+      "screen": {
+        "x": 70,
+        "y": 161,
+        "w": 65,
+        "h": 86
+      }
+    },
+    {
+      "chapter": "lava",
+      "plan": [
+        "0:battle",
+        "1:battle",
+        "2:battle",
+        "3:shrine",
+        "4:elite",
+        "5:elite",
+        "6:treasure",
+        "7:shop",
+        "8:rest",
+        "9:boss"
+      ],
+      "idx": 3,
+      "tex": "lavaShrine",
+      "screen": {
+        "x": 198,
+        "y": 163,
+        "w": 65,
+        "h": 86
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

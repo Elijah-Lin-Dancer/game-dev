@@ -1,0 +1,2610 @@
+{
+  "batch": "G5-35",
+  "mode": "local",
+  "base": "http://127.0.0.1:35305",
+  "generatedAt": "2026-12-05T10:17:58.811Z",
+  "viewports": [
+    {
+      "viewport": "640x360",
+      "chapters": 2,
+      "stages": 14,
+      "rooms": 115,
+      "functionalRooms": 51,
+      "props": 93,
+      "byType": {
+        "shrine": 14,
+        "shop": 14,
+        "rest": 14,
+        "treasure": 9
+      },
+      "errors": 0,
+      "roomErrors": 0,
+      "screenshots": [
+        "g535-640-bamboo-1-shop-3.png",
+        "g535-640-lava-1-rest-9.png"
+      ],
+      "roomRecords": [
+        {
+          "stage": "bamboo:1",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:1",
+          "idx": 2,
+          "type": "shrine",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 198,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 263,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:1",
+          "idx": 3,
+          "type": "shop",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 336,
+                "y": 116,
+                "w": 96,
+                "h": 96,
+                "right": 432,
+                "bottom": 212
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 335,
+                "y": 193,
+                "w": 11,
+                "h": 24,
+                "right": 345,
+                "bottom": 217
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 372,
+                "y": 193,
+                "w": 24,
+                "h": 24,
+                "right": 396,
+                "bottom": 217
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 417,
+                "y": 198,
+                "w": 22,
+                "h": 14,
+                "right": 439,
+                "bottom": 213
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:1",
+          "idx": 4,
+          "type": "rest",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 515,
+                "y": 166,
+                "w": 72,
+                "h": 96,
+                "right": 587,
+                "bottom": 262
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:1",
+          "idx": 5,
+          "type": "boss",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:2",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:2",
+          "idx": 2,
+          "type": "shrine",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 505,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 570,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:2",
+          "idx": 3,
+          "type": "shop",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 336,
+                "y": 116,
+                "w": 96,
+                "h": 96,
+                "right": 432,
+                "bottom": 212
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 336,
+                "y": 192,
+                "w": 8,
+                "h": 27,
+                "right": 344,
+                "bottom": 219
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 372,
+                "y": 193,
+                "w": 24,
+                "h": 24,
+                "right": 396,
+                "bottom": 217
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 417,
+                "y": 198,
+                "w": 22,
+                "h": 14,
+                "right": 439,
+                "bottom": 213
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:2",
+          "idx": 4,
+          "type": "rest",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 99,
+                "y": 182,
+                "w": 72,
+                "h": 96,
+                "right": 171,
+                "bottom": 278
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:2",
+          "idx": 5,
+          "type": "boss",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:3",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:3",
+          "idx": 2,
+          "type": "shrine",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 505,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 570,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:3",
+          "idx": 3,
+          "type": "shop",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 336,
+                "y": 116,
+                "w": 96,
+                "h": 96,
+                "right": 432,
+                "bottom": 212
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 335,
+                "y": 192,
+                "w": 11,
+                "h": 24,
+                "right": 345,
+                "bottom": 216
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 372,
+                "y": 192,
+                "w": 24,
+                "h": 24,
+                "right": 396,
+                "bottom": 216
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 417,
+                "y": 197,
+                "w": 22,
+                "h": 14,
+                "right": 439,
+                "bottom": 211
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:3",
+          "idx": 4,
+          "type": "rest",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 483,
+                "y": 182,
+                "w": 72,
+                "h": 96,
+                "right": 555,
+                "bottom": 278
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:3",
+          "idx": 5,
+          "type": "boss",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:4",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:4",
+          "idx": 2,
+          "type": "shrine",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 198,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 263,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:4",
+          "idx": 3,
+          "type": "shop",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 336,
+                "y": 116,
+                "w": 96,
+                "h": 96,
+                "right": 432,
+                "bottom": 212
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 335,
+                "y": 197,
+                "w": 11,
+                "h": 18,
+                "right": 345,
+                "bottom": 215
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 372,
+                "y": 194,
+                "w": 24,
+                "h": 24,
+                "right": 396,
+                "bottom": 218
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 417,
+                "y": 198,
+                "w": 22,
+                "h": 14,
+                "right": 439,
+                "bottom": 213
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:4",
+          "idx": 4,
+          "type": "rest",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 51,
+                "y": 158,
+                "w": 72,
+                "h": 96,
+                "right": 123,
+                "bottom": 254
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:4",
+          "idx": 5,
+          "type": "boss",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:5",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:5",
+          "idx": 2,
+          "type": "shrine",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 70,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 135,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:5",
+          "idx": 3,
+          "type": "shop",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 362,
+                "y": 150,
+                "w": 96,
+                "h": 96,
+                "right": 458,
+                "bottom": 246
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 360,
+                "y": 226,
+                "w": 11,
+                "h": 24,
+                "right": 371,
+                "bottom": 250
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 398,
+                "y": 226,
+                "w": 24,
+                "h": 24,
+                "right": 422,
+                "bottom": 250
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 443,
+                "y": 230,
+                "w": 22,
+                "h": 14,
+                "right": 464,
+                "bottom": 245
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:5",
+          "idx": 4,
+          "type": "rest",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 515,
+                "y": 158,
+                "w": 72,
+                "h": 96,
+                "right": 587,
+                "bottom": 254
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "bamboo:5",
+          "idx": 5,
+          "type": "boss",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:1",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:1",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:1",
+          "idx": 3,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:1",
+          "idx": 4,
+          "type": "shrine",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 198,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 263,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:1",
+          "idx": 5,
+          "type": "elite",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:1",
+          "idx": 6,
+          "type": "elite",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:1",
+          "idx": 7,
+          "type": "treasure",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 371,
+                "y": 169,
+                "w": 77,
+                "h": 77,
+                "right": 448,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:1",
+          "idx": 8,
+          "type": "shop",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 368,
+                "y": 162,
+                "w": 83,
+                "h": 83,
+                "right": 451,
+                "bottom": 246
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 360,
+                "y": 223,
+                "w": 11,
+                "h": 24,
+                "right": 371,
+                "bottom": 247
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 398,
+                "y": 223,
+                "w": 24,
+                "h": 24,
+                "right": 422,
+                "bottom": 247
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 443,
+                "y": 228,
+                "w": 22,
+                "h": 14,
+                "right": 464,
+                "bottom": 242
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:1",
+          "idx": 9,
+          "type": "rest",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 99,
+                "y": 158,
+                "w": 72,
+                "h": 96,
+                "right": 171,
+                "bottom": 254
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:1",
+          "idx": 10,
+          "type": "boss",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:2",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:2",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:2",
+          "idx": 3,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:2",
+          "idx": 4,
+          "type": "shrine",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 198,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 263,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:2",
+          "idx": 5,
+          "type": "elite",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:2",
+          "idx": 6,
+          "type": "elite",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:2",
+          "idx": 7,
+          "type": "treasure",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 371,
+                "y": 169,
+                "w": 77,
+                "h": 77,
+                "right": 448,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:2",
+          "idx": 8,
+          "type": "shop",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 214,
+                "y": 121,
+                "w": 83,
+                "h": 83,
+                "right": 298,
+                "bottom": 204
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 207,
+                "y": 184,
+                "w": 11,
+                "h": 18,
+                "right": 217,
+                "bottom": 202
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 244,
+                "y": 181,
+                "w": 24,
+                "h": 24,
+                "right": 268,
+                "bottom": 205
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 289,
+                "y": 186,
+                "w": 22,
+                "h": 14,
+                "right": 311,
+                "bottom": 200
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:2",
+          "idx": 9,
+          "type": "rest",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 163,
+                "y": 158,
+                "w": 72,
+                "h": 96,
+                "right": 235,
+                "bottom": 254
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:2",
+          "idx": 10,
+          "type": "boss",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:3",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:3",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:3",
+          "idx": 3,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:3",
+          "idx": 4,
+          "type": "shrine",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 70,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 135,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:3",
+          "idx": 5,
+          "type": "elite",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:3",
+          "idx": 6,
+          "type": "elite",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:3",
+          "idx": 7,
+          "type": "treasure",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 499,
+                "y": 169,
+                "w": 77,
+                "h": 77,
+                "right": 576,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:3",
+          "idx": 8,
+          "type": "shop",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 189,
+                "y": 162,
+                "w": 83,
+                "h": 83,
+                "right": 272,
+                "bottom": 246
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 183,
+                "y": 221,
+                "w": 8,
+                "h": 27,
+                "right": 190,
+                "bottom": 248
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 218,
+                "y": 223,
+                "w": 24,
+                "h": 24,
+                "right": 242,
+                "bottom": 247
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 264,
+                "y": 227,
+                "w": 22,
+                "h": 14,
+                "right": 285,
+                "bottom": 242
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:3",
+          "idx": 9,
+          "type": "rest",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 531,
+                "y": 142,
+                "w": 72,
+                "h": 96,
+                "right": 603,
+                "bottom": 238
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:3",
+          "idx": 10,
+          "type": "boss",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:4",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:4",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:4",
+          "idx": 3,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:4",
+          "idx": 4,
+          "type": "shrine",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 70,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 135,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:4",
+          "idx": 5,
+          "type": "elite",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:4",
+          "idx": 6,
+          "type": "elite",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:4",
+          "idx": 7,
+          "type": "treasure",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 499,
+                "y": 169,
+                "w": 77,
+                "h": 77,
+                "right": 576,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:4",
+          "idx": 8,
+          "type": "shop",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 342,
+                "y": 121,
+                "w": 83,
+                "h": 83,
+                "right": 426,
+                "bottom": 204
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 335,
+                "y": 181,
+                "w": 11,
+                "h": 24,
+                "right": 345,
+                "bottom": 205
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 372,
+                "y": 181,
+                "w": 24,
+                "h": 24,
+                "right": 396,
+                "bottom": 205
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 417,
+                "y": 186,
+                "w": 22,
+                "h": 14,
+                "right": 439,
+                "bottom": 200
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:4",
+          "idx": 9,
+          "type": "rest",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 99,
+                "y": 182,
+                "w": 72,
+                "h": 96,
+                "right": 171,
+                "bottom": 278
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:4",
+          "idx": 10,
+          "type": "boss",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:5",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:5",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:5",
+          "idx": 3,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:5",
+          "idx": 4,
+          "type": "shrine",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 70,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 135,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:5",
+          "idx": 5,
+          "type": "elite",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:5",
+          "idx": 6,
+          "type": "elite",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:5",
+          "idx": 7,
+          "type": "treasure",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 499,
+                "y": 169,
+                "w": 77,
+                "h": 77,
+                "right": 576,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:5",
+          "idx": 8,
+          "type": "shop",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 189,
+                "y": 162,
+                "w": 83,
+                "h": 83,
+                "right": 272,
+                "bottom": 246
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 181,
+                "y": 229,
+                "w": 11,
+                "h": 18,
+                "right": 192,
+                "bottom": 247
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 218,
+                "y": 226,
+                "w": 24,
+                "h": 24,
+                "right": 242,
+                "bottom": 250
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 264,
+                "y": 231,
+                "w": 22,
+                "h": 14,
+                "right": 285,
+                "bottom": 245
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:5",
+          "idx": 9,
+          "type": "rest",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 83,
+                "y": 158,
+                "w": 72,
+                "h": 96,
+                "right": 155,
+                "bottom": 254
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:5",
+          "idx": 10,
+          "type": "boss",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:6",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:6",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:6",
+          "idx": 3,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:6",
+          "idx": 4,
+          "type": "shrine",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 198,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 263,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:6",
+          "idx": 5,
+          "type": "elite",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:6",
+          "idx": 6,
+          "type": "elite",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:6",
+          "idx": 7,
+          "type": "treasure",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 371,
+                "y": 169,
+                "w": 77,
+                "h": 77,
+                "right": 448,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:6",
+          "idx": 8,
+          "type": "shop",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 368,
+                "y": 162,
+                "w": 83,
+                "h": 83,
+                "right": 451,
+                "bottom": 246
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 360,
+                "y": 223,
+                "w": 11,
+                "h": 24,
+                "right": 371,
+                "bottom": 247
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 398,
+                "y": 223,
+                "w": 24,
+                "h": 24,
+                "right": 422,
+                "bottom": 247
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 443,
+                "y": 228,
+                "w": 22,
+                "h": 14,
+                "right": 464,
+                "bottom": 242
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:6",
+          "idx": 9,
+          "type": "rest",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 131,
+                "y": 158,
+                "w": 72,
+                "h": 96,
+                "right": 203,
+                "bottom": 254
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:6",
+          "idx": 10,
+          "type": "boss",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:7",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:7",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:7",
+          "idx": 3,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:7",
+          "idx": 4,
+          "type": "shrine",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 198,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 263,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:7",
+          "idx": 5,
+          "type": "elite",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:7",
+          "idx": 6,
+          "type": "elite",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:7",
+          "idx": 7,
+          "type": "treasure",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 371,
+                "y": 169,
+                "w": 77,
+                "h": 77,
+                "right": 448,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:7",
+          "idx": 8,
+          "type": "shop",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 368,
+                "y": 162,
+                "w": 83,
+                "h": 83,
+                "right": 451,
+                "bottom": 246
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 360,
+                "y": 223,
+                "w": 11,
+                "h": 24,
+                "right": 371,
+                "bottom": 247
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 398,
+                "y": 223,
+                "w": 24,
+                "h": 24,
+                "right": 422,
+                "bottom": 247
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 443,
+                "y": 228,
+                "w": 22,
+                "h": 14,
+                "right": 464,
+                "bottom": 242
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:7",
+          "idx": 9,
+          "type": "rest",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 499,
+                "y": 166,
+                "w": 72,
+                "h": 96,
+                "right": 571,
+                "bottom": 262
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:7",
+          "idx": 10,
+          "type": "boss",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:8",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:8",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:8",
+          "idx": 3,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:8",
+          "idx": 4,
+          "type": "shrine",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 198,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 263,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:8",
+          "idx": 5,
+          "type": "elite",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:8",
+          "idx": 6,
+          "type": "elite",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:8",
+          "idx": 7,
+          "type": "treasure",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 371,
+                "y": 169,
+                "w": 77,
+                "h": 77,
+                "right": 448,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:8",
+          "idx": 8,
+          "type": "shop",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 368,
+                "y": 162,
+                "w": 83,
+                "h": 83,
+                "right": 451,
+                "bottom": 246
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 362,
+                "y": 221,
+                "w": 8,
+                "h": 27,
+                "right": 369,
+                "bottom": 248
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 398,
+                "y": 223,
+                "w": 24,
+                "h": 24,
+                "right": 422,
+                "bottom": 247
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 443,
+                "y": 227,
+                "w": 22,
+                "h": 14,
+                "right": 464,
+                "bottom": 242
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:8",
+          "idx": 9,
+          "type": "rest",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 99,
+                "y": 158,
+                "w": 72,
+                "h": 96,
+                "right": 171,
+                "bottom": 254
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:8",
+          "idx": 10,
+          "type": "boss",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:9",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:9",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:9",
+          "idx": 3,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:9",
+          "idx": 4,
+          "type": "shrine",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 198,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 263,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:9",
+          "idx": 5,
+          "type": "elite",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:9",
+          "idx": 6,
+          "type": "elite",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "lava:9",
+          "idx": 7,
+          "type": "treasure",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 218,
+                "y": 127,
+                "w": 77,
+                "h": 77,
+                "right": 294,
+                "bottom": 204
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:9",
+          "idx": 8,
+          "type": "shop",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 368,
+                "y": 162,
+                "w": 83,
+                "h": 83,
+                "right": 451,
+                "bottom": 246
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 360,
+                "y": 223,
+                "w": 11,
+                "h": 24,
+                "right": 371,
+                "bottom": 247
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 398,
+                "y": 223,
+                "w": 24,
+                "h": 24,
+                "right": 422,
+                "bottom": 247
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 443,
+                "y": 227,
+                "w": 22,
+                "h": 14,
+                "right": 464,
+                "bottom": 242
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:9",
+          "idx": 9,
+          "type": "rest",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 419,
+                "y": 158,
+                "w": 72,
+                "h": 96,
+                "right": 491,
+                "bottom": 254
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "lava:9",
+          "idx": 10,
+          "type": "boss",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "errors": [],
+  "passed": true,
+  "summary": {
+    "chapters": 2,
+    "stages": 14,
+    "rooms": 115,
+    "functionalRooms": 51,
+    "props": 93,
+    "screenshots": 2
+  }
+}
