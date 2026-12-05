@@ -1527,9 +1527,11 @@ export class Play extends Phaser.Scene {
       const guideSpot = fortTheme && !guideProfile
         ? this.findFortGuideSpot(room, fromDir)
         : null;
+      // G5-36：没有 GUIDE_PROFILE 的章节（隐藏关 / 条件关）原来走 findFreeSpot(120)，
+      // 完全不校验相机，实测灰烬墓引路人落到屏幕上方 y=-88。统一改用相机安全的通用落点。
       const spot = guideSpot || (guideProfile
         ? this.findHudSafeSpot(130, 170, this.cameras.main.width * 0.20, this.cameras.main.width * 0.78)
-        : this.findFreeSpot(120));
+        : this.findRoomPropSpot(room, fromDir, 48, 48, { needReach: true, padTop: 10, hudLeft: true }));
       const p = put('npc', 'guide', spot.x, spot.y, guideProfile ? guideProfile.asset : 'villager');
       if (guideProfile) p.spr.setScale(guideProfile.scale);
     }
@@ -1745,6 +1747,8 @@ export class Play extends Phaser.Scene {
       const sy = y - scroll.y;
       if (sx - w / 2 < margin || sx + w / 2 > cam.width - margin) return false;
       if (sy - h - padTop < 86) return false;
+      // 引路人还要避开左上武器栏（x<120）与顶部 HUD 下的文字行（y<145）。
+      if (opts.hudLeft && (sx < 120 || sy < 145)) return false;
       if (sy + padBottom > cam.height - 54) return false;
       if (this.isWallArea(x, y, Math.max(28, Math.round(Math.min(w, h) / 2)))) return false;
       if (Math.abs(x - entry.x) < gap && Math.abs(y - entry.y) < gap) return false;
