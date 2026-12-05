@@ -2159,19 +2159,25 @@ export class Play extends Phaser.Scene {
     if (this.promptT) this.promptT.setVisible(false);
     if (this.hint) this.hint.setVisible(false);
     const W = S.W, H = S.H;
+    // G5-37：触屏下右下角有 Q / X / E / 攻 四个按键。中文没有空格，Phaser 默认只在空格处折行，
+    // 所以既要收窄换行宽度，也要开 useAdvancedWrap 才会逐字折；面板同步加高，容得下两行。
+    const touch = !!this.touchCtl;
+    const panelH = touch ? 86 : 64;
     const panel = screenPanel(this, {
-      x: 10, y: H - 84, w: W - 20, h: 64, variant: 'base', depth: 860,
+      x: 10, y: H - (touch ? 106 : 84), w: W - 20, h: panelH, variant: 'base', depth: 860,
     });
-    const nameT = hudText(this, 20, H - 80, name || '', 'body', {
+    const nameT = hudText(this, 20, H - (touch ? 102 : 80), name || '', 'body', {
       color: UI.text.gold, background: null, depth: 861,
     });
-    const body = hudText(this, 20, H - 62, '', 'body', {
+    const body = hudText(this, 20, H - (touch ? 84 : 62), '', 'body', {
       color: UI.text.primary, background: null, depth: 861,
-      wordWrap: { width: W - 40 },
+      wordWrap: touch ? { width: W - 190, useAdvancedWrap: true } : { width: W - 40 },
     });
-    const hint = hudText(this, W - 20, H - 26, 'E / 空格 继续', 'body', {
-      color: UI.text.muted, origin: [1, 0], background: null, depth: 861,
-    });
+    // 键盘提示原本钉在右下角，正好被键簇压住；触屏改居中短句
+    const hint = hudText(this, touch ? W / 2 : W - 20, touch ? H - 44 : H - 26,
+      touch ? '点按任意处继续' : 'E / 空格 继续', 'body', {
+        color: UI.text.muted, origin: [touch ? 0.5 : 1, 0], background: null, depth: 861,
+      });
 
     this.dlg = { lines, i: 0, char: 0, name, onDone, ui: [panel.container, nameT, body, hint], timer: null };
     this.dlgLine();

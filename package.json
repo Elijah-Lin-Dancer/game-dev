@@ -19,7 +19,8 @@
     "audit:fort-clutter": "node tools/audit_fort_battle_clutter.mjs",
     "audit:fort-guides": "node tools/audit_fort_guides.mjs",
     "audit:room-props": "node tools/audit_room_props.mjs",
-    "audit:special-guides": "node tools/audit_special_guides.mjs"
+    "audit:special-guides": "node tools/audit_special_guides.mjs",
+    "audit:touch-hud": "node tools/audit_touch_hud.mjs"
   },
   "dependencies": {
     "esbuild": "^0.24.2"
