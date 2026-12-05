@@ -2,6 +2,8 @@
 
 ## 结论
 
+飞书归档：<https://my.feishu.cn/file/ERQ4bmlgxos5DPxVEFncWxOKnCh>
+
 竹林村（`bamboo`）5 个固定关卡从「通用草地 tile + 深绿矩形墙」换成 ink-studio 专用地形套件：256×256 可平铺草地、16 帧四邻接竹篱墙体、墙脚阴影。碰撞、门位、刷怪、石龛 / 茶摊 / 竹炉等既有专属件全部未动，`audit` 49 关 / 108 屏 / 6 Boss / 35 过渡全过。
 
 本批顺带补上一条结构性修正：地形套件从「按主题取」改成「按 `chapterId` 取」。竹林的主题是 `field`，而普通地牢（无 `stage` 的自由局）前半段也用 `field`，按主题取会把自由局的草地房误换成竹林。新增 `audit:terrain-scope` 专门守这条边界。
@@ -43,6 +45,7 @@
 | 图集 | 234 切片 / 220 KB（G5-41 时 231 切片 / 213 KB） |
 | 单文件 | `web/game.html` 2157 KB，单文件自测通过 |
 | 构建产物 | `dist/game.b8839392.js`、`sw.js`（`na-b18-df724486`） |
+| Pages 线上复核 | 入口已切到 `game.b8839392.js`；`tools/probe_pages_bamboo.mjs` 在 bamboo:1 / bamboo:4 各取一房，2/2 PASS（`bambooFloor` 纹理存在、墙体键仅 `bambooWall`、阴影 `bambooShadow`、113 面墙），结果见 `docs/audit/PLAYTEST-BAMBOO-TERRAIN-G5-42-PAGES.json`，线上截图 `docs/revamp/playtest/g542-pages-room.png` |
 | 取证脚本 | `tools/shots_bamboo_terrain.mjs`：960 / 640 × 普通房 / 墙角 / 石龛房（含三选一面板前后）/ Boss 房，记录 `bambooWall` / `bambooShadow` 与墙体数量（普通房 110、Boss 房 113） |
 
 ## 已知限制
@@ -51,6 +54,8 @@
 2. 竹篱立面在 32px 格子里是「4 根竖竿 + 错位竹节」，远看偏规整，接近竹排/篱笆而不是自然竹林；如果要更野，需要单独一批做「竹丛 + 藤蔓」的立体摆件。
 3. 草地 256px 平铺周期在空旷大房仍能看出节奏，已用 8×8 变体与三层噪声削弱，未彻底消除。
 4. 竹林 5 关的房型是 `battle, shrine, shop, rest, boss`，本批只换地形，石龛 / 茶摊 / 竹炉 / Boss 台仍用 G5-38 / G5-17 / G5-18 / G5-22 的专属件。
+
+**线上**：<https://elijah-lin-dancer.github.io/game-dev/> 入口 `game.b8839392.js`，竹林 1–4 关地形已生效。
 
 ## 证据
 

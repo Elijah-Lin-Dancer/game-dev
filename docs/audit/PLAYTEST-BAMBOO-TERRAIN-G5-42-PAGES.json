@@ -1,0 +1,57 @@
+{
+ "batch": "G5-42",
+ "base": "https://elijah-lin-dancer.github.io/game-dev",
+ "generatedAt": "2026-12-05T16:51:50.781Z",
+ "entry": [
+  "./dist/assets.ced97654.js",
+  "./dist/game.b8839392.js"
+ ],
+ "checks": [
+  {
+   "label": "bamboo:1 room0",
+   "stage": 1,
+   "ok": true,
+   "theme": "field",
+   "floorSize": [
+    768,
+    832
+   ],
+   "hasBambooFloorTex": true,
+   "wallKeys": [
+    "bambooWall"
+   ],
+   "shadowKeys": [
+    "bambooShadow"
+   ],
+   "wallCount": 113,
+   "room": {
+    "idx": 0,
+    "kind": "battle"
+   }
+  },
+  {
+   "label": "bamboo:4 room0",
+   "stage": 4,
+   "ok": true,
+   "theme": "field",
+   "floorSize": [
+    768,
+    832
+   ],
+   "hasBambooFloorTex": true,
+   "wallKeys": [
+    "bambooWall"
+   ],
+   "shadowKeys": [
+    "bambooShadow"
+   ],
+   "wallCount": 113,
+   "room": {
+    "idx": 0,
+    "kind": "battle"
+   }
+  }
+ ],
+ "errors": [],
+ "passed": true
+}
