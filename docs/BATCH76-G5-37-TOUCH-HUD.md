@@ -83,6 +83,16 @@
 - 审计实拍：`g537-dialog-{960,640,844}.png`、`g537-hud-{960,640,844}.png`
 - 对照图：`docs/revamp/g5-3d/touch-dialog-before-after.png`（1519×1148，两组 1.8× 放大，上=640 下=844）
 
+## 6.5 Pages 线上复核
+
+`BASE_URL=https://elijah-lin-dancer.github.io/game-dev node tools/audit_touch_hud.mjs` → `PAGES PASS`，与本地逐项一致：
+
+- 三视口画布仍是 640×360 / 640×360 / 779×360，五键派发 15/15；
+- 最长句排版：960/640 折 2 行（444×28），844 单行 576 宽；正文、提示均不压键；
+- 暂停 → 「继续游戏」卡片恢复成功。
+
+排障记录：第一次跑 Pages 审计整屏黑、boot 停在 11/12。原因是审计脚本给 Chromium 传了 `--no-proxy-server`，本机直连 GitHub Pages 时 `game.woff2` 与 `core.png` 两个二进制资源会挂住（HEAD 正常、下载不结束）。改成「线上走系统代理、本地显式绕开代理」后一次通过；这不是线上构建的问题，线上入口已是 `game.616dd225.js`。
+
 ## 7. 构建
 
 - `dist/game.616dd225.js` 409,662 B（旧 `cc56572e` 409,512 B）
@@ -98,6 +108,7 @@
 | `npm run smoke` | SMOKE OK（含「触屏攻击 / 摇杆互斥」） |
 | `npm run audit` | 49/49 关、108/108 屏、Boss 6、transitions 35，AUDIT OK |
 | `npm run audit:touch-hud` | PASS（3 视口 0 失败） |
+| `BASE_URL=… npm run audit:touch-hud`（Pages） | PASS，`docs/audit/PLAYTEST-TOUCH-HUD-G5-37-PAGES.json` |
 | `npm run audit:font` | MISSING 0 |
 | `npm run audit:font:single` | passed:true |
 | `npm run audit:special-guides` | 未重跑（本批未动 guide 落点逻辑） |

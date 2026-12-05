@@ -1,0 +1,480 @@
+{
+  "batch": "G5-37",
+  "base": "https://elijah-lin-dancer.github.io/game-dev",
+  "target": "pages",
+  "views": [
+    {
+      "view": "960",
+      "canvas": {
+        "w": 640,
+        "h": 360
+      },
+      "rows": [
+        {
+          "id": "attack",
+          "at": {
+            "x": 602,
+            "y": 318
+          },
+          "r": 22,
+          "dispatched": [
+            "attack"
+          ],
+          "edgeGap": 16,
+          "moved": 0
+        },
+        {
+          "id": "skill",
+          "at": {
+            "x": 544,
+            "y": 284
+          },
+          "r": 18,
+          "dispatched": [
+            "skill"
+          ],
+          "edgeGap": 58,
+          "moved": 100
+        },
+        {
+          "id": "skill2",
+          "at": {
+            "x": 500,
+            "y": 322
+          },
+          "r": 18,
+          "dispatched": [
+            "skill2"
+          ],
+          "edgeGap": 20,
+          "moved": 0
+        },
+        {
+          "id": "interact",
+          "at": {
+            "x": 562,
+            "y": 332
+          },
+          "r": 15,
+          "dispatched": [
+            "interact"
+          ],
+          "edgeGap": 13,
+          "moved": 0
+        },
+        {
+          "id": "pause",
+          "at": {
+            "x": 606,
+            "y": 248
+          },
+          "r": 13,
+          "dispatched": [
+            "pause"
+          ],
+          "edgeGap": 21,
+          "moved": 0
+        }
+      ],
+      "pairs": [
+        {
+          "a": "attack",
+          "b": "skill",
+          "gap": 27
+        },
+        {
+          "a": "attack",
+          "b": "skill2",
+          "gap": 62
+        },
+        {
+          "a": "attack",
+          "b": "interact",
+          "gap": 5
+        },
+        {
+          "a": "attack",
+          "b": "pause",
+          "gap": 35
+        },
+        {
+          "a": "skill",
+          "b": "skill2",
+          "gap": 22
+        },
+        {
+          "a": "skill",
+          "b": "interact",
+          "gap": 18
+        },
+        {
+          "a": "skill",
+          "b": "pause",
+          "gap": 41
+        },
+        {
+          "a": "skill2",
+          "b": "interact",
+          "gap": 30
+        },
+        {
+          "a": "skill2",
+          "b": "pause",
+          "gap": 98
+        },
+        {
+          "a": "interact",
+          "b": "pause",
+          "gap": 67
+        }
+      ],
+      "blankPresses": [],
+      "dialog": {
+        "present": true,
+        "overlap": [],
+        "bodyOverlap": [],
+        "advanced": true,
+        "body": {
+          "text": "路上有些房间不打架：宝箱要一把钥匙才开，钥匙藏在精英身上；篝火能花两枚金币烤一烤；商店明码标价。",
+          "box": {
+            "x": 20,
+            "y": 276,
+            "w": 444,
+            "h": 28
+          }
+        },
+        "hint": {
+          "text": "点按任意处继续",
+          "box": {
+            "x": 278,
+            "y": 316,
+            "w": 84,
+            "h": 14
+          }
+        }
+      },
+      "pause": {
+        "entered": true,
+        "resumed": true
+      },
+      "ok": true,
+      "fails": []
+    },
+    {
+      "view": "640",
+      "canvas": {
+        "w": 640,
+        "h": 360
+      },
+      "rows": [
+        {
+          "id": "attack",
+          "at": {
+            "x": 602,
+            "y": 318
+          },
+          "r": 22,
+          "dispatched": [
+            "attack"
+          ],
+          "edgeGap": 16,
+          "moved": 0
+        },
+        {
+          "id": "skill",
+          "at": {
+            "x": 544,
+            "y": 284
+          },
+          "r": 18,
+          "dispatched": [
+            "skill"
+          ],
+          "edgeGap": 58,
+          "moved": 100
+        },
+        {
+          "id": "skill2",
+          "at": {
+            "x": 500,
+            "y": 322
+          },
+          "r": 18,
+          "dispatched": [
+            "skill2"
+          ],
+          "edgeGap": 20,
+          "moved": 0
+        },
+        {
+          "id": "interact",
+          "at": {
+            "x": 562,
+            "y": 332
+          },
+          "r": 15,
+          "dispatched": [
+            "interact"
+          ],
+          "edgeGap": 13,
+          "moved": 0
+        },
+        {
+          "id": "pause",
+          "at": {
+            "x": 606,
+            "y": 248
+          },
+          "r": 13,
+          "dispatched": [
+            "pause"
+          ],
+          "edgeGap": 21,
+          "moved": 0
+        }
+      ],
+      "pairs": [
+        {
+          "a": "attack",
+          "b": "skill",
+          "gap": 27
+        },
+        {
+          "a": "attack",
+          "b": "skill2",
+          "gap": 62
+        },
+        {
+          "a": "attack",
+          "b": "interact",
+          "gap": 5
+        },
+        {
+          "a": "attack",
+          "b": "pause",
+          "gap": 35
+        },
+        {
+          "a": "skill",
+          "b": "skill2",
+          "gap": 22
+        },
+        {
+          "a": "skill",
+          "b": "interact",
+          "gap": 18
+        },
+        {
+          "a": "skill",
+          "b": "pause",
+          "gap": 41
+        },
+        {
+          "a": "skill2",
+          "b": "interact",
+          "gap": 30
+        },
+        {
+          "a": "skill2",
+          "b": "pause",
+          "gap": 98
+        },
+        {
+          "a": "interact",
+          "b": "pause",
+          "gap": 67
+        }
+      ],
+      "blankPresses": [],
+      "dialog": {
+        "present": true,
+        "overlap": [],
+        "bodyOverlap": [],
+        "advanced": true,
+        "body": {
+          "text": "路上有些房间不打架：宝箱要一把钥匙才开，钥匙藏在精英身上；篝火能花两枚金币烤一烤；商店明码标价。",
+          "box": {
+            "x": 20,
+            "y": 276,
+            "w": 444,
+            "h": 28
+          }
+        },
+        "hint": {
+          "text": "点按任意处继续",
+          "box": {
+            "x": 278,
+            "y": 316,
+            "w": 84,
+            "h": 14
+          }
+        }
+      },
+      "pause": {
+        "entered": true,
+        "resumed": true
+      },
+      "ok": true,
+      "fails": []
+    },
+    {
+      "view": "844",
+      "canvas": {
+        "w": 779,
+        "h": 360
+      },
+      "rows": [
+        {
+          "id": "attack",
+          "at": {
+            "x": 741,
+            "y": 318
+          },
+          "r": 22,
+          "dispatched": [
+            "attack"
+          ],
+          "edgeGap": 16,
+          "moved": 0
+        },
+        {
+          "id": "skill",
+          "at": {
+            "x": 683,
+            "y": 284
+          },
+          "r": 18,
+          "dispatched": [
+            "skill"
+          ],
+          "edgeGap": 58,
+          "moved": 100
+        },
+        {
+          "id": "skill2",
+          "at": {
+            "x": 639,
+            "y": 322
+          },
+          "r": 18,
+          "dispatched": [
+            "skill2"
+          ],
+          "edgeGap": 20,
+          "moved": 0
+        },
+        {
+          "id": "interact",
+          "at": {
+            "x": 701,
+            "y": 332
+          },
+          "r": 15,
+          "dispatched": [
+            "interact"
+          ],
+          "edgeGap": 13,
+          "moved": 0
+        },
+        {
+          "id": "pause",
+          "at": {
+            "x": 745,
+            "y": 248
+          },
+          "r": 13,
+          "dispatched": [
+            "pause"
+          ],
+          "edgeGap": 21,
+          "moved": 0
+        }
+      ],
+      "pairs": [
+        {
+          "a": "attack",
+          "b": "skill",
+          "gap": 27
+        },
+        {
+          "a": "attack",
+          "b": "skill2",
+          "gap": 62
+        },
+        {
+          "a": "attack",
+          "b": "interact",
+          "gap": 5
+        },
+        {
+          "a": "attack",
+          "b": "pause",
+          "gap": 35
+        },
+        {
+          "a": "skill",
+          "b": "skill2",
+          "gap": 22
+        },
+        {
+          "a": "skill",
+          "b": "interact",
+          "gap": 18
+        },
+        {
+          "a": "skill",
+          "b": "pause",
+          "gap": 41
+        },
+        {
+          "a": "skill2",
+          "b": "interact",
+          "gap": 30
+        },
+        {
+          "a": "skill2",
+          "b": "pause",
+          "gap": 98
+        },
+        {
+          "a": "interact",
+          "b": "pause",
+          "gap": 67
+        }
+      ],
+      "blankPresses": [],
+      "dialog": {
+        "present": true,
+        "overlap": [],
+        "bodyOverlap": [],
+        "advanced": true,
+        "body": {
+          "text": "路上有些房间不打架：宝箱要一把钥匙才开，钥匙藏在精英身上；篝火能花两枚金币烤一烤；商店明码标价。",
+          "box": {
+            "x": 20,
+            "y": 276,
+            "w": 576,
+            "h": 14
+          }
+        },
+        "hint": {
+          "text": "点按任意处继续",
+          "box": {
+            "x": 347.5,
+            "y": 316,
+            "w": 84,
+            "h": 14
+          }
+        }
+      },
+      "pause": {
+        "entered": true,
+        "resumed": true
+      },
+      "ok": true,
+      "fails": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -10,14 +10,19 @@ import { join } from 'node:path';
 
 const ROOT = process.cwd();
 const CHROME = '/opt/vm/preinstall/ms-playwright/chromium-1169/chrome-linux/chrome';
-const BASE = process.env.BASE_URL || 'http://127.0.0.1:8123';
+const BASE = (process.env.BASE_URL || 'http://127.0.0.1:8123').replace(/\/$/, '');
+const IS_PAGES = !!process.env.BASE_URL;
+const PREFIX = process.env.AUDIT_PREFIX || (IS_PAGES ? 'g537-pages' : 'g537');
 const VIEWS = [{ w: 960, h: 540, tag: '960' }, { w: 640, h: 360, tag: '640' }, { w: 844, h: 390, tag: '844' }];
 const SHOT = join(ROOT, 'docs/revamp/playtest');
 mkdirSync(SHOT, { recursive: true });
 
-const out = { batch: 'G5-37', base: BASE, views: [], errors: [] };
+const out = { batch: 'G5-37', base: BASE, target: IS_PAGES ? 'pages' : 'local', views: [], errors: [] };
 
-const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox', '--disable-gpu', '--no-proxy-server'] });
+// 线上 Pages 走系统代理（直连 CDN 在本机会卡住二进制资源）；本地则显式绕开代理
+const args = ['--no-sandbox', '--disable-gpu'];
+if (!IS_PAGES) args.push('--no-proxy-server');
+const browser = await chromium.launch({ executablePath: CHROME, headless: true, args });
 for (const v of VIEWS) {
   const ctx = await browser.newContext({ viewport: { width: v.w, height: v.h }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
@@ -82,7 +87,7 @@ for (const v of VIEWS) {
       if (hit(b, dlg.hint.box)) dialogCheck.overlap.push(b.id);
       if (hit(b, dlg.body.box)) dialogCheck.bodyOverlap.push(b.id);
     }
-    await page.screenshot({ path: join(SHOT, `g537-dialog-${v.tag}.png`) });
+    await page.screenshot({ path: join(SHOT, `${PREFIX}-dialog-${v.tag}.png`) });
     // 点按推进：空行只需一次点按即可关闭
     const cp = { x: geo.canvas.x + geo.game.w / 2 * (geo.canvas.w / geo.game.w), y: geo.canvas.y + 120 * (geo.canvas.h / geo.game.h) };
     for (let i = 0; i < 6; i++) {
@@ -153,12 +158,12 @@ for (const v of VIEWS) {
   if (pauseCheck.entered && !pauseCheck.resumed) { view.ok = false; view.fails.push('「继续游戏」卡片点按未恢复'); }
   out.views.push(view);
   if (!view.ok) out.errors.push(...view.fails.map((f) => `${v.tag} ${f}`));
-  await page.screenshot({ path: join(SHOT, `g537-hud-${v.tag}.png`) }).catch(() => {});
+  await page.screenshot({ path: join(SHOT, `${PREFIX}-hud-${v.tag}.png`) }).catch(() => {});
   console.log(v.tag, view.ok ? 'OK' : 'FAIL', JSON.stringify(view.fails));
   await ctx.close();
 }
 await browser.close();
 out.passed = out.errors.length === 0;
-writeFileSync(join(ROOT, 'docs/audit/PLAYTEST-TOUCH-HUD-G5-37.json'), JSON.stringify(out, null, 2));
+writeFileSync(join(ROOT, IS_PAGES ? 'docs/audit/PLAYTEST-TOUCH-HUD-G5-37-PAGES.json' : 'docs/audit/PLAYTEST-TOUCH-HUD-G5-37.json'), JSON.stringify(out, null, 2));
 console.log(out.passed ? 'TOUCH HUD PASS' : 'TOUCH HUD FAIL', out.errors.length);
 process.exit(out.passed ? 0 : 1);

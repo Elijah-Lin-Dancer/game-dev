@@ -1,6 +1,7 @@
 {
   "batch": "G5-37",
   "base": "http://127.0.0.1:8123",
+  "target": "local",
   "views": [
     {
       "view": "960",
@@ -347,7 +348,7 @@
             "skill"
           ],
           "edgeGap": 58,
-          "moved": 60
+          "moved": 100
         },
         {
           "id": "skill2",
