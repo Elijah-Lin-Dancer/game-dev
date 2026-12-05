@@ -121,7 +121,7 @@ G5-36 修复了**没有 `GUIDE_PROFILE` 的章节（隐藏关 / 条件关）首�
 
 - 提交：见 `git log`（`fix(g5): G5-36 ...`）；
 - Pages：`https://elijah-lin-dancer.github.io/game-dev/`，入口已切到 `dist/game.cc56572e.js`，线上三视口复核 `PASS=true`；
-- 飞书：报告归档链接见当批交付消息。
+- 飞书：`https://my.feishu.cn/file/YelXb11e7owtOuxXQrIcIWPwn2c`（`file_token=YelXb11e7owtOuxXQrIcIWPwn2c`）。
 
 ## 9. 边界
 
