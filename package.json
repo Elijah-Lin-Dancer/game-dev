@@ -21,7 +21,9 @@
     "audit:room-props": "node tools/audit_room_props.mjs",
     "audit:special-guides": "node tools/audit_special_guides.mjs",
     "audit:touch-hud": "node tools/audit_touch_hud.mjs",
-    "audit:touch-flows": "node tools/audit_touch_flows.mjs"
+    "audit:touch-flows": "node tools/audit_touch_flows.mjs",
+    "audit:terrain-scope": "node tools/check_terrain_scope.mjs",
+    "shots:bamboo-terrain": "node tools/shots_bamboo_terrain.mjs"
   },
   "dependencies": {
     "esbuild": "^0.24.2"

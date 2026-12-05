@@ -28,11 +28,13 @@ const TYPE_NAME = { battle: '战斗', elite: '精英', treasure: '宝箱', shop:
 
 /* G5-38：各章石龛专属件。图集里早就画好了 snowShrine / mireShrine / volcanoForge，
  * 之前只有 desert / sunken 接线，其余章节一直回退通用雕像。竹林暂无专属件，仍走雕像。 */
-/* G5-41：章节地形套件（地面板 / 16 帧墙体 / 墙脚阴影）。目前旧堡与沙海接入，
- * 未列入的主题继续走 floorDungeon + 染色，碰撞与门位完全不变。 */
+/* G5-41 / G5-42：章节地形套件（地面板 / 16 帧墙体 / 墙脚阴影），按 chapterId 索引。
+ * 注意：竹林的主题是 field，普通地牢前半段也用 field，所以不能按 theme 选套件，
+ * 否则非章节模式的草地房会被误换成竹林。未列入的章节继续走 floorDungeon + 染色。 */
 const TERRAIN_KIT = {
   fort: { floor: 'fortFloor', wall: 'fortWall', shadow: 'fortShadow', lockTint: 0xc08a6a },
   desert: { floor: 'desertFloor', wall: 'desertWall', shadow: 'desertShadow', lockTint: 0xd9a86e },
+  bamboo: { floor: 'bambooFloor', wall: 'bambooWall', shadow: 'bambooShadow', lockTint: 0xa8b870 },
 };
 
 const SHRINE_PROFILE = {
@@ -670,7 +672,7 @@ export class Play extends Phaser.Scene {
       ? (THEME_SET.indexOf(this.chapterTheme) >= 0 ? this.chapterTheme : 'dungeon')
       : ((room.isBoss || room.idx >= Math.ceil(this.roomTotal / 2) || this.cycle >= 2) ? 'dungeon' : 'field');
     this.theme = theme;
-    const kit = TERRAIN_KIT[theme] || null;
+    const kit = this.spec ? (TERRAIN_KIT[this.spec.chapterId] || null) : null;
     const fortTerrain = !!kit;
     const stone = theme !== 'field';
     let floor;
@@ -708,7 +710,7 @@ export class Play extends Phaser.Scene {
       const dx = Phaser.Math.Between(TILE * 3, RW - TILE * 3);
       const dy = Phaser.Math.Between(TILE * 3, RH - TILE * 3);
       wrap.add(this.add.image(dx, dy, 'floorDetail', decals[i % decals.length])
-        .setAlpha(theme === 'field' ? 0.4 : (fortTerrain ? (theme === 'desert' ? 0.34 : 0.32) : 0.55)).setTint(theme === 'lava' ? 0xff7a4a : 0xffffff).setDepth(0.4));
+        .setAlpha(theme === 'field' ? (fortTerrain ? 0.28 : 0.4) : (fortTerrain ? (theme === 'desert' ? 0.34 : 0.32) : 0.55)).setTint(theme === 'lava' ? 0xff7a4a : 0xffffff).setDepth(0.4));
     }
     if (theme === 'lava') {
       // 熔岩裂纹：用同一套地板贴花染橙并加法叠亮，避免再引一张外部底图
