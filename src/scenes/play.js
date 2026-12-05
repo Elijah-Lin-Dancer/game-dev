@@ -26,6 +26,15 @@ const UPG_ICON = { power: 'upgPower', speed: 'upgSpeed', atk: 'upgAtk' };
 const UPG_NAME = { power: '攻击', speed: '移速', atk: '攻速' };
 const TYPE_NAME = { battle: '战斗', elite: '精英', treasure: '宝箱', shop: '行脚商', shrine: '石龛', rest: '篝火', gate: '机关', boss: '首领' };
 
+/* G5-38：各章石龛专属件。图集里早就画好了 snowShrine / mireShrine / volcanoForge，
+ * 之前只有 desert / sunken 接线，其余章节一直回退通用雕像。竹林暂无专属件，仍走雕像。 */
+const SHRINE_PROFILE = {
+  desert: { tex: 'desertShrine', scale: 1.35, w: 65, h: 86 },
+  sunken: { tex: 'sunkenShrine', scale: 1.35, w: 65, h: 86 },
+  bamboo: { tex: 'bambooShrine', scale: 1.35, w: 65, h: 86 },
+  lava: { tex: 'lavaShrine', scale: 1.35, w: 65, h: 86 },
+};
+
 /* G5-20：各章首房引路人的既有立绘 / 名字 / 首句；立绘全部来自世界 NPC，不新增图集切片。 */
 const GUIDE_PROFILE = {
   bamboo: { asset: 'bambooHermit', scale: 1.8, name: '竹隐', intro: '雾里有脚步声，跟紧竹节。' },
@@ -1595,15 +1604,14 @@ export class Play extends Phaser.Scene {
     }
 
     if (t === 'shrine') {
-      // G5-11：沙漠 / 沉水神殿的专属石龛；其他章节仍回退通用雕像。
-      const shrineTex = this.spec && this.spec.chapterId === 'desert' ? 'desertShrine'
-        : this.spec && this.spec.chapterId === 'sunken' ? 'sunkenShrine' : null;
-      // G5-35：石龛是 128px 级大件，按真实进门相机整件落屏。
-      const spot = shrineTex
-        ? this.findRoomPropSpot(room, fromDir, 65, 86, { needReach: true, padTop: 4 })
+      // G5-11：沙漠 / 沉水神殿专属石龛；G5-38：补竹林竹龛与熔岩熔芯龛。旧堡 / 终章仍回退通用雕像。
+      const shrine = this.spec ? SHRINE_PROFILE[this.spec.chapterId] : null;
+      // G5-35：石龛是大件，按真实进门相机整件落屏；96×128 的三件高度不同，尺寸分开传。
+      const spot = shrine
+        ? this.findRoomPropSpot(room, fromDir, shrine.w, shrine.h, { needReach: true, padTop: shrine.h > 100 ? 2 : 4 })
         : this.findRoomPropSpot(room, fromDir, 128, 128, { needReach: true, padTop: 6 });
-      const p = put('event', 'shrine', spot.x, spot.y, shrineTex || 'statue', true);
-      if (shrineTex) p.spr.setScale(1.35);
+      const p = put('event', 'shrine', spot.x, spot.y, shrine ? shrine.tex : 'statue', true);
+      if (shrine) p.spr.setScale(shrine.scale);
       else p.spr.setTint(0x9fd8d0);
       return;
     }

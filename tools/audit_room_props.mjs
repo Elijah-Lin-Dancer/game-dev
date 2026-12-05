@@ -17,7 +17,9 @@ const { chromium } = await import(PW);
 const BASE_URL = (process.env.BASE_URL || '').replace(/\/$/, '');
 const IS_PAGES = !!BASE_URL;
 const PREFIX = IS_PAGES ? 'g535-pages' : 'g535';
-const VIEWPORTS = [{ w: 960, h: 540, tag: '960' }, { w: 640, h: 360, tag: '640' }, { w: 844, h: 390, tag: '844' }];
+const VIEWPORTS_ALL = [{ w: 960, h: 540, tag: '960' }, { w: 640, h: 360, tag: '640' }, { w: 844, h: 390, tag: '844' }];
+// G5-38：支持按视口 / 章节切片重跑，默认仍是三视口全量。
+const VIEWPORTS = process.env.VP ? VIEWPORTS_ALL.filter((v) => process.env.VP.split(',').includes(v.tag)) : VIEWPORTS_ALL;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.css': 'text/css' };
 
 // 只看功能房摆件；guide 归 G5-34 审计，杂物 / 残骸归 G5-33。
@@ -149,7 +151,8 @@ async function main() {
 
   for (const vp of VIEWPORTS) {
     const { ctx, page, errors } = await openPage(browser, base, vp);
-    const chapters = await page.evaluate(() => window.__chaptersData.chapters.map((c) => ({ id: c.id, name: c.name, stages: c.stages })));
+    let chapters = await page.evaluate(() => window.__chaptersData.chapters.map((c) => ({ id: c.id, name: c.name, stages: c.stages })));
+    if (process.env.CH) chapters = chapters.filter((c) => process.env.CH.split(',').includes(c.id));
     const vpOut = { viewport: `${vp.w}x${vp.h}`, chapters: 0, stages: 0, rooms: 0, functionalRooms: 0, props: 0, byType: {}, errors: 0, roomErrors: 0, screenshots: [], roomRecords: [] };
     // Pages 只跑首关 + 960 全量，控制线上运行时间；本地三视口全量。
     const limitStage = IS_PAGES && vp.tag !== '960' ? 1 : 0;
@@ -231,7 +234,11 @@ async function main() {
     props: out.viewports.reduce((n, v) => n + v.props, 0),
     screenshots: out.viewports.reduce((n, v) => n + v.screenshots.length, 0),
   };
-  writeFileSync(join(ROOT, IS_PAGES ? 'docs/audit/PLAYTEST-ROOM-PROPS-PAGES-G5-35.json' : 'docs/audit/PLAYTEST-ROOM-PROPS-G5-35.json'), JSON.stringify(out, null, 2) + '\n');
+  // G5-38：切片重跑写独立文件，避免覆盖 G5-35 全量基线。
+  const slice = [process.env.VP ? 'vp' + process.env.VP.replace(/,/g, '-') : '', process.env.CH ? 'ch' + process.env.CH.replace(/,/g, '-') : ''].filter(Boolean).join('-');
+  const baseFile = IS_PAGES ? 'docs/audit/PLAYTEST-ROOM-PROPS-PAGES-G5-35.json' : 'docs/audit/PLAYTEST-ROOM-PROPS-G5-35.json';
+  const file = slice ? baseFile.replace('.json', `-${slice}.json`) : baseFile;
+  writeFileSync(join(ROOT, file), JSON.stringify(out, null, 2) + '\n');
   console.log(`PASS=${out.passed} summary=${JSON.stringify(out.summary)}`);
   if (out.errors.length) console.log(out.errors.join('\n'));
   if (out.failures.length) console.log(out.failures.slice(0, 40).join('\n'));

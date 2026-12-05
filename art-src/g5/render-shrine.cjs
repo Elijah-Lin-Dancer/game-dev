@@ -25,3 +25,6 @@ function one(variant, file) {
 
 one('desert', 'desert-shrine.png');
 one('sunken', 'sunken-shrine.png');
+// G5-38：竹林 / 熔岩石龛
+one('bamboo', 'bamboo-shrine.png');
+one('lava', 'lava-shrine.png');

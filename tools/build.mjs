@@ -242,6 +242,9 @@ const img = {
   /* G5-11 沙海 / 沉水石龛：两套 48×64 单帧 */
   desertShrine: join(ROOT, 'assets/01-primary/world/desert-shrine.png'),
   sunkenShrine: join(ROOT, 'assets/01-primary/world/sunken-shrine.png'),
+  // G5-38：竹林 / 熔岩石龛（ink-studio 同结构变体）
+  bambooShrine: join(ROOT, 'docs/revamp/g5-3d/bamboo-shrine.png'),
+  lavaShrine: join(ROOT, 'docs/revamp/g5-3d/lava-shrine.png'),
   /* G5-12 熔岩休息篝火：48×64×4 帧 */
   lavaRest: join(ROOT, 'assets/01-primary/world/lava-rest-fire.png'),
   /* G5-13 熔核宝箱：48×48×2 帧（合盖 / 开盖） */
@@ -321,7 +324,7 @@ const FRAME = {
   fortWreckCart: [96, 96], fortWreckRack: [96, 96], fortWreckMill: [96, 96],
   fortTorch: [64, 64], fortBedroll: [64, 64], fortCampPot: [64, 64],
   forgeBrazier: [48, 64], forgeBrazierLit: [48, 64],
-  desertShrine: [48, 64], sunkenShrine: [48, 64],
+  desertShrine: [48, 64], sunkenShrine: [48, 64], bambooShrine: [48, 64], lavaShrine: [48, 64],
   lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], desertShop: [64, 64], bambooShop: [64, 64], bambooRest: [48, 64], sunkenChest: [48, 48],
   bossSealBamboo: [128, 128], bossSealFort: [128, 128], bossSealDesert: [128, 128], bossSealSunken: [128, 128], bossSealLava: [128, 128], bossSealSky: [128, 128], bossSealTrial: [128, 128],
   bossDaisBamboo: [256, 256], bossDaisFort: [256, 256], bossDaisDesert: [256, 256], bossDaisSunken: [256, 256], bossDaisLava: [256, 256], bossDaisSky: [256, 256], bossDaisTrial: [256, 256],
