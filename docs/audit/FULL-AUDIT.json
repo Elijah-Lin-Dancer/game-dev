@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-05T10:09:04.963Z",
+  "startedAt": "2026-12-05T11:53:33.798Z",
   "stages": [
     {
       "chapter": "bamboo",
@@ -371,7 +371,7 @@
         "5:shop",
         "6:boss"
       ],
-      "textures": 19,
+      "textures": 20,
       "roomsVisited": 7,
       "roomTypes": [
         "battle",
@@ -558,7 +558,7 @@
         "6:shrine",
         "7:boss"
       ],
-      "textures": 19,
+      "textures": 20,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -1296,7 +1296,7 @@
         "1:battle",
         "2:boss"
       ],
-      "textures": 21,
+      "textures": 20,
       "roomsVisited": 3,
       "roomTypes": [
         "battle",
@@ -1435,7 +1435,7 @@
         "3:battle",
         "4:boss"
       ],
-      "textures": 22,
+      "textures": 21,
       "roomsVisited": 5,
       "roomTypes": [
         "battle",
@@ -4089,7 +4089,7 @@
     }
   ],
   "errors": [],
-  "finishedAt": "2026-12-05T10:12:40.582Z",
+  "finishedAt": "2026-12-05T11:55:15.507Z",
   "summary": {
     "stagesExpected": 49,
     "stagesRun": 49,

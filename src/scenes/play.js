@@ -1579,13 +1579,13 @@ export class Play extends Phaser.Scene {
       });
       // G5-14：熔岩地心用「熔渣铺」；G5-16：沙海用「沙海行商」；G5-17：竹林用「竹棚茶摊」；其他章节仍用 villager2 蓝染。
       if (lavaRoom) {
-        put('npc', 'vendor', spot.x, spot.y, 'lavaShop', true).spr.setScale(1.3);
+        room.vendorProp = put('npc', 'vendor', spot.x, spot.y, 'lavaShop', true); room.vendorProp.spr.setScale(1.3);
       } else if (desertRoom) {
-        put('npc', 'vendor', spot.x, spot.y, 'desertShop', true).spr.setScale(1.3);
+        room.vendorProp = put('npc', 'vendor', spot.x, spot.y, 'desertShop', true); room.vendorProp.spr.setScale(1.3);
       } else if (bambooRoom) {
-        put('npc', 'vendor', spot.x, spot.y, 'bambooShop', true).spr.setScale(1.5);
+        room.vendorProp = put('npc', 'vendor', spot.x, spot.y, 'bambooShop', true); room.vendorProp.spr.setScale(1.5);
       } else {
-        put('npc', 'vendor', spot.x, spot.y, 'villager2', true).spr.setTint(0xd8e7ff);
+        room.vendorProp = put('npc', 'vendor', spot.x, spot.y, 'villager2', true); room.vendorProp.spr.setTint(0xd8e7ff);
       }
       if (!room.shopStock) room.shopStock = this.rollShopStock();
       // 三件货就是三个悬浮图标：通用件摆在地上；熔渣铺 / 沙海行商摆在柜台面上。
@@ -1598,7 +1598,8 @@ export class Play extends Phaser.Scene {
         const iconScale = shelfShop ? (o.kind === 'key' ? 1.8 : 1.5) : (o.kind === 'key' ? 2.6 : 2);
         const spr = this.add.image(x, y, o.icon, o.frame || 0).setScale(iconScale).setDepth(3);
         this.tweens.add({ targets: spr, y: y - 5, duration: 620, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-        this.props.push({ kind: 'shelf', type: o.kind, spr, x, y, used: false, offer: o });
+        const shelf = { kind: 'shelf', type: o.kind, spr, x, y, used: false, offer: o };
+        this.props.push(shelf);
       });
       return;
     }
@@ -2095,6 +2096,8 @@ export class Play extends Phaser.Scene {
       event: ui.eventHint || 'E 查看',
     };
     let label = HINT[p.kind] || ui.eventHint || 'E 查看';
+    // G5-39：触屏上提示「点按」而不是按 E，否则玩家会去找不存在的键。
+    if (this.touchCtl) label = label.replace(/^E /, '点按');
     // 用过的一次性物件：提示换成"已用"状态，别继续骗玩家按 E
     if (p.used && p.kind === 'chest') label = ui.chestUsedHint || 'E 空箱子';
     if (p.used && p.kind === 'rest') label = ui.restUsedHint || '火快灭了';
@@ -2113,10 +2116,39 @@ export class Play extends Phaser.Scene {
     return best;
   }
 
+  /* G5-39：触屏「点本件即交互」。按屏幕命中框找最靠前的一件，且必须站在够得着的距离内。
+     货架图标的命中框落在摊主立绘里，所以货优先——否则点货会变成再和摊主聊一遍。 */
+  tapPropAt(x, y) {
+    const cam = this.cameras.main;
+    const sx = x + cam.scrollX, sy = y + cam.scrollY;
+    const inside = [];
+    for (const p of this.props || []) {
+      if (!p.spr || !p.spr.active) continue;
+      const b = p.spr.getBounds();
+      if (sx < b.x - 8 || sx > b.right + 8 || sy < b.y - 8 || sy > b.bottom + 8) continue;
+      inside.push({ p, d: Phaser.Math.Distance.Between(this.player.x, this.player.y, p.spr.x, p.spr.y - 10) });
+    }
+    if (!inside.length) return null;
+    const vendor = this.room && this.room.vendorProp;
+    const shelf = inside.find((c) => c.p.kind === 'shelf');
+    if (shelf && vendor) {
+      const dv = Phaser.Math.Distance.Between(this.player.x, this.player.y, vendor.spr.x, vendor.spr.y - 10);
+      if (dv <= 96) return shelf.p;
+    }
+    inside.sort((a, b) => a.d - b.d);
+    return inside[0].d <= 96 ? inside[0].p : null;
+  }
+
   interact() {
     if (this.dead || this.won || this.talking || this.panelOpen) return;
     const p = this.nearestProp(56);
     if (!p) return;
+    this.interactWith(p);
+  }
+
+  /* G5-39：键盘走 nearestProp，触屏点按直接把「被点中的那一件」传进来。 */
+  interactWith(p) {
+    if (!p || this.dead || this.won || this.talking || this.panelOpen) return;
     if (p.kind === 'gate') { this.pullGate(p); return; }
     if (p.kind === 'brazier') { this.lightBrazier(p); return; }
     if (p.kind === 'npc') {
@@ -5515,6 +5547,11 @@ export class Play extends Phaser.Scene {
       if (this.talking) { this.dlgAdvance(); return; }
       if (this.panelOpen || this.paused) return;
       if (this.dead || this.won) { if (this.spec) { NAV.reset('map'); this.scene.start('map', this.overlayBack); } else this.restart(); return; }
+      // G5-39：触屏点可交互件 = 按 E。判定走屏幕命中框 + 玩家距离，隔空点按不会生效。
+      if (this.touchCtl) {
+        const hit = this.tapPropAt(p.x, p.y);
+        if (hit) { this.interactWith(hit); return; }
+      }
       this.press = { x: p.x, y: p.y, t: this.time.now };
       this.stick = { active: true, ox: p.x, oy: p.y, dx: 0, dy: 0 };
     });
