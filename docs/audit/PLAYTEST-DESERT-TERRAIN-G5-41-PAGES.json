@@ -1,0 +1,57 @@
+{
+ "batch": "G5-41",
+ "base": "https://elijah-lin-dancer.github.io/game-dev",
+ "generatedAt": "2026-12-05T13:08:07.348Z",
+ "entry": [
+  "./dist/assets.185a11cf.js",
+  "./dist/game.5d0bbfe0.js"
+ ],
+ "checks": [
+  {
+   "label": "desert:1 room0",
+   "stage": 1,
+   "ok": true,
+   "theme": "desert",
+   "floorSize": [
+    768,
+    832
+   ],
+   "hasDesertFloorTex": true,
+   "wallKeys": [
+    "desertWall"
+   ],
+   "shadowKeys": [
+    "desertShadow"
+   ],
+   "wallCount": 113,
+   "room": {
+    "idx": 0,
+    "kind": "battle"
+   }
+  },
+  {
+   "label": "desert:4 room0",
+   "stage": 4,
+   "ok": true,
+   "theme": "desert",
+   "floorSize": [
+    768,
+    832
+   ],
+   "hasDesertFloorTex": true,
+   "wallKeys": [
+    "desertWall"
+   ],
+   "shadowKeys": [
+    "desertShadow"
+   ],
+   "wallCount": 113,
+   "room": {
+    "idx": 0,
+    "kind": "battle"
+   }
+  }
+ ],
+ "errors": [],
+ "passed": true
+}

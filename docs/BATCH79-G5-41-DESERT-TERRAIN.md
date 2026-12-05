@@ -2,6 +2,9 @@
 
 ## 结论
 
+- 飞书归档：https://my.feishu.cn/file/JJYJb9zybocFxrxjyVFctHuLnCb（file_token `JJYJb9zybocFxrxjyVFctHuLnCb`，version 7715806103618981042）
+- Pages：https://elijah-lin-dancer.github.io/game-dev/ ，线上入口 `game.5d0bbfe0.js`，`PLAYTEST-DESERT-TERRAIN-G5-41-PAGES.json` 两项 PASS
+
 沙海遗迹（`desert`）7 个固定关卡从「旧石砖地板 + 染色」换成 ink-studio 专用地形套件：256×256 可平铺沙地、16 帧四邻接砂岩墙体、墙脚阴影。碰撞、门位、刷怪、Boss 台、摆件全部未动，`audit` 49 关 / 108 屏 / 6 Boss / 35 过渡全过。
 
 本批同时处置了上一轮被取证否掉的 G5-40：三套「章节宝箱」在 `bamboo / fort / desert` 里没有 treasure 房可落，已从构建回滚并归档到 `docs/revamp/g5-3d/shelved/`，不进图集、不占切片。
