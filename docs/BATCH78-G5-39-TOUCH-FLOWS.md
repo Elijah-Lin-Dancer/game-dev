@@ -80,4 +80,5 @@ G5-39 把触屏从「五个固定按键 + 摇杆」补到**全域点按交互**�
 - `tools/audit_touch_flows.mjs`（新）+ `package.json` 新增 `audit:touch-flows`
 - `src/scenes/play.js`：`tapPropAt` / `interactWith` / 触屏提示文案
 - `docs/audit/PLAYTEST-TOUCH-FLOWS-G5-39.json`
-- 本报告
+- 本报告；飞书归档：https://my.feishu.cn/file/NfBtbKBMfoaZulxNB5BcRFbQncb
+- Pages 线上复核：`docs/audit/PLAYTEST-TOUCH-FLOWS-G5-39-PAGES.json`（三视口全绿，线上入口 `game.1663570a.js`）
