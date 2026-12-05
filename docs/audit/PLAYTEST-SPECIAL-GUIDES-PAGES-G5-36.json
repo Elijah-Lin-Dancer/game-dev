@@ -1,0 +1,4153 @@
+{
+  "batch": "G5-36",
+  "mode": "pages",
+  "base": "https://elijah-lin-dancer.github.io/game-dev",
+  "generatedAt": "2026-12-05T04:05:32.042Z",
+  "viewports": [
+    {
+      "viewport": "960x540",
+      "chapters": 6,
+      "mainlineStages": 36,
+      "mainlineGuides": 35,
+      "specialRuns": 7,
+      "specialGuides": 7,
+      "errors": 0,
+      "screenshots": [
+        "g536-pages-960-bamboo-1-guide-1.png",
+        "g536-pages-960-fort-1-guide-1.png",
+        "g536-pages-960-desert-1-guide-1.png",
+        "g536-pages-960-sunken-1-guide-1.png",
+        "g536-pages-960-lava-1-guide-1.png",
+        "g536-pages-960-special-darkhall-guide-1.png",
+        "g536-pages-960-special-mirror-guide-1.png",
+        "g536-pages-960-special-ashfall-guide-1.png",
+        "g536-pages-960-special-kunai-guide-1.png",
+        "g536-pages-960-special-fists-guide-1.png",
+        "g536-pages-960-special-poor-guide-1.png",
+        "g536-pages-960-special-speedrun-guide-1.png"
+      ],
+      "records": [
+        {
+          "stage": "bamboo:1",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "bambooHermit",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "bamboo:2",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "bambooHermit",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "bamboo:3",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "bambooHermit",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "bamboo:4",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "bambooHermit",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "bamboo:5",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "bambooHermit",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 320,
+            "cy": 247,
+            "nominal": {
+              "x": 296,
+              "y": 223,
+              "right": 344,
+              "bottom": 271
+            },
+            "art": {
+              "x": 304,
+              "y": 231,
+              "w": 32,
+              "h": 32,
+              "right": 336,
+              "bottom": 263
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 467,
+            "cy": 204,
+            "nominal": {
+              "x": 443,
+              "y": 180,
+              "right": 491,
+              "bottom": 228
+            },
+            "art": {
+              "x": 451,
+              "y": 188,
+              "w": 32,
+              "h": 32,
+              "right": 483,
+              "bottom": 220
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 467,
+            "cy": 202,
+            "nominal": {
+              "x": 443,
+              "y": 178,
+              "right": 491,
+              "bottom": 226
+            },
+            "art": {
+              "x": 451,
+              "y": 186,
+              "w": 32,
+              "h": 32,
+              "right": 483,
+              "bottom": 218
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 477,
+            "cy": 211,
+            "nominal": {
+              "x": 453,
+              "y": 187,
+              "right": 501,
+              "bottom": 235
+            },
+            "art": {
+              "x": 461,
+              "y": 195,
+              "w": 32,
+              "h": 32,
+              "right": 493,
+              "bottom": 227
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 479,
+            "cy": 206,
+            "nominal": {
+              "x": 455,
+              "y": 182,
+              "right": 503,
+              "bottom": 230
+            },
+            "art": {
+              "x": 463,
+              "y": 190,
+              "w": 32,
+              "h": 32,
+              "right": 495,
+              "bottom": 222
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 477,
+            "cy": 207,
+            "nominal": {
+              "x": 453,
+              "y": 183,
+              "right": 501,
+              "bottom": 231
+            },
+            "art": {
+              "x": 461,
+              "y": 191,
+              "w": 32,
+              "h": 32,
+              "right": 493,
+              "bottom": 223
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:1",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:2",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:3",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:4",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:5",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:6",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:7",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:1",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:2",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:3",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:4",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:5",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:6",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:7",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:8",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:1",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:2",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:3",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:4",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:5",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:6",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:7",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:8",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:9",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "final:1",
+          "rooms": 1,
+          "idx": 1,
+          "type": "boss",
+          "cam": {
+            "w": 640,
+            "h": 360
+          },
+          "guide": null,
+          "issues": []
+        }
+      ],
+      "specialRecords": [
+        {
+          "special": "darkhall",
+          "rooms": 6,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 474,
+            "cy": 246,
+            "nominal": {
+              "x": 450,
+              "y": 222,
+              "right": 498,
+              "bottom": 270
+            },
+            "art": {
+              "x": 458,
+              "y": 230,
+              "w": 32,
+              "h": 32,
+              "right": 490,
+              "bottom": 262
+            }
+          },
+          "issues": []
+        },
+        {
+          "special": "mirror",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 474,
+            "cy": 246,
+            "nominal": {
+              "x": 450,
+              "y": 222,
+              "right": 498,
+              "bottom": 270
+            },
+            "art": {
+              "x": 458,
+              "y": 230,
+              "w": 32,
+              "h": 32,
+              "right": 490,
+              "bottom": 262
+            }
+          },
+          "issues": []
+        },
+        {
+          "special": "ashfall",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 474,
+            "cy": 246,
+            "nominal": {
+              "x": 450,
+              "y": 222,
+              "right": 498,
+              "bottom": 270
+            },
+            "art": {
+              "x": 458,
+              "y": 230,
+              "w": 32,
+              "h": 32,
+              "right": 490,
+              "bottom": 262
+            }
+          },
+          "issues": []
+        },
+        {
+          "special": "kunai",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 474,
+            "cy": 246,
+            "nominal": {
+              "x": 450,
+              "y": 222,
+              "right": 498,
+              "bottom": 270
+            },
+            "art": {
+              "x": 458,
+              "y": 230,
+              "w": 32,
+              "h": 32,
+              "right": 490,
+              "bottom": 262
+            }
+          },
+          "issues": []
+        },
+        {
+          "special": "fists",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 484,
+            "cy": 196,
+            "nominal": {
+              "x": 460,
+              "y": 172,
+              "right": 508,
+              "bottom": 220
+            },
+            "art": {
+              "x": 468,
+              "y": 180,
+              "w": 32,
+              "h": 32,
+              "right": 500,
+              "bottom": 212
+            }
+          },
+          "issues": []
+        },
+        {
+          "special": "poor",
+          "rooms": 6,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 474,
+            "cy": 246,
+            "nominal": {
+              "x": 450,
+              "y": 222,
+              "right": 498,
+              "bottom": 270
+            },
+            "art": {
+              "x": 458,
+              "y": 230,
+              "w": 32,
+              "h": 32,
+              "right": 490,
+              "bottom": 262
+            }
+          },
+          "issues": []
+        },
+        {
+          "special": "speedrun",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 474,
+            "cy": 246,
+            "nominal": {
+              "x": 450,
+              "y": 222,
+              "right": 498,
+              "bottom": 270
+            },
+            "art": {
+              "x": 458,
+              "y": 230,
+              "w": 32,
+              "h": 32,
+              "right": 490,
+              "bottom": 262
+            }
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "viewport": "640x360",
+      "chapters": 6,
+      "mainlineStages": 36,
+      "mainlineGuides": 35,
+      "specialRuns": 7,
+      "specialGuides": 7,
+      "errors": 0,
+      "screenshots": [
+        "g536-pages-640-bamboo-1-guide-1.png",
+        "g536-pages-640-fort-1-guide-1.png",
+        "g536-pages-640-special-ashfall-guide-1.png",
+        "g536-pages-640-special-poor-guide-1.png",
+        "g536-pages-640-special-speedrun-guide-1.png"
+      ],
+      "records": [
+        {
+          "stage": "bamboo:1",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "bambooHermit",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "bamboo:2",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "bambooHermit",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "bamboo:3",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "bambooHermit",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "bamboo:4",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "bambooHermit",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "bamboo:5",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "bambooHermit",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 464,
+            "cy": 207,
+            "nominal": {
+              "x": 440,
+              "y": 183,
+              "right": 488,
+              "bottom": 231
+            },
+            "art": {
+              "x": 448,
+              "y": 191,
+              "w": 32,
+              "h": 32,
+              "right": 480,
+              "bottom": 223
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 160,
+            "cy": 257,
+            "nominal": {
+              "x": 136,
+              "y": 233,
+              "right": 184,
+              "bottom": 281
+            },
+            "art": {
+              "x": 144,
+              "y": 241,
+              "w": 32,
+              "h": 32,
+              "right": 176,
+              "bottom": 273
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 468,
+            "cy": 212,
+            "nominal": {
+              "x": 444,
+              "y": 188,
+              "right": 492,
+              "bottom": 236
+            },
+            "art": {
+              "x": 452,
+              "y": 196,
+              "w": 32,
+              "h": 32,
+              "right": 484,
+              "bottom": 228
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 474,
+            "cy": 200,
+            "nominal": {
+              "x": 450,
+              "y": 176,
+              "right": 498,
+              "bottom": 224
+            },
+            "art": {
+              "x": 458,
+              "y": 184,
+              "w": 32,
+              "h": 32,
+              "right": 490,
+              "bottom": 216
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 475,
+            "cy": 211,
+            "nominal": {
+              "x": 451,
+              "y": 187,
+              "right": 499,
+              "bottom": 235
+            },
+            "art": {
+              "x": 459,
+              "y": 195,
+              "w": 32,
+              "h": 32,
+              "right": 491,
+              "bottom": 227
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 470,
+            "cy": 210,
+            "nominal": {
+              "x": 446,
+              "y": 186,
+              "right": 494,
+              "bottom": 234
+            },
+            "art": {
+              "x": 454,
+              "y": 194,
+              "w": 32,
+              "h": 32,
+              "right": 486,
+              "bottom": 226
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:1",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:2",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:3",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:4",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:5",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:6",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:7",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:1",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:2",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:3",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:4",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:5",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:6",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:7",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:8",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:1",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:2",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:3",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:4",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:5",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:6",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:7",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:8",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:9",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 320,
+            "cy": 262,
+            "nominal": {
+              "x": 296,
+              "y": 238,
+              "right": 344,
+              "bottom": 286
+            },
+            "art": {
+              "x": 262,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 378,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "final:1",
+          "rooms": 1,
+          "idx": 1,
+          "type": "boss",
+          "cam": {
+            "w": 640,
+            "h": 360
+          },
+          "guide": null,
+          "issues": []
+        }
+      ],
+      "specialRecords": [
+        {
+          "special": "darkhall",
+          "rooms": 6,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 474,
+            "cy": 246,
+            "nominal": {
+              "x": 450,
+              "y": 222,
+              "right": 498,
+              "bottom": 270
+            },
+            "art": {
+              "x": 458,
+              "y": 230,
+              "w": 32,
+              "h": 32,
+              "right": 490,
+              "bottom": 262
+            }
+          },
+          "issues": []
+        },
+        {
+          "special": "mirror",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 474,
+            "cy": 246,
+            "nominal": {
+              "x": 450,
+              "y": 222,
+              "right": 498,
+              "bottom": 270
+            },
+            "art": {
+              "x": 458,
+              "y": 230,
+              "w": 32,
+              "h": 32,
+              "right": 490,
+              "bottom": 262
+            }
+          },
+          "issues": []
+        },
+        {
+          "special": "ashfall",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 474,
+            "cy": 246,
+            "nominal": {
+              "x": 450,
+              "y": 222,
+              "right": 498,
+              "bottom": 270
+            },
+            "art": {
+              "x": 458,
+              "y": 230,
+              "w": 32,
+              "h": 32,
+              "right": 490,
+              "bottom": 262
+            }
+          },
+          "issues": []
+        },
+        {
+          "special": "kunai",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 474,
+            "cy": 246,
+            "nominal": {
+              "x": 450,
+              "y": 222,
+              "right": 498,
+              "bottom": 270
+            },
+            "art": {
+              "x": 458,
+              "y": 230,
+              "w": 32,
+              "h": 32,
+              "right": 490,
+              "bottom": 262
+            }
+          },
+          "issues": []
+        },
+        {
+          "special": "fists",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 464,
+            "cy": 209,
+            "nominal": {
+              "x": 440,
+              "y": 185,
+              "right": 488,
+              "bottom": 233
+            },
+            "art": {
+              "x": 448,
+              "y": 193,
+              "w": 32,
+              "h": 32,
+              "right": 480,
+              "bottom": 225
+            }
+          },
+          "issues": []
+        },
+        {
+          "special": "poor",
+          "rooms": 6,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 474,
+            "cy": 246,
+            "nominal": {
+              "x": 450,
+              "y": 222,
+              "right": 498,
+              "bottom": 270
+            },
+            "art": {
+              "x": 458,
+              "y": 230,
+              "w": 32,
+              "h": 32,
+              "right": 490,
+              "bottom": 262
+            }
+          },
+          "issues": []
+        },
+        {
+          "special": "speedrun",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 474,
+            "cy": 246,
+            "nominal": {
+              "x": 450,
+              "y": 222,
+              "right": 498,
+              "bottom": 270
+            },
+            "art": {
+              "x": 458,
+              "y": 230,
+              "w": 32,
+              "h": 32,
+              "right": 490,
+              "bottom": 262
+            }
+          },
+          "issues": []
+        }
+      ]
+    },
+    {
+      "viewport": "844x390",
+      "chapters": 6,
+      "mainlineStages": 36,
+      "mainlineGuides": 35,
+      "specialRuns": 7,
+      "specialGuides": 7,
+      "errors": 0,
+      "screenshots": [
+        "g536-pages-844-bamboo-1-guide-1.png",
+        "g536-pages-844-fort-1-guide-1.png",
+        "g536-pages-844-special-ashfall-guide-1.png",
+        "g536-pages-844-special-poor-guide-1.png",
+        "g536-pages-844-special-speedrun-guide-1.png"
+      ],
+      "records": [
+        {
+          "stage": "bamboo:1",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "bambooHermit",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "bamboo:2",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "bambooHermit",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "bamboo:3",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "bambooHermit",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "bamboo:4",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "bambooHermit",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "bamboo:5",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "bambooHermit",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 212,
+            "cy": 258,
+            "nominal": {
+              "x": 188,
+              "y": 234,
+              "right": 236,
+              "bottom": 282
+            },
+            "art": {
+              "x": 196,
+              "y": 242,
+              "w": 32,
+              "h": 32,
+              "right": 228,
+              "bottom": 274
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 542,
+            "cy": 202,
+            "nominal": {
+              "x": 518,
+              "y": 178,
+              "right": 566,
+              "bottom": 226
+            },
+            "art": {
+              "x": 526,
+              "y": 186,
+              "w": 32,
+              "h": 32,
+              "right": 558,
+              "bottom": 218
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 548,
+            "cy": 198,
+            "nominal": {
+              "x": 524,
+              "y": 174,
+              "right": 572,
+              "bottom": 222
+            },
+            "art": {
+              "x": 532,
+              "y": 182,
+              "w": 32,
+              "h": 32,
+              "right": 564,
+              "bottom": 214
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 547,
+            "cy": 202,
+            "nominal": {
+              "x": 523,
+              "y": 178,
+              "right": 571,
+              "bottom": 226
+            },
+            "art": {
+              "x": 531,
+              "y": 186,
+              "w": 32,
+              "h": 32,
+              "right": 563,
+              "bottom": 218
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 534,
+            "cy": 212,
+            "nominal": {
+              "x": 510,
+              "y": 188,
+              "right": 558,
+              "bottom": 236
+            },
+            "art": {
+              "x": 518,
+              "y": 196,
+              "w": 32,
+              "h": 32,
+              "right": 550,
+              "bottom": 228
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 537,
+            "cy": 200,
+            "nominal": {
+              "x": 513,
+              "y": 176,
+              "right": 561,
+              "bottom": 224
+            },
+            "art": {
+              "x": 521,
+              "y": 184,
+              "w": 32,
+              "h": 32,
+              "right": 553,
+              "bottom": 216
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:1",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:2",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:3",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:4",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:5",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:6",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "desert:7",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "desertNomad",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:1",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:2",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:3",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:4",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:5",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:6",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:7",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "sunken:8",
+          "rooms": 8,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "mireKeeper",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:1",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:2",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:3",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:4",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:5",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:6",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:7",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:8",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "lava:9",
+          "rooms": 10,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "volcanoSmith",
+            "cx": 384,
+            "cy": 262,
+            "nominal": {
+              "x": 360,
+              "y": 238,
+              "right": 408,
+              "bottom": 286
+            },
+            "art": {
+              "x": 326,
+              "y": 205,
+              "w": 115,
+              "h": 115,
+              "right": 442,
+              "bottom": 320
+            }
+          },
+          "issues": []
+        },
+        {
+          "stage": "final:1",
+          "rooms": 1,
+          "idx": 1,
+          "type": "boss",
+          "cam": {
+            "w": 779,
+            "h": 360
+          },
+          "guide": null,
+          "issues": []
+        }
+      ],
+      "specialRecords": [
+        {
+          "special": "darkhall",
+          "rooms": 6,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 538,
+            "cy": 246,
+            "nominal": {
+              "x": 514,
+              "y": 222,
+              "right": 562,
+              "bottom": 270
+            },
+            "art": {
+              "x": 522,
+              "y": 230,
+              "w": 32,
+              "h": 32,
+              "right": 554,
+              "bottom": 262
+            }
+          },
+          "issues": []
+        },
+        {
+          "special": "mirror",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 538,
+            "cy": 246,
+            "nominal": {
+              "x": 514,
+              "y": 222,
+              "right": 562,
+              "bottom": 270
+            },
+            "art": {
+              "x": 522,
+              "y": 230,
+              "w": 32,
+              "h": 32,
+              "right": 554,
+              "bottom": 262
+            }
+          },
+          "issues": []
+        },
+        {
+          "special": "ashfall",
+          "rooms": 7,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 538,
+            "cy": 246,
+            "nominal": {
+              "x": 514,
+              "y": 222,
+              "right": 562,
+              "bottom": 270
+            },
+            "art": {
+              "x": 522,
+              "y": 230,
+              "w": 32,
+              "h": 32,
+              "right": 554,
+              "bottom": 262
+            }
+          },
+          "issues": []
+        },
+        {
+          "special": "kunai",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 538,
+            "cy": 246,
+            "nominal": {
+              "x": 514,
+              "y": 222,
+              "right": 562,
+              "bottom": 270
+            },
+            "art": {
+              "x": 522,
+              "y": 230,
+              "w": 32,
+              "h": 32,
+              "right": 554,
+              "bottom": 262
+            }
+          },
+          "issues": []
+        },
+        {
+          "special": "fists",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 543,
+            "cy": 205,
+            "nominal": {
+              "x": 519,
+              "y": 181,
+              "right": 567,
+              "bottom": 229
+            },
+            "art": {
+              "x": 527,
+              "y": 189,
+              "w": 32,
+              "h": 32,
+              "right": 559,
+              "bottom": 221
+            }
+          },
+          "issues": []
+        },
+        {
+          "special": "poor",
+          "rooms": 6,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 538,
+            "cy": 246,
+            "nominal": {
+              "x": 514,
+              "y": 222,
+              "right": 562,
+              "bottom": 270
+            },
+            "art": {
+              "x": 522,
+              "y": 230,
+              "w": 32,
+              "h": 32,
+              "right": 554,
+              "bottom": 262
+            }
+          },
+          "issues": []
+        },
+        {
+          "special": "speedrun",
+          "rooms": 5,
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 779,
+            "h": 360
+          },
+          "guide": {
+            "tex": "villager",
+            "cx": 230,
+            "cy": 246,
+            "nominal": {
+              "x": 206,
+              "y": 222,
+              "right": 254,
+              "bottom": 270
+            },
+            "art": {
+              "x": 214,
+              "y": 230,
+              "w": 32,
+              "h": 32,
+              "right": 246,
+              "bottom": 262
+            }
+          },
+          "issues": []
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "errors": [],
+  "passed": true,
+  "summary": {
+    "stages": 108,
+    "mainlineGuides": 105,
+    "specialRuns": 21,
+    "specialGuides": 21,
+    "screenshots": 22
+  }
+}
