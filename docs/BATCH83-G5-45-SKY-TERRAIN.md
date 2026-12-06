@@ -2,6 +2,8 @@
 
 ## 结论
 
+飞书归档：<https://my.feishu.cn/file/Xk0ObTOmBo4igMxlolWcAx8JnKh>
+
 终章「星火之巅」（`final`，1 关 1 房 Boss）从「通用石砖底 + 靛紫染色 + 58 颗随机星点 + 4.2× 紫色 aura 光晕」换成专用地形套件：靛青星辉石板地面、16 帧四邻接星辉石台墙体、冷黑墙脚阴影。
 
 **B2「49 关全量地形重做」到此全部收口**：旧堡 / 沙海 / 竹林 / 沉水 / 熔岩 / 终章，六章 49 关都有专属地形套件，不再有章节依赖通用砖面加染色。
@@ -49,6 +51,7 @@
 | 首屏 | **2054 KB / gzip 844 KB**（超 2.00 MB 目标线 6 KB，未超 2.25 MB 硬上限） |
 | 单文件 | `web/game.html` 2156 KB |
 | 构建产物 | `dist/game.6880a744.js`、`assets.439db7e2.js`、`sw.js`（`na-b18-58d3bb1d`） |
+| Pages 线上复核 | 入口已切到 `game.6880a744.js`；`tools/probe_pages_sky.mjs` 在 `final:1` 取 Boss 房 **1/1 PASS**（`skyFloor` 在、墙体键仅 `skyWall`、阴影 `skyShadow`、`skyHaloCount` 为 0、116 面墙），结果见 `docs/audit/PLAYTEST-SKY-TERRAIN-G5-45-PAGES.json`，线上截图 `docs/revamp/playtest/g545-pages-room.png` |
 | 取证 | `tools/shots_sky_terrain.mjs`：960 / 640 × 进房 / 左上墙角 / 开战 2s 后，6 张 |
 
 ## 已知限制
@@ -67,3 +70,18 @@
 
 **改造前**：通用石砖 + `0x7060a8` 靛紫染色 + `0x7a5aff` 加色辉光 + 58 颗随机星点 + 4.2× 紫色 aura 光晕（在新地面上是一圈巨大光环）。
 **改造后**：靛青星辉石板 + 稀疏星尘 + 靛黑墙顶，画面只留 Boss 与符印两个焦点。
+
+**线上**：<https://elijah-lin-dancer.github.io/game-dev/> 入口 `game.6880a744.js`，终章星火之巅地形已生效。
+
+## B2 收口
+
+六章 49 关的专属地形套件全部到位：
+
+| 章节 | 套件 | 落地批 |
+|---|---|---|
+| 旧堡 `fort` | 石砖地面 / 16 帧堡墙 / 墙脚阴影 | G5-3 / 5 / 6 / 7 |
+| 沙海 `desert` | 沙地 / 砂岩墙 / 墙脚阴影 | G5-41 |
+| 竹林 `bamboo` | 草地 / 竹篱墙 / 墙脚阴影 | G5-42 |
+| 沉水 `sunken` | 湿石板 / 叠石墙 / 冷阴影 | G5-43 |
+| 熔岩 `lava` | 火山岩 / 断续岩浆缝 / 冷紫墙顶 | G5-44 |
+| 终章 `final` | 星辉石板 / 星辉石台 / 冷黑阴影 | G5-45 |

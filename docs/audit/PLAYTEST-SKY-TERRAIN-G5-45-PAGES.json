@@ -1,0 +1,36 @@
+{
+ "batch": "G5-45",
+ "base": "https://elijah-lin-dancer.github.io/game-dev",
+ "generatedAt": "2026-12-06T05:47:57.207Z",
+ "entry": [
+  "./dist/assets.439db7e2.js",
+  "./dist/game.6880a744.js"
+ ],
+ "checks": [
+  {
+   "label": "final:1 room",
+   "stage": 1,
+   "ok": true,
+   "theme": "sky",
+   "floorSize": [
+    768,
+    832
+   ],
+   "hasSkyFloorTex": true,
+   "skyHaloCount": 0,
+   "wallKeys": [
+    "skyWall"
+   ],
+   "shadowKeys": [
+    "skyShadow"
+   ],
+   "wallCount": 116,
+   "room": {
+    "idx": 0,
+    "kind": "boss"
+   }
+  }
+ ],
+ "errors": [],
+ "passed": true
+}
