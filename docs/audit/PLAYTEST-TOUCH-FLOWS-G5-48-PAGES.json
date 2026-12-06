@@ -1,0 +1,439 @@
+{
+  "batch": "G5-39",
+  "base": "http://127.0.0.1:8123",
+  "target": "local",
+  "views": [
+    {
+      "view": "960",
+      "canvas": {
+        "css": [
+          960,
+          540
+        ],
+        "game": [
+          640,
+          360
+        ]
+      },
+      "stick": {
+        "from": [
+          384,
+          416
+        ],
+        "during": [
+          435,
+          416
+        ],
+        "release": [
+          440,
+          416
+        ],
+        "after": [
+          440,
+          416
+        ],
+        "moved": 51,
+        "drift": 0
+      },
+      "talent": {
+        "before": {
+          "open": true,
+          "talents": 0,
+          "cards": 3,
+          "diag": {
+            "roomsEntered": 2,
+            "roomIdx": 1,
+            "roomType": "shrine",
+            "talking": false,
+            "panelOpen": true,
+            "dead": false,
+            "won": false,
+            "hp": 20,
+            "player": [
+              688,
+              416
+            ],
+            "guide": false,
+            "waitMs": 0
+          }
+        },
+        "card": {
+          "x": 320,
+          "y": 188,
+          "w": 108,
+          "h": 116
+        },
+        "after": {
+          "open": false,
+          "panel": false,
+          "talents": 1,
+          "hp": 20,
+          "max": 20
+        }
+      },
+      "shop": {
+        "vendor": {
+          "x": 298,
+          "y": 106,
+          "w": 96,
+          "h": 96
+        },
+        "before": {
+          "open": true,
+          "coins": 100,
+          "opts": [
+            "武器 · 苦无 · 10 金币",
+            "回血 +6 · 4 金币",
+            "钥匙 ×1 · 5 金币（本局持有 0）",
+            "离开"
+          ]
+        },
+        "row": {
+          "x": 320,
+          "y": 177
+        },
+        "after": {
+          "open": false,
+          "coins": 90,
+          "stock": [
+            {
+              "k": "weapon",
+              "p": 10,
+              "sold": false
+            },
+            {
+              "k": "heal",
+              "p": 4,
+              "sold": false
+            },
+            {
+              "k": "key",
+              "p": 5,
+              "sold": false
+            }
+          ]
+        }
+      },
+      "wareTap": {
+        "ware": {
+          "x": 254,
+          "y": 148,
+          "interactive": false,
+          "key": "wKunai"
+        },
+        "opened": {
+          "open": true,
+          "coins": 90
+        }
+      },
+      "ok": true,
+      "fails": [],
+      "talentDiag": {
+        "roomsEntered": 2,
+        "roomIdx": 1,
+        "roomType": "shrine",
+        "talking": false,
+        "panelOpen": true,
+        "dead": false,
+        "won": false,
+        "hp": 20,
+        "player": [
+          688,
+          416
+        ],
+        "guide": false,
+        "waitMs": 521
+      }
+    },
+    {
+      "view": "640",
+      "canvas": {
+        "css": [
+          640,
+          360
+        ],
+        "game": [
+          640,
+          360
+        ]
+      },
+      "stick": {
+        "from": [
+          384,
+          416
+        ],
+        "during": [
+          435,
+          416
+        ],
+        "release": [
+          440,
+          416
+        ],
+        "after": [
+          440,
+          416
+        ],
+        "moved": 51,
+        "drift": 0
+      },
+      "talent": {
+        "before": {
+          "open": true,
+          "talents": 0,
+          "cards": 3,
+          "diag": {
+            "roomsEntered": 2,
+            "roomIdx": 1,
+            "roomType": "shrine",
+            "talking": false,
+            "panelOpen": true,
+            "dead": false,
+            "won": false,
+            "hp": 20,
+            "player": [
+              688,
+              416
+            ],
+            "guide": false,
+            "waitMs": 0
+          }
+        },
+        "card": {
+          "x": 320,
+          "y": 188,
+          "w": 108,
+          "h": 116
+        },
+        "after": {
+          "open": false,
+          "panel": false,
+          "talents": 1,
+          "hp": 20,
+          "max": 20
+        }
+      },
+      "shop": {
+        "vendor": {
+          "x": 410,
+          "y": 106,
+          "w": 96,
+          "h": 96
+        },
+        "before": {
+          "open": true,
+          "coins": 100,
+          "opts": [
+            "武器 · 魔杖 · 10 金币",
+            "回血 +6 · 4 金币",
+            "钥匙 ×1 · 5 金币（本局持有 0）",
+            "离开"
+          ]
+        },
+        "row": {
+          "x": 320,
+          "y": 177
+        },
+        "after": {
+          "open": false,
+          "coins": 90,
+          "stock": [
+            {
+              "k": "weapon",
+              "p": 10,
+              "sold": false
+            },
+            {
+              "k": "heal",
+              "p": 4,
+              "sold": false
+            },
+            {
+              "k": "key",
+              "p": 5,
+              "sold": false
+            }
+          ]
+        }
+      },
+      "wareTap": {
+        "ware": {
+          "x": 366,
+          "y": 147,
+          "interactive": false,
+          "key": "wWand"
+        },
+        "opened": {
+          "open": true,
+          "coins": 90
+        }
+      },
+      "ok": true,
+      "fails": [],
+      "talentDiag": {
+        "roomsEntered": 2,
+        "roomIdx": 1,
+        "roomType": "shrine",
+        "talking": false,
+        "panelOpen": true,
+        "dead": false,
+        "won": false,
+        "hp": 20,
+        "player": [
+          688,
+          416
+        ],
+        "guide": false,
+        "waitMs": 528
+      }
+    },
+    {
+      "view": "844",
+      "canvas": {
+        "css": [
+          844,
+          390
+        ],
+        "game": [
+          779,
+          360
+        ]
+      },
+      "stick": {
+        "from": [
+          384,
+          416
+        ],
+        "during": [
+          429,
+          416
+        ],
+        "release": [
+          434,
+          416
+        ],
+        "after": [
+          434,
+          416
+        ],
+        "moved": 45,
+        "drift": 0
+      },
+      "talent": {
+        "before": {
+          "open": true,
+          "talents": 0,
+          "cards": 3,
+          "diag": {
+            "roomsEntered": 2,
+            "roomIdx": 1,
+            "roomType": "shrine",
+            "talking": false,
+            "panelOpen": true,
+            "dead": false,
+            "won": false,
+            "hp": 20,
+            "player": [
+              80,
+              416
+            ],
+            "guide": false,
+            "waitMs": 0
+          }
+        },
+        "card": {
+          "x": 390,
+          "y": 188,
+          "w": 108,
+          "h": 116
+        },
+        "after": {
+          "open": false,
+          "panel": false,
+          "talents": 1,
+          "hp": 20,
+          "max": 20
+        }
+      },
+      "shop": {
+        "vendor": {
+          "x": 538,
+          "y": 106,
+          "w": 96,
+          "h": 96
+        },
+        "before": {
+          "open": true,
+          "coins": 100,
+          "opts": [
+            "武器 · 巨剑 · 10 金币",
+            "回血 +6 · 4 金币",
+            "钥匙 ×1 · 5 金币（本局持有 0）",
+            "离开"
+          ]
+        },
+        "row": {
+          "x": 390,
+          "y": 177
+        },
+        "after": {
+          "open": false,
+          "coins": 90,
+          "stock": [
+            {
+              "k": "weapon",
+              "p": 10,
+              "sold": false
+            },
+            {
+              "k": "heal",
+              "p": 4,
+              "sold": false
+            },
+            {
+              "k": "key",
+              "p": 5,
+              "sold": false
+            }
+          ]
+        }
+      },
+      "wareTap": {
+        "ware": {
+          "x": 494,
+          "y": 145,
+          "interactive": false,
+          "key": "wBigSword"
+        },
+        "opened": {
+          "open": true,
+          "coins": 90
+        }
+      },
+      "ok": true,
+      "fails": [],
+      "talentDiag": {
+        "roomsEntered": 2,
+        "roomIdx": 1,
+        "roomType": "shrine",
+        "talking": false,
+        "panelOpen": true,
+        "dead": false,
+        "won": false,
+        "hp": 20,
+        "player": [
+          80,
+          416
+        ],
+        "guide": false,
+        "waitMs": 611
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "summary": {
+    "views": 3,
+    "ok": 3
+  }
+}

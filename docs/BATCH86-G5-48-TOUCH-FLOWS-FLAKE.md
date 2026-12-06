@@ -2,7 +2,7 @@
 
 ## 结论
 
-飞书归档：<待回填>
+飞书归档：<https://my.feishu.cn/file/UMCdbaHJkoLlmXxqm6RcFVnAnNd>
 
 上一批报告里留了个尾巴：`audit:touch-flows` 5 次挂 1 次（844，「石龛房未弹出三选一」），且 G5-44 也记过一次。本批把它查清并修掉，**两处问题、两个修法**。
 
@@ -74,7 +74,7 @@ if (this.panelOpen || this.talking) {
 | `npm run audit:font` | MISSING 0 |
 | 构建产物 | `dist/game.462fbfbf.js`（逻辑有变，hash 更新）、`assets.439db7e2.js`、`sw.js` |
 | 首屏 | 2055 KB / gzip 844 KB（+1 KB，来自 update 里的补发判断） |
-| Pages 线上复核 | 见下节 |
+| Pages 线上复核 | 入口 `game.462fbfbf.js`、SW `na-b18-4f6c7114`；`BASE_URL=https://… node tools/audit_touch_flows.mjs` **960/640/844 三视口全 OK**，`probe_talent_defer` 线上同样 `DEFER PASS`（`docs/audit/PLAYTEST-TOUCH-FLOWS-G5-48-PAGES.json`） |
 
 ## 已知限制
 
@@ -89,4 +89,4 @@ if (this.panelOpen || this.talking) {
 - 运行时：`src/scenes/play.js`（`offerTalent` 待办 + `update` 补发 + `enterRoom` 作废）
 - 数据：`docs/audit/PLAYTEST-TOUCH-FLOWS-G5-39.json`（含每视口 `talentDiag.waitMs`）
 
-**线上**：<待回填>
+**线上**：<https://elijah-lin-dancer.github.io/game-dev/> 入口 `game.462fbfbf.js`（SW `na-b18-4f6c7114`）。线上触屏全链路三视口 PASS，补发逻辑线上同样有效。
