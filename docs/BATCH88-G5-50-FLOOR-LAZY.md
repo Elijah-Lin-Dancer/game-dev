@@ -2,7 +2,7 @@
 
 ## 结论
 
-飞书归档：<待回填>
+飞书归档：https://my.feishu.cn/file/NgILbfNNEomhfdx6ivNcEBG1nGb
 
 首屏预算从 B2 收口后的 **2056 KB 降到 2026 KB**，第一次低于自订的 2.00 MB 目标线（gzip 845 → 815 KB）。做的是 BACKLOG 里写的那条「把地形类大图拆成按章节懒加载」，但这批只拆了**六张 256×256 地面板**（合计 127 KB）：
 
@@ -77,4 +77,6 @@
 
 ## 线上
 
-<待回填>
+- 部署：`game.dc262ea2.js` / `assets.b10724e7.js` / SW `na-b18-188da086`（Pages 已换新）。
+- 复核：`BASE_URL=https://elijah-lin-dancer.github.io/game-dev SKIP_FALLBACK=1 node tools/probe_floor_lazy.mjs` → **6/6 PASS**，每章只请求自己那一个 `floor-<ch>.png`，`textures.exists` 为真、帧名 `__BASE`、死亡重开仍留在本章；无 pageerror。证据 `docs/audit/PLAYTEST-FLOOR-LAZY-G5-50-PAGES.json`、截图 `docs/revamp/playtest/pages/g550-*-floor-960.png`。
+- 顺带修了探针两处：Pages 不能带 `--no-proxy-server`（否则连不上），已按 BASE_URL 自动判断；断网兜底在线上会被 SW 拦掉，加 `SKIP_FALLBACK=1` 跳过。

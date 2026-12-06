@@ -1,12 +1,13 @@
 {
-  "at": "2026-12-06T13:01:22.264Z",
+  "at": "2026-12-06T13:18:08.271Z",
+  "base": "http://127.0.0.1:8123",
   "chapters": [
     {
       "id": "bamboo",
       "tex": "floor-bamboo",
       "info": {
         "spec": "bamboo:1",
-        "floorTex": "ded24447-8fa7-4d67-9765-07f9741d9e63",
+        "floorTex": "482751c7-0788-4f95-9cc0-37980de475f6",
         "floorFrame": "__BASE",
         "floorExists": true,
         "wallKeys": [
@@ -28,7 +29,7 @@
       "tex": "floor-fort",
       "info": {
         "spec": "fort:1",
-        "floorTex": "c14a28b7-6712-4a17-b7db-1ab54e854066",
+        "floorTex": "9516198c-8f28-4ef0-89b2-27b5ffaa87c7",
         "floorFrame": "__BASE",
         "floorExists": true,
         "wallKeys": [
@@ -50,7 +51,7 @@
       "tex": "floor-desert",
       "info": {
         "spec": "desert:1",
-        "floorTex": "ee44e122-06d8-4442-bc4f-e4c63c4d1f8d",
+        "floorTex": "1bc7384f-410a-4f63-9fad-56c2d64d6743",
         "floorFrame": "__BASE",
         "floorExists": true,
         "wallKeys": [
@@ -72,7 +73,7 @@
       "tex": "floor-sunken",
       "info": {
         "spec": "sunken:1",
-        "floorTex": "2a5e2870-e314-4489-bfd8-a06ce07aa10f",
+        "floorTex": "2b11ddeb-8427-4eb4-8b2e-74826c5188ba",
         "floorFrame": "__BASE",
         "floorExists": true,
         "wallKeys": [
@@ -94,7 +95,7 @@
       "tex": "floor-lava",
       "info": {
         "spec": "lava:1",
-        "floorTex": "533ec30c-0b10-422d-988a-1221d3702c45",
+        "floorTex": "cc150bdf-2ed6-4960-b110-c123dd3af874",
         "floorFrame": "__BASE",
         "floorExists": true,
         "wallKeys": [
@@ -116,7 +117,7 @@
       "tex": "floor-final",
       "info": {
         "spec": "final:1",
-        "floorTex": "3acd2774-dc79-4141-b783-1f138f31aa72",
+        "floorTex": "4ae15892-41fb-48ea-b8b1-01279d7ef8c9",
         "floorFrame": "__BASE",
         "floorExists": true,
         "wallKeys": [

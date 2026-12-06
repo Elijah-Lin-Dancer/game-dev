@@ -1,0 +1,138 @@
+{
+  "at": "2026-12-06T13:18:54.065Z",
+  "base": "https://elijah-lin-dancer.github.io/game-dev",
+  "chapters": [
+    {
+      "id": "bamboo",
+      "tex": "floor-bamboo",
+      "info": {
+        "spec": "bamboo:1",
+        "floorTex": "2811db7c-5435-464a-af90-87ad1b1769fd",
+        "floorFrame": "__BASE",
+        "floorExists": true,
+        "wallKeys": [
+          "bambooWall"
+        ]
+      },
+      "again": {
+        "spec": "bamboo:1",
+        "floorExists": true
+      },
+      "floorRequests": [
+        "floor-bamboo.png"
+      ],
+      "errs": [],
+      "pass": true
+    },
+    {
+      "id": "fort",
+      "tex": "floor-fort",
+      "info": {
+        "spec": "fort:1",
+        "floorTex": "4c4c0ed3-f35e-4134-90ef-cf130e62ae94",
+        "floorFrame": "__BASE",
+        "floorExists": true,
+        "wallKeys": [
+          "fortWall"
+        ]
+      },
+      "again": {
+        "spec": "fort:1",
+        "floorExists": true
+      },
+      "floorRequests": [
+        "floor-fort.png"
+      ],
+      "errs": [],
+      "pass": true
+    },
+    {
+      "id": "desert",
+      "tex": "floor-desert",
+      "info": {
+        "spec": "desert:1",
+        "floorTex": "d73ef44a-3258-4d1d-9c5a-d9100777c8db",
+        "floorFrame": "__BASE",
+        "floorExists": true,
+        "wallKeys": [
+          "desertWall"
+        ]
+      },
+      "again": {
+        "spec": "desert:1",
+        "floorExists": true
+      },
+      "floorRequests": [
+        "floor-desert.png"
+      ],
+      "errs": [],
+      "pass": true
+    },
+    {
+      "id": "sunken",
+      "tex": "floor-sunken",
+      "info": {
+        "spec": "sunken:1",
+        "floorTex": "696d0625-551f-4f29-afe8-d1c9b629b229",
+        "floorFrame": "__BASE",
+        "floorExists": true,
+        "wallKeys": [
+          "sunkenWall"
+        ]
+      },
+      "again": {
+        "spec": "sunken:1",
+        "floorExists": true
+      },
+      "floorRequests": [
+        "floor-sunken.png"
+      ],
+      "errs": [],
+      "pass": true
+    },
+    {
+      "id": "lava",
+      "tex": "floor-lava",
+      "info": {
+        "spec": "lava:1",
+        "floorTex": "bb33560c-8ca0-4836-8cc2-03c2bb51750a",
+        "floorFrame": "__BASE",
+        "floorExists": true,
+        "wallKeys": [
+          "lavaWall"
+        ]
+      },
+      "again": {
+        "spec": "lava:1",
+        "floorExists": true
+      },
+      "floorRequests": [
+        "floor-lava.png"
+      ],
+      "errs": [],
+      "pass": true
+    },
+    {
+      "id": "final",
+      "tex": "floor-final",
+      "info": {
+        "spec": "final:1",
+        "floorTex": "6a2c4e55-d196-44dc-814c-4d60ba31b71b",
+        "floorFrame": "__BASE",
+        "floorExists": true,
+        "wallKeys": [
+          "skyWall"
+        ]
+      },
+      "again": {
+        "spec": "final:1",
+        "floorExists": true
+      },
+      "floorRequests": [
+        "floor-final.png"
+      ],
+      "errs": [],
+      "pass": true
+    }
+  ]
+}

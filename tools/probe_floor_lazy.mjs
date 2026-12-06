@@ -5,7 +5,8 @@ const PW = '/opt/vm/preinstall/npm-global/lib/node_modules/playwright/index.mjs'
 const { chromium } = await import(PW);
 const CHROME = '/opt/vm/preinstall/ms-playwright/chromium-1169/chrome-linux/chrome';
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8123';
-const OUT = resolve('docs/revamp/playtest');
+const OUT = resolve(process.env.SHOT_DIR || 'docs/revamp/playtest');
+const OUT_JSON = resolve(process.env.OUT_JSON || 'docs/audit/G550-FLOOR-LAZY.json');
 mkdirSync(OUT, { recursive: true });
 
 const CHAPTERS = [
@@ -16,8 +17,10 @@ const CHAPTERS = [
   ['lava', '熔岩地心', 'floor-lava'],
   ['final', '星火之巅', 'floor-final'],
 ];
-const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox', '--disable-gpu', '--no-proxy-server'] });
-const report = { at: new Date().toISOString(), chapters: [] };
+// 本地 http.server 需要 --no-proxy-server 绕开环境代理；Pages 走公网必须去掉，否则连不上
+const PROXY_ARG = /127\.0\.0\.1|localhost/.test(BASE) ? ['--no-proxy-server'] : [];
+const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox', '--disable-gpu', ...PROXY_ARG] });
+const report = { at: new Date().toISOString(), base: BASE, chapters: [] };
 for (const [id, name, tex] of CHAPTERS) {
   const ctx = await browser.newContext({ viewport: { width: 960, height: 540 } });
   const page = await ctx.newPage();
@@ -101,7 +104,8 @@ if (!process.env.SKIP_FALLBACK) {
   await ctx.close();
 }
 
-writeFileSync(resolve('docs/audit/G550-FLOOR-LAZY.json'), JSON.stringify(report, null, 2) + '\n');
+mkdirSync(resolve(OUT_JSON, '..'), { recursive: true });
+writeFileSync(OUT_JSON, JSON.stringify(report, null, 2) + '\n');
 await browser.close();
 const bad = report.chapters.filter((c) => !c.pass).concat(report.fallback && !report.fallback.pass ? [report.fallback] : []);
 console.log(bad.length ? `FAIL ${bad.length}/6` : 'ALL PASS 6/6');
