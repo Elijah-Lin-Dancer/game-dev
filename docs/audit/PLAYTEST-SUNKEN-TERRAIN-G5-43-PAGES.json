@@ -1,0 +1,57 @@
+{
+ "batch": "G5-43",
+ "base": "https://elijah-lin-dancer.github.io/game-dev",
+ "generatedAt": "2026-12-06T02:11:54.888Z",
+ "entry": [
+  "./dist/assets.9169822b.js",
+  "./dist/game.f48b8cbf.js"
+ ],
+ "checks": [
+  {
+   "label": "sunken:1 room0",
+   "stage": 1,
+   "ok": true,
+   "theme": "water",
+   "floorSize": [
+    768,
+    832
+   ],
+   "hasSunkenFloorTex": true,
+   "wallKeys": [
+    "sunkenWall"
+   ],
+   "shadowKeys": [
+    "sunkenShadow"
+   ],
+   "wallCount": 113,
+   "room": {
+    "idx": 0,
+    "kind": "battle"
+   }
+  },
+  {
+   "label": "sunken:8 room0",
+   "stage": 8,
+   "ok": true,
+   "theme": "water",
+   "floorSize": [
+    768,
+    832
+   ],
+   "hasSunkenFloorTex": true,
+   "wallKeys": [
+    "sunkenWall"
+   ],
+   "shadowKeys": [
+    "sunkenShadow"
+   ],
+   "wallCount": 113,
+   "room": {
+    "idx": 0,
+    "kind": "battle"
+   }
+  }
+ ],
+ "errors": [],
+ "passed": true
+}

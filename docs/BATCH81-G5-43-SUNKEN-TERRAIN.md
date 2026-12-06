@@ -2,6 +2,8 @@
 
 ## 结论
 
+飞书归档：<https://my.feishu.cn/file/At1kbaqVso1LiMxEmGOccmkGnJh>
+
 沉水神殿（`sunken`）8 个固定关从「通用花砖底 + 水蓝染色 + 蓝色叠光」换成 ink-studio 专用地形套件：湿石板可平铺地面、16 帧四邻接叠石墙体、冷色墙脚阴影。三层染色（`setTint(0x9fd8e8)` + 加色辉光层）整体摘除——地面本身就是蓝青石面，不再需要给通用素材套滤镜。
 
 配合本批，图集打包从 `1024` 宽改 `1280` 宽、去掉 1px 间距，把新增一张 256×256 地板带来的 +9 KB 抵掉还倒赚：图集从 220 KB 降到 217 KB，首屏 2039 KB 仍在 2 MB 内。
@@ -50,6 +52,7 @@
 | 首屏 | **2039 KB / gzip 829 KB**（2 MB 预算内，余量 9 KB） |
 | 单文件 | `web/game.html` 2154 KB，单文件自测通过 |
 | 构建产物 | `dist/game.f48b8cbf.js`、`sw.js`（`na-b18-0272ac24`） |
+| Pages 线上复核 | 入口已切到 `game.f48b8cbf.js`；`tools/probe_pages_sunken.mjs` 在 sunken:1 / sunken:8 各取一房 **2/2 PASS**（`sunkenFloor` 纹理在、墙体键仅 `sunkenWall`、阴影 `sunkenShadow`、113 面墙），结果见 `docs/audit/PLAYTEST-SUNKEN-TERRAIN-G5-43-PAGES.json`，线上截图 `docs/revamp/playtest/g543-pages-room.png` |
 | 取证 | `tools/shots_sunken_terrain.mjs`：960 / 640 × 普通房 / 墙角 / 宝箱房（含开箱前后面板）/ 石龛房 / Boss 房；墙体数 110（普通）/ 113（Boss），墙体键仅 `sunkenWall`、阴影仅 `sunkenShadow` |
 
 ## 已知限制
@@ -58,6 +61,8 @@
 2. 墙顶面只能靠色相差（苔青 vs 蓝青）读边界，亮度差不足以独立成立；如果玩家把亮度调很低，边界会变弱。
 3. 焦散是静态纹理，不随水流漂移；动态需要 shader 或两层 tileSprite 反向平移，本批没做。
 4. 湿石板只有 256×256 一个平铺周期（房间 768×832 约 3×3.2 个周期），空旷大房仔细看仍有重复节奏。
+
+**线上**：<https://elijah-lin-dancer.github.io/game-dev/> 入口 `game.f48b8cbf.js`，沉水神殿 1–8 关地形已生效。
 
 ## 证据
 
