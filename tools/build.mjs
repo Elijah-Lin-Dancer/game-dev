@@ -5,7 +5,7 @@
  *   node tools/build.mjs --single   额外产出 web/game.html（全内联，双击即玩）
  */
 import { build } from 'esbuild';
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, statSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -129,26 +129,20 @@ const img = {
   samBlueRoar: join(ROOT, 'assets/01-primary/world/sam-blue-roar.png'),
   /* G5-3：旧堡地形套件，32px 地面板 / 墙体 / 墙脚阴影 */
   /* G5-44 熔岩地心地形套件：256×256 火山岩板 / 16 帧熔岩墙体 / 墙脚阴影 */
-  lavaFloor: join(ROOT, 'docs/revamp/g5-3d/lava-floor.png'),
   lavaWall: join(ROOT, 'docs/revamp/g5-3d/lava-wall.png'),
   lavaShadow: join(ROOT, 'docs/revamp/g5-3d/lava-shadow.png'),
   /* G5-45 星火之巅地形套件：256×256 星辉石板 / 16 帧星辉石台 / 墙脚阴影 */
-  skyFloor: join(ROOT, 'docs/revamp/g5-3d/sky-floor.png'),
   skyWall: join(ROOT, 'docs/revamp/g5-3d/sky-wall.png'),
   skyShadow: join(ROOT, 'docs/revamp/g5-3d/sky-shadow.png'),
   /* G5-43 沉水神殿地形套件：256×256 湿石板 / 16 帧叠石墙体 / 墙脚阴影 */
-  sunkenFloor: join(ROOT, 'docs/revamp/g5-3d/sunken-floor.png'),
   sunkenWall: join(ROOT, 'docs/revamp/g5-3d/sunken-wall.png'),
   sunkenShadow: join(ROOT, 'docs/revamp/g5-3d/sunken-shadow.png'),
   /* G5-42 竹林地形套件：256×256 草地板 / 16 帧竹竿墙体 / 墙脚阴影 */
-  bambooFloor: join(ROOT, 'docs/revamp/g5-3d/bamboo-floor.png'),
   bambooWall: join(ROOT, 'docs/revamp/g5-3d/bamboo-wall.png'),
   bambooShadow: join(ROOT, 'docs/revamp/g5-3d/bamboo-shadow.png'),
   /* G5-41 沙海地形套件：256×256 地面板 / 16 帧墙体 / 墙脚阴影 */
-  desertFloor: join(ROOT, 'docs/revamp/g5-3d/desert-floor.png'),
   desertWall: join(ROOT, 'docs/revamp/g5-3d/desert-wall.png'),
   desertShadow: join(ROOT, 'docs/revamp/g5-3d/desert-shadow.png'),
-  fortFloor: join(ROOT, 'assets/01-primary/world/fort-floor.png'),
   fortWall: join(ROOT, 'assets/01-primary/world/fort-wall.png'),
   fortShadow: join(ROOT, 'assets/01-primary/world/fort-shadow.png'),
   /* G5-2：旧堡赤武士 3D 四向件，96×96 × 4 向 × 5 姿态 */
@@ -430,6 +424,25 @@ if (packed.status !== 0) {
 }
 const PACK_META = JSON.parse(readFileSync(join(ROOT, 'web/atlas/core.json'), 'utf8'));
 
+/* G5-50：六章地面板 256×256 是首屏图集里最重的几张（沙海 57KB、竹林 36KB），
+ * 改为按章懒加载：进哪个章节才拉哪张地板，首屏只留一份通用底板。 */
+const FLOOR_IMG = {
+  bamboo: join(ROOT, 'docs/revamp/g5-3d/bamboo-floor.png'),
+  fort: join(ROOT, 'assets/01-primary/world/fort-floor.png'),
+  desert: join(ROOT, 'docs/revamp/g5-3d/desert-floor.png'),
+  sunken: join(ROOT, 'docs/revamp/g5-3d/sunken-floor.png'),
+  lava: join(ROOT, 'docs/revamp/g5-3d/lava-floor.png'),
+  final: join(ROOT, 'docs/revamp/g5-3d/sky-floor.png'),
+};
+let floorBytes = 0;
+const floorShaList = [];
+for (const [k, p] of Object.entries(FLOOR_IMG)) {
+  const dst = join(ROOT, `web/atlas/floor-${k}.png`);
+  copyFileSync(p, dst);
+  floorBytes += statSync(dst).size;
+  floorShaList.push(createHash('sha1').update(readFileSync(dst)).digest('hex').slice(0, 10));
+}
+
 /* ---------- 字体：构建期子集化（900 KB 全字库 → 游戏实际用到的字符） ---------- */
 const FONT_SRC = join(ROOT, 'assets/01-primary/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf.woff2');
 const FONT_OUT = join(ROOT, 'web/fonts/game.woff2');
@@ -492,7 +505,7 @@ writeFileSync(join(ROOT, 'dist', assetsName), assetsCode);
 
 /* ---------- PWA：service worker 预缓存首屏；index.html 走网络优先 ---------- */
 const coreSha = sha(readFileSync(join(ROOT, 'web/atlas/core.png')));
-const swVersion = `na-b18-${sha(assetsName + gameName + coreSha)}`;
+const swVersion = `na-b18-${sha(assetsName + gameName + coreSha + floorShaList.join(''))}`;
 const swCode = `/* 自动生成：批 18 PWA 首屏缓存。改 tools/build.mjs 后重新构建。 */
 const CACHE = '${swVersion}';
 const CORE = [
@@ -502,6 +515,12 @@ const CORE = [
   './web/vendor/phaser.min.js',
   './web/fonts/game.woff2',
   './web/atlas/core.png',
+  './web/atlas/floor-bamboo.png',
+  './web/atlas/floor-fort.png',
+  './web/atlas/floor-desert.png',
+  './web/atlas/floor-sunken.png',
+  './web/atlas/floor-lava.png',
+  './web/atlas/floor-final.png',
   './web/icons/icon-180.png',
   './web/icons/icon-192.png',
   './web/icons/icon-512.png',
@@ -577,6 +596,7 @@ writeFileSync(join(ROOT, 'index.html'), pagesHtml);
 let singleSize = 0;
 if (single) {
   const singleAssets = { pack: b64(join(ROOT, 'web/atlas/core.png'), 'image/png'), packMeta: PACK_META,
+    floors: Object.fromEntries(Object.entries(FLOOR_IMG).map(([k, p]) => [k, b64(p, 'image/png')])),
     balanceUrl: './data/balance.json', gameData: BALANCE, storyData: STORY, storyUrl: './data/story.json',
     weaponsData: WEAPONS, weaponsUrl: './data/weapons.json',
     talentsUrl: './data/talents.json', talentsData: TALENTS,
@@ -613,7 +633,8 @@ const firstGzip = gzipSync(readFileSync(join(ROOT, 'index.html'))).length
  * 2.00 MB 是目标线（超出只警告，不拦发布）；2.25 MB 是硬上限（拦发布）。
  * G5-43/44 连续补两个章节地形套件，每套 +12KB 左右；引擎 phaser 固定 1154KB，
  * 2.00 MB 目标线原本只剩 7KB 余量，不足以承载后续内容增长。
- * 真正的解法是把地形/石台类大图拆成按章节懒加载的独立图集（BACKLOG B4），不是砍画面。 */
+ * G5-50 起六张地面板（127KB）已拆成 web/atlas/floor-*.png 按章懒加载（BACKLOG B5），
+ * 首屏降到 2026KB；石台 / 符印仍是后续可拆项，引擎与逻辑包才是下一个量级。 */
 console.log(`首屏预算       ${kb(firstBytes)} / 2.00 MB（gzip ${kb(firstGzip)}）`);
 if (firstBytes > 2.25 * 1024 * 1024) {
   console.error('首屏预算超限：关键文件合计超过 2.25 MB 硬上限');
@@ -625,6 +646,7 @@ console.log(`已生成 index.html`);
 console.log(`  引擎(单独缓存) ${kb(statSync(join(ROOT, 'web/vendor/phaser.min.js')).size)}  → web/vendor/phaser.min.js`);
 console.log(`  字体           ${kb(FONT_SIZE)}  → web/fonts/game.woff2（NinjaPixel，子集）`);
 console.log(`  图集           ${kb(statSync(join(ROOT, 'web/atlas/core.png')).size)}  → web/atlas/core.png（${Object.keys(PACK_META.sheets).length} 张切片）`);
+console.log(`  章节地板       ${kb(floorBytes)}  → web/atlas/floor-*.png（6 张，按章懒加载）`);
 console.log(`  素材数据       ${kb(statSync(join(ROOT, 'dist', assetsName)).size)}  → dist/${assetsName}`);
 console.log(`  游戏逻辑       ${kb(statSync(join(ROOT, 'dist', gameName)).size)}  → dist/${gameName}`);
 const audioSize = Object.keys(MUSIC).reduce((n, k) => n + statSync(join(ROOT, MUSIC[k].replace('./', ''))).size, 0);

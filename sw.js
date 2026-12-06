@@ -1,5 +1,5 @@
 /* 自动生成：批 18 PWA 首屏缓存。改 tools/build.mjs 后重新构建。 */
-const CACHE = 'na-b18-7ba591f2';
+const CACHE = 'na-b18-188da086';
 const CORE = [
   './',
   './index.html',
@@ -7,12 +7,18 @@ const CORE = [
   './web/vendor/phaser.min.js',
   './web/fonts/game.woff2',
   './web/atlas/core.png',
+  './web/atlas/floor-bamboo.png',
+  './web/atlas/floor-fort.png',
+  './web/atlas/floor-desert.png',
+  './web/atlas/floor-sunken.png',
+  './web/atlas/floor-lava.png',
+  './web/atlas/floor-final.png',
   './web/icons/icon-180.png',
   './web/icons/icon-192.png',
   './web/icons/icon-512.png',
   './web/icons/icon-maskable-512.png',
-  './dist/assets.ba7b363c.js',
-  './dist/game.6df2c4d0.js',
+  './dist/assets.b10724e7.js',
+  './dist/game.dc262ea2.js',
 ];
 const isAsset = (path) => path.endsWith('/manifest.json') || path.includes('/dist/') || path.includes('/web/');
 self.addEventListener('install', (event) => {

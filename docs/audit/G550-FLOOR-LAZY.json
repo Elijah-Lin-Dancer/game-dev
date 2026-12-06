@@ -1,0 +1,146 @@
+{
+  "at": "2026-12-06T13:01:22.264Z",
+  "chapters": [
+    {
+      "id": "bamboo",
+      "tex": "floor-bamboo",
+      "info": {
+        "spec": "bamboo:1",
+        "floorTex": "ded24447-8fa7-4d67-9765-07f9741d9e63",
+        "floorFrame": "__BASE",
+        "floorExists": true,
+        "wallKeys": [
+          "bambooWall"
+        ]
+      },
+      "again": {
+        "spec": "bamboo:1",
+        "floorExists": true
+      },
+      "floorRequests": [
+        "floor-bamboo.png"
+      ],
+      "errs": [],
+      "pass": true
+    },
+    {
+      "id": "fort",
+      "tex": "floor-fort",
+      "info": {
+        "spec": "fort:1",
+        "floorTex": "c14a28b7-6712-4a17-b7db-1ab54e854066",
+        "floorFrame": "__BASE",
+        "floorExists": true,
+        "wallKeys": [
+          "fortWall"
+        ]
+      },
+      "again": {
+        "spec": "fort:1",
+        "floorExists": true
+      },
+      "floorRequests": [
+        "floor-fort.png"
+      ],
+      "errs": [],
+      "pass": true
+    },
+    {
+      "id": "desert",
+      "tex": "floor-desert",
+      "info": {
+        "spec": "desert:1",
+        "floorTex": "ee44e122-06d8-4442-bc4f-e4c63c4d1f8d",
+        "floorFrame": "__BASE",
+        "floorExists": true,
+        "wallKeys": [
+          "desertWall"
+        ]
+      },
+      "again": {
+        "spec": "desert:1",
+        "floorExists": true
+      },
+      "floorRequests": [
+        "floor-desert.png"
+      ],
+      "errs": [],
+      "pass": true
+    },
+    {
+      "id": "sunken",
+      "tex": "floor-sunken",
+      "info": {
+        "spec": "sunken:1",
+        "floorTex": "2a5e2870-e314-4489-bfd8-a06ce07aa10f",
+        "floorFrame": "__BASE",
+        "floorExists": true,
+        "wallKeys": [
+          "sunkenWall"
+        ]
+      },
+      "again": {
+        "spec": "sunken:1",
+        "floorExists": true
+      },
+      "floorRequests": [
+        "floor-sunken.png"
+      ],
+      "errs": [],
+      "pass": true
+    },
+    {
+      "id": "lava",
+      "tex": "floor-lava",
+      "info": {
+        "spec": "lava:1",
+        "floorTex": "533ec30c-0b10-422d-988a-1221d3702c45",
+        "floorFrame": "__BASE",
+        "floorExists": true,
+        "wallKeys": [
+          "lavaWall"
+        ]
+      },
+      "again": {
+        "spec": "lava:1",
+        "floorExists": true
+      },
+      "floorRequests": [
+        "floor-lava.png"
+      ],
+      "errs": [],
+      "pass": true
+    },
+    {
+      "id": "final",
+      "tex": "floor-final",
+      "info": {
+        "spec": "final:1",
+        "floorTex": "3acd2774-dc79-4141-b783-1f138f31aa72",
+        "floorFrame": "__BASE",
+        "floorExists": true,
+        "wallKeys": [
+          "skyWall"
+        ]
+      },
+      "again": {
+        "spec": "final:1",
+        "floorExists": true
+      },
+      "floorRequests": [
+        "floor-final.png"
+      ],
+      "errs": [],
+      "pass": true
+    }
+  ],
+  "fallback": {
+    "floorExists": false,
+    "hasFloor": true,
+    "walls": [
+      "bambooWall"
+    ],
+    "errs": [],
+    "pass": true
+  }
+}

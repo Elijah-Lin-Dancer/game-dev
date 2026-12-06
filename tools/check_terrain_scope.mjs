@@ -33,12 +33,13 @@ const snapOf = (pg) => pg.evaluate(() => {
     theme: s.theme,
     floorTexKeys: floor ? [floor.texture.key] : [],
     floorFrame: floor && floor.frame && floor.frame.name,
-    hasBambooFloor: s.textures.exists('bambooFloor'),
-    hasDesertFloor: s.textures.exists('desertFloor'),
-    hasFortFloor: s.textures.exists('fortFloor'),
-    hasSunkenFloor: s.textures.exists('sunkenFloor'),
-    hasLavaFloor: s.textures.exists('lavaFloor'),
-    hasSkyFloor: s.textures.exists('skyFloor'),
+    // G5-50：六章地板改为按章懒加载的独立纹理 floor-<chapter>，不再在图集里
+    hasBambooFloor: s.textures.exists('floor-bamboo'),
+    hasDesertFloor: s.textures.exists('floor-desert'),
+    hasFortFloor: s.textures.exists('floor-fort'),
+    hasSunkenFloor: s.textures.exists('floor-sunken'),
+    hasLavaFloor: s.textures.exists('floor-lava'),
+    hasSkyFloor: s.textures.exists('floor-final'),
     // 旧 sky 光晕 = aura 纹理、tint 0xd8c8ff 的大圆；G5-45 起必须为 0
     skyHaloCount: (s.roomWrap.list || []).filter((o) => o.texture && o.texture.key === 'aura'
       && o.tintTopLeft === 0xd8c8ff).length,
@@ -88,7 +89,7 @@ check('自由局墙体不是章节套件', free.wallKeys.every((k) => !/bamboo|d
 // 2) 竹林章节：bamboo 套件生效
 await boot({ chapter: 'bamboo', chapterName: '竹林村', index: 1 });
 const bamboo = await snapOf(page);
-check('竹林房使用 bambooFloor', bamboo.hasBambooFloor === true, bamboo);
+check('竹林房使用 floor-bamboo', bamboo.hasBambooFloor === true && bamboo.floorFrame === '__BASE', bamboo);
 check('竹林房墙体 / 阴影为 bambooWall+bambooShadow',
   bamboo.wallKeys.includes('bambooWall') && bamboo.shadowKeys.includes('bambooShadow'), bamboo);
 
@@ -111,7 +112,7 @@ check('旧堡房仍为 fortWall+fortShadow',
 // 5) 沉水章节：sunken 套件生效，且地面不再被 water 染色（floor tint 应为白色）
 await boot({ chapter: 'sunken', chapterName: '沉水神殿', index: 1 });
 const sunken = await snapOf(page);
-check('沉水房使用 sunkenFloor', sunken.hasSunkenFloor === true && sunken.floorFrame === '__BASE', sunken);
+check('沉水房使用 floor-sunken', sunken.hasSunkenFloor === true && sunken.floorFrame === '__BASE', sunken);
 check('沉水房墙体 / 阴影为 sunkenWall+sunkenShadow',
   sunken.wallKeys.includes('sunkenWall') && sunken.shadowKeys.includes('sunkenShadow'), sunken);
 check('沉水地面不再走 water 染色分支', sunken.floorTint === 0xffffff || sunken.floorTint === undefined, sunken.floorTint);
@@ -119,7 +120,7 @@ check('沉水地面不再走 water 染色分支', sunken.floorTint === 0xffffff 
 // 6) 熔岩章节：lava 套件生效，地面不被 lava 染色，旧 ADD 裂纹贴花必须为 0
 await boot({ chapter: 'lava', chapterName: '熔岩地心', index: 1 });
 const lava = await snapOf(page);
-check('熔岩房使用 lavaFloor', lava.hasLavaFloor === true && lava.floorFrame === '__BASE', lava);
+check('熔岩房使用 floor-lava', lava.hasLavaFloor === true && lava.floorFrame === '__BASE', lava);
 check('熔岩房墙体 / 阴影为 lavaWall+lavaShadow',
   lava.wallKeys.includes('lavaWall') && lava.shadowKeys.includes('lavaShadow'), lava);
 check('熔岩地面不再走 lava 染色分支', lava.floorTint === 0xffffff || lava.floorTint === undefined, lava.floorTint);
@@ -128,7 +129,7 @@ check('熔岩旧 ADD 裂纹贴花已停用', lava.lavaDecalCount === 0, lava.lav
 // 6) 终章：sky 套件生效，地面不被 sky 染色，旧紫色光环停用
 await boot({ chapter: 'final', chapterName: '星火之巅', index: 1 });
 const sky = await snapOf(page);
-check('终章房使用 skyFloor', sky.hasSkyFloor === true && sky.floorFrame === '__BASE', sky);
+check('终章房使用 floor-final', sky.hasSkyFloor === true && sky.floorFrame === '__BASE', sky);
 check('终章房墙体 / 阴影为 skyWall+skyShadow',
   sky.wallKeys.includes('skyWall') && sky.shadowKeys.includes('skyShadow'), sky);
 check('终章旧紫色 aura 光环已停用', sky.skyHaloCount === 0, sky.skyHaloCount);

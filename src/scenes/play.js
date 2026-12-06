@@ -32,12 +32,12 @@ const TYPE_NAME = { battle: '战斗', elite: '精英', treasure: '宝箱', shop:
  * 注意：竹林的主题是 field，普通地牢前半段也用 field，所以不能按 theme 选套件，
  * 否则非章节模式的草地房会被误换成竹林。未列入的章节继续走 floorDungeon + 染色。 */
 const TERRAIN_KIT = {
-  fort: { floor: 'fortFloor', wall: 'fortWall', shadow: 'fortShadow', lockTint: 0xc08a6a },
-  desert: { floor: 'desertFloor', wall: 'desertWall', shadow: 'desertShadow', lockTint: 0xd9a86e },
-  bamboo: { floor: 'bambooFloor', wall: 'bambooWall', shadow: 'bambooShadow', lockTint: 0xa8b870 },
-  sunken: { floor: 'sunkenFloor', wall: 'sunkenWall', shadow: 'sunkenShadow', lockTint: 0x8ad0e0 },
-  lava: { floor: 'lavaFloor', wall: 'lavaWall', shadow: 'lavaShadow', lockTint: 0xffa050 },
-  final: { floor: 'skyFloor', wall: 'skyWall', shadow: 'skyShadow', lockTint: 0xa8b4dc },
+  fort: { floor: 'floor-fort', wall: 'fortWall', shadow: 'fortShadow', lockTint: 0xc08a6a },
+  desert: { floor: 'floor-desert', wall: 'desertWall', shadow: 'desertShadow', lockTint: 0xd9a86e },
+  bamboo: { floor: 'floor-bamboo', wall: 'bambooWall', shadow: 'bambooShadow', lockTint: 0xa8b870 },
+  sunken: { floor: 'floor-sunken', wall: 'sunkenWall', shadow: 'sunkenShadow', lockTint: 0x8ad0e0 },
+  lava: { floor: 'floor-lava', wall: 'lavaWall', shadow: 'lavaShadow', lockTint: 0xffa050 },
+  final: { floor: 'floor-final', wall: 'skyWall', shadow: 'skyShadow', lockTint: 0xa8b4dc },
 };
 
 const SHRINE_PROFILE = {
@@ -135,6 +135,26 @@ const bossMetaByKind = (kind) => BOSS_META().find((b) => b.id === kind || b.kind
 export class Play extends Phaser.Scene {
   constructor() { super('play'); }
 
+  /* G5-50：六章地板改为按章懒加载。init 先算出 spec，preload 只拉这一章的一张 256×256 地板，
+   * 首屏图集不再背六张地板（省 ~128KB）；单文件版从 __ASSET_DATA.floors 走内联 data URL。 */
+  init(data) {
+    // scene.restart() 不带参数时要沿用当前关，否则重开会把章节关退化成自由局
+    this._bootStage = (data && data.stage) || this.stageData || null;
+    this._bootSpec = this._bootStage
+      ? (this._bootStage.special ? specialSpec(this._bootStage.special) : stageSpec(this._bootStage.chapter, this._bootStage.index))
+      : null;
+  }
+
+  preload() {
+    const id = this._bootSpec && this._bootSpec.chapterId;
+    const kit = id ? TERRAIN_KIT[id] : null;
+    if (!kit) return;
+    if (this.textures.exists(kit.floor)) return;
+    const inline = window.__SINGLE__ && window.ASSET_DATA && window.ASSET_DATA.floors
+      ? window.ASSET_DATA.floors[id] : null;
+    this.load.image(kit.floor, inline || `web/atlas/${kit.floor}.png`);
+  }
+
   create(data) {
     this.meta = loadSave();
     this.options = loadOptions();
@@ -161,9 +181,9 @@ export class Play extends Phaser.Scene {
     this.story = window.__storyData || {};
     // 批 9：章节关卡。没有 stage 参数时退回老的"随机一局"（?char= 调试仍走这条）
     this.stageData = (data && data.stage) || null;
-    this.spec = this.stageData
+    this.spec = this._bootSpec || (this.stageData
       ? (this.stageData.special ? specialSpec(this.stageData.special) : stageSpec(this.stageData.chapter, this.stageData.index))
-      : null;
+      : null);
     this.stageMul = this.spec ? this.spec.diff : 1;
     // 旧堡 2–6 关没有永久成长，7 房长线只靠 20 血硬扛；每深一关 +2 最大生命，
     // 让第 2 关 22、第 6 关 30，和第 1 关的 20 血教学档拉开可玩的梯度。
@@ -679,9 +699,11 @@ export class Play extends Phaser.Scene {
     this.theme = theme;
     const kit = this.spec ? (TERRAIN_KIT[this.spec.chapterId] || null) : null;
     const fortTerrain = !!kit;
+    // 懒加载失败（离线首进/网络抖动）时地板退回通用石砖，墙体与阴影仍用章节件
+    const kitFloorReady = !!kit && this.textures.exists(kit.floor);
     const stone = theme !== 'field';
     let floor;
-    if (fortTerrain) {
+    if (kitFloorReady) {
       // G5-3 / G5-41：8×8 地面变体板，整块 256×256 作为可平铺纹理，32px 格子不变。
       floor = this.add.tileSprite(0, 0, RW, RH, kit.floor, 0).setOrigin(0);
     } else {
@@ -5492,7 +5514,11 @@ export class Play extends Phaser.Scene {
     this.updateHud();
   }
 
-  restart() { this.committed = false; this.bolts.forEach((b) => b.spr.destroy()); this.scene.restart(); }
+  restart() {
+    this.committed = false;
+    this.bolts.forEach((b) => b.spr.destroy());
+    this.scene.restart({ char: this.charId, stage: this.stageData, difficulty: this.tier });
+  }
 
   /* ---------- 过门 ---------- */
   tryExit(dir, force) {
