@@ -21,18 +21,18 @@
           416
         ],
         "during": [
-          434,
+          437,
           416
         ],
         "release": [
-          438,
+          442,
           416
         ],
         "after": [
-          438,
+          442,
           416
         ],
-        "moved": 50,
+        "moved": 53,
         "drift": 0
       },
       "talent": {
@@ -67,14 +67,156 @@
           "open": false,
           "panel": false,
           "talents": 1,
-          "hp": 19,
-          "max": 19
+          "hp": 17,
+          "max": 17
         }
       },
       "shop": {
         "vendor": {
-          "x": 392,
-          "y": 216,
+          "x": 296,
+          "y": 106,
+          "w": 96,
+          "h": 96
+        },
+        "before": {
+          "open": true,
+          "coins": 100,
+          "opts": [
+            "武器 · 巨剑 · 10 金币",
+            "回血 +6 · 4 金币",
+            "钥匙 ×1 · 5 金币（本局持有 0）",
+            "离开"
+          ]
+        },
+        "row": {
+          "x": 320,
+          "y": 177
+        },
+        "after": {
+          "open": false,
+          "coins": 90,
+          "stock": [
+            {
+              "k": "weapon",
+              "p": 10,
+              "sold": false
+            },
+            {
+              "k": "heal",
+              "p": 4,
+              "sold": false
+            },
+            {
+              "k": "key",
+              "p": 5,
+              "sold": false
+            }
+          ]
+        }
+      },
+      "wareTap": {
+        "ware": {
+          "x": 252,
+          "y": 145,
+          "interactive": false,
+          "key": "wBigSword"
+        },
+        "opened": {
+          "open": true,
+          "coins": 90
+        }
+      },
+      "ok": true,
+      "fails": [],
+      "talentDiag": {
+        "roomsEntered": 2,
+        "roomIdx": 1,
+        "roomType": "treasure",
+        "talking": false,
+        "panelOpen": true,
+        "dead": false,
+        "won": false,
+        "hp": 20,
+        "player": [
+          688,
+          416
+        ],
+        "guide": false,
+        "waitMs": 438
+      }
+    },
+    {
+      "view": "640",
+      "canvas": {
+        "css": [
+          640,
+          360
+        ],
+        "game": [
+          640,
+          360
+        ]
+      },
+      "stick": {
+        "from": [
+          384,
+          416
+        ],
+        "during": [
+          437,
+          416
+        ],
+        "release": [
+          442,
+          416
+        ],
+        "after": [
+          442,
+          416
+        ],
+        "moved": 53,
+        "drift": 0
+      },
+      "talent": {
+        "before": {
+          "open": true,
+          "talents": 0,
+          "cards": 3,
+          "diag": {
+            "roomsEntered": 2,
+            "roomIdx": 1,
+            "roomType": "treasure",
+            "talking": false,
+            "panelOpen": true,
+            "dead": false,
+            "won": false,
+            "hp": 20,
+            "player": [
+              80,
+              416
+            ],
+            "guide": false,
+            "waitMs": 0
+          }
+        },
+        "card": {
+          "x": 320,
+          "y": 188,
+          "w": 108,
+          "h": 116
+        },
+        "after": {
+          "open": false,
+          "panel": false,
+          "talents": 1,
+          "hp": 20,
+          "max": 20
+        }
+      },
+      "shop": {
+        "vendor": {
+          "x": 408,
+          "y": 106,
           "w": 96,
           "h": 96
         },
@@ -116,8 +258,8 @@
       },
       "wareTap": {
         "ware": {
-          "x": 348,
-          "y": 258,
+          "x": 364,
+          "y": 148,
           "interactive": false,
           "key": "wWand"
         },
@@ -138,153 +280,11 @@
         "won": false,
         "hp": 20,
         "player": [
-          688,
+          80,
           416
         ],
         "guide": false,
-        "waitMs": 548
-      }
-    },
-    {
-      "view": "640",
-      "canvas": {
-        "css": [
-          640,
-          360
-        ],
-        "game": [
-          640,
-          360
-        ]
-      },
-      "stick": {
-        "from": [
-          384,
-          416
-        ],
-        "during": [
-          435,
-          416
-        ],
-        "release": [
-          438,
-          416
-        ],
-        "after": [
-          438,
-          416
-        ],
-        "moved": 51,
-        "drift": 0
-      },
-      "talent": {
-        "before": {
-          "open": true,
-          "talents": 0,
-          "cards": 3,
-          "diag": {
-            "roomsEntered": 2,
-            "roomIdx": 1,
-            "roomType": "treasure",
-            "talking": false,
-            "panelOpen": true,
-            "dead": false,
-            "won": false,
-            "hp": 20,
-            "player": [
-              688,
-              416
-            ],
-            "guide": false,
-            "waitMs": 0
-          }
-        },
-        "card": {
-          "x": 320,
-          "y": 188,
-          "w": 108,
-          "h": 116
-        },
-        "after": {
-          "open": false,
-          "panel": false,
-          "talents": 1,
-          "hp": 20,
-          "max": 20
-        }
-      },
-      "shop": {
-        "vendor": {
-          "x": 200,
-          "y": 106,
-          "w": 96,
-          "h": 96
-        },
-        "before": {
-          "open": true,
-          "coins": 100,
-          "opts": [
-            "武器 · 苦无 · 10 金币",
-            "回血 +6 · 4 金币",
-            "钥匙 ×1 · 5 金币（本局持有 0）",
-            "离开"
-          ]
-        },
-        "row": {
-          "x": 320,
-          "y": 177
-        },
-        "after": {
-          "open": false,
-          "coins": 90,
-          "stock": [
-            {
-              "k": "weapon",
-              "p": 10,
-              "sold": false
-            },
-            {
-              "k": "heal",
-              "p": 4,
-              "sold": false
-            },
-            {
-              "k": "key",
-              "p": 5,
-              "sold": false
-            }
-          ]
-        }
-      },
-      "wareTap": {
-        "ware": {
-          "x": 156,
-          "y": 147,
-          "interactive": false,
-          "key": "wKunai"
-        },
-        "opened": {
-          "open": true,
-          "coins": 90
-        }
-      },
-      "ok": true,
-      "fails": [],
-      "talentDiag": {
-        "roomsEntered": 2,
-        "roomIdx": 1,
-        "roomType": "treasure",
-        "talking": false,
-        "panelOpen": true,
-        "dead": false,
-        "won": false,
-        "hp": 20,
-        "player": [
-          688,
-          416
-        ],
-        "guide": false,
-        "waitMs": 539
+        "waitMs": 424
       }
     },
     {
@@ -305,18 +305,18 @@
           416
         ],
         "during": [
-          427,
+          435,
           416
         ],
         "release": [
-          432,
+          440,
           416
         ],
         "after": [
-          432,
+          440,
           416
         ],
-        "moved": 43,
+        "moved": 51,
         "drift": 0
       },
       "talent": {
@@ -334,7 +334,7 @@
             "won": false,
             "hp": 20,
             "player": [
-              688,
+              80,
               416
             ],
             "guide": false,
@@ -351,13 +351,13 @@
           "open": false,
           "panel": false,
           "talents": 1,
-          "hp": 18,
-          "max": 18
+          "hp": 19,
+          "max": 19
         }
       },
       "shop": {
         "vendor": {
-          "x": 248,
+          "x": 520,
           "y": 200,
           "w": 96,
           "h": 96
@@ -366,7 +366,7 @@
           "open": true,
           "coins": 100,
           "opts": [
-            "武器 · 苦无 · 10 金币",
+            "武器 · 魔杖 · 10 金币",
             "回血 +6 · 4 金币",
             "钥匙 ×1 · 5 金币（本局持有 0）",
             "离开"
@@ -400,10 +400,10 @@
       },
       "wareTap": {
         "ware": {
-          "x": 204,
-          "y": 238,
+          "x": 476,
+          "y": 240,
           "interactive": false,
-          "key": "wKunai"
+          "key": "wWand"
         },
         "opened": {
           "open": true,
@@ -422,11 +422,11 @@
         "won": false,
         "hp": 20,
         "player": [
-          688,
+          80,
           416
         ],
         "guide": false,
-        "waitMs": 726
+        "waitMs": 550
       }
     }
   ],

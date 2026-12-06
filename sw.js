@@ -1,5 +1,5 @@
 /* 自动生成：批 18 PWA 首屏缓存。改 tools/build.mjs 后重新构建。 */
-const CACHE = 'na-b18-188da086';
+const CACHE = 'na-b18-1f2443b7';
 const CORE = [
   './',
   './index.html',
@@ -13,12 +13,26 @@ const CORE = [
   './web/atlas/floor-sunken.png',
   './web/atlas/floor-lava.png',
   './web/atlas/floor-final.png',
+  './web/atlas/boss-dais-bamboo.png',
+  './web/atlas/boss-seal-bamboo.png',
+  './web/atlas/boss-dais-fort.png',
+  './web/atlas/boss-seal-fort.png',
+  './web/atlas/boss-dais-desert.png',
+  './web/atlas/boss-seal-desert.png',
+  './web/atlas/boss-dais-sunken.png',
+  './web/atlas/boss-seal-sunken.png',
+  './web/atlas/boss-dais-lava.png',
+  './web/atlas/boss-seal-lava.png',
+  './web/atlas/boss-dais-sky.png',
+  './web/atlas/boss-seal-sky.png',
+  './web/atlas/boss-dais-trial.png',
+  './web/atlas/boss-seal-trial.png',
   './web/icons/icon-180.png',
   './web/icons/icon-192.png',
   './web/icons/icon-512.png',
   './web/icons/icon-maskable-512.png',
-  './dist/assets.b10724e7.js',
-  './dist/game.dc262ea2.js',
+  './dist/assets.7c2589af.js',
+  './dist/game.d862d364.js',
 ];
 const isAsset = (path) => path.endsWith('/manifest.json') || path.includes('/dist/') || path.includes('/web/');
 self.addEventListener('install', (event) => {

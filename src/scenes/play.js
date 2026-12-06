@@ -88,6 +88,14 @@ const BOSS_DAIS_BY_THEME = {
   field: 'bossDaisTrial',
   dungeon: 'bossDaisTrial',
 };
+// G5-51：纹理键 → 懒加载文件名（构建期按同一套命名拷贝到 web/atlas/）
+const BOSS_ART_FILE = {
+  bossDaisBamboo: 'boss-dais-bamboo', bossDaisFort: 'boss-dais-fort', bossDaisDesert: 'boss-dais-desert',
+  bossDaisSunken: 'boss-dais-sunken', bossDaisLava: 'boss-dais-lava', bossDaisSky: 'boss-dais-sky', bossDaisTrial: 'boss-dais-trial',
+  bossSealBamboo: 'boss-seal-bamboo', bossSealFort: 'boss-seal-fort', bossSealDesert: 'boss-seal-desert',
+  bossSealSunken: 'boss-seal-sunken', bossSealLava: 'boss-seal-lava', bossSealSky: 'boss-seal-sky', bossSealTrial: 'boss-seal-trial',
+};
+
 function bossDaisKeyFor(spec) {
   if (!spec) return null;
   if (BOSS_DAIS[spec.chapterId]) return BOSS_DAIS[spec.chapterId];
@@ -146,13 +154,27 @@ export class Play extends Phaser.Scene {
   }
 
   preload() {
-    const id = this._bootSpec && this._bootSpec.chapterId;
+    const spec = this._bootSpec;
+    const id = spec && spec.chapterId;
+    // G5-50：章节地面板按章懒加载
     const kit = id ? TERRAIN_KIT[id] : null;
-    if (!kit) return;
-    if (this.textures.exists(kit.floor)) return;
-    const inline = window.__SINGLE__ && window.ASSET_DATA && window.ASSET_DATA.floors
-      ? window.ASSET_DATA.floors[id] : null;
-    this.load.image(kit.floor, inline || `web/atlas/${kit.floor}.png`);
+    if (kit && !this.textures.exists(kit.floor)) {
+      const inline = window.__SINGLE__ && window.ASSET_DATA && window.ASSET_DATA.floors
+        ? window.ASSET_DATA.floors[id] : null;
+      this.load.image(kit.floor, inline || `web/atlas/${kit.floor}.png`);
+    }
+    // G5-51：Boss 石台/符印只在 Boss 房用，跟地板一样按章懒加载
+    if (spec) {
+      const daisKey = bossDaisKeyFor(spec);
+      const sealKey = BOSS_SEAL[spec.chapterId] || (spec.special ? BOSS_SEAL_TRIAL : null);
+      const single = window.__SINGLE__ && window.ASSET_DATA && window.ASSET_DATA.bossArt;
+      for (const key of [daisKey, sealKey]) {
+        if (!key || this.textures.exists(key)) continue;
+        const file = BOSS_ART_FILE[key];
+        if (!file) continue;
+        this.load.image(key, (single && window.ASSET_DATA.bossArt[key]) || `web/atlas/${file}.png`);
+      }
+    }
   }
 
   create(data) {
@@ -780,7 +802,7 @@ export class Play extends Phaser.Scene {
       wrap.add(this.add.rectangle(0, 0, RW, RH, BT[theme] || 0x223322, 0.25).setOrigin(0));
       // G5-22：先垫群系石台，再叠 G5-21 符印；两层都不占碰撞格、不参与刷怪。
       const daisKey = this.spec ? bossDaisKeyFor(this.spec) : null;
-      if (daisKey) {
+      if (daisKey && this.textures.exists(daisKey)) {
         const dais = this.add.image(RW / 2, RH / 2, daisKey)
           .setScale(1.2).setAlpha(theme === 'fort' ? 0.74 : 0.88).setDepth(0.36);
         wrap.add(dais);
@@ -791,7 +813,7 @@ export class Play extends Phaser.Scene {
       const sealKey = this.spec
         ? (BOSS_SEAL[this.spec.chapterId] || (this.spec.special ? BOSS_SEAL_TRIAL : null))
         : null;
-      if (sealKey) {
+      if (sealKey && this.textures.exists(sealKey)) {
         const trialSeal = sealKey === BOSS_SEAL_TRIAL;
         const seal = this.add.image(RW / 2, RH / 2, sealKey)
           .setScale(1.6).setAlpha(trialSeal ? 0.56 : (theme === 'fort' ? 0.60 : 0.52)).setDepth(0.45);

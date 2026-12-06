@@ -271,22 +271,6 @@ const img = {
   bambooShop: join(ROOT, 'assets/01-primary/world/bamboo-shop.png'),
   /* G5-18 竹炉茶摊：48×64×4 帧 */
   bambooRest: join(ROOT, 'assets/01-primary/world/bamboo-rest-fire.png'),
-  /* G5-21 四章 Boss 场印记：128×128 单帧，各自主题 */
-  bossSealBamboo: join(ROOT, 'assets/01-primary/world/boss-seal-bamboo.png'),
-  bossSealFort: join(ROOT, 'assets/01-primary/world/boss-seal-fort.png'),
-  bossSealDesert: join(ROOT, 'assets/01-primary/world/boss-seal-desert.png'),
-  bossSealSunken: join(ROOT, 'assets/01-primary/world/boss-seal-sunken.png'),
-  bossSealLava: join(ROOT, 'assets/01-primary/world/boss-seal-lava.png'),
-  bossSealSky: join(ROOT, 'assets/01-primary/world/boss-seal-sky.png'),
-  bossSealTrial: join(ROOT, 'assets/01-primary/world/boss-seal-trial.png'),
-  /* G5-22/24 各章 Boss 场群系石台：256×256 单帧 */
-  bossDaisBamboo: join(ROOT, 'assets/01-primary/world/boss-dais-bamboo.png'),
-  bossDaisFort: join(ROOT, 'assets/01-primary/world/boss-dais-fort.png'),
-  bossDaisDesert: join(ROOT, 'assets/01-primary/world/boss-dais-desert.png'),
-  bossDaisSunken: join(ROOT, 'assets/01-primary/world/boss-dais-sunken.png'),
-  bossDaisLava: join(ROOT, 'assets/01-primary/world/boss-dais-lava.png'),
-  bossDaisSky: join(ROOT, 'assets/01-primary/world/boss-dais-sky.png'),
-  bossDaisTrial: join(ROOT, 'assets/01-primary/world/boss-dais-trial.png'),
   /* G5-15 沉水宝箱：48×48×2 帧（合盖 / 开盖） */
   sunkenChest: join(ROOT, 'assets/01-primary/world/sunken-chest.png'),
   /* G5-49 竹林 / 沙海 / 旧堡宝箱：G5-40 备好的三套 96×48（2×48×48），从 shelved 接回 */
@@ -350,8 +334,6 @@ const FRAME = {
   desertShrine: [48, 64], sunkenShrine: [48, 64], bambooShrine: [48, 64], lavaShrine: [48, 64],
   lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], desertShop: [64, 64], bambooShop: [64, 64], bambooRest: [48, 64], sunkenChest: [48, 48],
   bambooChest: [48, 48], desertChest: [48, 48], fortChest: [48, 48],
-  bossSealBamboo: [128, 128], bossSealFort: [128, 128], bossSealDesert: [128, 128], bossSealSunken: [128, 128], bossSealLava: [128, 128], bossSealSky: [128, 128], bossSealTrial: [128, 128],
-  bossDaisBamboo: [256, 256], bossDaisFort: [256, 256], bossDaisDesert: [256, 256], bossDaisSunken: [256, 256], bossDaisLava: [256, 256], bossDaisSky: [256, 256], bossDaisTrial: [256, 256],
   samRedIdle: [96, 96], samRedWalk: [96, 96], samRedSlash: [96, 96],
   samRedCharge: [96, 96], samRedRoar: [96, 96],
   rsamIdle: [96, 48], rsamWalk: [96, 48], rsamAtkL: [96, 96], rsamAtkR: [96, 96],
@@ -443,6 +425,27 @@ for (const [k, p] of Object.entries(FLOOR_IMG)) {
   floorShaList.push(createHash('sha1').update(readFileSync(dst)).digest('hex').slice(0, 10));
 }
 
+/* G5-51：七套 Boss 石台（256×256）与符印（128×128）合计约 80KB，
+ * 和地板一样只服务一个房间（每章末尾 Boss 房），拆成独立文件按章懒加载，不进首屏；
+ * 进章时随地板一起拉（约 11KB/章），Boss 房直接用，不做房间级二次加载。 */
+const BOSS_ART = {};
+const bossArtFiles = [];
+for (const id of ['bamboo', 'fort', 'desert', 'sunken', 'lava', 'sky', 'trial']) {
+  const cap = id[0].toUpperCase() + id.slice(1);
+  BOSS_ART[`bossDais${cap}`] = `boss-dais-${id}`;
+  BOSS_ART[`bossSeal${cap}`] = `boss-seal-${id}`;
+  bossArtFiles.push(`boss-dais-${id}`, `boss-seal-${id}`);
+}
+let bossArtBytes = 0;
+const bossArtShaList = [];
+for (const [key, file] of Object.entries(BOSS_ART)) {
+  const src = join(ROOT, `assets/01-primary/world/${file}.png`);
+  const dst = join(ROOT, `web/atlas/${file}.png`);
+  copyFileSync(src, dst);
+  bossArtBytes += statSync(dst).size;
+  bossArtShaList.push(createHash('sha1').update(readFileSync(dst)).digest('hex').slice(0, 10));
+}
+
 /* ---------- 字体：构建期子集化（900 KB 全字库 → 游戏实际用到的字符） ---------- */
 const FONT_SRC = join(ROOT, 'assets/01-primary/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf.woff2');
 const FONT_OUT = join(ROOT, 'web/fonts/game.woff2');
@@ -505,7 +508,8 @@ writeFileSync(join(ROOT, 'dist', assetsName), assetsCode);
 
 /* ---------- PWA：service worker 预缓存首屏；index.html 走网络优先 ---------- */
 const coreSha = sha(readFileSync(join(ROOT, 'web/atlas/core.png')));
-const swVersion = `na-b18-${sha(assetsName + gameName + coreSha + floorShaList.join(''))}`;
+const bossArtCoreEntries = bossArtFiles.map((f) => `  './web/atlas/${f}.png',`).join('\n');
+const swVersion = `na-b18-${sha(assetsName + gameName + coreSha + floorShaList.join('') + bossArtShaList.join(''))}`;
 const swCode = `/* 自动生成：批 18 PWA 首屏缓存。改 tools/build.mjs 后重新构建。 */
 const CACHE = '${swVersion}';
 const CORE = [
@@ -521,6 +525,7 @@ const CORE = [
   './web/atlas/floor-sunken.png',
   './web/atlas/floor-lava.png',
   './web/atlas/floor-final.png',
+${bossArtCoreEntries}
   './web/icons/icon-180.png',
   './web/icons/icon-192.png',
   './web/icons/icon-512.png',
@@ -597,6 +602,7 @@ let singleSize = 0;
 if (single) {
   const singleAssets = { pack: b64(join(ROOT, 'web/atlas/core.png'), 'image/png'), packMeta: PACK_META,
     floors: Object.fromEntries(Object.entries(FLOOR_IMG).map(([k, p]) => [k, b64(p, 'image/png')])),
+    bossArt: Object.fromEntries(Object.entries(BOSS_ART).map(([k, f]) => [k, b64(join(ROOT, `web/atlas/${f}.png`), 'image/png')])),
     balanceUrl: './data/balance.json', gameData: BALANCE, storyData: STORY, storyUrl: './data/story.json',
     weaponsData: WEAPONS, weaponsUrl: './data/weapons.json',
     talentsUrl: './data/talents.json', talentsData: TALENTS,
@@ -647,6 +653,7 @@ console.log(`  引擎(单独缓存) ${kb(statSync(join(ROOT, 'web/vendor/phaser.
 console.log(`  字体           ${kb(FONT_SIZE)}  → web/fonts/game.woff2（NinjaPixel，子集）`);
 console.log(`  图集           ${kb(statSync(join(ROOT, 'web/atlas/core.png')).size)}  → web/atlas/core.png（${Object.keys(PACK_META.sheets).length} 张切片）`);
 console.log(`  章节地板       ${kb(floorBytes)}  → web/atlas/floor-*.png（6 张，按章懒加载）`);
+console.log(`  Boss 石台/符印 ${kb(bossArtBytes)}  → web/atlas/boss-*.png（14 张，进章才拉）`);
 console.log(`  素材数据       ${kb(statSync(join(ROOT, 'dist', assetsName)).size)}  → dist/${assetsName}`);
 console.log(`  游戏逻辑       ${kb(statSync(join(ROOT, 'dist', gameName)).size)}  → dist/${gameName}`);
 const audioSize = Object.keys(MUSIC).reduce((n, k) => n + statSync(join(ROOT, MUSIC[k].replace('./', ''))).size, 0);

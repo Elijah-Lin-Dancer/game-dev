@@ -1,0 +1,114 @@
+{
+  "at": "2026-12-06T16:09:46.866Z",
+  "base": "http://127.0.0.1:8123",
+  "chapters": [
+    {
+      "id": "bamboo",
+      "pass": true,
+      "startReqs": [],
+      "art": {
+        "room": "boss",
+        "daisExists": true,
+        "sealExists": true,
+        "daisDrawn": true,
+        "sealDrawn": true,
+        "daisScale": 1.2,
+        "sealScale": 1.6
+      },
+      "reqs": [],
+      "errs": []
+    },
+    {
+      "id": "fort",
+      "pass": true,
+      "startReqs": [],
+      "art": {
+        "room": "boss",
+        "daisExists": true,
+        "sealExists": true,
+        "daisDrawn": true,
+        "sealDrawn": true,
+        "daisScale": 1.2,
+        "sealScale": 1.6
+      },
+      "reqs": [],
+      "errs": []
+    },
+    {
+      "id": "desert",
+      "pass": true,
+      "startReqs": [],
+      "art": {
+        "room": "boss",
+        "daisExists": true,
+        "sealExists": true,
+        "daisDrawn": true,
+        "sealDrawn": true,
+        "daisScale": 1.2,
+        "sealScale": 1.6
+      },
+      "reqs": [],
+      "errs": []
+    },
+    {
+      "id": "sunken",
+      "pass": true,
+      "startReqs": [],
+      "art": {
+        "room": "boss",
+        "daisExists": true,
+        "sealExists": true,
+        "daisDrawn": true,
+        "sealDrawn": true,
+        "daisScale": 1.2,
+        "sealScale": 1.6
+      },
+      "reqs": [],
+      "errs": []
+    },
+    {
+      "id": "lava",
+      "pass": true,
+      "startReqs": [],
+      "art": {
+        "room": "boss",
+        "daisExists": true,
+        "sealExists": true,
+        "daisDrawn": true,
+        "sealDrawn": true,
+        "daisScale": 1.2,
+        "sealScale": 1.6
+      },
+      "reqs": [],
+      "errs": []
+    },
+    {
+      "id": "final",
+      "pass": true,
+      "startReqs": [],
+      "art": {
+        "room": "boss",
+        "daisExists": true,
+        "sealExists": true,
+        "daisDrawn": true,
+        "sealDrawn": true,
+        "daisScale": 1.2,
+        "sealScale": 1.6
+      },
+      "reqs": [],
+      "errs": []
+    }
+  ],
+  "trial": {
+    "pass": true,
+    "art": {
+      "room": "boss",
+      "daisDrawn": true,
+      "sealDrawn": true,
+      "sealAlpha": 0.6659101400895155
+    },
+    "reqs": [],
+    "errs": []
+  },
+  "allPass": true
+}
