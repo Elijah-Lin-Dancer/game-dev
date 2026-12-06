@@ -34,7 +34,7 @@
             "skill"
           ],
           "edgeGap": 58,
-          "moved": 100
+          "moved": 0
         },
         {
           "id": "skill2",
@@ -191,7 +191,7 @@
             "skill"
           ],
           "edgeGap": 58,
-          "moved": 100
+          "moved": 20
         },
         {
           "id": "skill2",

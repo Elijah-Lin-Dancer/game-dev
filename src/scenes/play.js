@@ -566,6 +566,7 @@ export class Play extends Phaser.Scene {
 
     // 层间天赋：每进 2 间给一次三选一；进房回血的天赋在这里生效
     this.roomsEntered = (this.roomsEntered || 0) + 1;
+    this.talentDeferred = null;   // 换房即作废旧待办（G5-48）
     if (this.roomsEntered > 1 && this.mods.healOnRoom) {
       this.hp = Math.min(this.maxHp(), this.hp + this.mods.healOnRoom);
       this.floatText(this.player.x, this.player.y - 30, '+' + this.mods.healOnRoom + ' HP', '#9be27a');
@@ -2537,7 +2538,16 @@ export class Play extends Phaser.Scene {
   /* ---------- 层间天赋 ---------- */
   offerTalent() {
     if (this.talentOpen || this.dead || this.won) return;
-    if (this.panelOpen || this.talking) return;   // 面板/对话占着就先跳过，下次二选一再给
+    if (this.panelOpen || this.talking) {
+      /* G5-48：原来是直接 return，等于「这次三选一白丢」——玩家在看对话/开着面板进第 2、4、6 房，
+         这一层就没有天赋可拿。改成挂一个 8 秒内有效的待办，等面板/对话关掉、且还在同一间房时补发。 */
+      this.talentDeferred = {
+        roomIdx: this.room && this.room.idx,
+        key: this.spec && this.spec.key,
+        until: this.time.now + 8000,
+      };
+      return;
+    }
     const cards = rollTalents(this.T, this.talents, this.room.idx + 1, 3);
     if (!cards.length) return;
     this.talentOpen = true;
@@ -5685,6 +5695,17 @@ export class Play extends Phaser.Scene {
   /* ---------- 主循环 ---------- */
   update(_t, dtRaw) {
     if (this.touchCtl) this.touchCtl.setEnabled(!this.paused && !this.talking && !this.panelOpen && !this.dead && !this.won);
+    // G5-48：补发被面板/对话挡掉的三选一（见 offerTalent）
+    const td = this.talentDeferred;
+    if (td) {
+      const sameRoom = this.room && this.room.idx === td.roomIdx
+        && (!this.spec || this.spec.key === td.key);
+      if (!sameRoom || this.time.now > td.until) this.talentDeferred = null;
+      else if (!this.panelOpen && !this.talking && !this.paused) {
+        this.talentDeferred = null;
+        this.offerTalent();
+      }
+    }
     if (this.paused) return;
     // 卡帧保护：浏览器切后台/追帧时 delta 会飙到几百毫秒，不夹住会把无敌帧一帧烧完
     const dt = Math.min(dtRaw, 50);

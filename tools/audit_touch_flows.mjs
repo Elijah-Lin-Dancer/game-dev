@@ -90,9 +90,29 @@ for (const v of VIEWS) {
   if (driftAfter > 4) { view.ok = false; view.fails.push(`松手后仍漂移 ${driftAfter}px`); }
 
   // ② 石龛三选一：进第 2 房（shrine），点第 2 张卡中心
-  await page.evaluate('window.__dbg.next()');
-  await page.waitForTimeout(600);
-  const talentBefore = await page.evaluate(() => ({ open: !!window.__playScene.talentOpen, talents: window.__playScene.talents.length, cards: window.__playScene.panel && window.__playScene.panel.rows ? window.__playScene.panel.rows.length : 0 }));
+  await page.evaluate(() => { window.__t0 = performance.now(); window.__dbg.next(); });
+  // G5-48：原来是死等 600ms，机器一慢就判「没弹」。改成轮询到开或 2.5s 超时，
+  // 并在失败时把能解释原因的状态一起记下来（talking / panelOpen / roomsEntered / 房型）。
+  await page.waitForFunction(() => {
+    const s = window.__playScene;
+    return !!(s && (s.talentOpen || s.dead || s.won));
+  }, null, { timeout: 2500 }).catch(() => {});
+  const talentWaitMs = await page.evaluate(() => Math.round(performance.now() - window.__t0));
+  const talentBefore = await page.evaluate(() => {
+    const s = window.__playScene;
+    return {
+      open: !!s.talentOpen,
+      talents: s.talents.length,
+      cards: s.panel && s.panel.rows ? s.panel.rows.length : 0,
+      diag: {
+        roomsEntered: s.roomsEntered, roomIdx: s.room && s.room.idx, roomType: s.room && (s.room.type || s.room.kind),
+        talking: !!s.talking, panelOpen: !!s.panelOpen, dead: !!s.dead, won: !!s.won,
+        hp: s.hp, player: [Math.round(s.player.x), Math.round(s.player.y)],
+        guide: s.props.some((q) => q.type === 'guide'), waitMs: 0,
+      },
+    };
+  });
+  view.talentDiag = { ...talentBefore.diag, waitMs: talentWaitMs };
   let cardCenter = null;
   if (talentBefore.open && talentBefore.cards) {
     cardCenter = await page.evaluate(() => {
@@ -106,7 +126,11 @@ for (const v of VIEWS) {
   }
   const talentAfter = await page.evaluate(() => ({ open: !!window.__playScene.talentOpen, panel: !!window.__playScene.panelOpen, talents: window.__playScene.talents.length, hp: window.__playScene.hp, max: window.__playScene.maxHp() }));
   view.talent = { before: talentBefore, card: cardCenter, after: talentAfter };
-  if (!talentBefore.open) { view.ok = false; view.fails.push('石龛房未弹出三选一'); }
+  if (!talentBefore.open) {
+    view.ok = false;
+    view.fails.push('石龛房未弹出三选一');
+    await page.screenshot({ path: join(SHOT, `${PREFIX}-talent-${v.tag}-FAIL.png`) });
+  }
   else {
     if (talentAfter.open || talentAfter.panel) { view.ok = false; view.fails.push('点卡后三选一面板未关闭'); }
     if (talentAfter.talents <= talentBefore.talents) { view.ok = false; view.fails.push('点卡后词条未入账'); }
