@@ -1,0 +1,153 @@
+{
+  "at": "2026-12-06T16:11:21.807Z",
+  "base": "https://elijah-lin-dancer.github.io/game-dev",
+  "chapters": [
+    {
+      "id": "bamboo",
+      "pass": true,
+      "startReqs": [
+        "boss-dais-bamboo.png",
+        "boss-seal-bamboo.png"
+      ],
+      "art": {
+        "room": "boss",
+        "daisExists": true,
+        "sealExists": true,
+        "daisDrawn": true,
+        "sealDrawn": true,
+        "daisScale": 1.2,
+        "sealScale": 1.6
+      },
+      "reqs": [
+        "boss-dais-bamboo.png",
+        "boss-seal-bamboo.png"
+      ],
+      "errs": []
+    },
+    {
+      "id": "fort",
+      "pass": true,
+      "startReqs": [
+        "boss-dais-fort.png",
+        "boss-seal-fort.png"
+      ],
+      "art": {
+        "room": "boss",
+        "daisExists": true,
+        "sealExists": true,
+        "daisDrawn": true,
+        "sealDrawn": true,
+        "daisScale": 1.2,
+        "sealScale": 1.6
+      },
+      "reqs": [
+        "boss-dais-fort.png",
+        "boss-seal-fort.png"
+      ],
+      "errs": []
+    },
+    {
+      "id": "desert",
+      "pass": true,
+      "startReqs": [
+        "boss-dais-desert.png",
+        "boss-seal-desert.png"
+      ],
+      "art": {
+        "room": "boss",
+        "daisExists": true,
+        "sealExists": true,
+        "daisDrawn": true,
+        "sealDrawn": true,
+        "daisScale": 1.2,
+        "sealScale": 1.6
+      },
+      "reqs": [
+        "boss-dais-desert.png",
+        "boss-seal-desert.png"
+      ],
+      "errs": []
+    },
+    {
+      "id": "sunken",
+      "pass": true,
+      "startReqs": [
+        "boss-dais-sunken.png",
+        "boss-seal-sunken.png"
+      ],
+      "art": {
+        "room": "boss",
+        "daisExists": true,
+        "sealExists": true,
+        "daisDrawn": true,
+        "sealDrawn": true,
+        "daisScale": 1.2,
+        "sealScale": 1.6
+      },
+      "reqs": [
+        "boss-dais-sunken.png",
+        "boss-seal-sunken.png"
+      ],
+      "errs": []
+    },
+    {
+      "id": "lava",
+      "pass": true,
+      "startReqs": [
+        "boss-dais-lava.png",
+        "boss-seal-lava.png"
+      ],
+      "art": {
+        "room": "boss",
+        "daisExists": true,
+        "sealExists": true,
+        "daisDrawn": true,
+        "sealDrawn": true,
+        "daisScale": 1.2,
+        "sealScale": 1.6
+      },
+      "reqs": [
+        "boss-dais-lava.png",
+        "boss-seal-lava.png"
+      ],
+      "errs": []
+    },
+    {
+      "id": "final",
+      "pass": true,
+      "startReqs": [
+        "boss-dais-sky.png",
+        "boss-seal-sky.png"
+      ],
+      "art": {
+        "room": "boss",
+        "daisExists": true,
+        "sealExists": true,
+        "daisDrawn": true,
+        "sealDrawn": true,
+        "daisScale": 1.2,
+        "sealScale": 1.6
+      },
+      "reqs": [
+        "boss-dais-sky.png",
+        "boss-seal-sky.png"
+      ],
+      "errs": []
+    }
+  ],
+  "trial": {
+    "pass": true,
+    "art": {
+      "room": "boss",
+      "daisDrawn": true,
+      "sealDrawn": true,
+      "sealAlpha": 0.6662790519529314
+    },
+    "reqs": [
+      "boss-dais-trial.png",
+      "boss-seal-trial.png"
+    ],
+    "errs": []
+  },
+  "allPass": true
+}

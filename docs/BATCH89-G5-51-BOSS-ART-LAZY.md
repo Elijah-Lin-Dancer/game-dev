@@ -2,7 +2,7 @@
 
 ## 结论
 
-飞书归档：<待回填>
+飞书归档：https://my.feishu.cn/file/Ed5DbJDLKon2udxlm31cTW2Pnzc
 
 首屏从 BATCH88 的 **2026 KB 降到 1978 KB**（gzip 815 → 768 KB），2.00 MB 目标线下余量从 22 KB 回到 **70 KB**。做法和地板同一条思路：七套 Boss 石台（256×256，约 7.7–8.1 KB/张）与七张符印（128×128，约 3.2–3.6 KB/张）合计 **78 KB** 从 `core.png` 拆成 14 个独立文件，进章时随地板一起拉（约 11 KB/章），只服务每章末尾那一个 Boss 房。
 
@@ -53,4 +53,5 @@
 
 ## 线上
 
-<待回填>
+- 部署：`game.d862d364.js` / `assets.7c2589af.js` / SW `na-b18-1f2443b7`（Pages 已换新）。
+- 复核：`BASE_URL=https://elijah-lin-dancer.github.io/game-dev SKIP_FALLBACK=1 node tools/probe_boss_lazy.mjs` → **6/6 + 试炼 PASS**：每章只请求自己那两张 `boss-dais-<ch>.png` / `boss-seal-<ch>.png`，Boss 房贴图存在且已绘制，苦无试炼回落到 trial 套件，无 pageerror。证据 `docs/audit/PLAYTEST-BOSS-LAZY-G5-51-PAGES.json`、截图 `docs/revamp/playtest/pages/g551-*-boss-960.png`。
