@@ -1,0 +1,42 @@
+{
+ "generatedAt": "2026-12-06T06:19:09.886Z",
+ "base": "https://elijah-lin-dancer.github.io/game-dev",
+ "shots": [
+  {
+   "vp": "960x540",
+   "file": "docs/revamp/playtest/b2p-quicksand-960.png",
+   "zones": [
+    {
+     "x": 519,
+     "y": 444,
+     "r": 58,
+     "type": "Graphics"
+    },
+    {
+     "x": 572,
+     "y": 610,
+     "r": 58,
+     "type": "Graphics"
+    }
+   ]
+  },
+  {
+   "vp": "640x360",
+   "file": "docs/revamp/playtest/b2p-quicksand-640.png",
+   "zones": [
+    {
+     "x": 400,
+     "y": 224,
+     "r": 58,
+     "type": "Graphics"
+    },
+    {
+     "x": 333,
+     "y": 292,
+     "r": 58,
+     "type": "Graphics"
+    }
+   ]
+  }
+ ]
+}

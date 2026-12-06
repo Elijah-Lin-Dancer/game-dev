@@ -73,7 +73,7 @@ B2「49 关全量地形重做」在 G5-45 收口后，本批做两件事：**收
 | 首屏 | **2054 KB / gzip 844 KB**（超 2.00 MB 目标线 6 KB，未超 2.25 MB 硬上限） |
 | 单文件 | `web/game.html` 2174 KB |
 | 构建产物 | `dist/game.9f367c4e.js`、`assets.439db7e2.js`、`sw.js`（`na-b18-8defde1d`） |
-| Pages 线上复核 | 见下节 |
+| Pages 线上复核 | 入口已切到 `game.9f367c4e.js`；`BASE_URL=https://elijah-lin-dancer.github.io/game-dev node tools/shots_quicksand.mjs` 在 `desert:1` 取到 2 个 `quicksand:Graphics`，固定机位实拍无白环、无压墙，见 `docs/revamp/playtest/b2p-quicksand-960.png` 与 `docs/audit/PLAYTEST-QUICKSAND-G5-46-PAGES.json` |
 
 **关于 room-props 全量**：本批先跑无 `CH` 过滤的全量（960+844），24 分钟只有 6 秒 CPU、无输出，判定为该脚本在这台机器上会长时间空转（G5-45 那次全量实测约 58 分钟：`generatedAt` 10:39 → 文件落盘 11:37），已终止，改跑唯一有改动的终章。全量数值沿用 G5-45 实跑（271 房 / 99 功能房 / 162 摆件 / 0 错误），本批没动摆件、道具与关卡数据。
 
@@ -94,4 +94,4 @@ B2「49 关全量地形重做」在 G5-45 收口后，本批做两件事：**收
 - 套件回读：`docs/audit/B2-TERRAIN-CATALOG.json`；流沙位姿：`docs/audit/G546-QUICKSAND.json`
 - 单章对照图：`fort/desert/bamboo/sunken/lava/sky-terrain-sheet.png`
 
-**线上**：<待回填>
+**线上**：<https://elijah-lin-dancer.github.io/game-dev/> 入口 `game.9f367c4e.js`，沙海流沙坑已是软边浅坑（线上实拍 `b2p-quicksand-960.png`，`zoneKinds` 为 `quicksand:Graphics`）。
