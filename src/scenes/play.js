@@ -36,6 +36,7 @@ const TERRAIN_KIT = {
   desert: { floor: 'desertFloor', wall: 'desertWall', shadow: 'desertShadow', lockTint: 0xd9a86e },
   bamboo: { floor: 'bambooFloor', wall: 'bambooWall', shadow: 'bambooShadow', lockTint: 0xa8b870 },
   sunken: { floor: 'sunkenFloor', wall: 'sunkenWall', shadow: 'sunkenShadow', lockTint: 0x8ad0e0 },
+  lava: { floor: 'lavaFloor', wall: 'lavaWall', shadow: 'lavaShadow', lockTint: 0xffa050 },
 };
 
 const SHRINE_PROFILE = {
@@ -713,8 +714,9 @@ export class Play extends Phaser.Scene {
       wrap.add(this.add.image(dx, dy, 'floorDetail', decals[i % decals.length])
         .setAlpha(theme === 'field' ? (fortTerrain ? 0.28 : 0.4) : (fortTerrain ? (theme === 'desert' ? 0.34 : 0.32) : 0.55)).setTint(theme === 'lava' ? 0xff7a4a : 0xffffff).setDepth(0.4));
     }
-    if (theme === 'lava') {
-      // 熔岩裂纹：用同一套地板贴花染橙并加法叠亮，避免再引一张外部底图
+    if (theme === 'lava' && !fortTerrain) {
+      // 熔岩裂纹：用同一套地板贴花染橙并加法叠亮，避免再引一张外部底图。
+      // G5-44：熔岩已有专属地形套件，这套「染橙 + ADD」的旧裂纹会放大成整块橙色圆环，必须停用。
       for (let i = 0; i < 7; i++) {
         const dx = Phaser.Math.Between(TILE * 3, RW - TILE * 3);
         const dy = Phaser.Math.Between(TILE * 3, RH - TILE * 3);
@@ -967,6 +969,8 @@ export class Play extends Phaser.Scene {
 
     // 批 12A：熔岩地心 —— 灼烧地裂 + 火雨预警
     if (press.indexOf('burn') >= 0) {
+      // 有专属地形套件的章节（熔岩）地裂要压暗一档，否则在暗岩板上过亮
+      const hasKit = !!(this.spec && TERRAIN_KIT[this.spec.chapterId]);
       for (let i = 0; i < 3; i++) {
         let x = 0, y = 0, ok = false;
         for (let tries = 0; tries < 30 && !ok; tries++) {
@@ -977,15 +981,36 @@ export class Play extends Phaser.Scene {
         }
         if (!ok) continue;
         const radius = 44;
-        const spr = this.add.circle(x, y, radius, 0x9a2c10, 0.4)
-          .setDepth(0.78).setStrokeStyle(3, 0xff6a30, 0.9);
-        const core = this.add.circle(x, y, radius * 0.5, 0xff6a20, 0.28)
-          .setDepth(0.8).setStrokeStyle(2, 0xffb060, 0.6)
-          .setBlendMode(Phaser.BlendModes.ADD);
-        this.tweens.add({ targets: [spr, core], alpha: 0.3, scale: 1.07, duration: 720 + i * 100, yoyo: true, repeat: -1 });
-        this.roomWrap.add(core);
+        /* G5-44：原来是一枚正圆 + 亮橙描边，在新熔岩地面上读作「空心光圈」，不像地裂。
+           改成 14 边不规则多边形（半径 0.74~1.12 抖动）铺暗红底，再叠放射状短裂纹；
+           命中判定仍按半径 44 的正圆（zones 里 radius 不变），只换外观。 */
+        const spr = this.add.graphics().setDepth(0.78);
+        const pts = [];
+        for (let k = 0; k < 16; k++) {
+          const ang = (k / 16) * Math.PI * 2;
+          const rr = radius * Phaser.Math.FloatBetween(0.62, 1.18);
+          pts.push({ x: x + Math.cos(ang) * rr, y: y + Math.sin(ang) * rr * 0.82 });
+        }
+        // 中心暗渍压一层，避免整块亮成一片「贴纸」
+        spr.fillStyle(0x6e1804, hasKit ? 0.52 : 0.46);
+        spr.fillPoints(pts, true);
+        // 轮廓只留很淡的一圈；放射线会读成蜘蛛网，改成岔口处的短裂纹
+        spr.lineStyle(1.5, 0xff5f26, hasKit ? 0.46 : 0.66);
+        spr.strokePoints([...pts, pts[0]], false);
+        spr.lineStyle(1.5, 0xffa24e, hasKit ? 0.2 : 0.3);
+        for (let k = 0; k < 3; k++) {
+          const a0 = Phaser.Math.FloatBetween(0, Math.PI * 2);
+          const a1 = a0 + Phaser.Math.FloatBetween(-0.5, 0.5);
+          const r0 = radius * Phaser.Math.FloatBetween(0.86, 1.06);
+          const r1 = radius * Phaser.Math.FloatBetween(0.34, 0.6);
+          spr.lineBetween(
+            x + Math.cos(a0) * r0, y + Math.sin(a0) * r0 * 0.82,
+            x + Math.cos(a1) * r1, y + Math.sin(a1) * r1 * 0.82,
+          );
+        }
+        this.tweens.add({ targets: spr, alpha: 0.72, duration: 720 + i * 100, yoyo: true, repeat: -1 });
         this.roomWrap.add(spr);
-        spr.setDepth(0.78); core.setDepth(0.8);
+        spr.setDepth(0.78);
         this.zones.push({
           kind: 'burn', x, y, radius, until: Number.MAX_SAFE_INTEGER,
           tickAt: 0, tick: 650, dmg: 1, spr,

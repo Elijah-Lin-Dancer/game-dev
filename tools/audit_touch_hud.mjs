@@ -101,6 +101,32 @@ for (const v of VIEWS) {
   const kx = geo.canvas.w / geo.game.w, ky = geo.canvas.h / geo.game.h;
   const pageXY = (b) => [geo.canvas.x + b.x * kx, geo.canvas.y + b.y * ky];
 
+  // 暂停要放在五个按键之前测：交互键会把引路人的对话重新打开，
+  // 那时 touchCtl 被 setEnabled(false)、togglePause() 按设计 return（对话中不许暂停），
+  // 这会把「暂停键本身好不好用」和「对话禁用按钮」两件事混在一起。
+  let pauseCheck = { entered: false, resumed: false };
+  const pauseBtn = geo.btns.find((b) => b.id === 'pause');
+  // 暂停有 1 帧延迟 + tween 起手，260ms 固定等待会偶发误判（G5-44 实测 960/640/844 随机交替失败）。
+  // 改成轮询 + 一次补点：连续 5 个按键点按后偶发首个 touch 被合成器吞掉，补点一次可消假阴性；
+  // 两次都不进入暂停才判 FAIL，并在 JSON 里记 retried 以便区分「真坏」和「假阴性」。
+  await page.touchscreen.tap(geo.canvas.x + pauseBtn.x * kx, geo.canvas.y + pauseBtn.y * ky);
+  pauseCheck.entered = await page.waitForFunction(() => !!window.__playScene.paused, null, { timeout: 1500 })
+    .then(() => true).catch(() => false);
+  if (!pauseCheck.entered) {
+    await page.waitForTimeout(350);
+    await page.touchscreen.tap(geo.canvas.x + pauseBtn.x * kx, geo.canvas.y + pauseBtn.y * ky);
+    pauseCheck.entered = await page.waitForFunction(() => !!window.__playScene.paused, null, { timeout: 1500 })
+      .then(() => true).catch(() => false);
+    pauseCheck.retried = true;
+  }
+  if (pauseCheck.entered) {
+    const cardY = (geo.game.h - 176) / 2 + 48 + 16;
+    await page.touchscreen.tap(geo.canvas.x + geo.game.w / 2 * kx, geo.canvas.y + cardY * ky);
+    pauseCheck.resumed = await page.waitForFunction(() => !window.__playScene.paused, null, { timeout: 1500 })
+      .then(() => true).catch(() => false);
+  }
+
+
   const rows = [];
   for (const b of geo.btns) {
     const [px, py] = pageXY(b);
@@ -112,19 +138,6 @@ for (const v of VIEWS) {
     const p1 = await page.evaluate(() => [Math.round(window.__playScene.player.x), Math.round(window.__playScene.player.y)]);
     const edgeGap = Math.min(b.x - b.r, b.y - b.r, geo.game.w - (b.x + b.r), geo.game.h - (b.y + b.r));
     rows.push({ id: b.id, at: { x: Math.round(b.x), y: Math.round(b.y) }, r: b.r, dispatched: presses, edgeGap: Math.round(edgeGap), moved: Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) });
-  }
-
-  // 暂停 → 触屏恢复路径：暂停键本身在暂停时被 setEnabled(false)，恢复靠面板卡片
-  let pauseCheck = { entered: false, resumed: false };
-  const pauseBtn = geo.btns.find((b) => b.id === 'pause');
-  await page.touchscreen.tap(geo.canvas.x + pauseBtn.x * kx, geo.canvas.y + pauseBtn.y * ky);
-  await page.waitForTimeout(260);
-  pauseCheck.entered = await page.evaluate(() => !!window.__playScene.paused);
-  if (pauseCheck.entered) {
-    const cardY = (geo.game.h - 176) / 2 + 48 + 16;
-    await page.touchscreen.tap(geo.canvas.x + geo.game.w / 2 * kx, geo.canvas.y + cardY * ky);
-    await page.waitForTimeout(260);
-    pauseCheck.resumed = !(await page.evaluate(() => !!window.__playScene.paused));
   }
 
   // 空白点按：不应派发任何按键
@@ -154,7 +167,18 @@ for (const v of VIEWS) {
     if (dialogCheck.bodyOverlap.length) { view.ok = false; view.fails.push(`对话框正文被按键压住 ${JSON.stringify(dialogCheck.bodyOverlap)}`); }
     if (!dialogCheck.advanced) { view.ok = false; view.fails.push('点按未推进/关闭对话框'); }
   } else { view.ok = false; view.fails.push('首房未见对话框，无法验证提示布局'); }
-  if (!pauseCheck.entered) { view.ok = false; view.fails.push('暂停键未进入暂停'); }
+  if (!pauseCheck.entered) {
+    view.ok = false; view.fails.push('暂停键未进入暂停');
+    // 诊断：togglePause 在 dead/won/talking 时直接 return，把四个闸门状态记下来区分原因
+    pauseCheck.diag = await page.evaluate(() => {
+      const s = window.__playScene;
+      return {
+        dead: !!s.dead, won: !!s.won, talking: !!s.talking, panelOpen: !!s.panelOpen,
+        touchEnabled: !!(s.touchCtl && s.touchCtl.enabled),
+        hp: s.player ? s.player.hp : null, paused: !!s.paused,
+      };
+    });
+  }
   if (pauseCheck.entered && !pauseCheck.resumed) { view.ok = false; view.fails.push('「继续游戏」卡片点按未恢复'); }
   out.views.push(view);
   if (!view.ok) out.errors.push(...view.fails.map((f) => `${v.tag} ${f}`));

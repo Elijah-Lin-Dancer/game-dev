@@ -4,7 +4,9 @@
  * 2) 后半段（dungeon）仍是 floorDungeon；
  * 3) 竹林章节房必须是 bambooFloor / bambooWall / bambooShadow；
  * 4) 沙海章节房必须仍是 desertFloor / desertWall（未被竹林覆盖）；
- * 5) 沉水章节房必须是 sunkenFloor / sunkenWall / sunkenShadow，且不再走 water 染色分支。
+ * 5) 沉水章节房必须是 sunkenFloor / sunkenWall / sunkenShadow，且不再走 water 染色分支；
+ * 6) 熔岩章节房必须是 lavaFloor / lavaWall / lavaShadow，且旧「染橙 + ADD」裂纹贴花已停用
+ *    （lava 的 theme 与 chapterId 同名，这条同时验证「按 chapterId 取套件」在该章不误伤）。
  */
 const PW = process.env.PLAYWRIGHT_PATH || '/opt/vm/preinstall/npm-global/lib/node_modules/playwright/index.mjs';
 const { chromium } = await import(PW);
@@ -33,6 +35,10 @@ const snapOf = (pg) => pg.evaluate(() => {
     hasDesertFloor: s.textures.exists('desertFloor'),
     hasFortFloor: s.textures.exists('fortFloor'),
     hasSunkenFloor: s.textures.exists('sunkenFloor'),
+    hasLavaFloor: s.textures.exists('lavaFloor'),
+    // 旧裂纹贴花 = 带 floorDetail 纹理、ADD 混合、染 0xff5a20 的 image；G5-44 起必须为 0
+    lavaDecalCount: (s.roomWrap.list || []).filter((o) => o.texture
+      && o.texture.key === 'floorDetail' && o.blendMode === 1 && o.tintTopLeft === 0xff5a20).length,
     floorTint: floor && floor.tintTopLeft,
     wallKeys: [...new Set(wrap.list.filter((o) => o.texture && /Wall/.test(o.texture.key)).map((o) => o.texture.key))],
     shadowKeys: [...new Set(wrap.list.filter((o) => o.texture && /Shadow/.test(o.texture.key)).map((o) => o.texture.key))],
@@ -70,7 +76,7 @@ const free = await snapOf(freePage);
 await freePage.close();
 check('自由局无地形套件（spec=null）', free.spec === null, free);
 check('自由局前半段不挂章节地面板', free.floorFrame === '__BASE' && free.roomIdx === 0, free);
-check('自由局墙体不是章节套件', free.wallKeys.every((k) => !/bamboo|desert|fort|sunken/.test(k)), free.wallKeys);
+check('自由局墙体不是章节套件', free.wallKeys.every((k) => !/bamboo|desert|fort|sunken|lava/.test(k)), free.wallKeys);
 
 // 2) 竹林章节：bamboo 套件生效
 await boot({ chapter: 'bamboo', chapterName: '竹林村', index: 1 });
@@ -98,6 +104,15 @@ check('沉水房使用 sunkenFloor', sunken.hasSunkenFloor === true && sunken.fl
 check('沉水房墙体 / 阴影为 sunkenWall+sunkenShadow',
   sunken.wallKeys.includes('sunkenWall') && sunken.shadowKeys.includes('sunkenShadow'), sunken);
 check('沉水地面不再走 water 染色分支', sunken.floorTint === 0xffffff || sunken.floorTint === undefined, sunken.floorTint);
+
+// 6) 熔岩章节：lava 套件生效，地面不被 lava 染色，旧 ADD 裂纹贴花必须为 0
+await boot({ chapter: 'lava', chapterName: '熔岩地心', index: 1 });
+const lava = await snapOf(page);
+check('熔岩房使用 lavaFloor', lava.hasLavaFloor === true && lava.floorFrame === '__BASE', lava);
+check('熔岩房墙体 / 阴影为 lavaWall+lavaShadow',
+  lava.wallKeys.includes('lavaWall') && lava.shadowKeys.includes('lavaShadow'), lava);
+check('熔岩地面不再走 lava 染色分支', lava.floorTint === 0xffffff || lava.floorTint === undefined, lava.floorTint);
+check('熔岩旧 ADD 裂纹贴花已停用', lava.lavaDecalCount === 0, lava.lavaDecalCount);
 
 const passed = results.every((r) => r.ok);
 console.log(passed ? 'TERRAIN SCOPE PASS' : 'TERRAIN SCOPE FAIL');
