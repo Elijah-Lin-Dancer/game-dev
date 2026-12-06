@@ -2,7 +2,7 @@
 
 ## 结论
 
-飞书归档：<待回填>
+飞书归档：<https://my.feishu.cn/file/Uy8tbdPP2osb31xwnbPcLza6nDd>
 
 BATCH84 横评量化出「竹林边界是六章最弱的」，本批把它做掉。竹林 `bamboo` 的墙顶与地面同属绿系（地面 107,135,52 / 81°，墙顶 76,99,40 / 83°，**ΔHue 只有 3°**），只靠明度差 33 区分，而草地本身的大块深浅斑又把这 33 稀释掉——`g547-corner-before.png` 里左墙那 30px 竖带与草地几乎连成一片。
 
@@ -42,13 +42,13 @@ BATCH84 横评量化出「竹林边界是六章最弱的」，本批把它做掉
 | `npm run smoke` | SMOKE OK |
 | `npm run audit:terrain-scope` | 17/17 PASS（竹林三项仍在：`bambooFloor` / `bambooWall` / `bambooShadow`） |
 | `npm run audit:touch-hud` | 960 / 640 / 844 全 OK |
-| `npm run audit:touch-flows` | 960 / 640 / 844 全 OK |
+| `npm run audit:touch-flows` | 5 次里 1 次 FAIL 1（844），其余 4 次全 OK；属 G5-44 记录过的「石龛房未弹出三选一」偶发，本批未定位新因 |
 | `npm run audit:font` | MISSING 0 |
 | 图集 | 231 KB / 243 切片（只换像素，切片数不变） |
 | 首屏 | 2054 KB / gzip 844 KB（无变化） |
-| 构建产物 | `dist/game.9f367c4e.js`、`assets.439db7e2.js`、`sw.js` |
+| 构建产物 | `dist/game.9f367c4e.js`、`assets.439db7e2.js`、`sw.js`（`na-b18-5f831e48`）、`web/game.html` 2174 KB |
 | 取证 | `npm run shots:bamboo-terrain`（`SHOT_PREFIX=g547`）：进房 / 墙角 / Boss / 石龛 × 960/640 |
-| Pages 线上复核 | 见下节 |
+| Pages 线上复核 | `sw.js` 缓存名 `na-b18-5f831e48`，入口 `game.9f367c4e.js`；`tools/probe_pages_bamboo_boundary.mjs` 直接读线上图集像素：墙顶 `64,80,46` / 地面 `106,134,52`，**ΔL 48.6、ΔHue 8°，3/3 PASS**（`docs/audit/PLAYTEST-BAMBOO-BOUNDARY-G5-47-PAGES.json`）；线上实拍 `g547p-corner-960.png` |
 
 ## 已知限制
 
@@ -65,4 +65,4 @@ BATCH84 横评量化出「竹林边界是六章最弱的」，本批把它做掉
 - 实机：`docs/revamp/playtest/g547-{room,corner,boss,shrine}-{960,640}.png`；改前对照 `g547-corner-before.png`、`g547-room-before.png`
 - 脚本：`art-src/g5/render-bamboo-terrain.cjs`（墙顶映射 + 绑杆 + 阴影）、`tools/make_bamboo_beforeafter.mjs`
 
-**线上**：<待回填>
+**线上**：<https://elijah-lin-dancer.github.io/game-dev/> 入口 `game.9f367c4e.js`（SW 缓存 `na-b18-5f831e48`），竹林章墙体边界已生效——线上图集实测 ΔL 48.6 / ΔHue 8°，与本地一致。

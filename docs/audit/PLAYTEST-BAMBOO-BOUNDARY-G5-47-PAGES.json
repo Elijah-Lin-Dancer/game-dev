@@ -1,11 +1,11 @@
 {
  "batch": "G5-47",
- "base": "http://127.0.0.1:8123",
+ "base": "https://elijah-lin-dancer.github.io/game-dev",
  "entry": [
   "./dist/assets.439db7e2.js",
   "./dist/game.9f367c4e.js"
  ],
- "generatedAt": "2026-12-06T08:56:47.333Z",
+ "generatedAt": "2026-12-06T09:06:59.674Z",
  "info": {
   "theme": "field",
   "wallKeys": [
