@@ -2,7 +2,7 @@
 
 ## 结论
 
-飞书归档：<待回填>
+飞书归档：<https://my.feishu.cn/file/Hx6ybUnCZoozplxXqBNcX1PWnjd>
 
 B3 悬了三批，本批收口。做了三件事：
 
@@ -10,7 +10,7 @@ B3 悬了三批，本批收口。做了三件事：
 2. **修掉一个会让宝箱永远打不开的设计漏洞**：宝箱要 1 把钥匙，而钥匙只从精英掉、商店买。旧堡既没精英也没商店，竹林 / 沙海在箱子之前也拿不到——箱子放进去就是摆设。现在**宝箱房的 2 个守卫里有 1 个必掉钥匙**，宝箱房的循环变成「杀守卫 → 捡钥匙 → 开箱」。
 3. **支线按母章主题兜底箱子贴图**：`sp_*` 的 `chapterId` 是伪 id，原本会退回通用木箱；现在按 `spec.chapter.theme` 兜一层，萤火虫之森这类竹林支线也能看到竹匣。真正的「石龛 / 商店 / 休息一起继承」仍留 B3 附带线索，单独一批做。
 
-验收：`npm run audit` **49 关 / 108 屏 / 6 Boss / 35 过渡全过**；三章宝箱探针 960 与 640 各 3/3；`audit:terrain-scope`、`audit:touch-hud`、`audit:touch-flows`、`audit:talent-defer`、`smoke` 全绿；Pages 线上同探针 3/3。
+验收：`npm run audit` **49 关 / 108 屏 / 6 Boss / 35 过渡全过**；三章宝箱探针 960 与 640 各 3/3；`audit:terrain-scope`、`audit:touch-hud`、`audit:touch-flows`（顺带改成按房型找商店）、`audit:talent-defer`、`audit:font`、`smoke` 全绿；`audit:room-props` 竹林 / 沙海 / 旧堡三章 0 错误；Pages 线上同探针 3/3。
 
 ## 房型表：哪一章动了哪里
 
@@ -106,4 +106,11 @@ if (carrier) carrier.forceKey = true;
 
 ## 线上
 
-<待回填>
+- 入口：<https://elijah-lin-dancer.github.io/game-dev/> → `game.6df2c4d0.js`（assets `ba7b363c`），SW 缓存 `na-b18-7ba591f2`
+- 线上探针（`BASE_URL=... node tools/probe_chapter_chest.mjs`）：竹林 / 沙海 / 旧堡 **3/3 PASS**，箱贴图分别为 `bambooChest / desertChest / fortChest`，守卫 2 / 带钥匙 1，0 钥匙拒绝、1 钥匙开箱
+- 数据：`docs/audit/PLAYTEST-CHAPTER-CHEST-G5-49-PAGES.json`
+- 线上实拍：`docs/revamp/playtest/pages/g549-*-960.png`
+
+## 顺带修掉的脚本问题
+
+`audit:touch-flows` 原来写死「第 3 房是商店」。竹林加宝箱房后商店后移到第 4 房，三视口全挂「商店房未见摊主」。改成**按房型找商店**后暴露第二层问题：商店房正好落在第 4 房，进房先弹这一层的三选一，挡住摊主。真人也是先选卡再逛店，脚本照做（用 `__dbg.pick(0)` 选第一张）。两处都改完，960 / 640 / 844 全 PASS。
