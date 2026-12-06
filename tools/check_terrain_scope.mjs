@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-/* G5-42 地形套件作用域回归：章节地形必须只按 chapterId 生效。
- * 1) 随机一局（无 stage / spec=null）前半段仍是 field 草地 + 通用墙体，不得出现 bamboo* / desert* / fort* 地形；
+/* G5-42/43 地形套件作用域回归：章节地形必须只按 chapterId 生效。
+ * 1) 随机一局（无 stage / spec=null）前半段仍是 field 草地 + 通用墙体，不得出现章节地形；
  * 2) 后半段（dungeon）仍是 floorDungeon；
  * 3) 竹林章节房必须是 bambooFloor / bambooWall / bambooShadow；
- * 4) 沙海章节房必须仍是 desertFloor / desertWall（未被竹林覆盖）。
+ * 4) 沙海章节房必须仍是 desertFloor / desertWall（未被竹林覆盖）；
+ * 5) 沉水章节房必须是 sunkenFloor / sunkenWall / sunkenShadow，且不再走 water 染色分支。
  */
 const PW = process.env.PLAYWRIGHT_PATH || '/opt/vm/preinstall/npm-global/lib/node_modules/playwright/index.mjs';
 const { chromium } = await import(PW);
@@ -31,6 +32,8 @@ const snapOf = (pg) => pg.evaluate(() => {
     hasBambooFloor: s.textures.exists('bambooFloor'),
     hasDesertFloor: s.textures.exists('desertFloor'),
     hasFortFloor: s.textures.exists('fortFloor'),
+    hasSunkenFloor: s.textures.exists('sunkenFloor'),
+    floorTint: floor && floor.tintTopLeft,
     wallKeys: [...new Set(wrap.list.filter((o) => o.texture && /Wall/.test(o.texture.key)).map((o) => o.texture.key))],
     shadowKeys: [...new Set(wrap.list.filter((o) => o.texture && /Shadow/.test(o.texture.key)).map((o) => o.texture.key))],
     roomIdx: s.room && s.room.idx,
@@ -67,7 +70,7 @@ const free = await snapOf(freePage);
 await freePage.close();
 check('自由局无地形套件（spec=null）', free.spec === null, free);
 check('自由局前半段不挂章节地面板', free.floorFrame === '__BASE' && free.roomIdx === 0, free);
-check('自由局墙体不是章节套件', free.wallKeys.every((k) => !/bamboo|desert|fort/.test(k)), free.wallKeys);
+check('自由局墙体不是章节套件', free.wallKeys.every((k) => !/bamboo|desert|fort|sunken/.test(k)), free.wallKeys);
 
 // 2) 竹林章节：bamboo 套件生效
 await boot({ chapter: 'bamboo', chapterName: '竹林村', index: 1 });
@@ -87,6 +90,14 @@ await boot({ chapter: 'fort', chapterName: '旧堡', index: 1 });
 const fort = await snapOf(page);
 check('旧堡房仍为 fortWall+fortShadow',
   fort.wallKeys.includes('fortWall') && fort.shadowKeys.includes('fortShadow'), fort);
+
+// 5) 沉水章节：sunken 套件生效，且地面不再被 water 染色（floor tint 应为白色）
+await boot({ chapter: 'sunken', chapterName: '沉水神殿', index: 1 });
+const sunken = await snapOf(page);
+check('沉水房使用 sunkenFloor', sunken.hasSunkenFloor === true && sunken.floorFrame === '__BASE', sunken);
+check('沉水房墙体 / 阴影为 sunkenWall+sunkenShadow',
+  sunken.wallKeys.includes('sunkenWall') && sunken.shadowKeys.includes('sunkenShadow'), sunken);
+check('沉水地面不再走 water 染色分支', sunken.floorTint === 0xffffff || sunken.floorTint === undefined, sunken.floorTint);
 
 const passed = results.every((r) => r.ok);
 console.log(passed ? 'TERRAIN SCOPE PASS' : 'TERRAIN SCOPE FAIL');

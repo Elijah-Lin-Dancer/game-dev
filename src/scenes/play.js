@@ -35,6 +35,7 @@ const TERRAIN_KIT = {
   fort: { floor: 'fortFloor', wall: 'fortWall', shadow: 'fortShadow', lockTint: 0xc08a6a },
   desert: { floor: 'desertFloor', wall: 'desertWall', shadow: 'desertShadow', lockTint: 0xd9a86e },
   bamboo: { floor: 'bambooFloor', wall: 'bambooWall', shadow: 'bambooShadow', lockTint: 0xa8b870 },
+  sunken: { floor: 'sunkenFloor', wall: 'sunkenWall', shadow: 'sunkenShadow', lockTint: 0x8ad0e0 },
 };
 
 const SHRINE_PROFILE = {

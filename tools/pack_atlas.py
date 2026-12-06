@@ -8,7 +8,7 @@ manifest: {"atlasWidth":1024, "sheets":{"walk":{"path":"...","fw":16,"fh":16}, .
 import json, sys
 from PIL import Image
 
-PAD = 1
+PAD = 0
 
 
 def main():
@@ -46,7 +46,7 @@ def main():
                        "fw": fw, "fh": fh}
 
     # 图集是像素级素材，最终只有一帧直接上屏；把整张 1024 宽图集收敛到
-    # 256 色调色板，能显著降低首屏 PNG 体积，透明边缘仍由 tRNS 保留。
+    # 192 色调色板，能显著降低首屏 PNG 体积，透明边缘仍由 tRNS 保留。
     if atlas.getcolors(maxcolors=256) is None:
         atlas = atlas.quantize(colors=256, method=Image.FASTOCTREE)
     atlas.save(out_png, optimize=True)

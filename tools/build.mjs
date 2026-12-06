@@ -128,6 +128,10 @@ const img = {
   samBlueCharge: join(ROOT, 'assets/01-primary/world/sam-blue-charge.png'),
   samBlueRoar: join(ROOT, 'assets/01-primary/world/sam-blue-roar.png'),
   /* G5-3：旧堡地形套件，32px 地面板 / 墙体 / 墙脚阴影 */
+  /* G5-43 沉水神殿地形套件：256×256 湿石板 / 16 帧叠石墙体 / 墙脚阴影 */
+  sunkenFloor: join(ROOT, 'docs/revamp/g5-3d/sunken-floor.png'),
+  sunkenWall: join(ROOT, 'docs/revamp/g5-3d/sunken-wall.png'),
+  sunkenShadow: join(ROOT, 'docs/revamp/g5-3d/sunken-shadow.png'),
   /* G5-42 竹林地形套件：256×256 草地板 / 16 帧竹竿墙体 / 墙脚阴影 */
   bambooFloor: join(ROOT, 'docs/revamp/g5-3d/bamboo-floor.png'),
   bambooWall: join(ROOT, 'docs/revamp/g5-3d/bamboo-wall.png'),
@@ -329,6 +333,7 @@ const FRAME = {
   fortFloor: [256, 256], fortWall: [32, 32], fortShadow: [32, 32],
   desertFloor: [256, 256], desertWall: [32, 32], desertShadow: [32, 32],
   bambooFloor: [256, 256], bambooWall: [32, 32], bambooShadow: [32, 32],
+  sunkenFloor: [256, 256], sunkenWall: [32, 32], sunkenShadow: [32, 32],
   fortGate: [48, 64], fortRest: [48, 64],
   fortDebrisBlade: [64, 64], fortDebrisChain: [64, 64], fortDebrisHelm: [64, 64], fortDebrisRubble: [64, 64],
   fortWreckCart: [96, 96], fortWreckRack: [96, 96], fortWreckMill: [96, 96],
@@ -395,7 +400,7 @@ const b64 = (p, mime) => `data:${mime};base64,${readFileSync(p).toString('base64
 /* ---------- 图集打包：多张切片 → 一张 PNG + 区域清单 ---------- */
 mkdirSync(join(ROOT, 'build'), { recursive: true });
 mkdirSync(join(ROOT, 'web/atlas'), { recursive: true });
-const manifest = { atlasWidth: 1024, sheets: {} };
+const manifest = { atlasWidth: 1280, sheets: {} };
 for (const [k, p] of Object.entries(img)) manifest.sheets[k] = { path: p, fw: FRAME[k][0], fh: FRAME[k][1] };
 writeFileSync(join(ROOT, 'build/atlas-input.json'), JSON.stringify(manifest));
 const packed = spawnSync('python3', [

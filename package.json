@@ -23,7 +23,8 @@
     "audit:touch-hud": "node tools/audit_touch_hud.mjs",
     "audit:touch-flows": "node tools/audit_touch_flows.mjs",
     "audit:terrain-scope": "node tools/check_terrain_scope.mjs",
-    "shots:bamboo-terrain": "node tools/shots_bamboo_terrain.mjs"
+    "shots:bamboo-terrain": "node tools/shots_bamboo_terrain.mjs",
+    "shots:sunken-terrain": "node tools/shots_sunken_terrain.mjs"
   },
   "dependencies": {
     "esbuild": "^0.24.2"
