@@ -171,6 +171,7 @@ for (let v = 0; v < 16; v += 1) {
 }
 
 // 2D 修面：顶面压暗让草台基与地面分层；南侧 11px 竹竿立面。
+const WTOP = [58, 76, 42];
 const GRASS = [56, 76, 38];
 const GRASS_HI = [86, 112, 54];
 const SOIL = [78, 58, 34];
@@ -182,14 +183,32 @@ const BAMBOO_SH = [92, 118, 52];
 const KNOT = [58, 76, 34];
 const KNOT_SLIT = [64, 54, 30];
 const LEAF = [176, 200, 112];
+const RAIL = [150, 168, 96];
+const RAIL_SH = [58, 72, 36];
 for (let v = 0; v < 16; v += 1) {
   const south = !!(v & 4);
-  // 顶面压暗 + 提绿：3D 顶光偏白，压完才和 2D 草地接得上。
+  /* G5-47：顶面不再「原色 × 0.50/0.56/0.44」——乘完还落在同一根绿色轴上，
+     地面（107,135,52 / 81°）与墙顶（76,99,40 / 83°）色相差只有 3°，边界只能靠明度，
+     又被草地大块斑驳吃掉。改成：把 3D 顶面的明暗起伏**归一化**后映射到墙顶色
+     WTOP=[58,76,42] 的 ±10 区间（色相 92°，ΔHue 11°，明度 123 → 70）。
+     第一版用固定基准 (−96)×0.40 截断，3D 顶面普遍偏亮 → j 全线顶到上限，纹理被压平；
+     归一化后纹理幅度与源图亮度无关。 */
+  let tmn = 1e9, tmx = -1e9;
   for (let y = 0; y < 20; y += 1) for (let x = 0; x < 32; x += 1) {
     const di = (y * 512 + v * 32 + x) * 3;
-    wallSmall[di] = Math.round(wallSmall[di] * 0.50 + 2);
-    wallSmall[di + 1] = Math.round(wallSmall[di + 1] * 0.56 + 4);
-    wallSmall[di + 2] = Math.round(wallSmall[di + 2] * 0.44 + 1);
+    const lum = (wallSmall[di] * 299 + wallSmall[di + 1] * 587 + wallSmall[di + 2] * 114) / 1000;
+    if (lum < tmn) tmn = lum;
+    if (lum > tmx) tmx = lum;
+  }
+  const tspan = Math.max(6, tmx - tmn);
+  for (let y = 0; y < 20; y += 1) for (let x = 0; x < 32; x += 1) {
+    const di = (y * 512 + v * 32 + x) * 3;
+    const lum = (wallSmall[di] * 299 + wallSmall[di + 1] * 587 + wallSmall[di + 2] * 114) / 1000;
+    const t = (lum - tmn) / tspan;
+    const j = Math.round((t - 0.5) * 20);
+    wallSmall[di] = Math.max(0, Math.min(255, WTOP[0] + j));
+    wallSmall[di + 1] = Math.max(0, Math.min(255, WTOP[1] + j));
+    wallSmall[di + 2] = Math.max(0, Math.min(255, WTOP[2] + j));
   }
   // 顶面北侧亮边（光从上来），南侧压暗；接邻居的一侧不画。
   for (let x = 0; x < 32; x += 1) {
@@ -236,6 +255,10 @@ for (let v = 0; v < 16; v += 1) {
     }
     // 墙头垂下的竹叶：每 3 帧有 1 帧，压在 22 行。
     if (v % 3 === 0 && y === 22 && local >= 6) c = LEAF;
+    /* G5-47：每帧两道横向绑杆（24 / 28 行），给边界一个高频锚点——
+       原来只有竹节短横线（行位错开），32px 墙带在 960 下读成一整条绿。 */
+    if (y === 24 || y === 28) { c = RAIL; }
+    if (y === 25 || y === 29) { c = RAIL_SH; }
     wallSmall[di] = c[0]; wallSmall[di + 1] = c[1]; wallSmall[di + 2] = c[2];
   }
 }
@@ -245,7 +268,8 @@ const shadow = new Uint8Array(32 * 32 * 4);
 for (let y = 0; y < 32; y += 1) for (let x = 0; x < 32; x += 1) {
   const i = (y * 32 + x) * 4;
   shadow[i] = 8; shadow[i + 1] = 14; shadow[i + 2] = 4;
-  shadow[i + 3] = y < 12 ? Math.round(92 * (1 - y / 12)) : 0;
+  // G5-47：96→150、渐隐 12→16 行（8px 的屏幕像素读不出「墙立起来了」）
+  shadow[i + 3] = y < 16 ? Math.round(150 * (1 - y / 16)) : 0;
 }
 fs.writeFileSync(path.join(outDir, 'bamboo-shadow.png'), png.encode(32, 32, shadow, 4));
 

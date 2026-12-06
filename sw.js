@@ -1,5 +1,5 @@
 /* 自动生成：批 18 PWA 首屏缓存。改 tools/build.mjs 后重新构建。 */
-const CACHE = 'na-b18-8defde1d';
+const CACHE = 'na-b18-5f831e48';
 const CORE = [
   './',
   './index.html',

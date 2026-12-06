@@ -1,0 +1,49 @@
+{
+ "batch": "G5-47",
+ "base": "http://127.0.0.1:8123",
+ "entry": [
+  "./dist/assets.439db7e2.js",
+  "./dist/game.9f367c4e.js"
+ ],
+ "generatedAt": "2026-12-06T08:56:47.333Z",
+ "info": {
+  "theme": "field",
+  "wallKeys": [
+   "bambooWall"
+  ],
+  "shadowKeys": [
+   "bambooShadow"
+  ],
+  "hasBambooFloorTex": true,
+  "wall": [
+   63.83571428571429,
+   79.51071428571429,
+   45.725
+  ],
+  "floor": [
+   106.32505798339844,
+   134.2512969970703,
+   51.53565979003906
+  ],
+  "dL": 48.6,
+  "dHue": 8
+ },
+ "checks": [
+  {
+   "name": "竹林房套件键",
+   "ok": true
+  },
+  {
+   "name": "墙顶与地面明度差 ≥ 40",
+   "ok": true,
+   "detail": 48.6
+  },
+  {
+   "name": "墙顶与地面色相差 ≥ 6°",
+   "ok": true,
+   "detail": 8
+  }
+ ],
+ "errors": [],
+ "passed": true
+}

@@ -51,13 +51,13 @@
           "open": false,
           "panel": false,
           "talents": 1,
-          "hp": 20,
-          "max": 20
+          "hp": 18,
+          "max": 18
         }
       },
       "shop": {
         "vendor": {
-          "x": 298,
+          "x": 410,
           "y": 106,
           "w": 96,
           "h": 96
@@ -100,7 +100,7 @@
       },
       "wareTap": {
         "ware": {
-          "x": 254,
+          "x": 366,
           "y": 143,
           "interactive": false,
           "key": "wBigSword"
@@ -135,11 +135,11 @@
           416
         ],
         "release": [
-          437,
+          438,
           416
         ],
         "after": [
-          437,
+          438,
           416
         ],
         "moved": 50,
@@ -161,13 +161,13 @@
           "open": false,
           "panel": false,
           "talents": 1,
-          "hp": 20,
-          "max": 20
+          "hp": 19,
+          "max": 19
         }
       },
       "shop": {
         "vendor": {
-          "x": 410,
+          "x": 298,
           "y": 106,
           "w": 96,
           "h": 96
@@ -176,7 +176,7 @@
           "open": true,
           "coins": 100,
           "opts": [
-            "武器 · 魔杖 · 10 金币",
+            "武器 · 苦无 · 10 金币",
             "回血 +6 · 4 金币",
             "钥匙 ×1 · 5 金币（本局持有 0）",
             "离开"
@@ -210,10 +210,10 @@
       },
       "wareTap": {
         "ware": {
-          "x": 366,
-          "y": 143,
+          "x": 254,
+          "y": 146,
           "interactive": false,
-          "key": "wWand"
+          "key": "wKunai"
         },
         "opened": {
           "open": true,
@@ -271,8 +271,8 @@
           "open": false,
           "panel": false,
           "talents": 1,
-          "hp": 20,
-          "max": 24
+          "hp": 17,
+          "max": 17
         }
       },
       "shop": {
@@ -286,7 +286,7 @@
           "open": true,
           "coins": 100,
           "opts": [
-            "武器 · 苦无 · 10 金币",
+            "武器 · 巨剑 · 10 金币",
             "回血 +6 · 4 金币",
             "钥匙 ×1 · 5 金币（本局持有 0）",
             "离开"
@@ -323,7 +323,7 @@
           "x": 494,
           "y": 146,
           "interactive": false,
-          "key": "wKunai"
+          "key": "wBigSword"
         },
         "opened": {
           "open": true,
