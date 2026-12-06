@@ -37,6 +37,7 @@ const TERRAIN_KIT = {
   bamboo: { floor: 'bambooFloor', wall: 'bambooWall', shadow: 'bambooShadow', lockTint: 0xa8b870 },
   sunken: { floor: 'sunkenFloor', wall: 'sunkenWall', shadow: 'sunkenShadow', lockTint: 0x8ad0e0 },
   lava: { floor: 'lavaFloor', wall: 'lavaWall', shadow: 'lavaShadow', lockTint: 0xffa050 },
+  final: { floor: 'skyFloor', wall: 'skyWall', shadow: 'skyShadow', lockTint: 0xa8b4dc },
 };
 
 const SHRINE_PROFILE = {
@@ -740,10 +741,14 @@ export class Play extends Phaser.Scene {
         stars.push(star);
       }
       this.tweens.add({ targets: stars, alpha: '+=0.28', duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-      const halo = this.add.image(RW / 2, RH * 0.16, 'aura', 0)
-        .setScale(4.2).setTint(0xd8c8ff).setAlpha(0.1)
-        .setDepth(0.3).setBlendMode(Phaser.BlendModes.ADD);
-      wrap.add(halo);
+      // G5-45：星火之巅已有专属地面（自带星尘与冷光缝），这枚 4.2× 的紫色 aura
+      // 在新地面上会读成一圈巨大的紫色光环；同 G5-44 的橙色圆环，有套件时必须停用。
+      if (!fortTerrain) {
+        const halo = this.add.image(RW / 2, RH * 0.16, 'aura', 0)
+          .setScale(4.2).setTint(0xd8c8ff).setAlpha(0.1)
+          .setDepth(0.3).setBlendMode(Phaser.BlendModes.ADD);
+        wrap.add(halo);
+      }
     }
 
     if (room.isBoss) {

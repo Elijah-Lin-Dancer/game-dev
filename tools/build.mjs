@@ -132,6 +132,10 @@ const img = {
   lavaFloor: join(ROOT, 'docs/revamp/g5-3d/lava-floor.png'),
   lavaWall: join(ROOT, 'docs/revamp/g5-3d/lava-wall.png'),
   lavaShadow: join(ROOT, 'docs/revamp/g5-3d/lava-shadow.png'),
+  /* G5-45 星火之巅地形套件：256×256 星辉石板 / 16 帧星辉石台 / 墙脚阴影 */
+  skyFloor: join(ROOT, 'docs/revamp/g5-3d/sky-floor.png'),
+  skyWall: join(ROOT, 'docs/revamp/g5-3d/sky-wall.png'),
+  skyShadow: join(ROOT, 'docs/revamp/g5-3d/sky-shadow.png'),
   /* G5-43 沉水神殿地形套件：256×256 湿石板 / 16 帧叠石墙体 / 墙脚阴影 */
   sunkenFloor: join(ROOT, 'docs/revamp/g5-3d/sunken-floor.png'),
   sunkenWall: join(ROOT, 'docs/revamp/g5-3d/sunken-wall.png'),
@@ -339,6 +343,7 @@ const FRAME = {
   bambooFloor: [256, 256], bambooWall: [32, 32], bambooShadow: [32, 32],
   sunkenFloor: [256, 256], sunkenWall: [32, 32], sunkenShadow: [32, 32],
   lavaFloor: [256, 256], lavaWall: [32, 32], lavaShadow: [32, 32],
+  skyFloor: [256, 256], skyWall: [32, 32], skyShadow: [32, 32],
   fortGate: [48, 64], fortRest: [48, 64],
   fortDebrisBlade: [64, 64], fortDebrisChain: [64, 64], fortDebrisHelm: [64, 64], fortDebrisRubble: [64, 64],
   fortWreckCart: [96, 96], fortWreckRack: [96, 96], fortWreckMill: [96, 96],

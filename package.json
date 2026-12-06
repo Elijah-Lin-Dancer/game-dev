@@ -25,7 +25,8 @@
     "audit:terrain-scope": "node tools/check_terrain_scope.mjs",
     "shots:bamboo-terrain": "node tools/shots_bamboo_terrain.mjs",
     "shots:sunken-terrain": "node tools/shots_sunken_terrain.mjs",
-    "shots:lava-terrain": "node tools/shots_lava_terrain.mjs"
+    "shots:lava-terrain": "node tools/shots_lava_terrain.mjs",
+    "shots:sky-terrain": "node tools/shots_sky_terrain.mjs"
   },
   "dependencies": {
     "esbuild": "^0.24.2"

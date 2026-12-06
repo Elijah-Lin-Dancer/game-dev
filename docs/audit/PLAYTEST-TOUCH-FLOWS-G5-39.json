@@ -21,18 +21,18 @@
           416
         ],
         "during": [
-          432,
+          434,
           416
         ],
         "release": [
-          435,
+          438,
           416
         ],
         "after": [
-          435,
+          438,
           416
         ],
-        "moved": 48,
+        "moved": 50,
         "drift": 0
       },
       "talent": {
@@ -51,8 +51,118 @@
           "open": false,
           "panel": false,
           "talents": 1,
-          "hp": 20,
-          "max": 20
+          "hp": 17,
+          "max": 17
+        }
+      },
+      "shop": {
+        "vendor": {
+          "x": 298,
+          "y": 106,
+          "w": 96,
+          "h": 96
+        },
+        "before": {
+          "open": true,
+          "coins": 100,
+          "opts": [
+            "武器 · 魔杖 · 10 金币",
+            "回血 +6 · 4 金币",
+            "钥匙 ×1 · 5 金币（本局持有 0）",
+            "离开"
+          ]
+        },
+        "row": {
+          "x": 320,
+          "y": 177
+        },
+        "after": {
+          "open": false,
+          "coins": 90,
+          "stock": [
+            {
+              "k": "weapon",
+              "p": 10,
+              "sold": false
+            },
+            {
+              "k": "heal",
+              "p": 4,
+              "sold": false
+            },
+            {
+              "k": "key",
+              "p": 5,
+              "sold": false
+            }
+          ]
+        }
+      },
+      "wareTap": {
+        "ware": {
+          "x": 254,
+          "y": 147,
+          "interactive": false,
+          "key": "wWand"
+        },
+        "opened": {
+          "open": true,
+          "coins": 90
+        }
+      },
+      "ok": true,
+      "fails": []
+    },
+    {
+      "view": "640",
+      "canvas": {
+        "css": [
+          640,
+          360
+        ],
+        "game": [
+          640,
+          360
+        ]
+      },
+      "stick": {
+        "from": [
+          384,
+          416
+        ],
+        "during": [
+          435,
+          416
+        ],
+        "release": [
+          440,
+          416
+        ],
+        "after": [
+          440,
+          416
+        ],
+        "moved": 51,
+        "drift": 0
+      },
+      "talent": {
+        "before": {
+          "open": true,
+          "talents": 0,
+          "cards": 3
+        },
+        "card": {
+          "x": 320,
+          "y": 188,
+          "w": 108,
+          "h": 116
+        },
+        "after": {
+          "open": false,
+          "panel": false,
+          "talents": 1,
+          "hp": 17,
+          "max": 17
         }
       },
       "shop": {
@@ -101,117 +211,7 @@
       "wareTap": {
         "ware": {
           "x": 366,
-          "y": 147,
-          "interactive": false,
-          "key": "wBigSword"
-        },
-        "opened": {
-          "open": true,
-          "coins": 90
-        }
-      },
-      "ok": true,
-      "fails": []
-    },
-    {
-      "view": "640",
-      "canvas": {
-        "css": [
-          640,
-          360
-        ],
-        "game": [
-          640,
-          360
-        ]
-      },
-      "stick": {
-        "from": [
-          384,
-          416
-        ],
-        "during": [
-          437,
-          416
-        ],
-        "release": [
-          440,
-          416
-        ],
-        "after": [
-          440,
-          416
-        ],
-        "moved": 53,
-        "drift": 0
-      },
-      "talent": {
-        "before": {
-          "open": true,
-          "talents": 0,
-          "cards": 3
-        },
-        "card": {
-          "x": 320,
-          "y": 188,
-          "w": 108,
-          "h": 116
-        },
-        "after": {
-          "open": false,
-          "panel": false,
-          "talents": 1,
-          "hp": 18,
-          "max": 18
-        }
-      },
-      "shop": {
-        "vendor": {
-          "x": 298,
-          "y": 106,
-          "w": 96,
-          "h": 96
-        },
-        "before": {
-          "open": true,
-          "coins": 100,
-          "opts": [
-            "武器 · 巨剑 · 10 金币",
-            "回血 +6 · 4 金币",
-            "钥匙 ×1 · 5 金币（本局持有 0）",
-            "离开"
-          ]
-        },
-        "row": {
-          "x": 320,
-          "y": 177
-        },
-        "after": {
-          "open": false,
-          "coins": 90,
-          "stock": [
-            {
-              "k": "weapon",
-              "p": 10,
-              "sold": false
-            },
-            {
-              "k": "heal",
-              "p": 4,
-              "sold": false
-            },
-            {
-              "k": "key",
-              "p": 5,
-              "sold": false
-            }
-          ]
-        }
-      },
-      "wareTap": {
-        "ware": {
-          "x": 254,
-          "y": 143,
+          "y": 146,
           "interactive": false,
           "key": "wBigSword"
         },
@@ -241,31 +241,36 @@
           416
         ],
         "during": [
-          432,
+          426,
           416
         ],
         "release": [
-          437,
+          430,
           416
         ],
         "after": [
-          437,
+          430,
           416
         ],
-        "moved": 48,
+        "moved": 42,
         "drift": 0
       },
       "talent": {
         "before": {
-          "open": false,
-          "talents": 0,
-          "cards": 0
-        },
-        "card": null,
-        "after": {
           "open": true,
-          "panel": true,
           "talents": 0,
+          "cards": 3
+        },
+        "card": {
+          "x": 390,
+          "y": 188,
+          "w": 108,
+          "h": 116
+        },
+        "after": {
+          "open": false,
+          "panel": false,
+          "talents": 1,
           "hp": 20,
           "max": 20
         }
@@ -281,7 +286,7 @@
           "open": true,
           "coins": 100,
           "opts": [
-            "武器 · 苦无 · 10 金币",
+            "武器 · 魔杖 · 10 金币",
             "回血 +6 · 4 金币",
             "钥匙 ×1 · 5 金币（本局持有 0）",
             "离开"
@@ -316,27 +321,23 @@
       "wareTap": {
         "ware": {
           "x": 494,
-          "y": 145,
+          "y": 143,
           "interactive": false,
-          "key": "wKunai"
+          "key": "wWand"
         },
         "opened": {
           "open": true,
           "coins": 90
         }
       },
-      "ok": false,
-      "fails": [
-        "石龛房未弹出三选一"
-      ]
+      "ok": true,
+      "fails": []
     }
   ],
-  "errors": [
-    "844 石龛房未弹出三选一"
-  ],
-  "passed": false,
+  "errors": [],
+  "passed": true,
   "summary": {
     "views": 3,
-    "ok": 2
+    "ok": 3
   }
 }

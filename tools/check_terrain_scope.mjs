@@ -5,7 +5,9 @@
  * 3) 竹林章节房必须是 bambooFloor / bambooWall / bambooShadow；
  * 4) 沙海章节房必须仍是 desertFloor / desertWall（未被竹林覆盖）；
  * 5) 沉水章节房必须是 sunkenFloor / sunkenWall / sunkenShadow，且不再走 water 染色分支；
- * 6) 熔岩章节房必须是 lavaFloor / lavaWall / lavaShadow，且旧「染橙 + ADD」裂纹贴花已停用
+ * 6) 终章房必须是 skyFloor / skyWall / skyShadow，且旧 4.2× 紫色 aura 光晕已停用
+ *    （它在新地面上会读成一圈巨大紫色光环，同 G5-44 的橙色圆环）；
+ * 7) 熔岩章节房必须是 lavaFloor / lavaWall / lavaShadow，且旧「染橙 + ADD」裂纹贴花已停用
  *    （lava 的 theme 与 chapterId 同名，这条同时验证「按 chapterId 取套件」在该章不误伤）。
  */
 const PW = process.env.PLAYWRIGHT_PATH || '/opt/vm/preinstall/npm-global/lib/node_modules/playwright/index.mjs';
@@ -36,6 +38,10 @@ const snapOf = (pg) => pg.evaluate(() => {
     hasFortFloor: s.textures.exists('fortFloor'),
     hasSunkenFloor: s.textures.exists('sunkenFloor'),
     hasLavaFloor: s.textures.exists('lavaFloor'),
+    hasSkyFloor: s.textures.exists('skyFloor'),
+    // 旧 sky 光晕 = aura 纹理、tint 0xd8c8ff 的大圆；G5-45 起必须为 0
+    skyHaloCount: (s.roomWrap.list || []).filter((o) => o.texture && o.texture.key === 'aura'
+      && o.tintTopLeft === 0xd8c8ff).length,
     // 旧裂纹贴花 = 带 floorDetail 纹理、ADD 混合、染 0xff5a20 的 image；G5-44 起必须为 0
     lavaDecalCount: (s.roomWrap.list || []).filter((o) => o.texture
       && o.texture.key === 'floorDetail' && o.blendMode === 1 && o.tintTopLeft === 0xff5a20).length,
@@ -76,7 +82,7 @@ const free = await snapOf(freePage);
 await freePage.close();
 check('自由局无地形套件（spec=null）', free.spec === null, free);
 check('自由局前半段不挂章节地面板', free.floorFrame === '__BASE' && free.roomIdx === 0, free);
-check('自由局墙体不是章节套件', free.wallKeys.every((k) => !/bamboo|desert|fort|sunken|lava/.test(k)), free.wallKeys);
+check('自由局墙体不是章节套件', free.wallKeys.every((k) => !/bamboo|desert|fort|sunken|lava|sky/.test(k)), free.wallKeys);
 
 // 2) 竹林章节：bamboo 套件生效
 await boot({ chapter: 'bamboo', chapterName: '竹林村', index: 1 });
@@ -113,6 +119,14 @@ check('熔岩房墙体 / 阴影为 lavaWall+lavaShadow',
   lava.wallKeys.includes('lavaWall') && lava.shadowKeys.includes('lavaShadow'), lava);
 check('熔岩地面不再走 lava 染色分支', lava.floorTint === 0xffffff || lava.floorTint === undefined, lava.floorTint);
 check('熔岩旧 ADD 裂纹贴花已停用', lava.lavaDecalCount === 0, lava.lavaDecalCount);
+
+// 6) 终章：sky 套件生效，地面不被 sky 染色，旧紫色光环停用
+await boot({ chapter: 'final', chapterName: '星火之巅', index: 1 });
+const sky = await snapOf(page);
+check('终章房使用 skyFloor', sky.hasSkyFloor === true && sky.floorFrame === '__BASE', sky);
+check('终章房墙体 / 阴影为 skyWall+skyShadow',
+  sky.wallKeys.includes('skyWall') && sky.shadowKeys.includes('skyShadow'), sky);
+check('终章旧紫色 aura 光环已停用', sky.skyHaloCount === 0, sky.skyHaloCount);
 
 const passed = results.every((r) => r.ok);
 console.log(passed ? 'TERRAIN SCOPE PASS' : 'TERRAIN SCOPE FAIL');
