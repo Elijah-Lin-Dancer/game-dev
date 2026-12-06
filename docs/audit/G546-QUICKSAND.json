@@ -1,0 +1,42 @@
+{
+ "generatedAt": "2026-12-06T06:12:02.167Z",
+ "base": "http://127.0.0.1:8123",
+ "shots": [
+  {
+   "vp": "960x540",
+   "file": "docs/revamp/playtest/g546-quicksand-960.png",
+   "zones": [
+    {
+     "x": 494,
+     "y": 477,
+     "r": 58,
+     "type": "Graphics"
+    },
+    {
+     "x": 316,
+     "y": 604,
+     "r": 58,
+     "type": "Graphics"
+    }
+   ]
+  },
+  {
+   "vp": "640x360",
+   "file": "docs/revamp/playtest/g546-quicksand-640.png",
+   "zones": [
+    {
+     "x": 306,
+     "y": 631,
+     "r": 58,
+     "type": "Graphics"
+    },
+    {
+     "x": 369,
+     "y": 554,
+     "r": 58,
+     "type": "Graphics"
+    }
+   ]
+  }
+ ]
+}

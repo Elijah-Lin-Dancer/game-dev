@@ -1,0 +1,46 @@
+{
+  "batch": "G5-35",
+  "mode": "local",
+  "base": "http://127.0.0.1:33169",
+  "generatedAt": "2026-12-06T06:17:47.080Z",
+  "viewports": [
+    {
+      "viewport": "960x540",
+      "chapters": 1,
+      "stages": 1,
+      "rooms": 1,
+      "functionalRooms": 0,
+      "props": 0,
+      "byType": {},
+      "errors": 0,
+      "roomErrors": 0,
+      "screenshots": [],
+      "roomRecords": [
+        {
+          "stage": "final:1",
+          "idx": 1,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "errors": [],
+  "passed": true,
+  "summary": {
+    "chapters": 1,
+    "stages": 1,
+    "rooms": 1,
+    "functionalRooms": 0,
+    "props": 0,
+    "screenshots": 0
+  }
+}

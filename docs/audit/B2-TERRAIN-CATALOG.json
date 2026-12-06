@@ -1,0 +1,108 @@
+{
+ "generatedAt": "2026-12-06T06:12:45.837Z",
+ "base": "http://127.0.0.1:8123",
+ "shots": [
+  {
+   "chapter": "bamboo",
+   "file": "docs/revamp/playtest/b2-bamboo-room.png",
+   "key": "bamboo:1",
+   "theme": "field",
+   "kit": "bamboo",
+   "roomIdx": 0,
+   "roomKind": "battle",
+   "floorTex": true,
+   "wallKeys": [
+    "bambooWall"
+   ],
+   "shadowKeys": [
+    "bambooShadow"
+   ],
+   "wallCount": 113
+  },
+  {
+   "chapter": "fort",
+   "file": "docs/revamp/playtest/b2-fort-room.png",
+   "key": "fort:1",
+   "theme": "fort",
+   "kit": "fort",
+   "roomIdx": 0,
+   "roomKind": "battle",
+   "floorTex": true,
+   "wallKeys": [
+    "fortWall"
+   ],
+   "shadowKeys": [
+    "fortShadow"
+   ],
+   "wallCount": 113
+  },
+  {
+   "chapter": "desert",
+   "file": "docs/revamp/playtest/b2-desert-room.png",
+   "key": "desert:1",
+   "theme": "desert",
+   "kit": "desert",
+   "roomIdx": 0,
+   "roomKind": "battle",
+   "floorTex": true,
+   "wallKeys": [
+    "desertWall"
+   ],
+   "shadowKeys": [
+    "desertShadow"
+   ],
+   "wallCount": 113
+  },
+  {
+   "chapter": "sunken",
+   "file": "docs/revamp/playtest/b2-sunken-room.png",
+   "key": "sunken:1",
+   "theme": "water",
+   "kit": "sunken",
+   "roomIdx": 0,
+   "roomKind": "battle",
+   "floorTex": true,
+   "wallKeys": [
+    "sunkenWall"
+   ],
+   "shadowKeys": [
+    "sunkenShadow"
+   ],
+   "wallCount": 113
+  },
+  {
+   "chapter": "lava",
+   "file": "docs/revamp/playtest/b2-lava-room.png",
+   "key": "lava:1",
+   "theme": "lava",
+   "kit": "lava",
+   "roomIdx": 0,
+   "roomKind": "battle",
+   "floorTex": true,
+   "wallKeys": [
+    "lavaWall"
+   ],
+   "shadowKeys": [
+    "lavaShadow"
+   ],
+   "wallCount": 113
+  },
+  {
+   "chapter": "final",
+   "file": "docs/revamp/playtest/b2-final-room.png",
+   "key": "final:1",
+   "theme": "sky",
+   "kit": "final",
+   "roomIdx": 0,
+   "roomKind": "boss",
+   "floorTex": true,
+   "wallKeys": [
+    "skyWall"
+   ],
+   "shadowKeys": [
+    "skyShadow"
+   ],
+   "wallCount": 116
+  }
+ ]
+}

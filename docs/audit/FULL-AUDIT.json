@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-06T05:30:24.225Z",
+  "startedAt": "2026-12-06T06:12:50.158Z",
   "stages": [
     {
       "chapter": "bamboo",
@@ -340,7 +340,7 @@
         "5:shop",
         "6:boss"
       ],
-      "textures": 19,
+      "textures": 20,
       "roomsVisited": 7,
       "roomTypes": [
         "battle",
@@ -464,7 +464,7 @@
         "5:shop",
         "6:boss"
       ],
-      "textures": 19,
+      "textures": 20,
       "roomsVisited": 7,
       "roomTypes": [
         "battle",
@@ -526,7 +526,7 @@
         "5:shop",
         "6:boss"
       ],
-      "textures": 19,
+      "textures": 20,
       "roomsVisited": 7,
       "roomTypes": [
         "battle",
@@ -591,7 +591,7 @@
         "6:shrine",
         "7:boss"
       ],
-      "textures": 20,
+      "textures": 19,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -690,7 +690,7 @@
         "6:shrine",
         "7:boss"
       ],
-      "textures": 20,
+      "textures": 19,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -789,7 +789,7 @@
         "6:shrine",
         "7:boss"
       ],
-      "textures": 19,
+      "textures": 20,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -1196,7 +1196,7 @@
         "1:battle",
         "2:boss"
       ],
-      "textures": 20,
+      "textures": 21,
       "roomsVisited": 3,
       "roomTypes": [
         "battle",
@@ -1221,7 +1221,7 @@
         "3:elite",
         "4:boss"
       ],
-      "textures": 20,
+      "textures": 21,
       "roomsVisited": 5,
       "roomTypes": [
         "battle",
@@ -1350,7 +1350,7 @@
         "3:battle",
         "4:boss"
       ],
-      "textures": 20,
+      "textures": 21,
       "roomsVisited": 5,
       "roomTypes": [
         "battle",
@@ -1379,7 +1379,7 @@
         "5:battle",
         "6:boss"
       ],
-      "textures": 20,
+      "textures": 21,
       "roomsVisited": 7,
       "roomTypes": [
         "battle",
@@ -4089,7 +4089,7 @@
     }
   ],
   "errors": [],
-  "finishedAt": "2026-12-06T05:32:22.371Z",
+  "finishedAt": "2026-12-06T06:14:52.859Z",
   "summary": {
     "stagesExpected": 49,
     "stagesRun": 49,

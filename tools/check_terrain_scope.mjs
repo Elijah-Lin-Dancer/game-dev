@@ -49,6 +49,7 @@ const snapOf = (pg) => pg.evaluate(() => {
     wallKeys: [...new Set(wrap.list.filter((o) => o.texture && /Wall/.test(o.texture.key)).map((o) => o.texture.key))],
     shadowKeys: [...new Set(wrap.list.filter((o) => o.texture && /Shadow/.test(o.texture.key)).map((o) => o.texture.key))],
     roomIdx: s.room && s.room.idx,
+    zoneKinds: (s.zones || []).map((z) => z.kind + ':' + (z.spr && z.spr.type)),
   };
 });
 
@@ -96,6 +97,10 @@ await boot({ chapter: 'desert', chapterName: '沙海遗迹', index: 1 });
 const desert = await snapOf(page);
 check('沙海房仍为 desertWall+desertShadow',
   desert.wallKeys.includes('desertWall') && desert.shadowKeys.includes('desertShadow'), desert);
+// G5-46：流沙圈原来是 add.circle + 亮沙色描边，在新沙地上读作白环；现已改 Graphics 不规则沙坑
+const quick = desert.zoneKinds.filter((k) => k.startsWith('quicksand:'));
+check('沙海流沙为 Graphics 沙坑（不再是 Circle 光圈）',
+  quick.length > 0 && quick.every((k) => k === 'quicksand:Graphics'), { quick });
 
 // 4) 旧堡章节：仍是 fort 套件
 await boot({ chapter: 'fort', chapterName: '旧堡', index: 1 });

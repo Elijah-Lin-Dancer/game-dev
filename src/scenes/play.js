@@ -426,6 +426,7 @@ export class Play extends Phaser.Scene {
           return { kind: e.kind, affix: e.affix, hp: e.hp, shield: e.shield };
         },
         zonesList: () => this.zones.map((z) => [Math.round(z.x), Math.round(z.y), Math.round(z.radius), z.spr.alpha]),
+        zoneKinds: () => this.zones.map((z) => z.kind + ':' + (z.spr && z.spr.type)),
         pressure: () => ({ waterSlow: this.waterSlow || 0, envSpeed: this.envSpeedMul(), currents: (this.currents || []).map((c) => [c.y, c.vx]), zones: this.zones.filter((z) => z.kind === 'quicksand').length, burn: this.zones.filter((z) => z.kind === 'burn').length, fireRain: (this.fireRain || []).length, rainT: Math.round(this.fireRainT || 0) }),
         bossKind: () => this.bossKind || '',
         boss: (k) => { this.forceKind = k; this.spawnBoss(); return this.bossKind; },
@@ -929,23 +930,54 @@ export class Play extends Phaser.Scene {
         for (let tries = 0; tries < 30 && !ok; tries++) {
           x = Phaser.Math.Between(TILE * 4, RW - TILE * 4);
           y = Phaser.Math.Between(TILE * 4, RH - TILE * 4);
-          ok = !this.isWall(x, y, 58)
+          // isWall 只查四角，长条墙 / 立柱能从中间穿过去 → 流沙坑会盖在墙上，改用面积采样
+          ok = !this.isWallArea(x, y, 52)
             && Phaser.Math.Distance.Between(x, y, this.player.x, this.player.y) > 120;
         }
         if (!ok) continue;
         const radius = 58;
-        const spr = this.add.circle(x, y, radius, 0x6a4a28, 0.26)
-          .setDepth(0.8).setStrokeStyle(3, 0xe8c890, 0.82);
-        const core = this.add.circle(x, y, radius * 0.55, 0x3a2410, 0.28)
-          .setDepth(0.82).setStrokeStyle(1, 0xd8b070, 0.55);
-        this.tweens.add({ targets: [spr, core], alpha: 0.24, scale: 1.06, duration: 900 + i * 120, yoyo: true, repeat: -1 });
+        /* G5-46：原来是 add.circle(58) + 3px 亮沙色描边 + 同心内圈，在 G5-41 的新沙地贴图上
+           读作「一圈白环套一个圆盘」，与 G5-44 橙色圆环 / G5-45 紫色 aura 同一个病。
+           改成不规则沙坑：16 边半径抖动铺暗沙底、内圈再压一层更暗的同心陷坑、边缘只留
+           四段断续短弧；命中判定仍是半径 58 的正圆（zones.radius 不变，手感零变化）。 */
+        const spr = this.add.graphics().setDepth(0.8);
+        // 16 边基础轮廓：只抖一次，后面每层都按同一轮廓缩放，避免出现同心噪声环
+        const base = [];
+        for (let k = 0; k < 16; k += 1) {
+          const ang = (k / 16) * Math.PI * 2;
+          base.push({ x: Math.cos(ang), y: Math.sin(ang) * 0.82, r: Phaser.Math.FloatBetween(0.86, 1.0) });
+        }
+        /* 九层同心多边形叠加，每层 alpha 很低 → 边缘软、中心深，读作「沙在往下陷」的浅坑，
+           而不是一块贴纸。最外圈收到 radius 以内，视觉体积不超过实际判定范围。 */
+        for (let l = 0; l < 9; l += 1) {
+          const k = 1 - l * 0.105;
+          spr.fillStyle(0x4a3418, 0.075);
+          spr.fillPoints(base.map((p) => ({ x: x + p.x * radius * p.r * k, y: y + p.y * radius * p.r * k })), true);
+        }
+        // 沙纹：三道断续弧，只做上缘与左下，避免又变成整圈描边
+        for (let k = 0; k < 4; k += 1) {
+          const r0 = radius * [0.3, 0.52, 0.72, 0.9][k];
+          const a0 = [-2.6, 0.55, 2.1, 3.5][k];
+          const span = [1.5, 1.1, 1.3, 1.0][k];
+          spr.lineStyle(2, 0xe8cfa0, 0.32);
+          spr.beginPath();
+          for (let s = 0; s <= 12; s += 1) {
+            const a = a0 + (span * s) / 12;
+            const px = x + Math.cos(a) * r0;
+            const py = y + Math.sin(a) * r0 * 0.82;
+            if (s === 0) spr.moveTo(px, py); else spr.lineTo(px, py);
+          }
+          spr.strokePath();
+        }
+        // 坑心一点极淡的暖色，提示「底下是空的」
+        spr.fillStyle(0x2a1a08, 0.46);
+        spr.fillCircle(x, y + radius * 0.06, radius * 0.17);
+        this.tweens.add({ targets: spr, alpha: 0.84, scale: 1.035, duration: 1100 + i * 140, yoyo: true, repeat: -1 });
         this.zones.push({
           kind: 'quicksand', x, y, radius, pull: 52, slow: 0.62,
           until: Number.MAX_SAFE_INTEGER, tickAt: 0, tick: 1, dmg: 0, spr,
         });
-        this.roomWrap.add(core);
         this.roomWrap.add(spr);
-        spr.setDepth(0.8); core.setDepth(0.82);
       }
       // 沙尘横吹，给一张"风在动"的底
       const haze = this.add.rectangle(0, 0, RW, RH, 0xd8a860, 0.06).setOrigin(0)
@@ -981,7 +1013,8 @@ export class Play extends Phaser.Scene {
         for (let tries = 0; tries < 30 && !ok; tries++) {
           x = Phaser.Math.Between(TILE * 4, RW - TILE * 4);
           y = Phaser.Math.Between(TILE * 4, RH - TILE * 4);
-          ok = !this.isWall(x, y, 44)
+          // 同上：isWall 只查四角，地裂会盖进墙体，改面积采样
+          ok = !this.isWallArea(x, y, 44)
             && Phaser.Math.Distance.Between(x, y, this.player.x, this.player.y) > 120;
         }
         if (!ok) continue;
