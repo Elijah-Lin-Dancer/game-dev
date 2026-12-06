@@ -29,7 +29,9 @@
 
 ## B3 · 章节宝箱房扩展
 
-- **状态**：暂缓，素材已备未接。
-- **内容**：`bamboo / desert / fort` 三章的固定模板里没有 `treasure` 房，G5-40 做的三套 96×48 章节宝箱（竹匣 / 沙金箱 / 堡箱）在主线不可达，已归档到 `docs/revamp/g5-3d/shelved/`，未进图集。
-- **进入条件**：确认要给这三章加宝箱房（等长替换 `battle→treasure` 或延长房数），并接受关卡时长与刷怪节奏变化；届时把 `shelved/` 三张图接回 `tools/build.mjs` 与 `CHEST_PROFILE` 即可。
-- **附带线索**：支线 `specialSpec()` 只暴露伪 `chapterId`，支线里的石龛 / 宝箱 / 商店 / 休息仍回退通用件；若要继承母章专属件，需在 spec 上补 `themeChapter` 并改 play.js 的取键逻辑（单独一批）。
+- **状态**：已完成（G5-49 / BATCH87，2026-12-06）。
+- **内容**：`bamboo / desert / fort` 三章补上 `treasure` 房，G5-40 的三套 96×48 章节宝箱（竹匣 / 沙金箱 / 堡箱）从 `docs/revamp/g5-3d/shelved/` 接回 `assets/01-primary/world/` 与 `tools/build.mjs`；运行时按 `chapterId` 选箱子（`bambooChest / desertChest / fortChest`，48×48×2 帧，缩放 1.7）。
+- **房型**：竹林 5→6（`battle, treasure, shrine, shop, rest, boss`，加房）、沙海 7→8（`battle, battle, treasure, battle, elite, shrine, shop, boss`，加房）、旧堡等长 7（第 3 个 `battle`→`treasure`）。
+- **钥匙闭环**：宝箱房的 2 个守卫里 1 个 `forceKey` 必掉钥匙（`killEnemy` 里只掉一次），解决「旧堡没精英没商店、箱子永远打不开」。
+- **验收**：`npm run audit` 49 关 / 108 屏 / 6 Boss / 35 过渡全过；`tools/probe_chapter_chest.mjs` 960、640 各 3/3；支线 `sp_firefly` 按母章 theme 兜底 `bambooChest`（`tools/probe_side_chest.mjs`）。
+- **遗留**：支线只做了宝箱贴图兜底，石龛 / 商店 / 休息 / 引路人仍回退通用件；完整继承要补 `themeChapter` 并改 play.js 取键逻辑（单独一批）。

@@ -1,0 +1,1252 @@
+{
+  "batch": "G5-35",
+  "mode": "local",
+  "base": "http://127.0.0.1:39795",
+  "generatedAt": "2026-12-06T12:28:07.499Z",
+  "viewports": [
+    {
+      "viewport": "960x540",
+      "chapters": 1,
+      "stages": 7,
+      "rooms": 56,
+      "functionalRooms": 21,
+      "props": 42,
+      "byType": {
+        "treasure": 7,
+        "shrine": 7,
+        "shop": 7
+      },
+      "errors": 0,
+      "roomErrors": 0,
+      "screenshots": [
+        "g535-960-desert-1-treasure-3.png",
+        "g535-960-desert-1-shrine-6.png",
+        "g535-960-desert-1-shop-7.png"
+      ],
+      "roomRecords": [
+        {
+          "stage": "desert:1",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:1",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:1",
+          "idx": 3,
+          "type": "treasure",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 343,
+                "y": 122,
+                "w": 82,
+                "h": 82,
+                "right": 425,
+                "bottom": 204
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:1",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:1",
+          "idx": 5,
+          "type": "elite",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:1",
+          "idx": 6,
+          "type": "shrine",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 70,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 135,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:1",
+          "idx": 7,
+          "type": "shop",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 382,
+                "y": 152,
+                "w": 83,
+                "h": 83,
+                "right": 466,
+                "bottom": 235
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 375,
+                "y": 214,
+                "w": 11,
+                "h": 24,
+                "right": 385,
+                "bottom": 238
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 412,
+                "y": 214,
+                "w": 24,
+                "h": 24,
+                "right": 436,
+                "bottom": 238
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 457,
+                "y": 219,
+                "w": 22,
+                "h": 14,
+                "right": 479,
+                "bottom": 233
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:1",
+          "idx": 8,
+          "type": "boss",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:2",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:2",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:2",
+          "idx": 3,
+          "type": "treasure",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 497,
+                "y": 164,
+                "w": 82,
+                "h": 82,
+                "right": 578,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:2",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:2",
+          "idx": 5,
+          "type": "elite",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:2",
+          "idx": 6,
+          "type": "shrine",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 70,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 135,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:2",
+          "idx": 7,
+          "type": "shop",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 110,
+                "y": 168,
+                "w": 83,
+                "h": 83,
+                "right": 194,
+                "bottom": 251
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 103,
+                "y": 233,
+                "w": 11,
+                "h": 18,
+                "right": 113,
+                "bottom": 251
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 140,
+                "y": 230,
+                "w": 24,
+                "h": 24,
+                "right": 164,
+                "bottom": 254
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 185,
+                "y": 235,
+                "w": 22,
+                "h": 14,
+                "right": 207,
+                "bottom": 249
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:2",
+          "idx": 8,
+          "type": "boss",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:3",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:3",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:3",
+          "idx": 3,
+          "type": "treasure",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 369,
+                "y": 164,
+                "w": 82,
+                "h": 82,
+                "right": 450,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:3",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:3",
+          "idx": 5,
+          "type": "elite",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:3",
+          "idx": 6,
+          "type": "shrine",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 352,
+                "y": 118,
+                "w": 65,
+                "h": 86,
+                "right": 416,
+                "bottom": 204
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:3",
+          "idx": 7,
+          "type": "shop",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 110,
+                "y": 168,
+                "w": 83,
+                "h": 83,
+                "right": 194,
+                "bottom": 251
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 103,
+                "y": 230,
+                "w": 11,
+                "h": 24,
+                "right": 113,
+                "bottom": 254
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 140,
+                "y": 230,
+                "w": 24,
+                "h": 24,
+                "right": 164,
+                "bottom": 254
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 185,
+                "y": 235,
+                "w": 22,
+                "h": 14,
+                "right": 207,
+                "bottom": 249
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:3",
+          "idx": 8,
+          "type": "boss",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:4",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:4",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:4",
+          "idx": 3,
+          "type": "treasure",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 369,
+                "y": 164,
+                "w": 82,
+                "h": 82,
+                "right": 450,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:4",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:4",
+          "idx": 5,
+          "type": "elite",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:4",
+          "idx": 6,
+          "type": "shrine",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 505,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 570,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:4",
+          "idx": 7,
+          "type": "shop",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 238,
+                "y": 208,
+                "w": 83,
+                "h": 83,
+                "right": 322,
+                "bottom": 291
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 231,
+                "y": 270,
+                "w": 11,
+                "h": 24,
+                "right": 241,
+                "bottom": 294
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 268,
+                "y": 270,
+                "w": 24,
+                "h": 24,
+                "right": 292,
+                "bottom": 294
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 313,
+                "y": 275,
+                "w": 22,
+                "h": 14,
+                "right": 335,
+                "bottom": 289
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:4",
+          "idx": 8,
+          "type": "boss",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:5",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:5",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:5",
+          "idx": 3,
+          "type": "treasure",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 215,
+                "y": 122,
+                "w": 82,
+                "h": 82,
+                "right": 297,
+                "bottom": 204
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:5",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:5",
+          "idx": 5,
+          "type": "elite",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:5",
+          "idx": 6,
+          "type": "shrine",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 505,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 570,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:5",
+          "idx": 7,
+          "type": "shop",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 254,
+                "y": 160,
+                "w": 83,
+                "h": 83,
+                "right": 338,
+                "bottom": 243
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 248,
+                "y": 220,
+                "w": 8,
+                "h": 27,
+                "right": 256,
+                "bottom": 247
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 284,
+                "y": 222,
+                "w": 24,
+                "h": 24,
+                "right": 308,
+                "bottom": 246
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 329,
+                "y": 227,
+                "w": 22,
+                "h": 14,
+                "right": 351,
+                "bottom": 241
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:5",
+          "idx": 8,
+          "type": "boss",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:6",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:6",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:6",
+          "idx": 3,
+          "type": "treasure",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 497,
+                "y": 164,
+                "w": 82,
+                "h": 82,
+                "right": 578,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:6",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:6",
+          "idx": 5,
+          "type": "elite",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:6",
+          "idx": 6,
+          "type": "shrine",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 224,
+                "y": 118,
+                "w": 65,
+                "h": 86,
+                "right": 288,
+                "bottom": 204
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:6",
+          "idx": 7,
+          "type": "shop",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 382,
+                "y": 168,
+                "w": 83,
+                "h": 83,
+                "right": 466,
+                "bottom": 251
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 375,
+                "y": 233,
+                "w": 11,
+                "h": 18,
+                "right": 385,
+                "bottom": 251
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 412,
+                "y": 230,
+                "w": 24,
+                "h": 24,
+                "right": 436,
+                "bottom": 254
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 457,
+                "y": 235,
+                "w": 22,
+                "h": 14,
+                "right": 479,
+                "bottom": 249
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:6",
+          "idx": 8,
+          "type": "boss",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:7",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:7",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:7",
+          "idx": 3,
+          "type": "treasure",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 369,
+                "y": 164,
+                "w": 82,
+                "h": 82,
+                "right": 450,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:7",
+          "idx": 4,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:7",
+          "idx": 5,
+          "type": "elite",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "desert:7",
+          "idx": 6,
+          "type": "shrine",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "shrine",
+              "b": {
+                "x": 198,
+                "y": 159,
+                "w": 65,
+                "h": 86,
+                "right": 263,
+                "bottom": 246
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:7",
+          "idx": 7,
+          "type": "shop",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "vendor",
+              "b": {
+                "x": 350,
+                "y": 192,
+                "w": 83,
+                "h": 83,
+                "right": 434,
+                "bottom": 275
+              }
+            },
+            {
+              "t": "weapon",
+              "b": {
+                "x": 343,
+                "y": 255,
+                "w": 11,
+                "h": 24,
+                "right": 353,
+                "bottom": 279
+              }
+            },
+            {
+              "t": "heal",
+              "b": {
+                "x": 380,
+                "y": 255,
+                "w": 24,
+                "h": 24,
+                "right": 404,
+                "bottom": 279
+              }
+            },
+            {
+              "t": "key",
+              "b": {
+                "x": 425,
+                "y": 260,
+                "w": 22,
+                "h": 14,
+                "right": 447,
+                "bottom": 274
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "desert:7",
+          "idx": 8,
+          "type": "boss",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "errors": [],
+  "passed": true,
+  "summary": {
+    "chapters": 1,
+    "stages": 7,
+    "rooms": 56,
+    "functionalRooms": 21,
+    "props": 42,
+    "screenshots": 3
+  }
+}

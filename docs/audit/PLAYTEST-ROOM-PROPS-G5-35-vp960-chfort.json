@@ -1,0 +1,875 @@
+{
+  "batch": "G5-35",
+  "mode": "local",
+  "base": "http://127.0.0.1:35739",
+  "generatedAt": "2026-12-06T12:30:42.495Z",
+  "viewports": [
+    {
+      "viewport": "960x540",
+      "chapters": 1,
+      "stages": 6,
+      "rooms": 42,
+      "functionalRooms": 24,
+      "props": 24,
+      "byType": {
+        "rest": 12,
+        "treasure": 6,
+        "gate": 6
+      },
+      "errors": 0,
+      "roomErrors": 0,
+      "screenshots": [
+        "g535-960-fort-1-rest-3.png",
+        "g535-960-fort-1-treasure-4.png",
+        "g535-960-fort-1-rest-6.png"
+      ],
+      "roomRecords": [
+        {
+          "stage": "fort:1",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 410,
+                "y": 89,
+                "w": 77,
+                "h": 102,
+                "right": 486,
+                "bottom": 191
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 4,
+          "type": "treasure",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 512,
+                "y": 208,
+                "w": 82,
+                "h": 82,
+                "right": 594,
+                "bottom": 290
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "gate",
+              "b": {
+                "x": 291,
+                "y": 104,
+                "w": 58,
+                "h": 77,
+                "right": 349,
+                "bottom": 180
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 154,
+                "y": 89,
+                "w": 77,
+                "h": 102,
+                "right": 230,
+                "bottom": 191
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:1",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 282,
+                "y": 103,
+                "w": 77,
+                "h": 102,
+                "right": 358,
+                "bottom": 206
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 4,
+          "type": "treasure",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 64,
+                "y": 224,
+                "w": 82,
+                "h": 82,
+                "right": 146,
+                "bottom": 306
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "gate",
+              "b": {
+                "x": 291,
+                "y": 104,
+                "w": 58,
+                "h": 77,
+                "right": 349,
+                "bottom": 180
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 410,
+                "y": 89,
+                "w": 77,
+                "h": 102,
+                "right": 486,
+                "bottom": 191
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:2",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 410,
+                "y": 89,
+                "w": 77,
+                "h": 102,
+                "right": 486,
+                "bottom": 191
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 4,
+          "type": "treasure",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 240,
+                "y": 208,
+                "w": 82,
+                "h": 82,
+                "right": 322,
+                "bottom": 290
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "gate",
+              "b": {
+                "x": 291,
+                "y": 104,
+                "w": 58,
+                "h": 77,
+                "right": 349,
+                "bottom": 180
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 154,
+                "y": 89,
+                "w": 77,
+                "h": 102,
+                "right": 230,
+                "bottom": 191
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:3",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 282,
+                "y": 103,
+                "w": 77,
+                "h": 102,
+                "right": 358,
+                "bottom": 206
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 4,
+          "type": "treasure",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 176,
+                "y": 224,
+                "w": 82,
+                "h": 82,
+                "right": 258,
+                "bottom": 306
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "gate",
+              "b": {
+                "x": 291,
+                "y": 104,
+                "w": 58,
+                "h": 77,
+                "right": 349,
+                "bottom": 180
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 410,
+                "y": 89,
+                "w": 77,
+                "h": 102,
+                "right": 486,
+                "bottom": 191
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:4",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 410,
+                "y": 89,
+                "w": 77,
+                "h": 102,
+                "right": 486,
+                "bottom": 191
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 4,
+          "type": "treasure",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 416,
+                "y": 208,
+                "w": 82,
+                "h": 82,
+                "right": 498,
+                "bottom": 290
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "gate",
+              "b": {
+                "x": 291,
+                "y": 104,
+                "w": 58,
+                "h": 77,
+                "right": 349,
+                "bottom": 180
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 154,
+                "y": 89,
+                "w": 77,
+                "h": 102,
+                "right": 230,
+                "bottom": 191
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:5",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 1,
+          "type": "battle",
+          "cam": {
+            "x": 64,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 2,
+          "type": "battle",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 3,
+          "type": "rest",
+          "cam": {
+            "x": 128,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 154,
+                "y": 89,
+                "w": 77,
+                "h": 102,
+                "right": 230,
+                "bottom": 191
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 4,
+          "type": "treasure",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "treasure",
+              "b": {
+                "x": 279,
+                "y": 95,
+                "w": 82,
+                "h": 82,
+                "right": 361,
+                "bottom": 177
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 5,
+          "type": "gate",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "gate",
+              "b": {
+                "x": 291,
+                "y": 104,
+                "w": 58,
+                "h": 77,
+                "right": 349,
+                "bottom": 180
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 6,
+          "type": "rest",
+          "cam": {
+            "x": 0,
+            "y": 254,
+            "w": 640,
+            "h": 360
+          },
+          "props": [
+            {
+              "t": "rest",
+              "b": {
+                "x": 282,
+                "y": 103,
+                "w": 77,
+                "h": 102,
+                "right": 358,
+                "bottom": 206
+              }
+            }
+          ],
+          "issues": []
+        },
+        {
+          "stage": "fort:6",
+          "idx": 7,
+          "type": "boss",
+          "cam": {
+            "x": 64,
+            "y": 472,
+            "w": 640,
+            "h": 360
+          },
+          "props": [],
+          "issues": []
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "errors": [],
+  "passed": true,
+  "summary": {
+    "chapters": 1,
+    "stages": 6,
+    "rooms": 42,
+    "functionalRooms": 24,
+    "props": 24,
+    "screenshots": 3
+  }
+}

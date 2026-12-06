@@ -1,26 +1,28 @@
 {
-  "startedAt": "2026-12-06T09:41:43.237Z",
+  "startedAt": "2026-12-06T12:16:12.359Z",
   "stages": [
     {
       "chapter": "bamboo",
       "chapterName": "竹林村",
       "index": 1,
       "key": "bamboo:1",
-      "rooms": 5,
+      "rooms": 6,
       "kind": "main",
       "pass": true,
       "issues": [],
       "plan": [
         "0:battle",
-        "1:shrine",
-        "2:shop",
-        "3:rest",
-        "4:boss"
+        "1:treasure",
+        "2:shrine",
+        "3:shop",
+        "4:rest",
+        "5:boss"
       ],
       "textures": 18,
-      "roomsVisited": 5,
+      "roomsVisited": 6,
       "roomTypes": [
         "battle",
+        "treasure",
         "shrine",
         "shop",
         "rest",
@@ -33,21 +35,23 @@
       "chapterName": "竹林村",
       "index": 2,
       "key": "bamboo:2",
-      "rooms": 5,
+      "rooms": 6,
       "kind": "main",
       "pass": true,
       "issues": [],
       "plan": [
         "0:battle",
-        "1:shrine",
-        "2:shop",
-        "3:rest",
-        "4:boss"
+        "1:treasure",
+        "2:shrine",
+        "3:shop",
+        "4:rest",
+        "5:boss"
       ],
       "textures": 18,
-      "roomsVisited": 5,
+      "roomsVisited": 6,
       "roomTypes": [
         "battle",
+        "treasure",
         "shrine",
         "shop",
         "rest",
@@ -60,21 +64,23 @@
       "chapterName": "竹林村",
       "index": 3,
       "key": "bamboo:3",
-      "rooms": 5,
+      "rooms": 6,
       "kind": "main",
       "pass": true,
       "issues": [],
       "plan": [
         "0:battle",
-        "1:shrine",
-        "2:shop",
-        "3:rest",
-        "4:boss"
+        "1:treasure",
+        "2:shrine",
+        "3:shop",
+        "4:rest",
+        "5:boss"
       ],
       "textures": 18,
-      "roomsVisited": 5,
+      "roomsVisited": 6,
       "roomTypes": [
         "battle",
+        "treasure",
         "shrine",
         "shop",
         "rest",
@@ -87,21 +93,23 @@
       "chapterName": "竹林村",
       "index": 4,
       "key": "bamboo:4",
-      "rooms": 5,
+      "rooms": 6,
       "kind": "main",
       "pass": true,
       "issues": [],
       "plan": [
         "0:battle",
-        "1:shrine",
-        "2:shop",
-        "3:rest",
-        "4:boss"
+        "1:treasure",
+        "2:shrine",
+        "3:shop",
+        "4:rest",
+        "5:boss"
       ],
       "textures": 18,
-      "roomsVisited": 5,
+      "roomsVisited": 6,
       "roomTypes": [
         "battle",
+        "treasure",
         "shrine",
         "shop",
         "rest",
@@ -114,21 +122,23 @@
       "chapterName": "竹林村",
       "index": 5,
       "key": "bamboo:5",
-      "rooms": 5,
+      "rooms": 6,
       "kind": "main",
       "pass": true,
       "issues": [],
       "plan": [
         "0:battle",
-        "1:shrine",
-        "2:shop",
-        "3:rest",
-        "4:boss"
+        "1:treasure",
+        "2:shrine",
+        "3:shop",
+        "4:rest",
+        "5:boss"
       ],
       "textures": 18,
-      "roomsVisited": 5,
+      "roomsVisited": 6,
       "roomTypes": [
         "battle",
+        "treasure",
         "shrine",
         "shop",
         "rest",
@@ -149,7 +159,7 @@
         "0:battle",
         "1:battle",
         "2:rest",
-        "3:battle",
+        "3:treasure",
         "4:gate",
         "5:rest",
         "6:boss"
@@ -160,7 +170,7 @@
         "battle",
         "battle",
         "rest",
-        "battle",
+        "treasure",
         "gate",
         "rest",
         "boss"
@@ -180,7 +190,7 @@
         "0:battle",
         "1:battle",
         "2:rest",
-        "3:battle",
+        "3:treasure",
         "4:gate",
         "5:rest",
         "6:boss"
@@ -191,7 +201,7 @@
         "battle",
         "battle",
         "rest",
-        "battle",
+        "treasure",
         "gate",
         "rest",
         "boss"
@@ -211,7 +221,7 @@
         "0:battle",
         "1:battle",
         "2:rest",
-        "3:battle",
+        "3:treasure",
         "4:gate",
         "5:rest",
         "6:boss"
@@ -222,7 +232,7 @@
         "battle",
         "battle",
         "rest",
-        "battle",
+        "treasure",
         "gate",
         "rest",
         "boss"
@@ -242,7 +252,7 @@
         "0:battle",
         "1:battle",
         "2:rest",
-        "3:battle",
+        "3:treasure",
         "4:gate",
         "5:rest",
         "6:boss"
@@ -253,7 +263,7 @@
         "battle",
         "battle",
         "rest",
-        "battle",
+        "treasure",
         "gate",
         "rest",
         "boss"
@@ -273,7 +283,7 @@
         "0:battle",
         "1:battle",
         "2:rest",
-        "3:battle",
+        "3:treasure",
         "4:gate",
         "5:rest",
         "6:boss"
@@ -284,7 +294,7 @@
         "battle",
         "battle",
         "rest",
-        "battle",
+        "treasure",
         "gate",
         "rest",
         "boss"
@@ -304,7 +314,7 @@
         "0:battle",
         "1:battle",
         "2:rest",
-        "3:battle",
+        "3:treasure",
         "4:gate",
         "5:rest",
         "6:boss"
@@ -315,7 +325,7 @@
         "battle",
         "battle",
         "rest",
-        "battle",
+        "treasure",
         "gate",
         "rest",
         "boss"
@@ -327,24 +337,26 @@
       "chapterName": "沙海遗迹",
       "index": 1,
       "key": "desert:1",
-      "rooms": 7,
+      "rooms": 8,
       "kind": "main",
       "pass": true,
       "issues": [],
       "plan": [
         "0:battle",
         "1:battle",
-        "2:battle",
-        "3:elite",
-        "4:shrine",
-        "5:shop",
-        "6:boss"
+        "2:treasure",
+        "3:battle",
+        "4:elite",
+        "5:shrine",
+        "6:shop",
+        "7:boss"
       ],
-      "textures": 20,
-      "roomsVisited": 7,
+      "textures": 19,
+      "roomsVisited": 8,
       "roomTypes": [
         "battle",
         "battle",
+        "treasure",
         "battle",
         "elite",
         "shrine",
@@ -358,24 +370,26 @@
       "chapterName": "沙海遗迹",
       "index": 2,
       "key": "desert:2",
-      "rooms": 7,
+      "rooms": 8,
       "kind": "main",
       "pass": true,
       "issues": [],
       "plan": [
         "0:battle",
         "1:battle",
-        "2:battle",
-        "3:elite",
-        "4:shrine",
-        "5:shop",
-        "6:boss"
+        "2:treasure",
+        "3:battle",
+        "4:elite",
+        "5:shrine",
+        "6:shop",
+        "7:boss"
       ],
       "textures": 20,
-      "roomsVisited": 7,
+      "roomsVisited": 8,
       "roomTypes": [
         "battle",
         "battle",
+        "treasure",
         "battle",
         "elite",
         "shrine",
@@ -389,24 +403,26 @@
       "chapterName": "沙海遗迹",
       "index": 3,
       "key": "desert:3",
-      "rooms": 7,
+      "rooms": 8,
       "kind": "main",
       "pass": true,
       "issues": [],
       "plan": [
         "0:battle",
         "1:battle",
-        "2:battle",
-        "3:elite",
-        "4:shrine",
-        "5:shop",
-        "6:boss"
+        "2:treasure",
+        "3:battle",
+        "4:elite",
+        "5:shrine",
+        "6:shop",
+        "7:boss"
       ],
       "textures": 20,
-      "roomsVisited": 7,
+      "roomsVisited": 8,
       "roomTypes": [
         "battle",
         "battle",
+        "treasure",
         "battle",
         "elite",
         "shrine",
@@ -420,24 +436,26 @@
       "chapterName": "沙海遗迹",
       "index": 4,
       "key": "desert:4",
-      "rooms": 7,
+      "rooms": 8,
       "kind": "main",
       "pass": true,
       "issues": [],
       "plan": [
         "0:battle",
         "1:battle",
-        "2:battle",
-        "3:elite",
-        "4:shrine",
-        "5:shop",
-        "6:boss"
+        "2:treasure",
+        "3:battle",
+        "4:elite",
+        "5:shrine",
+        "6:shop",
+        "7:boss"
       ],
       "textures": 20,
-      "roomsVisited": 7,
+      "roomsVisited": 8,
       "roomTypes": [
         "battle",
         "battle",
+        "treasure",
         "battle",
         "elite",
         "shrine",
@@ -451,24 +469,26 @@
       "chapterName": "沙海遗迹",
       "index": 5,
       "key": "desert:5",
-      "rooms": 7,
+      "rooms": 8,
       "kind": "main",
       "pass": true,
       "issues": [],
       "plan": [
         "0:battle",
         "1:battle",
-        "2:battle",
-        "3:elite",
-        "4:shrine",
-        "5:shop",
-        "6:boss"
+        "2:treasure",
+        "3:battle",
+        "4:elite",
+        "5:shrine",
+        "6:shop",
+        "7:boss"
       ],
-      "textures": 19,
-      "roomsVisited": 7,
+      "textures": 20,
+      "roomsVisited": 8,
       "roomTypes": [
         "battle",
         "battle",
+        "treasure",
         "battle",
         "elite",
         "shrine",
@@ -482,24 +502,26 @@
       "chapterName": "沙海遗迹",
       "index": 6,
       "key": "desert:6",
-      "rooms": 7,
+      "rooms": 8,
       "kind": "main",
       "pass": true,
       "issues": [],
       "plan": [
         "0:battle",
         "1:battle",
-        "2:battle",
-        "3:elite",
-        "4:shrine",
-        "5:shop",
-        "6:boss"
+        "2:treasure",
+        "3:battle",
+        "4:elite",
+        "5:shrine",
+        "6:shop",
+        "7:boss"
       ],
       "textures": 20,
-      "roomsVisited": 7,
+      "roomsVisited": 8,
       "roomTypes": [
         "battle",
         "battle",
+        "treasure",
         "battle",
         "elite",
         "shrine",
@@ -513,24 +535,26 @@
       "chapterName": "沙海遗迹",
       "index": 7,
       "key": "desert:7",
-      "rooms": 7,
+      "rooms": 8,
       "kind": "main",
       "pass": true,
       "issues": [],
       "plan": [
         "0:battle",
         "1:battle",
-        "2:battle",
-        "3:elite",
-        "4:shrine",
-        "5:shop",
-        "6:boss"
+        "2:treasure",
+        "3:battle",
+        "4:elite",
+        "5:shrine",
+        "6:shop",
+        "7:boss"
       ],
       "textures": 20,
-      "roomsVisited": 7,
+      "roomsVisited": 8,
       "roomTypes": [
         "battle",
         "battle",
+        "treasure",
         "battle",
         "elite",
         "shrine",
@@ -558,7 +582,7 @@
         "6:shrine",
         "7:boss"
       ],
-      "textures": 20,
+      "textures": 19,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -591,7 +615,7 @@
         "6:shrine",
         "7:boss"
       ],
-      "textures": 19,
+      "textures": 20,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -624,7 +648,7 @@
         "6:shrine",
         "7:boss"
       ],
-      "textures": 20,
+      "textures": 19,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -657,7 +681,7 @@
         "6:shrine",
         "7:boss"
       ],
-      "textures": 20,
+      "textures": 19,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -690,7 +714,7 @@
         "6:shrine",
         "7:boss"
       ],
-      "textures": 20,
+      "textures": 19,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -756,7 +780,7 @@
         "6:shrine",
         "7:boss"
       ],
-      "textures": 19,
+      "textures": 20,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -1166,18 +1190,18 @@
       "issues": [],
       "plan": [
         "0:battle",
-        "1:shrine",
-        "2:shop",
-        "3:rest",
+        "1:treasure",
+        "2:shrine",
+        "3:shop",
         "4:boss"
       ],
       "textures": 19,
       "roomsVisited": 5,
       "roomTypes": [
         "battle",
+        "treasure",
         "shrine",
         "shop",
-        "rest",
         "boss"
       ],
       "stageDiff": 1.1
@@ -1217,17 +1241,17 @@
       "plan": [
         "0:battle",
         "1:battle",
-        "2:battle",
-        "3:elite",
+        "2:treasure",
+        "3:battle",
         "4:boss"
       ],
-      "textures": 20,
+      "textures": 21,
       "roomsVisited": 5,
       "roomTypes": [
         "battle",
         "battle",
+        "treasure",
         "battle",
-        "elite",
         "boss"
       ],
       "stageDiff": 1.4
@@ -1247,7 +1271,7 @@
         "2:battle",
         "3:boss"
       ],
-      "textures": 20,
+      "textures": 21,
       "roomsVisited": 4,
       "roomTypes": [
         "battle",
@@ -1296,7 +1320,7 @@
         "1:battle",
         "2:boss"
       ],
-      "textures": 20,
+      "textures": 21,
       "roomsVisited": 3,
       "roomTypes": [
         "battle",
@@ -1491,7 +1515,7 @@
         "3:battle",
         "4:boss"
       ],
-      "textures": 21,
+      "textures": 22,
       "roomsVisited": 5,
       "roomTypes": [
         "battle",
@@ -4089,7 +4113,7 @@
     }
   ],
   "errors": [],
-  "finishedAt": "2026-12-06T09:43:36.647Z",
+  "finishedAt": "2026-12-06T12:18:14.071Z",
   "summary": {
     "stagesExpected": 49,
     "stagesRun": 49,

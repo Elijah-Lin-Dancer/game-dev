@@ -295,6 +295,10 @@ const img = {
   bossDaisTrial: join(ROOT, 'assets/01-primary/world/boss-dais-trial.png'),
   /* G5-15 沉水宝箱：48×48×2 帧（合盖 / 开盖） */
   sunkenChest: join(ROOT, 'assets/01-primary/world/sunken-chest.png'),
+  /* G5-49 竹林 / 沙海 / 旧堡宝箱：G5-40 备好的三套 96×48（2×48×48），从 shelved 接回 */
+  bambooChest: join(ROOT, 'assets/01-primary/world/bamboo-chest.png'),
+  desertChest: join(ROOT, 'assets/01-primary/world/desert-chest.png'),
+  fortChest: join(ROOT, 'assets/01-primary/world/fort-chest.png'),
   /* G4-2 世界 Boss：ink-studio 沉灯水魇 96×96 四向 idle / charge / roar */
   mireWraithIdle: join(ROOT, 'assets/01-primary/world/mire-wraith-idle.png'),
   mireWraithCharge: join(ROOT, 'assets/01-primary/world/mire-wraith-charge.png'),
@@ -351,6 +355,7 @@ const FRAME = {
   forgeBrazier: [48, 64], forgeBrazierLit: [48, 64],
   desertShrine: [48, 64], sunkenShrine: [48, 64], bambooShrine: [48, 64], lavaShrine: [48, 64],
   lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], desertShop: [64, 64], bambooShop: [64, 64], bambooRest: [48, 64], sunkenChest: [48, 48],
+  bambooChest: [48, 48], desertChest: [48, 48], fortChest: [48, 48],
   bossSealBamboo: [128, 128], bossSealFort: [128, 128], bossSealDesert: [128, 128], bossSealSunken: [128, 128], bossSealLava: [128, 128], bossSealSky: [128, 128], bossSealTrial: [128, 128],
   bossDaisBamboo: [256, 256], bossDaisFort: [256, 256], bossDaisDesert: [256, 256], bossDaisSunken: [256, 256], bossDaisLava: [256, 256], bossDaisSky: [256, 256], bossDaisTrial: [256, 256],
   samRedIdle: [96, 96], samRedWalk: [96, 96], samRedSlash: [96, 96],

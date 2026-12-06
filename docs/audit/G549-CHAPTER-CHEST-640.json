@@ -1,0 +1,182 @@
+{
+  "at": "2026-12-06T12:12:37.292Z",
+  "chapters": [
+    {
+      "ch": "bamboo",
+      "tpl": [
+        "battle",
+        "treasure",
+        "shrine",
+        "shop",
+        "rest",
+        "boss"
+      ],
+      "expect": {
+        "tex": "bambooChest",
+        "idx": 1,
+        "rooms": 6
+      },
+      "path": [
+        "0:battle",
+        "1:treasure",
+        "2:shrine",
+        "3:shop",
+        "4:rest",
+        "5:boss"
+      ],
+      "room": {
+        "type": "treasure",
+        "idx": 1,
+        "totalRooms": 6,
+        "chest": {
+          "tex": "bambooChest",
+          "scale": 1.7,
+          "frame": 0,
+          "x": 538,
+          "y": 499
+        },
+        "guards": 2,
+        "keyCarriers": 1,
+        "keys": 0
+      },
+      "afterClear": {
+        "keys": 0,
+        "keyDrops": 1,
+        "enemiesLeft": 0
+      },
+      "lockTest": {
+        "locked": {
+          "used": false,
+          "frame": 0
+        },
+        "opened": {
+          "used": true,
+          "frame": 1,
+          "keysLeft": 0
+        }
+      },
+      "pass": true,
+      "errs": []
+    },
+    {
+      "ch": "desert",
+      "tpl": [
+        "battle",
+        "battle",
+        "treasure",
+        "battle",
+        "elite",
+        "shrine",
+        "shop",
+        "boss"
+      ],
+      "expect": {
+        "tex": "desertChest",
+        "idx": 2,
+        "rooms": 8
+      },
+      "path": [
+        "0:battle",
+        "1:battle",
+        "2:treasure",
+        "3:battle",
+        "4:elite",
+        "5:shrine",
+        "6:shop",
+        "7:boss"
+      ],
+      "room": {
+        "type": "treasure",
+        "idx": 2,
+        "totalRooms": 8,
+        "chest": {
+          "tex": "desertChest",
+          "scale": 1.7,
+          "frame": 0,
+          "x": 538,
+          "y": 499
+        },
+        "guards": 2,
+        "keyCarriers": 1,
+        "keys": 0
+      },
+      "afterClear": {
+        "keys": 0,
+        "keyDrops": 1,
+        "enemiesLeft": 0
+      },
+      "lockTest": {
+        "locked": {
+          "used": false,
+          "frame": 0
+        },
+        "opened": {
+          "used": true,
+          "frame": 1,
+          "keysLeft": 0
+        }
+      },
+      "pass": true,
+      "errs": []
+    },
+    {
+      "ch": "fort",
+      "tpl": [
+        "battle",
+        "battle",
+        "rest",
+        "treasure",
+        "gate",
+        "rest",
+        "boss"
+      ],
+      "expect": {
+        "tex": "fortChest",
+        "idx": 3,
+        "rooms": 7
+      },
+      "path": [
+        "0:battle",
+        "1:battle",
+        "2:rest",
+        "3:treasure",
+        "4:gate",
+        "5:rest",
+        "6:boss"
+      ],
+      "room": {
+        "type": "treasure",
+        "idx": 3,
+        "totalRooms": 7,
+        "chest": {
+          "tex": "fortChest",
+          "scale": 1.7,
+          "frame": 0,
+          "x": 230,
+          "y": 499
+        },
+        "guards": 2,
+        "keyCarriers": 1,
+        "keys": 0
+      },
+      "afterClear": {
+        "keys": 0,
+        "keyDrops": 1,
+        "enemiesLeft": 4
+      },
+      "lockTest": {
+        "locked": {
+          "used": false,
+          "frame": 0
+        },
+        "opened": {
+          "used": true,
+          "frame": 1,
+          "keysLeft": 0
+        }
+      },
+      "pass": true,
+      "errs": []
+    }
+  ]
+}

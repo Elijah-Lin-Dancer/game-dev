@@ -21,18 +21,18 @@
           416
         ],
         "during": [
-          437,
+          435,
           416
         ],
         "release": [
-          442,
+          440,
           416
         ],
         "after": [
-          442,
+          440,
           416
         ],
-        "moved": 53,
+        "moved": 51,
         "drift": 0
       },
       "talent": {
@@ -43,14 +43,14 @@
           "diag": {
             "roomsEntered": 2,
             "roomIdx": 1,
-            "roomType": "shrine",
+            "roomType": "treasure",
             "talking": false,
             "panelOpen": true,
             "dead": false,
             "won": false,
             "hp": 20,
             "player": [
-              80,
+              688,
               416
             ],
             "guide": false,
@@ -73,8 +73,8 @@
       },
       "shop": {
         "vendor": {
-          "x": 298,
-          "y": 106,
+          "x": 360,
+          "y": 216,
           "w": 96,
           "h": 96
         },
@@ -82,7 +82,7 @@
           "open": true,
           "coins": 100,
           "opts": [
-            "武器 · 巨剑 · 10 金币",
+            "武器 · 魔杖 · 10 金币",
             "回血 +6 · 4 金币",
             "钥匙 ×1 · 5 金币（本局持有 0）",
             "离开"
@@ -116,10 +116,10 @@
       },
       "wareTap": {
         "ware": {
-          "x": 254,
-          "y": 144,
+          "x": 316,
+          "y": 258,
           "interactive": false,
-          "key": "wBigSword"
+          "key": "wWand"
         },
         "opened": {
           "open": true,
@@ -131,18 +131,18 @@
       "talentDiag": {
         "roomsEntered": 2,
         "roomIdx": 1,
-        "roomType": "shrine",
+        "roomType": "treasure",
         "talking": false,
         "panelOpen": true,
         "dead": false,
         "won": false,
         "hp": 20,
         "player": [
-          80,
+          688,
           416
         ],
         "guide": false,
-        "waitMs": 527
+        "waitMs": 606
       }
     },
     {
@@ -163,18 +163,18 @@
           416
         ],
         "during": [
-          437,
+          432,
           416
         ],
         "release": [
-          442,
+          437,
           416
         ],
         "after": [
-          442,
+          437,
           416
         ],
-        "moved": 53,
+        "moved": 48,
         "drift": 0
       },
       "talent": {
@@ -185,14 +185,14 @@
           "diag": {
             "roomsEntered": 2,
             "roomIdx": 1,
-            "roomType": "shrine",
+            "roomType": "treasure",
             "talking": false,
             "panelOpen": true,
             "dead": false,
             "won": false,
             "hp": 20,
             "player": [
-              80,
+              688,
               416
             ],
             "guide": false,
@@ -215,8 +215,8 @@
       },
       "shop": {
         "vendor": {
-          "x": 298,
-          "y": 106,
+          "x": 216,
+          "y": 216,
           "w": 96,
           "h": 96
         },
@@ -258,8 +258,8 @@
       },
       "wareTap": {
         "ware": {
-          "x": 254,
-          "y": 144,
+          "x": 172,
+          "y": 258,
           "interactive": false,
           "key": "wKunai"
         },
@@ -273,18 +273,18 @@
       "talentDiag": {
         "roomsEntered": 2,
         "roomIdx": 1,
-        "roomType": "shrine",
+        "roomType": "treasure",
         "talking": false,
         "panelOpen": true,
         "dead": false,
         "won": false,
         "hp": 20,
         "player": [
-          80,
+          688,
           416
         ],
         "guide": false,
-        "waitMs": 486
+        "waitMs": 571
       }
     },
     {
@@ -305,18 +305,18 @@
           416
         ],
         "during": [
-          426,
+          424,
           416
         ],
         "release": [
-          430,
+          429,
           416
         ],
         "after": [
-          430,
+          429,
           416
         ],
-        "moved": 42,
+        "moved": 40,
         "drift": 0
       },
       "talent": {
@@ -327,14 +327,14 @@
           "diag": {
             "roomsEntered": 2,
             "roomIdx": 1,
-            "roomType": "shrine",
+            "roomType": "treasure",
             "talking": false,
             "panelOpen": true,
             "dead": false,
             "won": false,
             "hp": 20,
             "player": [
-              688,
+              80,
               416
             ],
             "guide": false,
@@ -352,12 +352,12 @@
           "panel": false,
           "talents": 1,
           "hp": 20,
-          "max": 20
+          "max": 24
         }
       },
       "shop": {
         "vendor": {
-          "x": 384,
+          "x": 456,
           "y": 106,
           "w": 96,
           "h": 96
@@ -400,8 +400,8 @@
       },
       "wareTap": {
         "ware": {
-          "x": 340,
-          "y": 143,
+          "x": 412,
+          "y": 148,
           "interactive": false,
           "key": "wBigSword"
         },
@@ -415,18 +415,18 @@
       "talentDiag": {
         "roomsEntered": 2,
         "roomIdx": 1,
-        "roomType": "shrine",
+        "roomType": "treasure",
         "talking": false,
         "panelOpen": true,
         "dead": false,
         "won": false,
         "hp": 20,
         "player": [
-          688,
+          80,
           416
         ],
         "guide": false,
-        "waitMs": 584
+        "waitMs": 634
       }
     }
   ],

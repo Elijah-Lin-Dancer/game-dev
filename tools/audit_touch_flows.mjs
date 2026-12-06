@@ -137,9 +137,17 @@ for (const v of VIEWS) {
   }
   await page.screenshot({ path: join(SHOT, `${PREFIX}-talent-${v.tag}-after.png`) });
 
-  // ③ 商店：进第 3 房，给 100 金币，点摊主 → 点第一行货
-  await page.evaluate('window.__dbg.next()');
-  await page.waitForTimeout(600);
+  // ③ 商店：按房型找商店（G5-49 竹林加了宝箱房，房号后移，"第 3 房"不再固定是商店）
+  for (let i = 0; i < 8; i += 1) {
+    const t = await page.evaluate(() => window.__playScene.room.type || window.__playScene.room.kind);
+    if (t === 'shop') break;
+    await page.evaluate('window.__dbg.next()');
+    await page.waitForTimeout(600);
+  }
+  // 竹林 6 房后「商店房」正好落在第 4 房，进房会先弹这一层三选一，挡住摊主；
+  // 真人也是先选卡再逛店，这里照做——用调试接口选第 1 张，避免坐标再受相机影响。
+  await page.evaluate(() => { if (window.__playScene.talentOpen) window.__dbg.pick(0); });
+  await page.waitForTimeout(500);
   await page.evaluate('window.__dbg.coins(100)');
   const vendorAt = await page.evaluate(() => {
     const s = window.__playScene;

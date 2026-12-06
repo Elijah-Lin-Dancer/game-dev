@@ -1141,7 +1141,12 @@ export class Play extends Phaser.Scene {
     }
     if (t === 'treasure') {
       // 宝箱有 2 个守卫：想开箱子先清场（清完宝箱本体仍锁着，等钥匙）
-      for (let i = 0; i < 2; i++) spawn(this.pickKind(room.idx), 150);
+      // G5-49：无精英 / 无商店的章节（旧堡、竹林）本来一辈子拿不到钥匙，箱子等于摆设。
+      // 改成「守卫里有一个带钥匙的」，清场即得 1 把 —— 宝箱房的循环变成「杀守卫 → 拾钥匙 → 开箱」。
+      const guards = [];
+      for (let i = 0; i < 2; i++) guards.push(spawn(this.pickKind(room.idx), 150));
+      const carrier = guards.filter(Boolean)[0];
+      if (carrier) carrier.forceKey = true;
       return;
     }
     if (t === 'gate') {
@@ -1629,11 +1634,18 @@ export class Play extends Phaser.Scene {
 
     if (t === 'treasure') {
       // 宝箱是 48×48 的大件；G5-35 起按真实进门相机把整件压进 HUD 以下与屏幕左右边内。
-      const chestTex = lavaRoom ? 'lavaChest' : (sunkenRoom ? 'sunkenChest' : 'chest');
-      const chestSide = lavaRoom ? 77 : (sunkenRoom ? 82 : 125);
+      // G5-49：竹林 / 沙海 / 旧堡也接回章节宝箱（G5-40 备好、当时不可达），四章各有各的箱子。
+      // 支线（sp_*）的 chapterId 是伪 id，按母章 theme 兜一层，至少别退回通用木箱
+      const sideTheme = this.spec && this.spec.special ? (this.spec.chapter && this.spec.chapter.theme) : null;
+      const themeChest = sideTheme === 'field' ? 'bambooChest' : (sideTheme === 'fort' ? 'fortChest'
+        : (sideTheme === 'desert' ? 'desertChest' : (sideTheme === 'water' ? 'sunkenChest' : (sideTheme === 'lava' ? 'lavaChest' : null))));
+      const chestTex = lavaRoom ? 'lavaChest' : (sunkenRoom ? 'sunkenChest'
+        : (bambooRoom ? 'bambooChest' : (desertRoom ? 'desertChest' : (fortRoom ? 'fortChest' : (themeChest || 'chest')))));
+      const chapterChest = lavaRoom || sunkenRoom || bambooRoom || desertRoom || fortRoom || !!themeChest;
+      const chestSide = lavaRoom ? 77 : (sunkenRoom ? 82 : (chapterChest ? 82 : 125));
       const spot = this.findRoomPropSpot(room, fromDir, chestSide, chestSide, { needReach: true, padTop: 6 });
       const p = put('chest', 'treasure', spot.x, spot.y, chestTex, true);
-      p.spr.setScale(lavaRoom ? 1.6 : (sunkenRoom ? 1.7 : 2.6));
+      p.spr.setScale(lavaRoom ? 1.6 : (chapterChest ? 1.7 : 2.6));
       return;
     }
 
@@ -5043,6 +5055,12 @@ export class Play extends Phaser.Scene {
         const w = rollWeapon(this.W, this.weapon.id);
         if (w) this.dropItem(spot.x - 14, spot.y, 'weapon', null, w.id);
       }
+    }
+    if (e.forceKey) {
+      // G5-49：宝箱房守卫里的"带钥匙那个"，死了必掉 1 把（只掉一次，防止鞭尸重复掉）
+      e.forceKey = false;
+      this.dropItem(spot.x, spot.y + 12, 'key');
+      this.floatText(spot.x, spot.y - 26, '守卫掉落 · 钥匙', '#ffd479');
     }
     if (e.elite) {
       this.dropItem(spot.x, spot.y + 12, 'key');
