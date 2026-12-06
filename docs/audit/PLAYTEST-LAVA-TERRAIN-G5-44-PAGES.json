@@ -1,0 +1,59 @@
+{
+ "batch": "G5-44",
+ "base": "https://elijah-lin-dancer.github.io/game-dev",
+ "generatedAt": "2026-12-06T04:39:22.297Z",
+ "entry": [
+  "./dist/assets.43d403da.js",
+  "./dist/game.a4ee7cdc.js"
+ ],
+ "checks": [
+  {
+   "label": "lava:1 room0",
+   "stage": 1,
+   "ok": true,
+   "theme": "lava",
+   "floorSize": [
+    768,
+    832
+   ],
+   "hasLavaFloorTex": true,
+   "lavaDecalCount": 0,
+   "wallKeys": [
+    "lavaWall"
+   ],
+   "shadowKeys": [
+    "lavaShadow"
+   ],
+   "wallCount": 113,
+   "room": {
+    "idx": 0,
+    "kind": "battle"
+   }
+  },
+  {
+   "label": "lava:9 room0",
+   "stage": 9,
+   "ok": true,
+   "theme": "lava",
+   "floorSize": [
+    768,
+    832
+   ],
+   "hasLavaFloorTex": true,
+   "lavaDecalCount": 0,
+   "wallKeys": [
+    "lavaWall"
+   ],
+   "shadowKeys": [
+    "lavaShadow"
+   ],
+   "wallCount": 113,
+   "room": {
+    "idx": 0,
+    "kind": "battle"
+   }
+  }
+ ],
+ "errors": [],
+ "passed": true
+}

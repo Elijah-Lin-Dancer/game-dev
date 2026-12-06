@@ -2,6 +2,8 @@
 
 ## 结论
 
+飞书归档：<https://my.feishu.cn/file/LQKsb9CofovcAtxvAItcDCUqnUg>
+
 熔岩地心（`lava`）9 关 × 10 房从「通用石砖底 + `0xffb08a` 染色 + `0xff4a20` 加色辉光 + 7 张染橙裂纹贴花」换成 ink-studio 专用地形套件：暗棕火山岩可平铺地面、断续岩浆缝、16 帧四邻接火山岩墙体、冷紫墙顶、暖色墙脚阴影。旧的三层染色与裂纹贴花整体摘除。
 
 本批同时修掉两个「旧素材在新地面上被放大」的观感缺陷：橙色大圆环（旧 ADD 裂纹贴花回潮）与空心光圈（灼烧地裂的正圆画法），并把 `audit:terrain-scope` 从 10 项扩到 13 项。
@@ -49,6 +51,7 @@
 | 图集 | **231 KB / 240 切片**（G5-43 时 217 KB / 237 切片） |
 | 首屏 | **2053 KB / gzip 843 KB**（超 2.00 MB 目标线 5 KB，未超 2.25 MB 硬上限） |
 | 单文件 | `web/game.html` 2156 KB |
+| Pages 线上复核 | 入口已切到 `game.a4ee7cdc.js`；`tools/probe_pages_lava.mjs` 在 `lava:1` / `lava:9` 各取一房 **2/2 PASS**（`lavaFloor` 在、墙体键仅 `lavaWall`、阴影 `lavaShadow`、`lavaDecalCount` 为 0、113 面墙），结果见 `docs/audit/PLAYTEST-LAVA-TERRAIN-G5-44-PAGES.json`，线上截图 `docs/revamp/playtest/g544-pages-room.png` |
 | 构建产物 | `dist/game.a4ee7cdc.js`、`sw.js`（`na-b18-a24b1c68`） |
 | 取证 | `tools/shots_lava_terrain.mjs`：960 / 640 × 普通房 / 墙角 / 石龛房（含三选一面板）/ 宝箱房（含开箱后）/ 商店房 / 休息房 / Boss 房，18 张 |
 
@@ -84,3 +87,5 @@
 
 **改造前**：通用石砖 + `0xffb08a` 染色 + `0xff4a20` 加色辉光 + 7 张染橙 ADD 裂纹贴花（在新地面上放大成两个橙色圆环），灼烧地裂是正圆亮边。
 **改造后**：暗棕火山岩 + 断续岩浆缝 + 冷紫墙顶，地裂是不规则暗斑。
+
+**线上**：<https://elijah-lin-dancer.github.io/game-dev/> 入口 `game.a4ee7cdc.js`，熔岩地心 1–9 关地形已生效。
