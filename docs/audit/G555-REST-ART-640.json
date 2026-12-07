@@ -1,0 +1,188 @@
+{
+  "at": "2026-12-07T10:03:36.382Z",
+  "base": "http://127.0.0.1:8123",
+  "cases": [
+    {
+      "id": "caravan",
+      "parent": "desert",
+      "pass": true,
+      "planChecks": {
+        "rooms": 5,
+        "restAt": 3,
+        "bossAt": 4,
+        "restPreBoss": true
+      },
+      "got": {
+        "room": "rest",
+        "artChapter": "desert",
+        "tex": "desertRest",
+        "scale": 1.7,
+        "anim": "desert-rest-burn",
+        "frame": 4
+      },
+      "copy": {
+        "opts": [
+          "付 2 金币 · 回 6 血",
+          "离开"
+        ],
+        "title": "沙炕暖灶",
+        "body": "沙炕还温着，坐一会儿再走。"
+      },
+      "errs": []
+    },
+    {
+      "id": "ship",
+      "parent": "sunken",
+      "pass": true,
+      "planChecks": {
+        "rooms": 4,
+        "restAt": 2,
+        "bossAt": 3,
+        "restPreBoss": true
+      },
+      "got": {
+        "room": "rest",
+        "artChapter": "sunken",
+        "tex": "sunkenRest",
+        "scale": 1.7,
+        "anim": "sunken-rest-burn",
+        "frame": 4
+      },
+      "copy": {
+        "opts": [
+          "付 2 金币 · 回 6 血",
+          "离开"
+        ],
+        "title": "暖泉石池",
+        "body": "泉水还温着，坐一会儿再走。"
+      },
+      "errs": []
+    },
+    {
+      "id": "epilogue",
+      "parent": "final",
+      "pass": true,
+      "planChecks": {
+        "rooms": 3,
+        "restAt": 1,
+        "bossAt": 2,
+        "restPreBoss": true
+      },
+      "got": {
+        "room": "rest",
+        "artChapter": "final",
+        "tex": "skyRest",
+        "scale": 1.5,
+        "anim": "sky-rest-burn",
+        "frame": 4
+      },
+      "copy": {
+        "opts": [
+          "付 2 金币 · 回 6 血",
+          "离开"
+        ],
+        "title": "星火堆",
+        "body": "星火没熄，坐一会儿再走。"
+      },
+      "errs": []
+    }
+  ],
+  "core": [
+    {
+      "ch": "fort",
+      "pass": true,
+      "planChecks": {
+        "rooms": 7,
+        "restAt": 2
+      },
+      "got": {
+        "room": "rest",
+        "tex": "fortRest",
+        "scale": 1.6,
+        "anim": "fort-rest-burn"
+      },
+      "copy": {
+        "title": "旧堡石环",
+        "body": "石环里的火还烧着，坐一会儿再走。"
+      },
+      "errs": []
+    },
+    {
+      "ch": "lava",
+      "pass": true,
+      "planChecks": {
+        "rooms": 10,
+        "restAt": 8
+      },
+      "got": {
+        "room": "rest",
+        "tex": "lavaRest",
+        "scale": 1.5,
+        "anim": "lava-rest-burn"
+      },
+      "copy": {
+        "title": "火山岩火塘",
+        "body": "火塘还烫着，坐一会儿再走。"
+      },
+      "errs": []
+    },
+    {
+      "ch": "bamboo",
+      "pass": true,
+      "planChecks": {
+        "rooms": 6,
+        "restAt": 4
+      },
+      "got": {
+        "room": "rest",
+        "tex": "bambooRest",
+        "scale": 1.5,
+        "anim": "bamboo-rest-burn"
+      },
+      "copy": {
+        "title": "竹炉茶灶",
+        "body": "茶灶还热着，坐一会儿再走。"
+      },
+      "errs": []
+    },
+    {
+      "ch": "desert",
+      "pass": true,
+      "planChecks": {
+        "rooms": 8,
+        "restAt": 3
+      },
+      "got": {
+        "room": "rest",
+        "tex": "desertRest",
+        "scale": 1.7,
+        "anim": "desert-rest-burn"
+      },
+      "copy": {
+        "title": "沙炕暖灶",
+        "body": "沙炕还温着，坐一会儿再走。"
+      },
+      "errs": []
+    },
+    {
+      "ch": "sunken",
+      "pass": true,
+      "planChecks": {
+        "rooms": 8,
+        "restAt": 2
+      },
+      "got": {
+        "room": "rest",
+        "tex": "sunkenRest",
+        "scale": 1.7,
+        "anim": "sunken-rest-burn"
+      },
+      "copy": {
+        "title": "暖泉石池",
+        "body": "泉水还温着，坐一会儿再走。"
+      },
+      "errs": []
+    }
+  ],
+  "allPass": true
+}

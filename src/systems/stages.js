@@ -11,18 +11,27 @@ function raw() {
 
 /* 章节定义：补齐缺字段，保证坏表不会把游戏打崩 */
 export function chapters() {
-  return raw().map((c) => ({
-    id: String(c.id || ''),
-    name: String(c.name || c.id || ''),
-    theme: String(c.theme || 'field'),
-    stages: Math.max(1, Math.round(num(c.stages, 5))),
-    rooms: Array.isArray(c.rooms) ? c.rooms.map((n) => Math.max(1, Math.round(num(n, 5)))) : [],
-    roomTemplate: Array.isArray(c.roomTemplate) ? c.roomTemplate.map((t) => String(t)) : [],
-    diff: Math.max(0.5, num(c.diff, 1)),
-    bossPool: Array.isArray(c.bossPool) ? c.bossPool.map(String) : [],
-    monsters: Array.isArray(c.monsters) ? c.monsters.map(String) : [],
-    pressure: Array.isArray(c.pressure) ? c.pressure.map(String) : [],
-  })).filter((c) => c.id);
+  return raw().map((c) => {
+    const tpl = Array.isArray(c.roomTemplate) ? c.roomTemplate.map((t) => String(t)) : [];
+    // G5-55：章节级 restAt 把模板里的一个战斗房换成休息点。放在 chapters() 里做，
+    // 主线（stageSpec）和支线（specialSpec 取母章模板前 N 房）会一起继承，
+    // 不需要每条支线各写一份 rest 标记。只替换 battle，别的位置不动。
+    const restAt = Number.isInteger(c.restAt) ? c.restAt : null;
+    if (restAt !== null && tpl[restAt] === 'battle') tpl[restAt] = 'rest';
+    return {
+      id: String(c.id || ''),
+      name: String(c.name || c.id || ''),
+      theme: String(c.theme || 'field'),
+      stages: Math.max(1, Math.round(num(c.stages, 5))),
+      rooms: Array.isArray(c.rooms) ? c.rooms.map((n) => Math.max(1, Math.round(num(n, 5)))) : [],
+      roomTemplate: tpl,
+      restAt,
+      diff: Math.max(0.5, num(c.diff, 1)),
+      bossPool: Array.isArray(c.bossPool) ? c.bossPool.map(String) : [],
+      monsters: Array.isArray(c.monsters) ? c.monsters.map(String) : [],
+      pressure: Array.isArray(c.pressure) ? c.pressure.map(String) : [],
+    };
+  }).filter((c) => c.id);
 }
 
 export function chapterByIndex(i) { return chapters()[i] || null; }

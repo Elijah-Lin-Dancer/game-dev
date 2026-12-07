@@ -119,7 +119,8 @@
         "shrine",
         "shop",
         "boss"
-      ]
+      ],
+      "restAt": 3
     },
     {
       "id": "sunken",
@@ -162,7 +163,8 @@
         "treasure",
         "shrine",
         "boss"
-      ]
+      ],
+      "restAt": 2
     },
     {
       "id": "lava",
@@ -262,7 +264,6 @@
     {
       "id": "caravan",
       "chapter": "desert",
-      "rest": true,
       "gates": {
         "resources": 30
       },
@@ -276,7 +277,6 @@
     {
       "id": "ship",
       "chapter": "sunken",
-      "rest": true,
       "gates": {
         "noHitStage": true
       },
