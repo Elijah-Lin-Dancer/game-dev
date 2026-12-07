@@ -81,8 +81,4 @@
 ## 线上
 
 - 部署：`game.f9c30cdb.js` / SW `na-b18-fd60a2ca`（Pages 已换新）。
-- 复核：`BASE_URL=https://elijah-lin-dancer.github.io/game-dev node tools/probe_rest_art.mjs` → **3/3 支线 + 3/3 主章 PASS**，截图 `docs/revamp/playtest/pages/g554-*.png`。
-
-飞书归档：https://my.feishu.cn/file/VJJIbnv6YomSpgxnZOpch7SEnZb
-
-对照图：https://my.feishu.cn/file/H1b5bSaBeoyut9xPbgWcLWL5nod
+- 复核：`BASE_URL=https://elijah-lin-dancer.github.io/game-dev node tools/probe_rest_art.mjs` → **3/3 支线 + 3/3 主章 PASS**，线上截图 `docs/revamp/playtest/pages/g554-*.png`（含房名横幅「沙炕暖灶 / 暖泉石池 / 星火堆」）。
