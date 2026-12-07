@@ -2,7 +2,7 @@
 
 ## 结论
 
-飞书归档：<待回填>
+飞书归档：https://my.feishu.cn/file/HNJnbKSk7oT1agxMZh1cF052nCh
 
 六条有母章的支线（萤火虫之森 / 旧堡地窖 / 商队遗骸 / 沉船货舱 / 熔炉核心 / 灰烬之后）以前 `chapterId` 是 `sp_*` 伪 id，所有「按章节取美术」的地方都落到通用件：草地 + 通用砖、通用木箱、通用雕像、通用摊主、通用篝火。这批加了一层**美术身份**解析，让它们沿用母章的地形套件、引路人、石龛、宝箱、商店、篝火与 Boss 石台。
 
@@ -34,7 +34,7 @@
 | `npm run smoke` | SMOKE OK |
 | 支线探针（本地 960） | **6/6 + 隐藏关 PASS**：每条的 `artChapter`、地板贴图与请求、墙体键、引路人立绘全对；萤火虫之森的宝箱/石龛/商店三件、商队遗骸宝箱均命中母章素材 |
 | 单文件版 | 6/6 + 隐藏关 PASS（地板/石台走内联 data URL，无网络请求） |
-| Pages 线上 | 见下节 |
+| Pages 线上 | **6/6 + 隐藏关 PASS** |
 
 截图：`docs/revamp/playtest/g552-*-{first,treasure,shrine,shop,boss}-960.png`；证据 `docs/audit/G552-SIDE-ART.json`、`docs/audit/G552-SINGLE.json`。
 
@@ -53,4 +53,5 @@
 
 ## 线上
 
-<待回填>
+- 部署：`game.fef2c89c.js` / SW `na-b18-b42d7ebd`（Pages 已换新）。
+- 复核：`BASE_URL=https://elijah-lin-dancer.github.io/game-dev node tools/probe_side_art.mjs` → **6/6 + 隐藏关 PASS**：六条支线的 `artChapter`、地板贴图与请求、墙体键、引路人立绘全部命中母章；萤火虫之森三件（竹匣/竹龛/竹棚茶摊）与商队遗骸沙金箱均在线；无光回廊仍是通用地形 + theme 石台 + 试炼印。证据 `docs/audit/PLAYTEST-SIDE-ART-G5-52-PAGES.json`、截图 `docs/revamp/playtest/pages/g552-*`。
