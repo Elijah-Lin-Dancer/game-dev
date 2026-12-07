@@ -34,7 +34,7 @@
 | 沉船货舱 `ship` | sunken | 4 | battle, battle, battle, boss | battle, battle, **rest**, boss |
 | 灰烬之后 `epilogue` | final | 3 | battle, battle, boss | battle, **rest**, boss |
 
-美术与文案都按 `artChapter`（G5-52 的母章身份）取：`REST_PROFILE` 一张表管六套的贴图键、动画键、缩放、名字、可用文案、用过文案；`openRest` 不再只有竹林有自定义文案，旧堡 / 熔岩也一并从「篝火」改成「旧堡石环 / 火山岩火塘」。免费规则与首领门前特例仍只按真实 `chapterId === 'fort'`，支线休息点照价 2 金币回 6 血。
+美术与文案都按 `artChapter`（G5-52 的母章身份）取：`REST_PROFILE` 一张表管六套的贴图键、动画键、缩放、名字、可用文案、用过文案；`openRest` 不再只有竹林有自定义文案，旧堡 / 熔岩也一并从「篝火」改成「旧堡石环 / 火山岩火塘」。房名横幅同样按表取，否则温泉房里会飘一个「篝火」。免费规则与首领门前特例仍只按真实 `chapterId === 'fort'`，支线休息点照价 2 金币回 6 血。
 
 ## 验收
 
@@ -66,7 +66,7 @@
 - `assets/01-primary/world/{desert,sunken,sky}-rest-fire.png`（新增）
 - `tools/build.mjs`（三张图进图集 + 尺寸表）
 - `src/scenes/boot.js`（`desert-rest-burn` / `sunken-rest-burn` / `sky-rest-burn` 三条 4 帧循环）
-- `src/scenes/play.js`（`REST_PROFILE` 六套表；rest 摆件按 `artChapter` 选件；`openRest` 文案改走表）
+- `src/scenes/play.js`（`REST_PROFILE` 六套表；rest 摆件按 `artChapter` 选件；`openRest` 文案与房名横幅改走表）
 - `src/systems/stages.js`（`rest: true` 支线在首领前一房插 rest）
 - `web/data/chapters.json`（`caravan` / `ship` / `epilogue` 标 `"rest": true`）
 - `tools/probe_rest_art.mjs`（新增，960 / 640 / 单文件 / 主章三套）
@@ -76,7 +76,7 @@
 
 ## 线上
 
-- 部署：`game.PLACEHOLDER.js` / SW `na-b18-PLACEHOLDER`（Pages 已换新）。
+- 部署：`game.f9c30cdb.js` / SW `na-b18-fd60a2ca`（Pages 已换新）。
 - 复核：`BASE_URL=https://elijah-lin-dancer.github.io/game-dev node tools/probe_rest_art.mjs` → **3/3 支线 + 3/3 主章 PASS**，截图 `docs/revamp/playtest/pages/g554-*.png`。
 
 飞书归档：PLACEHOLDER

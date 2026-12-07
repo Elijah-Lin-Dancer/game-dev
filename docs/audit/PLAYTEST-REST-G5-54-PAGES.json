@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-07T09:22:23.794Z",
+  "at": "2026-12-07T09:28:02.650Z",
   "base": "https://elijah-lin-dancer.github.io/game-dev",
   "cases": [
     {
@@ -46,7 +46,7 @@
         "tex": "sunkenRest",
         "scale": 1.7,
         "anim": "sunken-rest-burn",
-        "frame": 1
+        "frame": 4
       },
       "copy": {
         "opts": [
