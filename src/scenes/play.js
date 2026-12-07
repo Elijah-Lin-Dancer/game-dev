@@ -406,7 +406,7 @@ export class Play extends Phaser.Scene {
         cycle: () => this.cycle,
         forceEvent: (k) => {
           this.room.eventKind = k; this.room.cleared = false;
-          this.props.forEach((p) => p.spr.destroy()); this.props = [];
+          this.props.forEach((p) => { p.spr && p.spr.destroy(); p.tag && p.tag.destroy(); }); this.props = [];
           this.spawnRoomProps(this.room);
         },
         slowmo: (k) => { this.tweens.timeScale = k || 1; },
@@ -598,7 +598,7 @@ export class Play extends Phaser.Scene {
 
     const t = room.type || 'battle';
     setMood(room.isBoss ? 'fight' : (t === 'shop' ? 'shop' : (t === 'rest' ? 'cave' : 'dungeon')));
-    this.props.forEach((p) => p.spr && p.spr.destroy());
+    this.props.forEach((p) => { p.spr && p.spr.destroy(); p.tag && p.tag.destroy(); });
     this.props = [];
     this.decor = [];
     this.closePanel();
@@ -1848,7 +1848,11 @@ export class Play extends Phaser.Scene {
         : (o.kind === 'key' ? 2.6 : 2);
         const spr = this.add.image(x, y, o.icon, o.frame || 0).setScale(iconScale).setDepth(3);
         this.tweens.add({ targets: spr, y: y - 5, duration: 620, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-        const shelf = { kind: 'shelf', type: o.kind, spr, x, y, used: false, offer: o };
+        // G5-61：货架价签挂在图标下沿，和货一起做 5px 浮动；价格不进交互，只做读价。
+        const tagY = y + (shelfShop ? 20 : 22);
+        const tag = this.add.image(x, tagY, `priceTag${o.price}`, 0).setScale(1.15).setDepth(2.9);
+        this.tweens.add({ targets: tag, y: tagY - 5, duration: 620, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+        const shelf = { kind: 'shelf', type: o.kind, spr, tag, x, y, used: false, offer: o };
         this.props.push(shelf);
       });
       return;

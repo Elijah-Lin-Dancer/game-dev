@@ -74,6 +74,12 @@ for (const c of CASES) {
     const s = window.__playScene;
     const v = s.room.vendorProp;
     const shelves = s.props.filter((x) => x.kind === 'shelf');
+    const shelfTags = shelves.map((x) => ({
+      tex: x.tag ? x.tag.texture.key : null,
+      dx: x.tag ? Math.round(x.tag.x - x.spr.x) : null,
+      dy: x.tag ? Math.round(x.tag.y - x.spr.y) : null,
+      inView: x.tag ? s.cameras.main.worldView.contains(x.tag.x, x.tag.y) : false,
+    }));
     const sign = s.props.find((x) => x.kind === 'sign');
     const view = s.cameras.main.worldView;
     const sb = sign && sign.spr ? sign.spr.getBounds() : null;
@@ -82,6 +88,7 @@ for (const c of CASES) {
       tex: v && v.spr.texture.key,
       scale: v && v.spr.scaleX,
       shelves: shelves.length,
+      shelfTags,
       stock: (s.room.shopStock || []).map((o) => o.kind),
       vendorX: v ? Math.round(v.spr.x) : null,
       vendorY: v ? Math.round(v.spr.y) : null,
@@ -120,10 +127,13 @@ for (const c of CASES) {
   const within = got.onScreen === true;
   const signOk = !!got.sign && got.sign.tex === c.sign && got.sign.scale === 1.22
     && got.sign.inView === true && got.sign.aboveVendor === true;
-  const pass = jumped && planOk && vendorOk && shelfOk && panelOk && within && signOk && errs.length === 0;
+  const tagOk = got.shelfTags.length === 3
+    && got.shelfTags.map((t) => t.tex).join(',') === 'priceTag10,priceTag4,priceTag5'
+    && got.shelfTags.every((t) => t.dx === 0 && t.dy >= 8 && t.dy <= 30 && t.inView);
+  const pass = jumped && planOk && vendorOk && shelfOk && panelOk && within && signOk && tagOk && errs.length === 0;
   if (!pass) bad.push(c.ch);
-  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ planChecks, got, panel, within, signOk, errs })}`);
-  report.cases.push({ ch: c.ch, pass, planChecks, got, panel, within, signOk, errs });
+  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ planChecks, got, panel, within, signOk, tagOk, errs })}`);
+  report.cases.push({ ch: c.ch, pass, planChecks, got, panel, within, signOk, tagOk, errs });
   await ctx.close();
 }
 
