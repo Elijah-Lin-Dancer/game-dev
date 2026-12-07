@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-07T10:06:15.978Z",
+  "startedAt": "2026-12-07T10:52:16.442Z",
   "stages": [
     {
       "chapter": "bamboo",
@@ -157,7 +157,7 @@
       "issues": [],
       "plan": [
         "0:battle",
-        "1:battle",
+        "1:shop",
         "2:rest",
         "3:treasure",
         "4:gate",
@@ -168,7 +168,7 @@
       "roomsVisited": 7,
       "roomTypes": [
         "battle",
-        "battle",
+        "shop",
         "rest",
         "treasure",
         "gate",
@@ -188,7 +188,7 @@
       "issues": [],
       "plan": [
         "0:battle",
-        "1:battle",
+        "1:shop",
         "2:rest",
         "3:treasure",
         "4:gate",
@@ -199,7 +199,7 @@
       "roomsVisited": 7,
       "roomTypes": [
         "battle",
-        "battle",
+        "shop",
         "rest",
         "treasure",
         "gate",
@@ -219,7 +219,7 @@
       "issues": [],
       "plan": [
         "0:battle",
-        "1:battle",
+        "1:shop",
         "2:rest",
         "3:treasure",
         "4:gate",
@@ -230,7 +230,7 @@
       "roomsVisited": 7,
       "roomTypes": [
         "battle",
-        "battle",
+        "shop",
         "rest",
         "treasure",
         "gate",
@@ -250,7 +250,7 @@
       "issues": [],
       "plan": [
         "0:battle",
-        "1:battle",
+        "1:shop",
         "2:rest",
         "3:treasure",
         "4:gate",
@@ -261,7 +261,7 @@
       "roomsVisited": 7,
       "roomTypes": [
         "battle",
-        "battle",
+        "shop",
         "rest",
         "treasure",
         "gate",
@@ -281,7 +281,7 @@
       "issues": [],
       "plan": [
         "0:battle",
-        "1:battle",
+        "1:shop",
         "2:rest",
         "3:treasure",
         "4:gate",
@@ -292,7 +292,7 @@
       "roomsVisited": 7,
       "roomTypes": [
         "battle",
-        "battle",
+        "shop",
         "rest",
         "treasure",
         "gate",
@@ -312,7 +312,7 @@
       "issues": [],
       "plan": [
         "0:battle",
-        "1:battle",
+        "1:shop",
         "2:rest",
         "3:treasure",
         "4:gate",
@@ -323,7 +323,7 @@
       "roomsVisited": 7,
       "roomTypes": [
         "battle",
-        "battle",
+        "shop",
         "rest",
         "treasure",
         "gate",
@@ -450,7 +450,7 @@
         "6:shop",
         "7:boss"
       ],
-      "textures": 19,
+      "textures": 20,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -483,7 +483,7 @@
         "6:shop",
         "7:boss"
       ],
-      "textures": 19,
+      "textures": 20,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -714,7 +714,7 @@
         "6:shrine",
         "7:boss"
       ],
-      "textures": 19,
+      "textures": 20,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -813,7 +813,7 @@
         "6:shrine",
         "7:boss"
       ],
-      "textures": 20,
+      "textures": 19,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -1217,14 +1217,14 @@
       "issues": [],
       "plan": [
         "0:battle",
-        "1:battle",
+        "1:shop",
         "2:boss"
       ],
-      "textures": 20,
+      "textures": 21,
       "roomsVisited": 3,
       "roomTypes": [
         "battle",
-        "battle",
+        "shop",
         "boss"
       ],
       "stageDiff": 1.25
@@ -1245,7 +1245,7 @@
         "3:rest",
         "4:boss"
       ],
-      "textures": 21,
+      "textures": 20,
       "roomsVisited": 5,
       "roomTypes": [
         "battle",
@@ -1346,7 +1346,7 @@
         "4:battle",
         "5:boss"
       ],
-      "textures": 20,
+      "textures": 21,
       "roomsVisited": 6,
       "roomTypes": [
         "battle",
@@ -1374,7 +1374,7 @@
         "3:battle",
         "4:boss"
       ],
-      "textures": 21,
+      "textures": 20,
       "roomsVisited": 5,
       "roomTypes": [
         "battle",
@@ -1432,7 +1432,7 @@
         "3:battle",
         "4:boss"
       ],
-      "textures": 21,
+      "textures": 20,
       "roomsVisited": 5,
       "roomTypes": [
         "battle",
@@ -1515,7 +1515,7 @@
         "3:battle",
         "4:boss"
       ],
-      "textures": 22,
+      "textures": 21,
       "roomsVisited": 5,
       "roomTypes": [
         "battle",
@@ -4113,7 +4113,7 @@
     }
   ],
   "errors": [],
-  "finishedAt": "2026-12-07T10:07:46.468Z",
+  "finishedAt": "2026-12-07T10:53:47.629Z",
   "summary": {
     "stagesExpected": 49,
     "stagesRun": 49,

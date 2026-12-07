@@ -71,7 +71,7 @@
       "unlock": "bamboo.stage5",
       "roomTemplate": [
         "battle",
-        "battle",
+        "shop",
         "rest",
         "treasure",
         "gate",
