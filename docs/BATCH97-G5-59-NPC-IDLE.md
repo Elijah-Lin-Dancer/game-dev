@@ -79,6 +79,8 @@ BATCH96 补完旧堡引路人后，五章首房和五章商店的 NPC 仍是「�
 
 ## 线上
 
-- Pages：待部署后回填
-- 版本：待回填
-- 部署后复核：待回填
+- Pages：https://elijah-lin-dancer.github.io/game-dev/
+- 版本：`game.6bc8e260.js` / `assets.8b6006e3.js` / SW `na-b18-1485a5ea`
+- 部署后复核：五章引路人 + 五章商店 **10/10 PASS**（`docs/audit/PLAYTEST-NPC-IDLE-G5-59-PAGES.json`）；截图 `docs/revamp/playtest/pages/g559-*-guide-960.png`、`g559-*-shop-960.png`
+
+![Pages 旧堡引路人](revamp/playtest/pages/g559-fort-guide-960.png)
