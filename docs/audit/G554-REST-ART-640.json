@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-07T09:16:59.349Z",
+  "at": "2026-12-07T09:25:46.486Z",
   "base": "http://127.0.0.1:8123",
   "cases": [
     {
@@ -83,6 +83,53 @@
         ],
         "title": "星火堆",
         "body": "星火没熄，坐一会儿再走。"
+      },
+      "errs": []
+    }
+  ],
+  "core": [
+    {
+      "ch": "fort",
+      "pass": true,
+      "got": {
+        "room": "rest",
+        "tex": "fortRest",
+        "scale": 1.6,
+        "anim": "fort-rest-burn"
+      },
+      "copy": {
+        "title": "旧堡石环",
+        "body": "石环里的火还烧着，坐一会儿再走。"
+      },
+      "errs": []
+    },
+    {
+      "ch": "lava",
+      "pass": true,
+      "got": {
+        "room": "rest",
+        "tex": "lavaRest",
+        "scale": 1.5,
+        "anim": "lava-rest-burn"
+      },
+      "copy": {
+        "title": "火山岩火塘",
+        "body": "火塘还烫着，坐一会儿再走。"
+      },
+      "errs": []
+    },
+    {
+      "ch": "bamboo",
+      "pass": true,
+      "got": {
+        "room": "rest",
+        "tex": "bambooRest",
+        "scale": 1.5,
+        "anim": "bamboo-rest-burn"
+      },
+      "copy": {
+        "title": "竹炉茶灶",
+        "body": "茶灶还热着，坐一会儿再走。"
       },
       "errs": []
     }

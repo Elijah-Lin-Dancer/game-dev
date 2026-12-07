@@ -643,7 +643,9 @@ export class Play extends Phaser.Scene {
 
     // 转场：120ms 黑场淡入 + 屏幕中央房名横幅（Boss 房用红字）
     this.cameras.main.fadeIn(120, 0, 0, 0);
-    this.roomBanner(RD.name || TYPE_NAME[t] || '', room.isBoss);
+    // G5-54：休息点的房名横幅也按母章走，别在温泉/沙炕房里飘一个「篝火」。
+    const restBanner = (t === 'rest' && REST_PROFILE[this.artChapter]) ? REST_PROFILE[this.artChapter].name : null;
+    this.roomBanner(restBanner || RD.name || TYPE_NAME[t] || '', room.isBoss);
   }
 
   /* 房名横幅：屏幕中央淡入淡出，不挡 HUD */
