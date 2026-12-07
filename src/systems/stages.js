@@ -147,6 +147,7 @@ function specialRaw() {
         gates: e.gates || {}, reward: e.reward || {}, bossPool: Array.isArray(e.bossPool) ? e.bossPool.map(String) : [],
         diff: num(e.diff, 0), rule: String(e.rule || ''), seconds: num(e.seconds, 0),
         braziers: Math.max(0, Math.round(num(e.braziers, 0))),
+        rest: !!e.rest,
         loadout: e.loadout || null,
       });
     });
@@ -225,6 +226,9 @@ export function specialSpec(id) {
   let template = base && base.roomTemplate.length ? base.roomTemplate.slice(0, rooms) : [];
   while (template.length < rooms) template.push('battle');
   if (template.length && template[0] === 'boss') template[0] = 'battle';
+  // G5-54：显式声明 rest 的支线，在首领前一房放一处休息点（替换同位置战斗，房数不变）。
+  // 这些支线本身没有母亲章节的 rest 房，靠这一条才能吃到母章的休息点美术。
+  if (s.rest && rooms >= 3) template[rooms - 2] = 'rest';
   if (rooms > 1) template[rooms - 1] = 'boss';
   const diff = s.diff || ((base ? base.diff : 1.2) + 0.1);
   const bossPool = s.bossPool.length ? s.bossPool

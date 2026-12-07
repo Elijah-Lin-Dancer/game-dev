@@ -40,6 +40,17 @@ const TERRAIN_KIT = {
   final: { floor: 'floor-final', wall: 'skyWall', shadow: 'skyShadow', lockTint: 0xa8b4dc },
 };
 
+/* G5-54：休息点专属件的名字 / 文案。美术贴图按 artChapter 选，文案也一并跟母章，
+ * 避免支线里出现「沙炕长得像沙炕、却写着篝火」的割裂。 */
+const REST_PROFILE = {
+  fort: { tex: 'fortRest', anim: 'fort-rest-burn', scale: 1.6, name: '旧堡石环', text: '石环里的火还烧着，坐一会儿再走。', spent: '火堆熄了，坐不下了' },
+  lava: { tex: 'lavaRest', anim: 'lava-rest-burn', scale: 1.5, name: '火山岩火塘', text: '火塘还烫着，坐一会儿再走。', spent: '火塘冷了，坐不下了' },
+  bamboo: { tex: 'bambooRest', anim: 'bamboo-rest-burn', scale: 1.5, name: '竹炉茶灶', text: '茶灶还热着，坐一会儿再走。', spent: '茶灶凉了，坐不下了' },
+  desert: { tex: 'desertRest', anim: 'desert-rest-burn', scale: 1.7, name: '沙炕暖灶', text: '沙炕还温着，坐一会儿再走。', spent: '沙炕凉了，坐不下了' },
+  sunken: { tex: 'sunkenRest', anim: 'sunken-rest-burn', scale: 1.7, name: '暖泉石池', text: '泉水还温着，坐一会儿再走。', spent: '泉水凉了，坐不下了' },
+  final: { tex: 'skyRest', anim: 'sky-rest-burn', scale: 1.5, name: '星火堆', text: '星火没熄，坐一会儿再走。', spent: '星火暗了，坐不下了' },
+};
+
 const SHRINE_PROFILE = {
   desert: { tex: 'desertShrine', scale: 1.35, w: 65, h: 86 },
   sunken: { tex: 'sunkenShrine', scale: 1.35, w: 65, h: 86 },
@@ -1697,6 +1708,7 @@ export class Play extends Phaser.Scene {
     const sunkenRoom = this.artChapter === 'sunken';
     const desertRoom = this.artChapter === 'desert';
     const bambooRoom = this.artChapter === 'bamboo';
+    const skyRoom = this.artChapter === 'final';
 
     if (t === 'treasure') {
       // 宝箱是 48×48 的大件；G5-35 起按真实进门相机把整件压进 HUD 以下与屏幕左右边内。
@@ -1801,6 +1813,15 @@ export class Play extends Phaser.Scene {
       } else if (bambooRoom) {
         const p = put('rest', 'rest', spot.x, spot.y, 'bambooRest', true);
         p.spr.setScale(1.5).play('bamboo-rest-burn');
+      } else if (desertRoom) {
+        const p = put('rest', 'rest', spot.x, spot.y, 'desertRest', true);
+        p.spr.setScale(1.7).play('desert-rest-burn');
+      } else if (sunkenRoom) {
+        const p = put('rest', 'rest', spot.x, spot.y, 'sunkenRest', true);
+        p.spr.setScale(1.7).play('sunken-rest-burn');
+      } else if (skyRoom) {
+        const p = put('rest', 'rest', spot.x, spot.y, 'skyRest', true);
+        p.spr.setScale(1.5).play('sky-rest-burn');
       } else {
         const p = put('rest', 'rest', spot.x, spot.y, 'campfire', true);
         p.spr.setScale(3).play('campfire-burn');
@@ -2547,10 +2568,11 @@ export class Play extends Phaser.Scene {
   /* 篝火：付 2 金币回 6 血，一间一次 */
   openRest(p) {
     const R = (this.story.rooms || {}).rest || {};
-    const bambooRest = this.artChapter === 'bamboo';
-    const restName = bambooRest ? '竹炉茶灶' : (R.name || '篝火');
-    const restText = bambooRest ? '茶灶还热着，坐一会儿再走。' : (R.text || '火还在烧，坐一会儿再走。');
-    const restSpent = bambooRest ? '茶灶凉了，坐不下了' : (R.spent || '已经休息过了');
+    // G5-54：文案同样按母章美术身份取，覆盖旧堡 / 熔岩 / 竹林 / 沙海 / 沉水 / 终章六套。
+    const restProfile = REST_PROFILE[this.artChapter] || null;
+    const restName = restProfile ? restProfile.name : (R.name || '篝火');
+    const restText = restProfile ? restProfile.text : (R.text || '火还在烧，坐一会儿再走。');
+    const restSpent = restProfile ? restProfile.spent : (R.spent || '已经休息过了');
     const options = [];
     // 首领门前的最后一处篝火免费：这一关的消耗已经够长，不能再让“没带够 2 金币”变成必死。
     // 第 1 关只回 8 血；2–6 关普通篝火也免费回满，避免 7 房长线被经济卡死。

@@ -262,6 +262,7 @@
     {
       "id": "caravan",
       "chapter": "desert",
+      "rest": true,
       "gates": {
         "resources": 30
       },
@@ -275,6 +276,7 @@
     {
       "id": "ship",
       "chapter": "sunken",
+      "rest": true,
       "gates": {
         "noHitStage": true
       },
@@ -302,6 +304,7 @@
     {
       "id": "epilogue",
       "chapter": "final",
+      "rest": true,
       "gates": {
         "clear": "final"
       },

@@ -271,6 +271,10 @@ const img = {
   bambooShop: join(ROOT, 'assets/01-primary/world/bamboo-shop.png'),
   /* G5-18 竹炉茶摊：48×64×4 帧 */
   bambooRest: join(ROOT, 'assets/01-primary/world/bamboo-rest-fire.png'),
+  /* G5-54 沙海沙炕 / 沉水暖泉 / 终章星火堆：48×64×4 帧 */
+  desertRest: join(ROOT, 'assets/01-primary/world/desert-rest-fire.png'),
+  sunkenRest: join(ROOT, 'assets/01-primary/world/sunken-rest-fire.png'),
+  skyRest: join(ROOT, 'assets/01-primary/world/sky-rest-fire.png'),
   /* G5-15 沉水宝箱：48×48×2 帧（合盖 / 开盖） */
   sunkenChest: join(ROOT, 'assets/01-primary/world/sunken-chest.png'),
   /* G5-49 竹林 / 沙海 / 旧堡宝箱：G5-40 备好的三套 96×48（2×48×48），从 shelved 接回 */
@@ -332,7 +336,7 @@ const FRAME = {
   fortTorch: [64, 64], fortBedroll: [64, 64], fortCampPot: [64, 64],
   forgeBrazier: [48, 64], forgeBrazierLit: [48, 64],
   desertShrine: [48, 64], sunkenShrine: [48, 64], bambooShrine: [48, 64], lavaShrine: [48, 64],
-  lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], desertShop: [64, 64], bambooShop: [64, 64], bambooRest: [48, 64], sunkenChest: [48, 48],
+  lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], desertShop: [64, 64], bambooShop: [64, 64], bambooRest: [48, 64], desertRest: [48, 64], sunkenRest: [48, 64], skyRest: [48, 64], sunkenChest: [48, 48],
   bambooChest: [48, 48], desertChest: [48, 48], fortChest: [48, 48],
   samRedIdle: [96, 96], samRedWalk: [96, 96], samRedSlash: [96, 96],
   samRedCharge: [96, 96], samRedRoar: [96, 96],

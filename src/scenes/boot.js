@@ -126,6 +126,22 @@ export class Boot extends Phaser.Scene {
       frames: this.anims.generateFrameNumbers('bambooRest', { start: 0, end: 3 }),
       frameRate: 8, repeat: -1,
     });
+    // G5-54：沙海沙炕 / 沉水暖泉 / 终章星火堆，各 4 帧循环
+    this.anims.create({
+      key: 'desert-rest-burn',
+      frames: this.anims.generateFrameNumbers('desertRest', { start: 0, end: 3 }),
+      frameRate: 8, repeat: -1,
+    });
+    this.anims.create({
+      key: 'sunken-rest-burn',
+      frames: this.anims.generateFrameNumbers('sunkenRest', { start: 0, end: 3 }),
+      frameRate: 8, repeat: -1,
+    });
+    this.anims.create({
+      key: 'sky-rest-burn',
+      frames: this.anims.generateFrameNumbers('skyRest', { start: 0, end: 3 }),
+      frameRate: 8, repeat: -1,
+    });
     this.anims.create({
       key: 'aura-pulse',
       frames: this.anims.generateFrameNumbers('aura', { start: 0, end: 3 }),
