@@ -1,0 +1,164 @@
+{
+  "at": "2026-12-07T07:49:35.261Z",
+  "base": "http://127.0.0.1:8123",
+  "chapters": [
+    {
+      "id": "bamboo",
+      "pass": true,
+      "startReqs": [
+        "boss-dais-bamboo.png",
+        "boss-seal-bamboo.png"
+      ],
+      "art": {
+        "room": "boss",
+        "daisExists": true,
+        "sealExists": true,
+        "daisDrawn": true,
+        "sealDrawn": true,
+        "daisScale": 0.85,
+        "sealScale": 1
+      },
+      "reqs": [
+        "boss-dais-bamboo.png",
+        "boss-seal-bamboo.png"
+      ],
+      "errs": []
+    },
+    {
+      "id": "fort",
+      "pass": true,
+      "startReqs": [
+        "boss-dais-fort.png",
+        "boss-seal-fort.png"
+      ],
+      "art": {
+        "room": "boss",
+        "daisExists": true,
+        "sealExists": true,
+        "daisDrawn": true,
+        "sealDrawn": true,
+        "daisScale": 0.85,
+        "sealScale": 1
+      },
+      "reqs": [
+        "boss-dais-fort.png",
+        "boss-seal-fort.png"
+      ],
+      "errs": []
+    },
+    {
+      "id": "desert",
+      "pass": true,
+      "startReqs": [
+        "boss-dais-desert.png",
+        "boss-seal-desert.png"
+      ],
+      "art": {
+        "room": "boss",
+        "daisExists": true,
+        "sealExists": true,
+        "daisDrawn": true,
+        "sealDrawn": true,
+        "daisScale": 0.85,
+        "sealScale": 1
+      },
+      "reqs": [
+        "boss-dais-desert.png",
+        "boss-seal-desert.png"
+      ],
+      "errs": []
+    },
+    {
+      "id": "sunken",
+      "pass": true,
+      "startReqs": [
+        "boss-dais-sunken.png",
+        "boss-seal-sunken.png"
+      ],
+      "art": {
+        "room": "boss",
+        "daisExists": true,
+        "sealExists": true,
+        "daisDrawn": true,
+        "sealDrawn": true,
+        "daisScale": 0.85,
+        "sealScale": 1
+      },
+      "reqs": [
+        "boss-dais-sunken.png",
+        "boss-seal-sunken.png"
+      ],
+      "errs": []
+    },
+    {
+      "id": "lava",
+      "pass": true,
+      "startReqs": [
+        "boss-dais-lava.png",
+        "boss-seal-lava.png"
+      ],
+      "art": {
+        "room": "boss",
+        "daisExists": true,
+        "sealExists": true,
+        "daisDrawn": true,
+        "sealDrawn": true,
+        "daisScale": 0.85,
+        "sealScale": 1
+      },
+      "reqs": [
+        "boss-dais-lava.png",
+        "boss-seal-lava.png"
+      ],
+      "errs": []
+    },
+    {
+      "id": "final",
+      "pass": true,
+      "startReqs": [
+        "boss-dais-sky.png",
+        "boss-seal-sky.png"
+      ],
+      "art": {
+        "room": "boss",
+        "daisExists": true,
+        "sealExists": true,
+        "daisDrawn": true,
+        "sealDrawn": true,
+        "daisScale": 0.85,
+        "sealScale": 1
+      },
+      "reqs": [
+        "boss-dais-sky.png",
+        "boss-seal-sky.png"
+      ],
+      "errs": []
+    }
+  ],
+  "trial": {
+    "pass": true,
+    "art": {
+      "room": "boss",
+      "daisDrawn": true,
+      "sealDrawn": true,
+      "sealAlpha": 0.6812729446842103
+    },
+    "reqs": [
+      "boss-dais-trial.png",
+      "boss-seal-trial.png"
+    ],
+    "errs": []
+  },
+  "fallback": {
+    "pass": true,
+    "fb": {
+      "room": "boss",
+      "daisExists": false,
+      "daisDrawn": false,
+      "sealDrawn": false,
+      "walls": true
+    },
+    "errs": []
+  },
+  "allPass": true
+}

@@ -813,10 +813,13 @@ export class Play extends Phaser.Scene {
       const BT = { dungeon: 0x223322, fort: 0x33221a, desert: 0x33220f, water: 0x0e2633, lava: 0x33100c, sky: 0x100820 };
       wrap.add(this.add.rectangle(0, 0, RW, RH, BT[theme] || 0x223322, 0.25).setOrigin(0));
       // G5-22：先垫群系石台，再叠 G5-21 符印；两层都不占碰撞格、不参与刷怪。
+      /* G5-53：石台原来 1.2× 缩放，256 源图在 640×360 逻辑画布上是 307px（占宽 48%），
+       * 960 视口下接近半屏，Boss 的起手预警与弹幕都压在花纹上。收到 0.85×（218px / 34%），
+       * 既保住「中央祭台」的读法，又给打斗留出上下走位空间；符印同步从 1.6× 收到 1.0×。 */
       const daisKey = this.spec ? bossDaisKeyFor(this.spec) : null;
       if (daisKey && this.textures.exists(daisKey)) {
         const dais = this.add.image(RW / 2, RH / 2, daisKey)
-          .setScale(1.2).setAlpha(theme === 'fort' ? 0.74 : 0.88).setDepth(0.36);
+          .setScale(0.85).setAlpha(theme === 'fort' ? 0.74 : 0.88).setDepth(0.36);
         wrap.add(dais);
         this.bossDais = dais;
       }
@@ -828,7 +831,7 @@ export class Play extends Phaser.Scene {
       if (sealKey && this.textures.exists(sealKey)) {
         const trialSeal = sealKey === BOSS_SEAL_TRIAL;
         const seal = this.add.image(RW / 2, RH / 2, sealKey)
-          .setScale(1.6).setAlpha(trialSeal ? 0.56 : (theme === 'fort' ? 0.60 : 0.52)).setDepth(0.45);
+          .setScale(1.0).setAlpha(trialSeal ? 0.56 : (theme === 'fort' ? 0.60 : 0.52)).setDepth(0.45);
         wrap.add(seal);
         this.bossSeal = seal;
         this.tweens.add({
@@ -916,9 +919,16 @@ export class Play extends Phaser.Scene {
       // Boss 在正中央线上生成；2×2 障碍压到中线会把 Boss 与玩家隔成两个封闭半场，
       // 近战玩家/机器人只能顶墙罚站。Boss 房整条中线留空，普通房仍只避让出生点。
       if (room.isBoss && Math.abs(bx - midX) <= 3) continue;
-      // G5-23：Boss 房石台可见范围约 x 7.7–16.3 / y 9.1–16.8 格；2×2 障碍避开这块，
-      // 避免深色石块压住符印和石台。只挪障碍位置，不改数量 / 碰撞规则。
-      if (room.isBoss && this.bossDais && bx >= 6 && bx <= 16 && by >= 7 && by <= 17) continue;
+      /* G5-23 原本按 1.2× 石台的可见范围写死成 x 6–16 / y 7–17 格；G5-53 把石台收到 0.85× 后，
+       * 这个死框比石台大出一圈，加上中线避让，四个 2×2 障碍全被挤到左侧，读起来像「半边墙堆」。
+       * 改成按石台实际包围盒判定：只避让真正会压到石台/符印的位置，左右两侧都能放。
+       * 只挪障碍位置，不改数量与碰撞规则。 */
+      if (room.isBoss && this.bossDais) {
+        const db = this.bossDais.getBounds();
+        const block = new Phaser.Geom.Rectangle(bx * TILE, by * TILE, TILE * 2, TILE * 2);
+        const dais = new Phaser.Geom.Rectangle(db.x - 6, db.y - 6, db.width + 12, db.height + 12);
+        if (Phaser.Geom.Intersects.RectangleToRectangle(block, dais)) continue;
+      }
       if (Math.abs(bx - midX) <= 3 && Math.abs(by - midY) <= 3) continue;      // 别堵住出生点
       if (Math.abs(by - midY) <= 3 && (bx < 4 || bx > COLS - 5)) continue;     // 别堵左右门
       if (Math.abs(bx - midX) <= 3 && (by < 4 || by > ROWS - 5)) continue;     // 别堵上下门

@@ -8,6 +8,7 @@ const BASE = process.env.BASE_URL || 'http://127.0.0.1:8123';
 const OUT = resolve(process.env.SHOT_DIR || 'docs/revamp/playtest');
 const OUT_JSON = resolve(process.env.OUT_JSON || 'docs/audit/G551-BOSS-LAZY.json');
 const SINGLE = !!process.env.SINGLE;
+const PREFIX = process.env.SHOT_PREFIX || 'g551';
 mkdirSync(OUT, { recursive: true });
 
 const CHAPTERS = [
@@ -70,12 +71,14 @@ for (const [id, name, cap] of CHAPTERS) {
       sealScale: s.bossSeal && s.bossSeal.scaleX,
     };
   }, cap);
-  await page.screenshot({ path: `${OUT}/g551-${id}-boss-960.png` });
+  await page.screenshot({ path: `${OUT}/${PREFIX}-${id}-boss-960.png` });
   const want = [`boss-dais-${id === 'final' ? 'sky' : id}.png`, `boss-seal-${id === 'final' ? 'sky' : id}.png`];
   const onlyOwn = reqs.length === 2 && want.every((f) => reqs.includes(f)) && reqs.every((f) => want.includes(f));
   // 单文件版把石台/符印内联成 data URL，不会有网络请求
   const reqOk = SINGLE ? reqs.length === 0 : onlyOwn;
-  const pass = art.room === 'boss' && art.daisExists && art.sealExists && art.daisDrawn && art.sealDrawn && reqOk && errs.length === 0;
+  // G5-53：石台 0.85×、符印 1.0×，防止以后误改回去把半个屏幕糊住
+  const scaleOk = Math.abs((art.daisScale || 0) - 0.85) < 0.01 && Math.abs((art.sealScale || 0) - 1.0) < 0.01;
+  const pass = art.room === 'boss' && art.daisExists && art.sealExists && art.daisDrawn && art.sealDrawn && reqOk && scaleOk && errs.length === 0;
   if (!pass) bad.push(id);
   console.log(`${id}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ start: startReqs, art, reqs, errs })}`);
   report.chapters.push({ id, pass, startReqs, art, reqs, errs });
@@ -114,7 +117,7 @@ for (const [id, name, cap] of CHAPTERS) {
       sealAlpha: s.bossSeal && s.bossSeal.alpha,
     };
   });
-  await page.screenshot({ path: `${OUT}/g551-trial-boss-960.png` });
+  await page.screenshot({ path: `${OUT}/${PREFIX}-trial-boss-960.png` });
   const reqOk = SINGLE ? reqs.length === 0
     : (reqs.includes('boss-dais-trial.png') && reqs.includes('boss-seal-trial.png'));
   const pass = art.room === 'boss' && art.daisDrawn && art.sealDrawn && reqOk && errs.length === 0;
@@ -144,7 +147,7 @@ if (!process.env.SKIP_FALLBACK) {
       walls: !!s.roomWrap,
     };
   });
-  await page.screenshot({ path: `${OUT}/g551-bamboo-boss-fallback-960.png` });
+  await page.screenshot({ path: `${OUT}/${PREFIX}-bamboo-boss-fallback-960.png` });
   const pass = fb.room === 'boss' && !fb.daisExists && !fb.daisDrawn && !fb.sealDrawn && fb.walls && errs.length === 0;
   if (!pass) bad.push('fallback');
   console.log(`fallback: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ fb, errs })}`);

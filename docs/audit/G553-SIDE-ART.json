@@ -1,0 +1,274 @@
+{
+  "at": "2026-12-07T07:57:16.008Z",
+  "base": "http://127.0.0.1:8123",
+  "cases": [
+    {
+      "id": "firefly",
+      "parent": "bamboo",
+      "pass": true,
+      "first": {
+        "artChapter": "bamboo",
+        "specKey": "sp_firefly:1",
+        "floorTex": "a949a6eb-b20a-45ad-815d-a4c2ab987bf9",
+        "wallKeys": [
+          "bambooWall"
+        ],
+        "guide": "bambooHermit",
+        "props": [
+          {
+            "t": "guide",
+            "tex": "bambooHermit"
+          }
+        ]
+      },
+      "firstChecks": {
+        "art": true,
+        "floorLoaded": true,
+        "floorExists": true,
+        "wall": true,
+        "guide": true,
+        "errs": true
+      },
+      "treasure": {
+        "jumped": true,
+        "got": {
+          "room": "treasure",
+          "tex": "bambooChest",
+          "scale": 1.7
+        },
+        "want": "bambooChest",
+        "pass": true
+      },
+      "shrine": {
+        "jumped": true,
+        "got": {
+          "room": "shrine",
+          "tex": "bambooShrine",
+          "scale": 1.35
+        },
+        "want": "bambooShrine",
+        "pass": true
+      },
+      "shop": {
+        "jumped": true,
+        "got": {
+          "room": "shop",
+          "tex": "bambooShop",
+          "scale": 1.5
+        },
+        "want": "bambooShop",
+        "pass": true
+      },
+      "boss": {
+        "room": "boss",
+        "dais": "bossDaisBamboo",
+        "seal": "bossSealTrial",
+        "floorOk": true,
+        "pass": true
+      }
+    },
+    {
+      "id": "cellar",
+      "parent": "fort",
+      "pass": true,
+      "first": {
+        "artChapter": "fort",
+        "specKey": "sp_cellar:1",
+        "floorTex": "425c259d-4c1e-46c1-b826-f56e85b0485e",
+        "wallKeys": [
+          "fortWall"
+        ],
+        "guide": "villager",
+        "props": [
+          {
+            "t": "guide",
+            "tex": "villager"
+          }
+        ]
+      },
+      "firstChecks": {
+        "art": true,
+        "floorLoaded": true,
+        "floorExists": true,
+        "wall": true,
+        "guide": true,
+        "errs": true
+      },
+      "boss": {
+        "room": "boss",
+        "dais": "bossDaisFort",
+        "seal": "bossSealTrial",
+        "floorOk": true,
+        "pass": true
+      }
+    },
+    {
+      "id": "caravan",
+      "parent": "desert",
+      "pass": true,
+      "first": {
+        "artChapter": "desert",
+        "specKey": "sp_caravan:1",
+        "floorTex": "a7dfd95a-6f54-4fe7-b6e8-d9752f349ee9",
+        "wallKeys": [
+          "desertWall"
+        ],
+        "guide": "desertNomad",
+        "props": [
+          {
+            "t": "guide",
+            "tex": "desertNomad"
+          }
+        ]
+      },
+      "firstChecks": {
+        "art": true,
+        "floorLoaded": true,
+        "floorExists": true,
+        "wall": true,
+        "guide": true,
+        "errs": true
+      },
+      "treasure": {
+        "jumped": true,
+        "got": {
+          "room": "treasure",
+          "tex": "desertChest",
+          "scale": 1.7
+        },
+        "want": "desertChest",
+        "pass": true
+      },
+      "boss": {
+        "room": "boss",
+        "dais": "bossDaisDesert",
+        "seal": "bossSealTrial",
+        "floorOk": true,
+        "pass": true
+      }
+    },
+    {
+      "id": "ship",
+      "parent": "sunken",
+      "pass": true,
+      "first": {
+        "artChapter": "sunken",
+        "specKey": "sp_ship:1",
+        "floorTex": "1380f5d9-32b9-4780-843b-5894b8b8dccc",
+        "wallKeys": [
+          "sunkenWall"
+        ],
+        "guide": "mireKeeper",
+        "props": [
+          {
+            "t": "guide",
+            "tex": "mireKeeper"
+          }
+        ]
+      },
+      "firstChecks": {
+        "art": true,
+        "floorLoaded": true,
+        "floorExists": true,
+        "wall": true,
+        "guide": true,
+        "errs": true
+      },
+      "boss": {
+        "room": "boss",
+        "dais": "bossDaisSunken",
+        "seal": "bossSealTrial",
+        "floorOk": true,
+        "pass": true
+      }
+    },
+    {
+      "id": "forge",
+      "parent": "lava",
+      "pass": true,
+      "first": {
+        "artChapter": "lava",
+        "specKey": "sp_forge:1",
+        "floorTex": "36637641-fa5f-44d6-b952-295fdd92ff88",
+        "wallKeys": [
+          "lavaWall"
+        ],
+        "guide": "volcanoSmith",
+        "props": [
+          {
+            "t": "brazier",
+            "tex": "forgeBrazier"
+          },
+          {
+            "t": "guide",
+            "tex": "volcanoSmith"
+          }
+        ]
+      },
+      "firstChecks": {
+        "art": true,
+        "floorLoaded": true,
+        "floorExists": true,
+        "wall": true,
+        "guide": true,
+        "errs": true
+      },
+      "boss": {
+        "room": "boss",
+        "dais": "bossDaisLava",
+        "seal": "bossSealTrial",
+        "floorOk": true,
+        "pass": true
+      }
+    },
+    {
+      "id": "epilogue",
+      "parent": "final",
+      "pass": true,
+      "first": {
+        "artChapter": "final",
+        "specKey": "sp_epilogue:1",
+        "floorTex": "4b8bf2ad-202d-4002-9332-b6200f9cb9ca",
+        "wallKeys": [
+          "skyWall"
+        ],
+        "guide": "villager",
+        "props": [
+          {
+            "t": "guide",
+            "tex": "villager"
+          }
+        ]
+      },
+      "firstChecks": {
+        "art": true,
+        "floorLoaded": true,
+        "floorExists": true,
+        "wall": true,
+        "guide": true,
+        "errs": true
+      },
+      "boss": {
+        "room": "boss",
+        "dais": "bossDaisSky",
+        "seal": "bossSealTrial",
+        "floorOk": true,
+        "pass": true
+      }
+    }
+  ],
+  "hidden": {
+    "pass": true,
+    "f": {
+      "artChapter": null,
+      "floorTex": "1e0c3f8e-83e9-4b0e-8810-4a61502a78f1",
+      "wallKeys": []
+    },
+    "boss": {
+      "dais": "bossDaisSky",
+      "seal": "bossSealTrial"
+    },
+    "errs": []
+  },
+  "allPass": true
+}

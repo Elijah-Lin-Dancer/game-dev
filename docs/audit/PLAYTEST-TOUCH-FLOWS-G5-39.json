@@ -50,7 +50,7 @@
             "won": false,
             "hp": 20,
             "player": [
-              80,
+              688,
               416
             ],
             "guide": false,
@@ -67,8 +67,8 @@
           "open": false,
           "panel": false,
           "talents": 1,
-          "hp": 18,
-          "max": 18
+          "hp": 20,
+          "max": 20
         }
       },
       "shop": {
@@ -117,7 +117,7 @@
       "wareTap": {
         "ware": {
           "x": 316,
-          "y": 254,
+          "y": 256,
           "interactive": false,
           "key": "wBigSword"
         },
@@ -138,11 +138,11 @@
         "won": false,
         "hp": 20,
         "player": [
-          80,
+          688,
           416
         ],
         "guide": false,
-        "waitMs": 664
+        "waitMs": 695
       }
     },
     {
@@ -163,18 +163,18 @@
           416
         ],
         "during": [
-          427,
+          434,
           416
         ],
         "release": [
-          432,
+          438,
           416
         ],
         "after": [
-          432,
+          438,
           416
         ],
-        "moved": 43,
+        "moved": 50,
         "drift": 0
       },
       "talent": {
@@ -209,14 +209,14 @@
           "open": false,
           "panel": false,
           "talents": 1,
-          "hp": 20,
-          "max": 20
+          "hp": 19,
+          "max": 19
         }
       },
       "shop": {
         "vendor": {
-          "x": 440,
-          "y": 200,
+          "x": 298,
+          "y": 106,
           "w": 96,
           "h": 96
         },
@@ -258,8 +258,8 @@
       },
       "wareTap": {
         "ware": {
-          "x": 396,
-          "y": 238,
+          "x": 254,
+          "y": 143,
           "interactive": false,
           "key": "wBigSword"
         },
@@ -284,7 +284,7 @@
           416
         ],
         "guide": false,
-        "waitMs": 670
+        "waitMs": 581
       }
     },
     {
@@ -305,18 +305,18 @@
           416
         ],
         "during": [
-          422,
+          424,
           416
         ],
         "release": [
-          426,
+          429,
           416
         ],
         "after": [
-          426,
+          429,
           416
         ],
-        "moved": 38,
+        "moved": 40,
         "drift": 0
       },
       "talent": {
@@ -351,14 +351,14 @@
           "open": false,
           "panel": false,
           "talents": 1,
-          "hp": 19,
-          "max": 19
+          "hp": 20,
+          "max": 20
         }
       },
       "shop": {
         "vendor": {
-          "x": 264,
-          "y": 216,
+          "x": 536,
+          "y": 106,
           "w": 96,
           "h": 96
         },
@@ -366,7 +366,7 @@
           "open": true,
           "coins": 100,
           "opts": [
-            "武器 · 魔杖 · 10 金币",
+            "武器 · 巨剑 · 10 金币",
             "回血 +6 · 4 金币",
             "钥匙 ×1 · 5 金币（本局持有 0）",
             "离开"
@@ -400,10 +400,10 @@
       },
       "wareTap": {
         "ware": {
-          "x": 220,
-          "y": 258,
+          "x": 492,
+          "y": 145,
           "interactive": false,
-          "key": "wWand"
+          "key": "wBigSword"
         },
         "opened": {
           "open": true,
@@ -426,7 +426,7 @@
           416
         ],
         "guide": false,
-        "waitMs": 636
+        "waitMs": 697
       }
     }
   ],

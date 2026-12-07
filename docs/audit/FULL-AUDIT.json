@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-07T02:54:50.105Z",
+  "startedAt": "2026-12-07T07:50:36.986Z",
   "stages": [
     {
       "chapter": "bamboo",
@@ -351,7 +351,7 @@
         "6:shop",
         "7:boss"
       ],
-      "textures": 20,
+      "textures": 19,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -417,7 +417,7 @@
         "6:shop",
         "7:boss"
       ],
-      "textures": 20,
+      "textures": 19,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -516,7 +516,7 @@
         "6:shop",
         "7:boss"
       ],
-      "textures": 20,
+      "textures": 19,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -582,7 +582,7 @@
         "6:shrine",
         "7:boss"
       ],
-      "textures": 19,
+      "textures": 20,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -615,7 +615,7 @@
         "6:shrine",
         "7:boss"
       ],
-      "textures": 20,
+      "textures": 19,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -648,7 +648,7 @@
         "6:shrine",
         "7:boss"
       ],
-      "textures": 20,
+      "textures": 19,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -681,7 +681,7 @@
         "6:shrine",
         "7:boss"
       ],
-      "textures": 19,
+      "textures": 20,
       "roomsVisited": 8,
       "roomTypes": [
         "battle",
@@ -1220,7 +1220,7 @@
         "1:battle",
         "2:boss"
       ],
-      "textures": 20,
+      "textures": 21,
       "roomsVisited": 3,
       "roomTypes": [
         "battle",
@@ -1320,7 +1320,7 @@
         "1:battle",
         "2:boss"
       ],
-      "textures": 20,
+      "textures": 21,
       "roomsVisited": 3,
       "roomTypes": [
         "battle",
@@ -1346,7 +1346,7 @@
         "4:battle",
         "5:boss"
       ],
-      "textures": 20,
+      "textures": 21,
       "roomsVisited": 6,
       "roomTypes": [
         "battle",
@@ -1374,7 +1374,7 @@
         "3:battle",
         "4:boss"
       ],
-      "textures": 20,
+      "textures": 21,
       "roomsVisited": 5,
       "roomTypes": [
         "battle",
@@ -1403,7 +1403,7 @@
         "5:battle",
         "6:boss"
       ],
-      "textures": 21,
+      "textures": 20,
       "roomsVisited": 7,
       "roomTypes": [
         "battle",
@@ -1432,7 +1432,7 @@
         "3:battle",
         "4:boss"
       ],
-      "textures": 20,
+      "textures": 21,
       "roomsVisited": 5,
       "roomTypes": [
         "battle",
@@ -1459,7 +1459,7 @@
         "3:battle",
         "4:boss"
       ],
-      "textures": 21,
+      "textures": 22,
       "roomsVisited": 5,
       "roomTypes": [
         "battle",
@@ -1487,7 +1487,7 @@
         "4:battle",
         "5:boss"
       ],
-      "textures": 22,
+      "textures": 21,
       "roomsVisited": 6,
       "roomTypes": [
         "battle",
@@ -1515,7 +1515,7 @@
         "3:battle",
         "4:boss"
       ],
-      "textures": 21,
+      "textures": 22,
       "roomsVisited": 5,
       "roomTypes": [
         "battle",
@@ -4113,7 +4113,7 @@
     }
   ],
   "errors": [],
-  "finishedAt": "2026-12-07T02:57:21.634Z",
+  "finishedAt": "2026-12-07T07:52:27.728Z",
   "summary": {
     "stagesExpected": 49,
     "stagesRun": 49,
