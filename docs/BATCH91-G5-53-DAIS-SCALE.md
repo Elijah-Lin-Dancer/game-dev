@@ -2,7 +2,9 @@
 
 ## 结论
 
-飞书归档：<待回填>
+飞书归档：https://my.feishu.cn/file/IIf5bAIr7ofOLYxbtDlccIN4nnc
+
+对照图：https://my.feishu.cn/file/AYxSbhcJyo3bXLxD3Fqcsu9kn4c
 
 Boss 石台原来 `1.2×`，256 源图在 640×360 逻辑画布上是 **307px（占宽 48%）**，960 视口下铺开约 460px，接近半屏。Boss 的起手预警、弹幕和脚下花纹全压在一起。这批收到 `0.85×`（**218px / 34%**，960 视口约 327px），符印同步从 `1.6×` 收到 `1.0×`（128px / 192px）。碰撞、刷怪、Boss 数值一律没动——这两层本来就不占格子。
 
@@ -53,4 +55,5 @@ Boss 石台原来 `1.2×`，256 源图在 640×360 逻辑画布上是 **307px（
 
 ## 线上
 
-<待回填>
+- 部署：`game.75a4dc82.js` / SW `na-b18-de010b58`（Pages 已换新）。
+- 复核：`BASE_URL=https://elijah-lin-dancer.github.io/game-dev SKIP_FALLBACK=1 node tools/probe_boss_lazy.mjs` → **6/6 + 试炼 PASS**，线上每章石台 `daisScale=0.85`、符印 `sealScale=1`，贴图存在且已绘制；截图 `docs/revamp/playtest/pages/g553-out-*-boss-960.png`。
