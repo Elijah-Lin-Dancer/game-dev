@@ -1,8 +1,9 @@
 # BATCH100 / G5-62 商店售罄：买空三件货，货架空出来、摊主收摊
 
-飞书报告：TBD
-飞书买空前/后对照：TBD
-飞书实拍：960 TBD；640 TBD
+飞书报告：https://my.feishu.cn/file/Xq4zbu2fCodPhqxx1CTc5SrPnhK
+飞书买空前/后对照：https://my.feishu.cn/file/CijHbuWNJof95kxPMHCcBaLxnDg
+飞书五章售罄对照：https://my.feishu.cn/file/ZM9bbB7B2olKpKxEFI2cqxbVnIb
+飞书实拍：960 https://my.feishu.cn/file/AhecbuYFRoJZ5kxpqf3cle4Fnde；640 https://my.feishu.cn/file/KvAWbMBDToxXx1xHZINcHXpJnEf
 
 ## 结论
 
@@ -20,6 +21,10 @@ BATCH99 把价签摆上货架后，暴露出一个旧逻辑问题：**同一件�
 ![竹棚茶摊买空前/后](revamp/g5-3d/g562-sold-before-after.png)
 
 左侧是 BATCH99 的三枚价签，右侧是本批买空后的三枚「售罄」牌：货图让位给空位，摊主和吊牌同时压暗。
+
+五章同尺度售罄对照：
+
+![五章售罄对照](revamp/g5-3d/g562-sold-compare.png)
 
 ## 实现
 
@@ -90,6 +95,7 @@ BATCH99 把价签摆上货架后，暴露出一个旧逻辑问题：**同一件�
 ## 线上
 
 - Pages：`https://elijah-lin-dancer.github.io/game-dev/`
-- 线上版本：TBD
-- 线上复核：TBD
-- 部署后轮询：TBD
+- 线上版本：`game.c64f0f51.js` / `assets.a77b2928.js` / SW `na-b18-a4a97da1`
+- 线上复核：常规商店 **5/5 PASS**（三价签 `priceTag10/4/5`、`dx 0 / dy 20`）；买空 **5/5 PASS**（三枚 `priceTagSold`、摊主 `0.72`、吊牌 `0.55`、面板只剩「离开」）
+- 证据：`docs/audit/PLAYTEST-SHOP-G5-62-PAGES.json`、`docs/audit/PLAYTEST-SHOP-SOLD-G5-62-PAGES.json`；`docs/revamp/playtest/pages/g562-*-shop-960.png`、`g562-*-sold-960.png`
+- 部署后轮询：`index.html` 与 `sw.js` 均已切到上述版本
