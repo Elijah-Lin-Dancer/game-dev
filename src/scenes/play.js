@@ -96,6 +96,17 @@ const BOSS_ART_FILE = {
   bossSealSunken: 'boss-seal-sunken', bossSealLava: 'boss-seal-lava', bossSealSky: 'boss-seal-sky', bossSealTrial: 'boss-seal-trial',
 };
 
+/* G5-52：支线（sp_*）的 chapterId 是伪 id，所有按 chapterId 取美术的地方都会落到通用件。
+ * 这里解析出一个「美术身份」：主线就是自己；有母章的支线沿用母章；
+ * 隐藏关 / 条件关没有母章，返回 null，继续走 theme 兜底（通用件、试炼印）。
+ * 注意：难度、数值、奖励一律仍按真实 chapterId 判定，不要拿美术身份去改平衡。 */
+function artChapterOf(spec) {
+  if (!spec) return null;
+  if (TERRAIN_KIT[spec.chapterId]) return spec.chapterId;
+  const parent = spec.special && spec.special.chapter;
+  return parent && TERRAIN_KIT[parent] ? parent : null;
+}
+
 function bossDaisKeyFor(spec) {
   if (!spec) return null;
   if (BOSS_DAIS[spec.chapterId]) return BOSS_DAIS[spec.chapterId];
@@ -155,8 +166,8 @@ export class Play extends Phaser.Scene {
 
   preload() {
     const spec = this._bootSpec;
-    const id = spec && spec.chapterId;
-    // G5-50：章节地面板按章懒加载
+    const id = artChapterOf(spec);
+    // G5-50：章节地面板按章懒加载（G5-52 起支线按母章的美术身份取）
     const kit = id ? TERRAIN_KIT[id] : null;
     if (kit && !this.textures.exists(kit.floor)) {
       const inline = window.__SINGLE__ && window.ASSET_DATA && window.ASSET_DATA.floors
@@ -219,6 +230,7 @@ export class Play extends Phaser.Scene {
       ? Math.max(0, Math.round(Number(this.spec.special.braziers) || 0)) : 0;
     this.braziersLit = 0;
     this.chapterTheme = this.spec ? this.spec.chapter.theme : null;
+    this.artChapter = artChapterOf(this.spec);
     this.cycle = this.meta.cycle;
     this.talking = false;
     this.panelOpen = false;
@@ -719,7 +731,7 @@ export class Play extends Phaser.Scene {
       ? (THEME_SET.indexOf(this.chapterTheme) >= 0 ? this.chapterTheme : 'dungeon')
       : ((room.isBoss || room.idx >= Math.ceil(this.roomTotal / 2) || this.cycle >= 2) ? 'dungeon' : 'field');
     this.theme = theme;
-    const kit = this.spec ? (TERRAIN_KIT[this.spec.chapterId] || null) : null;
+    const kit = this.artChapter ? (TERRAIN_KIT[this.artChapter] || null) : null;
     const fortTerrain = !!kit;
     // 懒加载失败（离线首进/网络抖动）时地板退回通用石砖，墙体与阴影仍用章节件
     const kitFloorReady = !!kit && this.textures.exists(kit.floor);
@@ -1052,7 +1064,7 @@ export class Play extends Phaser.Scene {
     // 批 12A：熔岩地心 —— 灼烧地裂 + 火雨预警
     if (press.indexOf('burn') >= 0) {
       // 有专属地形套件的章节（熔岩）地裂要压暗一档，否则在暗岩板上过亮
-      const hasKit = !!(this.spec && TERRAIN_KIT[this.spec.chapterId]);
+      const hasKit = !!this.artChapter;
       for (let i = 0; i < 3; i++) {
         let x = 0, y = 0, ok = false;
         for (let tries = 0; tries < 30 && !ok; tries++) {
@@ -1652,8 +1664,8 @@ export class Play extends Phaser.Scene {
     // 第一间一定有引路人（开局就把规则讲清楚）
     // G5-20：兰竹 / 沙海 / 沉水 / 熔岩各用既有群系 NPC 立绘；其他章节仍回退 villager。
     // G5-34：旧堡首房也按真实进门相机落屏，避免引路人被推到屏幕下方。
-    const guideProfile = this.spec ? GUIDE_PROFILE[this.spec.chapterId] : null;
-    const fortRoom = this.spec && this.spec.chapterId === 'fort';
+    const guideProfile = this.artChapter ? GUIDE_PROFILE[this.artChapter] : null;
+    const fortRoom = this.artChapter === 'fort';
     // G5-28：主线旧堡与 cellar / fists 这类旧堡主题特殊关都补地面杂物；gate / rest 仍走 fortTheme 判定。
     const fortTheme = this.spec && this.spec.chapter && this.spec.chapter.theme === 'fort';
     if (room.idx === 0) {
@@ -1671,10 +1683,10 @@ export class Play extends Phaser.Scene {
 
     const t = room.type || 'battle';
     // G5-7 的旧堡专属摆件只应作用于 fort；其他章节的 rest / gate 仍用通用件。
-    const lavaRoom = this.spec && this.spec.chapterId === 'lava';
-    const sunkenRoom = this.spec && this.spec.chapterId === 'sunken';
-    const desertRoom = this.spec && this.spec.chapterId === 'desert';
-    const bambooRoom = this.spec && this.spec.chapterId === 'bamboo';
+    const lavaRoom = this.artChapter === 'lava';
+    const sunkenRoom = this.artChapter === 'sunken';
+    const desertRoom = this.artChapter === 'desert';
+    const bambooRoom = this.artChapter === 'bamboo';
 
     if (t === 'treasure') {
       // 宝箱是 48×48 的大件；G5-35 起按真实进门相机把整件压进 HUD 以下与屏幕左右边内。
@@ -1737,7 +1749,7 @@ export class Play extends Phaser.Scene {
 
     if (t === 'shrine') {
       // G5-11：沙漠 / 沉水神殿专属石龛；G5-38：补竹林竹龛与熔岩熔芯龛。旧堡 / 终章仍回退通用雕像。
-      const shrine = this.spec ? SHRINE_PROFILE[this.spec.chapterId] : null;
+      const shrine = this.artChapter ? SHRINE_PROFILE[this.artChapter] : null;
       // G5-35：石龛是大件，按真实进门相机整件落屏；96×128 的三件高度不同，尺寸分开传。
       const spot = shrine
         ? this.findRoomPropSpot(room, fromDir, shrine.w, shrine.h, { needReach: true, padTop: shrine.h > 100 ? 2 : 4 })
@@ -2285,7 +2297,7 @@ export class Play extends Phaser.Scene {
     if (p.kind === 'npc') {
       const npc = (this.story.npc || {})[p.type] || { name: '陌生人', lines: ['……'] };
       const seen = this.meta && this.meta.kills > 0;
-      const guideProfile = p.type === 'guide' && this.spec ? GUIDE_PROFILE[this.spec.chapterId] : null;
+      const guideProfile = p.type === 'guide' && this.artChapter ? GUIDE_PROFILE[this.artChapter] : null;
       const guideName = guideProfile ? guideProfile.name : npc.name;
       const lines = seen && npc.repeat
         ? [npc.repeat]
@@ -2487,8 +2499,8 @@ export class Play extends Phaser.Scene {
     }));
     options.push({ label: (this.story.ui || {}).leave || '离开', act: () => {} });
     // G5-16：沙海行商有柜台 / 布棚，不能再沿用通用「把三件货摆在地上」的文案。
-    const desertShop = this.spec && this.spec.chapterId === 'desert';
-    const bambooShop = this.spec && this.spec.chapterId === 'bamboo';
+    const desertShop = this.artChapter === 'desert';
+    const bambooShop = this.artChapter === 'bamboo';
     const shopTitle = desertShop ? '沙海行商' : bambooShop ? '竹棚茶摊' : (R.name || '商店');
     const shopText = desertShop
       ? '沙海的风很大，三件货摆在台上，价钱写在木牌上，不还价。'
@@ -2525,7 +2537,7 @@ export class Play extends Phaser.Scene {
   /* 篝火：付 2 金币回 6 血，一间一次 */
   openRest(p) {
     const R = (this.story.rooms || {}).rest || {};
-    const bambooRest = this.spec && this.spec.chapterId === 'bamboo';
+    const bambooRest = this.artChapter === 'bamboo';
     const restName = bambooRest ? '竹炉茶灶' : (R.name || '篝火');
     const restText = bambooRest ? '茶灶还热着，坐一会儿再走。' : (R.text || '火还在烧，坐一会儿再走。');
     const restSpent = bambooRest ? '茶灶凉了，坐不下了' : (R.spent || '已经休息过了');
