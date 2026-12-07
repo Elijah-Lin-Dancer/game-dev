@@ -2,9 +2,9 @@
 
 ## 结论
 
-飞书归档：（待回填）
+飞书归档：https://my.feishu.cn/file/ZUWJbB0cDobzxqx20Iec1ZRQn3f
 
-对照图：（待回填）
+对照图：https://my.feishu.cn/file/AYNDbTK1VoCp0hxh1V7c8xX2nXr
 
 沙海遗迹、沉水神殿这两条最长的 8 房主线，之前一路打到底没有回血点：沙海靠第 7 房商店买 4 金币的回血，沉水连商店都没有，只能硬扛双精英。这批用章节级字段 `restAt` 把固定位置的一间战斗房换成休息房，**房数、Boss 位置、关卡总数都不变**，只把节奏从「8 连战」改成「7 战 + 1 歇」。
 
@@ -80,4 +80,5 @@ if (restAt !== null && tpl[restAt] === 'battle') tpl[restAt] = 'rest';
 
 ## 线上
 
-（待 Pages 部署后回填）
+- 部署：`game.5bbfdc18.js` / `assets.e62a03f4.js` / SW `na-b18-27a86c9f`，Pages 已换新（`index.html` 与 `sw.js` 探针均命中）。
+- 复核：`BASE_URL=https://elijah-lin-dancer.github.io/game-dev node tools/probe_rest_art.mjs` → **3/3 支线 + 5/5 主章 PASS**，线上截图 `docs/revamp/playtest/pages/g555-*.png`（沙海第 4/8 房、沉水第 3/8 房均拍到干净房间图）。
