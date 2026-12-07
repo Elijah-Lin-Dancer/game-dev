@@ -1846,15 +1846,18 @@ export class Play extends Phaser.Scene {
           : sunkenRoom ? (o.kind === 'key' ? 1.4 : 1.2)
             : (o.kind === 'key' ? 1.8 : 1.5))
         : (o.kind === 'key' ? 2.6 : 2);
-        const spr = this.add.image(x, y, o.icon, o.frame || 0).setScale(iconScale).setDepth(3);
-        this.tweens.add({ targets: spr, y: y - 5, duration: 620, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+        const sold = !!o.sold;
+        const spr = this.add.image(x, y, o.icon, o.frame || 0).setScale(iconScale).setDepth(3).setVisible(!sold);
+        if (!sold) this.tweens.add({ targets: spr, y: y - 5, duration: 620, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
         // G5-61：货架价签挂在图标下沿，和货一起做 5px 浮动；价格不进交互，只做读价。
-        const tagY = y + (shelfShop ? 20 : 22);
-        const tag = this.add.image(x, tagY, `priceTag${o.price}`, 0).setScale(1.15).setDepth(2.9);
-        this.tweens.add({ targets: tag, y: tagY - 5, duration: 620, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-        const shelf = { kind: 'shelf', type: o.kind, spr, tag, x, y, used: false, offer: o };
+        // G5-62：卖掉的货保留空位与「售罄」牌，重进房间也不刷新库存。
+        const tagY = sold ? y : y + (shelfShop ? 20 : 22);
+        const tag = this.add.image(x, tagY, sold ? 'priceTagSold' : `priceTag${o.price}`, 0).setScale(1.15).setDepth(2.9);
+        if (!sold) this.tweens.add({ targets: tag, y: tagY - 5, duration: 620, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+        const shelf = { kind: 'shelf', type: o.kind, spr, tag, x, y, tagY, used: sold, sold, offer: o };
         this.props.push(shelf);
       });
+      if (room.shopStock.every((o) => o.sold)) this.markShopSold(room);
       return;
     }
 
@@ -2373,6 +2376,7 @@ export class Play extends Phaser.Scene {
     let best = null, bd = maxDist;
     for (const p of this.props) {
       if (p.kind === 'sign') continue;
+      if (p.kind === 'shelf' && p.sold) continue;
       if (p.used && p.kind === 'event' && p.type !== 'vendor') continue;
       const d = Phaser.Math.Distance.Between(p.spr.x, p.spr.y, this.player.x, this.player.y);
       if (d < bd) { bd = d; best = p; }
@@ -2388,6 +2392,7 @@ export class Play extends Phaser.Scene {
     const inside = [];
     for (const p of this.props || []) {
       if (!p.spr || !p.spr.active || p.kind === 'sign') continue;
+      if (p.kind === 'shelf' && p.sold) continue;
       const b = p.spr.getBounds();
       if (sx < b.x - 8 || sx > b.right + 8 || sy < b.y - 8 || sy > b.bottom + 8) continue;
       inside.push({ p, d: Phaser.Math.Distance.Between(this.player.x, this.player.y, p.spr.x, p.spr.y - 10) });
@@ -2602,21 +2607,57 @@ export class Play extends Phaser.Scene {
     if (p.type === 'shrine' || p.type === 'curse') p.spr.setTint(0x777777);
   }
 
-  /* 商店：三件货明码标价，金币不足 buy() 会提示且不扣钱 */
+  /* G5-62：卖掉一件货后把货架空出来，牌子换成「售罄」；三件全卖光再把摊主 / 吊牌压暗。
+     状态写在 offer.sold 上，房间对象在本次探索内复用，重进同一商店不会刷新库存。 */
+  sellShelf(shelf) {
+    if (!shelf || shelf.sold) return;
+    shelf.sold = true;
+    shelf.used = true;
+    if (shelf.offer) shelf.offer.sold = true;
+    if (shelf.spr) {
+      this.tweens.killTweensOf(shelf.spr);
+      shelf.spr.setVisible(false);
+    }
+    if (shelf.tag) {
+      this.tweens.killTweensOf(shelf.tag);
+      shelf.tag.setTexture('priceTagSold').setY(shelf.y);
+    }
+    if (this.room && this.room.shopStock && this.room.shopStock.every((o) => o.sold)) {
+      this.markShopSold(this.room);
+    }
+  }
+
+  markShopSold(room) {
+    room.shopSold = true;
+    const vendor = room.vendorProp;
+    if (vendor && vendor.spr) {
+      vendor.spr.setTint(0x8f8a80);
+      vendor.spr.setAlpha(0.72);
+    }
+    const sign = this.props.find((x) => x.kind === 'sign');
+    if (sign && sign.spr) sign.spr.setAlpha(0.55);
+  }
+
+  /* 商店：三件货明码标价，金币不足 buy() 会提示且不扣钱；卖掉的不再出现在面板里 */
   openShop(p) {
     const R = (this.story.rooms || {}).shop || {};
     const stock = this.room.shopStock || [];
-    const options = stock.map((o) => ({
+    const available = stock.filter((o) => !o.sold);
+    const options = available.map((o) => ({
       label: `${o.label} · ${o.price} 金币${o.kind === 'key' ? '（本局持有 ' + this.keyCount + '）' : ''}`,
-      act: () => this.buy(o.price, () => {
-        if (o.kind === 'weapon') this.dropItem(p.spr.x + 28, p.spr.y - 4, 'weapon', null, o.id);
-        else if (o.kind === 'heal') this.heal(6);
-        else {
-          this.keyCount += 1;
-          this.floatText(this.player.x, this.player.y - 24, '钥匙 +1', '#ffd479');
-          this.sfx.bonus.play({ rate: 1.1, volume: 0.8 });
-        }
-      }),
+      act: () => {
+        const shelf = this.props.find((x) => x.kind === 'shelf' && !x.sold && x.offer === o);
+        const ok = this.buy(o.price, () => {
+          if (o.kind === 'weapon') this.dropItem(p.spr.x + 28, p.spr.y - 4, 'weapon', null, o.id);
+          else if (o.kind === 'heal') this.heal(6);
+          else {
+            this.keyCount += 1;
+            this.floatText(this.player.x, this.player.y - 24, '钥匙 +1', '#ffd479');
+            this.sfx.bonus.play({ rate: 1.1, volume: 0.8 });
+          }
+        });
+        if (ok && shelf) this.sellShelf(shelf);
+      },
     }));
     options.push({ label: (this.story.ui || {}).leave || '离开', act: () => {} });
     // G5-16：沙海行商有柜台 / 布棚，不能再沿用通用「把三件货摆在地上」的文案。
@@ -2632,6 +2673,10 @@ export class Play extends Phaser.Scene {
     };
     const shopTitle = SHOP_NAME[this.artChapter] || R.name || '商店';
     const shopText = SHOP_TEXT[this.artChapter] || R.text || '三件货，明码标价，银货两讫。';
+    if (!available.length) {
+      this.showPanel(shopTitle, (R.soldText || '摊主把空货架收了收：今日就这些了。'), options, p);
+      return;
+    }
     this.showPanel(shopTitle, shopText, options, p);
   }
 
@@ -2851,11 +2896,12 @@ export class Play extends Phaser.Scene {
   buy(cost, effect) {
     if (this.coins < cost) {
       this.floatText(this.player.x, this.player.y - 24, '金币不足', '#ff8a7a');
-      return;
+      return false;
     }
     this.coins -= cost;
     effect();
     this.sfx.coin.play({ rate: 0.9 });
+    return true;
   }
 
   sacrifice() {

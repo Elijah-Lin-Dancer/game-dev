@@ -1,0 +1,339 @@
+{
+  "vp": 960,
+  "base": "http://127.0.0.1:8123",
+  "page": "/web/game.html",
+  "single": true,
+  "cases": [
+    {
+      "ch": "fort",
+      "pass": true,
+      "planChecks": {
+        "rooms": 7,
+        "shopAt": 1
+      },
+      "got": {
+        "room": "shop",
+        "tex": "fortShop",
+        "scale": 1.622039361054017,
+        "shelves": 3,
+        "shelfTags": [
+          {
+            "tex": "priceTag10",
+            "dx": 0,
+            "dy": 20,
+            "inView": true
+          },
+          {
+            "tex": "priceTag4",
+            "dx": 0,
+            "dy": 20,
+            "inView": true
+          },
+          {
+            "tex": "priceTag5",
+            "dx": 0,
+            "dy": 20,
+            "inView": true
+          }
+        ],
+        "stock": [
+          "weapon",
+          "heal",
+          "key"
+        ],
+        "vendorX": 230,
+        "vendorY": 499,
+        "onScreen": true,
+        "sign": {
+          "tex": "shopSignFort",
+          "scale": 1.22,
+          "top": 374,
+          "bottom": 434,
+          "left": 200,
+          "right": 260,
+          "inView": true,
+          "aboveVendor": true
+        }
+      },
+      "panel": {
+        "title": "拾荒摊",
+        "body": "旧堡的拾荒人把捡来的家伙摆在车板上，价钱刻在铁牌上，不还价。",
+        "opts": [
+          "武器 · 巨剑 · 10 金币",
+          "回血 +6 · 4 金币",
+          "钥匙 ×1 · 5 金币（本局持有 0）",
+          "离开"
+        ]
+      },
+      "within": true,
+      "signOk": true,
+      "tagOk": true,
+      "errs": []
+    },
+    {
+      "ch": "desert",
+      "pass": true,
+      "planChecks": {
+        "rooms": 8,
+        "shopAt": 6
+      },
+      "got": {
+        "room": "shop",
+        "tex": "desertShop",
+        "scale": 1.3196667157329365,
+        "shelves": 3,
+        "shelfTags": [
+          {
+            "tex": "priceTag10",
+            "dx": 0,
+            "dy": 20,
+            "inView": true
+          },
+          {
+            "tex": "priceTag4",
+            "dx": 0,
+            "dy": 20,
+            "inView": true
+          },
+          {
+            "tex": "priceTag5",
+            "dx": 0,
+            "dy": 20,
+            "inView": true
+          }
+        ],
+        "stock": [
+          "weapon",
+          "heal",
+          "key"
+        ],
+        "vendorX": 538,
+        "vendorY": 499,
+        "onScreen": true,
+        "sign": {
+          "tex": "shopSignDesert",
+          "scale": 1.22,
+          "top": 394,
+          "bottom": 453,
+          "left": 508,
+          "right": 567,
+          "inView": true,
+          "aboveVendor": true
+        }
+      },
+      "panel": {
+        "title": "沙海行商",
+        "body": "沙海的风很大，三件货摆在台上，价钱写在木牌上，不还价。",
+        "opts": [
+          "武器 · 魔杖 · 10 金币",
+          "回血 +6 · 4 金币",
+          "钥匙 ×1 · 5 金币（本局持有 0）",
+          "离开"
+        ]
+      },
+      "within": true,
+      "signOk": true,
+      "tagOk": true,
+      "errs": []
+    },
+    {
+      "ch": "bamboo",
+      "pass": true,
+      "planChecks": {
+        "rooms": 6,
+        "shopAt": 3
+      },
+      "got": {
+        "room": "shop",
+        "tex": "bambooShop",
+        "scale": 1.5218930042453584,
+        "shelves": 3,
+        "shelfTags": [
+          {
+            "tex": "priceTag10",
+            "dx": 0,
+            "dy": 20,
+            "inView": true
+          },
+          {
+            "tex": "priceTag4",
+            "dx": 0,
+            "dy": 20,
+            "inView": true
+          },
+          {
+            "tex": "priceTag5",
+            "dx": 0,
+            "dy": 20,
+            "inView": true
+          }
+        ],
+        "stock": [
+          "weapon",
+          "heal",
+          "key"
+        ],
+        "vendorX": 538,
+        "vendorY": 499,
+        "onScreen": true,
+        "sign": {
+          "tex": "shopSignBamboo",
+          "scale": 1.22,
+          "top": 381,
+          "bottom": 440,
+          "left": 508,
+          "right": 567,
+          "inView": true,
+          "aboveVendor": true
+        }
+      },
+      "panel": {
+        "title": "竹棚茶摊",
+        "body": "竹棚里很静，三件货摆在竹台上，价钱写在竹牌上，不还价。",
+        "opts": [
+          "武器 · 苦无 · 10 金币",
+          "回血 +6 · 4 金币",
+          "钥匙 ×1 · 5 金币（本局持有 0）",
+          "离开"
+        ]
+      },
+      "within": true,
+      "signOk": true,
+      "tagOk": true,
+      "errs": []
+    },
+    {
+      "ch": "lava",
+      "pass": true,
+      "planChecks": {
+        "rooms": 10,
+        "shopAt": 7
+      },
+      "got": {
+        "room": "shop",
+        "tex": "lavaShop",
+        "scale": 1.3195133832836612,
+        "shelves": 3,
+        "shelfTags": [
+          {
+            "tex": "priceTag10",
+            "dx": 0,
+            "dy": 20,
+            "inView": true
+          },
+          {
+            "tex": "priceTag4",
+            "dx": 0,
+            "dy": 20,
+            "inView": true
+          },
+          {
+            "tex": "priceTag5",
+            "dx": 0,
+            "dy": 20,
+            "inView": true
+          }
+        ],
+        "stock": [
+          "weapon",
+          "heal",
+          "key"
+        ],
+        "vendorX": 538,
+        "vendorY": 499,
+        "onScreen": true,
+        "sign": {
+          "tex": "shopSignLava",
+          "scale": 1.22,
+          "top": 394,
+          "bottom": 453,
+          "left": 508,
+          "right": 567,
+          "inView": true,
+          "aboveVendor": true
+        }
+      },
+      "panel": {
+        "title": "熔渣铺",
+        "body": "柜台被炉火烤得发焦，三件货压在铁砣下，不还价。",
+        "opts": [
+          "武器 · 巨剑 · 10 金币",
+          "回血 +6 · 4 金币",
+          "钥匙 ×1 · 5 金币（本局持有 0）",
+          "离开"
+        ]
+      },
+      "within": true,
+      "signOk": true,
+      "tagOk": true,
+      "errs": []
+    },
+    {
+      "ch": "sunken",
+      "pass": true,
+      "planChecks": {
+        "rooms": 8,
+        "shopAt": 4
+      },
+      "got": {
+        "room": "shop",
+        "tex": "sunkenShop",
+        "scale": 1.5225510556637445,
+        "shelves": 3,
+        "shelfTags": [
+          {
+            "tex": "priceTag10",
+            "dx": 0,
+            "dy": 20,
+            "inView": true
+          },
+          {
+            "tex": "priceTag4",
+            "dx": 0,
+            "dy": 20,
+            "inView": true
+          },
+          {
+            "tex": "priceTag5",
+            "dx": 0,
+            "dy": 20,
+            "inView": true
+          }
+        ],
+        "stock": [
+          "weapon",
+          "heal",
+          "key"
+        ],
+        "vendorX": 538,
+        "vendorY": 499,
+        "onScreen": true,
+        "sign": {
+          "tex": "shopSignSunken",
+          "scale": 1.22,
+          "top": 381,
+          "bottom": 440,
+          "left": 508,
+          "right": 567,
+          "inView": true,
+          "aboveVendor": true
+        }
+      },
+      "panel": {
+        "title": "沉水货摊",
+        "body": "湿石板上的货用铜牌标价，水汽把字泡得发亮，不还价。",
+        "opts": [
+          "武器 · 苦无 · 10 金币",
+          "回血 +6 · 4 金币",
+          "钥匙 ×1 · 5 金币（本局持有 0）",
+          "离开"
+        ]
+      },
+      "within": true,
+      "signOk": true,
+      "tagOk": true,
+      "errs": []
+    }
+  ],
+  "allPass": true
+}

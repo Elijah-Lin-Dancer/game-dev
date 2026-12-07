@@ -1,5 +1,5 @@
 /* 自动生成：批 18 PWA 首屏缓存。改 tools/build.mjs 后重新构建。 */
-const CACHE = 'na-b18-4e29952b';
+const CACHE = 'na-b18-a4a97da1';
 const CORE = [
   './',
   './index.html',
@@ -31,8 +31,8 @@ const CORE = [
   './web/icons/icon-192.png',
   './web/icons/icon-512.png',
   './web/icons/icon-maskable-512.png',
-  './dist/assets.a42cb145.js',
-  './dist/game.906da823.js',
+  './dist/assets.a77b2928.js',
+  './dist/game.c64f0f51.js',
 ];
 const isAsset = (path) => path.endsWith('/manifest.json') || path.includes('/dist/') || path.includes('/web/');
 self.addEventListener('install', (event) => {
