@@ -1,8 +1,8 @@
 # BATCH98 / G5-60 五章摊位吊牌：摊主头顶的章色招牌
 
-飞书报告：待回填
-飞书对照图：待回填
-飞书实拍：待回填
+飞书报告：https://my.feishu.cn/file/KDXQbOIGJooSYZxt5nQcDlAJn4b
+飞书对照图：https://my.feishu.cn/file/CThRbtXvEoG9VSxBZEpcidIdnJe
+飞书实拍：960 https://my.feishu.cn/file/EZUbb6f7yoR816xM8YkcqMuEnUf；640 https://my.feishu.cn/file/Ojzrbvyy2ovknHxQBgjcvahOnng
 
 ## 结论
 
@@ -103,5 +103,6 @@ BATCH95 补完五章商店摊位后，五个摊位仍只有「摊主 + 三件货
 ## 线上
 
 - Pages：`https://elijah-lin-dancer.github.io/game-dev/`
-- 线上版本：待部署后回填
-- 线上复核：待部署后回填
+- 线上版本：`game.eb6c0609.js` / `assets.f9711558.js` / SW `na-b18-de924293`
+- 线上复核：**5/5 PASS**（五章商店 + 吊牌 `scale 1.22` / 四边在安全区 / 底边高于摊主）；证据 `docs/audit/PLAYTEST-SHOP-SIGN-G5-60-PAGES.json`、`docs/revamp/playtest/pages/g560-pages-*-shop-960.png`
+- 部署后轮询：`index.html` 与 `sw.js` 均已切到上述版本
