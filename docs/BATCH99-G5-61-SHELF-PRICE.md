@@ -1,8 +1,8 @@
 # BATCH99 / G5-61 货架价签：三件货的价格直接摆在图标下
 
-飞书报告：待回填
-飞书价签对照：待回填
-飞书实拍：待回填
+飞书报告：https://my.feishu.cn/file/WQvxbM0aqozf54xeevhcJlZWnKc
+飞书价签对照：https://my.feishu.cn/file/Xtc8bEX1powIeOx3INGcAnNVnBf
+飞书实拍：960 https://my.feishu.cn/file/BWflbEqRxolkCSxYaz8cO9PIn6f；640 https://my.feishu.cn/file/BDfsbX7nWopsfTxJYiFcV5IPnof
 
 ## 结论
 
@@ -89,5 +89,6 @@ BATCH98 给五个摊位挂了店招，但货架仍是「三个悬浮图标」：
 ## 线上
 
 - Pages：`https://elijah-lin-dancer.github.io/game-dev/`
-- 线上版本：待部署后回填
-- 线上复核：待部署后回填
+- 线上版本：`game.906da823.js` / `assets.a42cb145.js` / SW `na-b18-4e29952b`
+- 线上复核：**5/5 PASS**（三价签 `dx 0 / dy 20 / inView true`，纹理顺序 `priceTag10,priceTag4,priceTag5`）；证据 `docs/audit/PLAYTEST-SHELF-PRICE-G5-61-PAGES.json`、`docs/revamp/playtest/pages/g561-pages-*-shop-960.png`
+- 部署后轮询：`index.html` 与 `sw.js` 均已切到上述版本
