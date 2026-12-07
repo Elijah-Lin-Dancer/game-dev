@@ -64,6 +64,7 @@ const GUIDE_PROFILE = {
   desert: { asset: 'desertNomad', scale: 1.8, name: '沙婆阿砾', intro: '沙海的风会抹平脚印。' },
   sunken: { asset: 'mireKeeper', scale: 1.8, name: '守泽人阿芦', intro: '水底的声音慢半拍。' },
   lava: { asset: 'volcanoSmith', scale: 1.8, name: '熔匠赤砧', intro: '炉火只认铁，不认路。' },
+  fort: { asset: 'fortGuide', scale: 1.8, name: '守堡人老栓', intro: '墙根的风会割人，跟紧我的灯。' },
 };
 
 /* G5-21：各章 Boss 房中央的地面符印；只做视觉，不占用碰撞格。final 用 sky 星火环。
@@ -1685,7 +1686,7 @@ export class Play extends Phaser.Scene {
     }
 
     // 第一间一定有引路人（开局就把规则讲清楚）
-    // G5-20：兰竹 / 沙海 / 沉水 / 熔岩各用既有群系 NPC 立绘；其他章节仍回退 villager。
+    // G5-20：兰竹 / 沙海 / 沉水 / 熔岩各用既有群系 NPC 立绘；G5-58 旧堡补守堡人；其他章节仍回退 villager。
     // G5-34：旧堡首房也按真实进门相机落屏，避免引路人被推到屏幕下方。
     const guideProfile = this.artChapter ? GUIDE_PROFILE[this.artChapter] : null;
     const fortRoom = this.artChapter === 'fort';

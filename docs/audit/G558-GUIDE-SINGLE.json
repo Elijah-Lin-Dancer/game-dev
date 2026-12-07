@@ -1,0 +1,169 @@
+{
+  "vp": 960,
+  "base": "http://127.0.0.1:8123",
+  "page": "/web/game.html",
+  "single": true,
+  "cases": [
+    {
+      "ch": "bamboo",
+      "pass": true,
+      "got": {
+        "guide": {
+          "tex": "bambooHermit",
+          "scale": 1.8,
+          "x": 469,
+          "y": 639,
+          "onScreen": false,
+          "depth": 2.6390000000000002
+        },
+        "room": "battle",
+        "idx": 0
+      },
+      "framed": true,
+      "dlg": {
+        "name": "竹隐",
+        "lines": [
+          "雾里有脚步声，跟紧竹节。",
+          "你来得正好。这座地牢每天都会重新长出来一次。",
+          "往里走，清完怪门才开。到了最深处，你会碰到那只青蛙。",
+          "路上有些房间不打架：宝箱要一把钥匙才开，钥匙藏在精英身上；篝火能花两枚金币烤一烤；商店明码标价。",
+          "它半血之后会变脸——看到脚下亮起黄圈，别站着不动。"
+        ]
+      },
+      "guideOk": true,
+      "nameOk": true,
+      "roomOk": true,
+      "onScreen": true,
+      "errs": []
+    },
+    {
+      "ch": "desert",
+      "pass": true,
+      "got": {
+        "guide": {
+          "tex": "desertNomad",
+          "scale": 1.8,
+          "x": 228,
+          "y": 281,
+          "onScreen": true,
+          "depth": 2.281
+        },
+        "room": "battle",
+        "idx": 0
+      },
+      "framed": true,
+      "dlg": {
+        "name": "沙婆阿砾",
+        "lines": [
+          "沙海的风会抹平脚印。",
+          "你来得正好。这座地牢每天都会重新长出来一次。",
+          "往里走，清完怪门才开。到了最深处，你会碰到那只青蛙。",
+          "路上有些房间不打架：宝箱要一把钥匙才开，钥匙藏在精英身上；篝火能花两枚金币烤一烤；商店明码标价。",
+          "它半血之后会变脸——看到脚下亮起黄圈，别站着不动。"
+        ]
+      },
+      "guideOk": true,
+      "nameOk": true,
+      "roomOk": true,
+      "onScreen": true,
+      "errs": []
+    },
+    {
+      "ch": "sunken",
+      "pass": true,
+      "got": {
+        "guide": {
+          "tex": "mireKeeper",
+          "scale": 1.8,
+          "x": 219,
+          "y": 441,
+          "onScreen": true,
+          "depth": 2.441
+        },
+        "room": "battle",
+        "idx": 0
+      },
+      "framed": true,
+      "dlg": {
+        "name": "守泽人阿芦",
+        "lines": [
+          "水底的声音慢半拍。",
+          "你来得正好。这座地牢每天都会重新长出来一次。",
+          "往里走，清完怪门才开。到了最深处，你会碰到那只青蛙。",
+          "路上有些房间不打架：宝箱要一把钥匙才开，钥匙藏在精英身上；篝火能花两枚金币烤一烤；商店明码标价。",
+          "它半血之后会变脸——看到脚下亮起黄圈，别站着不动。"
+        ]
+      },
+      "guideOk": true,
+      "nameOk": true,
+      "roomOk": true,
+      "onScreen": true,
+      "errs": []
+    },
+    {
+      "ch": "lava",
+      "pass": true,
+      "got": {
+        "guide": {
+          "tex": "volcanoSmith",
+          "scale": 1.8,
+          "x": 157,
+          "y": 552,
+          "onScreen": true,
+          "depth": 2.552
+        },
+        "room": "battle",
+        "idx": 0
+      },
+      "framed": true,
+      "dlg": {
+        "name": "熔匠赤砧",
+        "lines": [
+          "炉火只认铁，不认路。",
+          "你来得正好。这座地牢每天都会重新长出来一次。",
+          "往里走，清完怪门才开。到了最深处，你会碰到那只青蛙。",
+          "路上有些房间不打架：宝箱要一把钥匙才开，钥匙藏在精英身上；篝火能花两枚金币烤一烤；商店明码标价。",
+          "它半血之后会变脸——看到脚下亮起黄圈，别站着不动。"
+        ]
+      },
+      "guideOk": true,
+      "nameOk": true,
+      "roomOk": true,
+      "onScreen": true,
+      "errs": []
+    },
+    {
+      "ch": "fort",
+      "pass": true,
+      "got": {
+        "guide": {
+          "tex": "fortGuide",
+          "scale": 1.8,
+          "x": 342,
+          "y": 586,
+          "onScreen": true,
+          "depth": 2.586
+        },
+        "room": "battle",
+        "idx": 0
+      },
+      "framed": true,
+      "dlg": {
+        "name": "守堡人老栓",
+        "lines": [
+          "墙根的风会割人，跟紧我的灯。",
+          "你来得正好。这座地牢每天都会重新长出来一次。",
+          "往里走，清完怪门才开。到了最深处，你会碰到那只青蛙。",
+          "路上有些房间不打架：宝箱要一把钥匙才开，钥匙藏在精英身上；篝火能花两枚金币烤一烤；商店明码标价。",
+          "它半血之后会变脸——看到脚下亮起黄圈，别站着不动。"
+        ]
+      },
+      "guideOk": true,
+      "nameOk": true,
+      "roomOk": true,
+      "onScreen": true,
+      "errs": []
+    }
+  ],
+  "allPass": true
+}
