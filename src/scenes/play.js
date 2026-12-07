@@ -1816,6 +1816,23 @@ export class Play extends Phaser.Scene {
       }
       // G5-59：商贩待机时轻微呼吸 + 左右摆 0.9°，货品原有浮动不变。
       if (room.vendorProp) this.idleNpc(room.vendorProp, room.vendorProp.spr.scaleX, true);
+      // G5-60：五章摊位在摊主头顶挂一块章色吊牌；只做装饰，不进交互 / 碰撞。
+      // 吊牌用容器把转轴放在上沿，轻摆时是「挂着的牌」而不是「脚底摇晃的牌」。
+      const shopSignTex = fortRoom ? 'shopSignFort' : (sunkenRoom ? 'shopSignSunken'
+        : (lavaRoom ? 'shopSignLava' : (desertRoom ? 'shopSignDesert' : (bambooRoom ? 'shopSignBamboo' : null))));
+      if (shopSignTex && room.vendorProp) {
+        const vSpr = room.vendorProp.spr;
+        const board = this.add.image(0, 0, shopSignTex).setOrigin(0.5, 0);
+        const holder = this.add.container(spot.x, vSpr.y - vSpr.displayHeight + 26 - board.displayHeight, [board])
+          .setDepth(vSpr.depth + 0.03).setScale(1.22);
+        this.tweens.add({
+          targets: holder, angle: 1.1,
+          duration: 2300 + (Math.abs(Math.round(spot.x)) % 5) * 110,
+          yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
+        });
+        this.decor.push({ key: 'shopSign', spr: holder, x: spot.x, y: holder.y, scale: 1.22 });
+        this.props.push({ kind: 'sign', type: shopSignTex, spr: holder, x: spot.x, y: holder.y, used: true });
+      }
       if (!room.shopStock) room.shopStock = this.rollShopStock();
       // 三件货就是三个悬浮图标：通用件摆在地上；四套有摊位的章节摆在柜台面上。
       const shelfShop = lavaRoom || desertRoom || bambooRoom || fortRoom || sunkenRoom;
@@ -2351,6 +2368,7 @@ export class Play extends Phaser.Scene {
   nearestProp(maxDist) {
     let best = null, bd = maxDist;
     for (const p of this.props) {
+      if (p.kind === 'sign') continue;
       if (p.used && p.kind === 'event' && p.type !== 'vendor') continue;
       const d = Phaser.Math.Distance.Between(p.spr.x, p.spr.y, this.player.x, this.player.y);
       if (d < bd) { bd = d; best = p; }
@@ -2365,7 +2383,7 @@ export class Play extends Phaser.Scene {
     const sx = x + cam.scrollX, sy = y + cam.scrollY;
     const inside = [];
     for (const p of this.props || []) {
-      if (!p.spr || !p.spr.active) continue;
+      if (!p.spr || !p.spr.active || p.kind === 'sign') continue;
       const b = p.spr.getBounds();
       if (sx < b.x - 8 || sx > b.right + 8 || sy < b.y - 8 || sy > b.bottom + 8) continue;
       inside.push({ p, d: Phaser.Math.Distance.Between(this.player.x, this.player.y, p.spr.x, p.spr.y - 10) });

@@ -269,6 +269,12 @@ const img = {
   desertShop: join(ROOT, 'assets/01-primary/world/desert-shop.png'),
   /* G5-17 竹林茶摊：64×64 单帧 */
   bambooShop: join(ROOT, 'assets/01-primary/world/bamboo-shop.png'),
+  /* G5-60 五章摊位吊牌：48×48 单帧 */
+  shopSignBamboo: join(ROOT, 'assets/01-primary/world/shop-sign-bamboo.png'),
+  shopSignDesert: join(ROOT, 'assets/01-primary/world/shop-sign-desert.png'),
+  shopSignLava: join(ROOT, 'assets/01-primary/world/shop-sign-lava.png'),
+  shopSignFort: join(ROOT, 'assets/01-primary/world/shop-sign-fort.png'),
+  shopSignSunken: join(ROOT, 'assets/01-primary/world/shop-sign-sunken.png'),
   fortShop: join(ROOT, 'assets/01-primary/world/fort-shop.png'),
     fortGuide: join(ROOT, 'assets/01-primary/world/fort-guide.png'),
     sunkenShop: join(ROOT, 'assets/01-primary/world/sunken-shop.png'),
@@ -339,7 +345,7 @@ const FRAME = {
   fortTorch: [64, 64], fortBedroll: [64, 64], fortCampPot: [64, 64],
   forgeBrazier: [48, 64], forgeBrazierLit: [48, 64],
   desertShrine: [48, 64], sunkenShrine: [48, 64], bambooShrine: [48, 64], lavaShrine: [48, 64],
-  lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], desertShop: [64, 64], bambooShop: [64, 64], fortShop: [64, 64], fortGuide: [64, 64], sunkenShop: [64, 64], bambooRest: [48, 64], desertRest: [48, 64], sunkenRest: [48, 64], skyRest: [48, 64], sunkenChest: [48, 48],
+  lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], shopSignBamboo: [48, 48], shopSignDesert: [48, 48], shopSignLava: [48, 48], shopSignFort: [48, 48], shopSignSunken: [48, 48], desertShop: [64, 64], bambooShop: [64, 64], fortShop: [64, 64], fortGuide: [64, 64], sunkenShop: [64, 64], bambooRest: [48, 64], desertRest: [48, 64], sunkenRest: [48, 64], skyRest: [48, 64], sunkenChest: [48, 48],
   bambooChest: [48, 48], desertChest: [48, 48], fortChest: [48, 48],
   samRedIdle: [96, 96], samRedWalk: [96, 96], samRedSlash: [96, 96],
   samRedCharge: [96, 96], samRedRoar: [96, 96],
