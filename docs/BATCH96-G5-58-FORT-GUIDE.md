@@ -78,5 +78,8 @@
 
 ## 线上
 
-- Pages：待部署后回填
-- 部署后复核：待回填
+- Pages：https://elijah-lin-dancer.github.io/game-dev/
+- 版本：`game.8be56924.js` / `assets.8b6006e3.js` / SW `na-b18-4a751a83`
+- 部署后复核：五章引路人 **5/5 PASS**（`docs/audit/PLAYTEST-GUIDE-G5-58-PAGES.json`）；截图 `docs/revamp/playtest/pages/g558-*-guide-960.png`、`g558-*-guide-dialog-960.png`
+
+![Pages 旧堡引路人](revamp/playtest/pages/g558-fort-guide-960.png)
