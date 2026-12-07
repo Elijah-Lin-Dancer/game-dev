@@ -26,6 +26,7 @@ const CASES = [
   { ch: 'desert', idx: 1, rooms: 8, shopAt: 6, tex: 'desertShop', scale: 1.3, title: '沙海行商' },
   { ch: 'bamboo', idx: 1, rooms: 6, shopAt: 3, tex: 'bambooShop', scale: 1.5, title: '竹棚茶摊' },
   { ch: 'lava', idx: 1, rooms: 10, shopAt: 7, tex: 'lavaShop', scale: 1.3, title: '熔渣铺' },
+  { ch: 'sunken', idx: 1, rooms: 8, shopAt: 4, tex: 'sunkenShop', scale: 1.5, title: '沉水货摊' },
 ];
 
 const browser = await chromium.launch({
@@ -113,6 +114,6 @@ for (const c of CASES) {
 
 report.allPass = bad.length === 0;
 writeFileSync(OUT_JSON, JSON.stringify(report, null, 2) + '\n');
-console.log(bad.length ? `FAIL ${bad.join(',')}` : 'ALL PASS 4/4 章商店');
+console.log(bad.length ? `FAIL ${bad.join(',')}` : 'ALL PASS 5/5 章商店');
 await browser.close();
 process.exit(bad.length ? 1 : 0);

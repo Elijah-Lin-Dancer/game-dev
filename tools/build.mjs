@@ -270,6 +270,7 @@ const img = {
   /* G5-17 竹林茶摊：64×64 单帧 */
   bambooShop: join(ROOT, 'assets/01-primary/world/bamboo-shop.png'),
   fortShop: join(ROOT, 'assets/01-primary/world/fort-shop.png'),
+    sunkenShop: join(ROOT, 'assets/01-primary/world/sunken-shop.png'),
   /* G5-18 竹炉茶摊：48×64×4 帧 */
   bambooRest: join(ROOT, 'assets/01-primary/world/bamboo-rest-fire.png'),
   /* G5-54 沙海沙炕 / 沉水暖泉 / 终章星火堆：48×64×4 帧 */
@@ -337,7 +338,7 @@ const FRAME = {
   fortTorch: [64, 64], fortBedroll: [64, 64], fortCampPot: [64, 64],
   forgeBrazier: [48, 64], forgeBrazierLit: [48, 64],
   desertShrine: [48, 64], sunkenShrine: [48, 64], bambooShrine: [48, 64], lavaShrine: [48, 64],
-  lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], desertShop: [64, 64], bambooShop: [64, 64], fortShop: [64, 64], bambooRest: [48, 64], desertRest: [48, 64], sunkenRest: [48, 64], skyRest: [48, 64], sunkenChest: [48, 48],
+  lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], desertShop: [64, 64], bambooShop: [64, 64], fortShop: [64, 64], sunkenShop: [64, 64], bambooRest: [48, 64], desertRest: [48, 64], sunkenRest: [48, 64], skyRest: [48, 64], sunkenChest: [48, 48],
   bambooChest: [48, 48], desertChest: [48, 48], fortChest: [48, 48],
   samRedIdle: [96, 96], samRedWalk: [96, 96], samRedSlash: [96, 96],
   samRedCharge: [96, 96], samRedRoar: [96, 96],

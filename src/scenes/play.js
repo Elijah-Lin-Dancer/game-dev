@@ -1733,8 +1733,8 @@ export class Play extends Phaser.Scene {
       // 商店是「摊主 + 三件货」的整组：摊主 83–96px 高，通用摊的货架还会往下挂 50px。
       // G5-17：竹林茶摊额外避开左侧武器栏 / 右侧累计金币，否则 960 下会钻到 HUD 下面。
       // G5-35：整组按真实进门相机落屏，不再只看摊主中心点。
-      const shelfShopSize = lavaRoom || desertRoom || bambooRoom || fortRoom;
-      const vendorH = bambooRoom ? 96 : (fortRoom ? 104 : (lavaRoom || desertRoom ? 83 : 64));
+      const shelfShopSize = lavaRoom || desertRoom || bambooRoom || fortRoom || sunkenRoom;
+      const vendorH = bambooRoom ? 96 : (fortRoom ? 104 : (sunkenRoom ? 100 : (lavaRoom || desertRoom ? 83 : 64)));
       const clusterW = shelfShopSize ? 176 : 168;
       const spot = this.findRoomPropSpot(room, fromDir, clusterW, vendorH, {
         needReach: true,
@@ -1748,6 +1748,8 @@ export class Play extends Phaser.Scene {
       // G5-56：旧堡用「拾荒摊」；其他无商店章节仍用 villager2 蓝染。
       if (fortRoom) {
         room.vendorProp = put('npc', 'vendor', spot.x, spot.y, 'fortShop', true); room.vendorProp.spr.setScale(1.6);
+      } else if (sunkenRoom) {
+        room.vendorProp = put('npc', 'vendor', spot.x, spot.y, 'sunkenShop', true); room.vendorProp.spr.setScale(1.5);
       } else if (lavaRoom) {
         room.vendorProp = put('npc', 'vendor', spot.x, spot.y, 'lavaShop', true); room.vendorProp.spr.setScale(1.3);
       } else if (desertRoom) {
@@ -1759,14 +1761,16 @@ export class Play extends Phaser.Scene {
       }
       if (!room.shopStock) room.shopStock = this.rollShopStock();
       // 三件货就是三个悬浮图标：通用件摆在地上；四套有摊位的章节摆在柜台面上。
-      const shelfShop = lavaRoom || desertRoom || bambooRoom || fortRoom;
+      const shelfShop = lavaRoom || desertRoom || bambooRoom || fortRoom || sunkenRoom;
       const spread = shelfShop ? 44 : 36;
-      const shelfY = shelfShop ? spot.y - (fortRoom ? 22 : 6) : spot.y + 26;
+      const shelfY = shelfShop ? spot.y - (fortRoom ? 22 : (sunkenRoom ? 18 : 6)) : spot.y + 26;
       room.shopStock.forEach((o, i) => {
         const x = spot.x - spread + i * spread;
         const y = shelfY;
         const iconScale = shelfShop
-        ? (fortRoom ? (o.kind === 'key' ? 1.4 : 1.15) : (o.kind === 'key' ? 1.8 : 1.5))
+        ? (fortRoom ? (o.kind === 'key' ? 1.4 : 1.15)
+          : sunkenRoom ? (o.kind === 'key' ? 1.4 : 1.2)
+            : (o.kind === 'key' ? 1.8 : 1.5))
         : (o.kind === 'key' ? 2.6 : 2);
         const spr = this.add.image(x, y, o.icon, o.frame || 0).setScale(iconScale).setDepth(3);
         this.tweens.add({ targets: spr, y: y - 5, duration: 620, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
@@ -2538,13 +2542,14 @@ export class Play extends Phaser.Scene {
     options.push({ label: (this.story.ui || {}).leave || '离开', act: () => {} });
     // G5-16：沙海行商有柜台 / 布棚，不能再沿用通用「把三件货摆在地上」的文案。
     const SHOP_NAME = {
-      desert: '沙海行商', bamboo: '竹棚茶摊', lava: '熔渣铺', fort: '拾荒摊',
+      desert: '沙海行商', bamboo: '竹棚茶摊', lava: '熔渣铺', fort: '拾荒摊', sunken: '沉水货摊',
     };
     const SHOP_TEXT = {
       desert: '沙海的风很大，三件货摆在台上，价钱写在木牌上，不还价。',
       bamboo: '竹棚里很静，三件货摆在竹台上，价钱写在竹牌上，不还价。',
       lava: '柜台被炉火烤得发焦，三件货压在铁砣下，不还价。',
       fort: '旧堡的拾荒人把捡来的家伙摆在车板上，价钱刻在铁牌上，不还价。',
+      sunken: '湿石板上的货用铜牌标价，水汽把字泡得发亮，不还价。',
     };
     const shopTitle = SHOP_NAME[this.artChapter] || R.name || '商店';
     const shopText = SHOP_TEXT[this.artChapter] || R.text || '三件货，明码标价，银货两讫。';
