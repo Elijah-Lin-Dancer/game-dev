@@ -2,6 +2,10 @@
 
 ## 结论
 
+飞书归档：https://my.feishu.cn/file/VJJIbnv6YomSpgxnZOpch7SEnZb
+
+对照图：https://my.feishu.cn/file/H1b5bSaBeoyut9xPbgWcLWL5nod
+
 六章的休息点现在各有各的件：旧堡石环、熔岩火塘、竹炉茶灶、**沙炕暖灶**、**暖泉石池**、**星火堆**。三套新件都是 ink-studio 现渲的 48×64×4，共用同一套相机与出帧流程，只做了 3 张图、进共享图集，首屏 **1978 → 1982 KB**（gzip 768 → 771），图集 153 → 155 KB（226 → 229 切片）。
 
 但只补素材是「看不见的」：沙海、沉水、终章的主线房型里本来就没有 `rest`，三张新图无处可放。所以这批同时把三条支线的**首领前一房**改成休息点（替换同位置的战斗房，房数不变），新素材才有真实落点，支线也补上一次补血机会。
@@ -79,4 +83,6 @@
 - 部署：`game.f9c30cdb.js` / SW `na-b18-fd60a2ca`（Pages 已换新）。
 - 复核：`BASE_URL=https://elijah-lin-dancer.github.io/game-dev node tools/probe_rest_art.mjs` → **3/3 支线 + 3/3 主章 PASS**，截图 `docs/revamp/playtest/pages/g554-*.png`。
 
-飞书归档：PLACEHOLDER
+飞书归档：https://my.feishu.cn/file/VJJIbnv6YomSpgxnZOpch7SEnZb
+
+对照图：https://my.feishu.cn/file/H1b5bSaBeoyut9xPbgWcLWL5nod
