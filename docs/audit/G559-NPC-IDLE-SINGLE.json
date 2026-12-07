@@ -1,0 +1,656 @@
+{
+  "vp": 960,
+  "base": "http://127.0.0.1:8123",
+  "page": "/web/game.html",
+  "shops": true,
+  "cases": [
+    {
+      "ch": "bamboo",
+      "kind": "guide",
+      "pass": true,
+      "guide0": {
+        "x": 384,
+        "y": 516,
+        "scaleX": 1.813153672358217,
+        "scaleY": 1.7868463276417832,
+        "angle": 0,
+        "halo": null
+      },
+      "guideSeries": [
+        {
+          "x": 384,
+          "y": 516,
+          "scaleX": 1.8322736262532329,
+          "scaleY": 1.7677263737467672,
+          "angle": 0,
+          "halo": null
+        },
+        {
+          "x": 384,
+          "y": 516,
+          "scaleX": 1.8279604780867786,
+          "scaleY": 1.7720395219132214,
+          "angle": 0,
+          "halo": null
+        },
+        {
+          "x": 384,
+          "y": 516,
+          "scaleX": 1.8187342383336518,
+          "scaleY": 1.7812657616663483,
+          "angle": 0,
+          "halo": null
+        },
+        {
+          "x": 384,
+          "y": 516,
+          "scaleX": 1.8089675144765107,
+          "scaleY": 1.7910324855234894,
+          "angle": 0,
+          "halo": null
+        },
+        {
+          "x": 384,
+          "y": 516,
+          "scaleX": 1.8017409323012679,
+          "scaleY": 1.7982590676987322,
+          "angle": 0,
+          "halo": null
+        }
+      ],
+      "reason": {
+        "guideDelta": 0.030532693951965006,
+        "guideScaleOk": true,
+        "guideIdle": true,
+        "haloOk": true,
+        "haloDelta": null
+      },
+      "errs": []
+    },
+    {
+      "ch": "bamboo",
+      "kind": "shop",
+      "pass": true,
+      "vendor0": {
+        "x": 408,
+        "y": 624,
+        "scaleX": 1.5070636217705826,
+        "scaleY": 1.4929363782294174,
+        "angle": 0.03867555056558558,
+        "halo": null
+      },
+      "vendorSeries": [
+        {
+          "x": 408,
+          "y": 624,
+          "scaleX": 1.52685377299358,
+          "scaleY": 1.47314622700642,
+          "angle": 0.43942981053362473,
+          "halo": null
+        },
+        {
+          "x": 408,
+          "y": 624,
+          "scaleX": 1.5250449342645547,
+          "scaleY": 1.4749550657354453,
+          "angle": 0.6184567956402134,
+          "halo": null
+        },
+        {
+          "x": 408,
+          "y": 624,
+          "scaleX": 1.5183938440084515,
+          "scaleY": 1.4816061559915485,
+          "angle": 0.7629228088712807,
+          "halo": null
+        },
+        {
+          "x": 408,
+          "y": 624,
+          "scaleX": 1.5095568012097287,
+          "scaleY": 1.4904431987902713,
+          "angle": 0.8628345553497638,
+          "halo": null
+        },
+        {
+          "x": 408,
+          "y": 624,
+          "scaleX": 1.5025222099078417,
+          "scaleY": 1.4974777900921583,
+          "angle": 0.8998587340001905,
+          "halo": null
+        }
+      ],
+      "angleDelta": 0.4604289234665657,
+      "vScaleDelta": 0.02433156308573836,
+      "errs": []
+    },
+    {
+      "ch": "desert",
+      "kind": "guide",
+      "pass": true,
+      "guide0": {
+        "x": 260,
+        "y": 218,
+        "scaleX": 1.8135987611433464,
+        "scaleY": 1.7864012388566537,
+        "angle": 0,
+        "halo": null
+      },
+      "guideSeries": [
+        {
+          "x": 260,
+          "y": 218,
+          "scaleX": 1.8230053888002713,
+          "scaleY": 1.7769946111997288,
+          "angle": 0,
+          "halo": null
+        },
+        {
+          "x": 260,
+          "y": 218,
+          "scaleX": 1.8104261275648454,
+          "scaleY": 1.7895738724351546,
+          "angle": 0,
+          "halo": null
+        },
+        {
+          "x": 260,
+          "y": 218,
+          "scaleX": 1.8014282938388284,
+          "scaleY": 1.7985717061611717,
+          "angle": 0,
+          "halo": null
+        },
+        {
+          "x": 260,
+          "y": 218,
+          "scaleX": 1.8012527016141042,
+          "scaleY": 1.7987472983858959,
+          "angle": 0,
+          "halo": null
+        },
+        {
+          "x": 260,
+          "y": 218,
+          "scaleX": 1.8105849464237938,
+          "scaleY": 1.7894150535762063,
+          "angle": 0,
+          "halo": null
+        }
+      ],
+      "reason": {
+        "guideDelta": 0.021752687186167075,
+        "guideScaleOk": true,
+        "guideIdle": true,
+        "haloOk": true,
+        "haloDelta": null
+      },
+      "errs": []
+    },
+    {
+      "ch": "desert",
+      "kind": "shop",
+      "pass": true,
+      "vendor0": {
+        "x": 440,
+        "y": 307,
+        "scaleX": 1.310647733593526,
+        "scaleY": 1.289352266406474,
+        "angle": 0.08048285588984072,
+        "halo": null
+      },
+      "vendorSeries": [
+        {
+          "x": 440,
+          "y": 307,
+          "scaleX": 1.3200593303517039,
+          "scaleY": 1.2799406696482962,
+          "angle": 0.6535544171679248,
+          "halo": null
+        },
+        {
+          "x": 440,
+          "y": 307,
+          "scaleX": 1.3120185181378543,
+          "scaleY": 1.2879814818621458,
+          "angle": 0.8084384631108605,
+          "halo": null
+        },
+        {
+          "x": 440,
+          "y": 307,
+          "scaleX": 1.3035314645977765,
+          "scaleY": 1.2964685354022236,
+          "angle": 0.8928388517861094,
+          "halo": null
+        },
+        {
+          "x": 440,
+          "y": 307,
+          "scaleX": 1.3001116013193492,
+          "scaleY": 1.2998883986806509,
+          "angle": 0.8692106860250988,
+          "halo": null
+        },
+        {
+          "x": 440,
+          "y": 307,
+          "scaleX": 1.3050025441305433,
+          "scaleY": 1.2949974558694568,
+          "angle": 0.7448777325059837,
+          "halo": null
+        }
+      ],
+      "angleDelta": 0.2392844346181846,
+      "vScaleDelta": 0.019947729032354644,
+      "errs": []
+    },
+    {
+      "ch": "sunken",
+      "kind": "guide",
+      "pass": true,
+      "guide0": {
+        "x": 360,
+        "y": 220,
+        "scaleX": 1.8120399137325474,
+        "scaleY": 1.7879600862674527,
+        "angle": 0,
+        "halo": null
+      },
+      "guideSeries": [
+        {
+          "x": 360,
+          "y": 220,
+          "scaleX": 1.8313601815485836,
+          "scaleY": 1.7686398184514165,
+          "angle": 0,
+          "halo": null
+        },
+        {
+          "x": 360,
+          "y": 220,
+          "scaleX": 1.8222895932956735,
+          "scaleY": 1.7777104067043266,
+          "angle": 0,
+          "halo": null
+        },
+        {
+          "x": 360,
+          "y": 220,
+          "scaleX": 1.8099535393251063,
+          "scaleY": 1.7900464606748938,
+          "angle": 0,
+          "halo": null
+        },
+        {
+          "x": 360,
+          "y": 220,
+          "scaleX": 1.8012922440726729,
+          "scaleY": 1.7987077559273272,
+          "angle": 0,
+          "halo": null
+        },
+        {
+          "x": 360,
+          "y": 220,
+          "scaleX": 1.8012789977830619,
+          "scaleY": 1.7987210022169382,
+          "angle": 0,
+          "halo": null
+        }
+      ],
+      "reason": {
+        "guideDelta": 0.030081183765521713,
+        "guideScaleOk": true,
+        "guideIdle": true,
+        "haloOk": true,
+        "haloDelta": null
+      },
+      "errs": []
+    },
+    {
+      "ch": "sunken",
+      "kind": "shop",
+      "pass": true,
+      "vendor0": {
+        "x": 568,
+        "y": 340,
+        "scaleX": 1.5148396244750144,
+        "scaleY": 1.4851603755249856,
+        "angle": 0.13338389790976635,
+        "halo": null
+      },
+      "vendorSeries": [
+        {
+          "x": 568,
+          "y": 340,
+          "scaleX": 1.525871536288033,
+          "scaleY": 1.474128463711967,
+          "angle": 0.5946755650548994,
+          "halo": null
+        },
+        {
+          "x": 568,
+          "y": 340,
+          "scaleX": 1.5195754373983785,
+          "scaleY": 1.4804245626016215,
+          "angle": 0.7515972628343661,
+          "halo": null
+        },
+        {
+          "x": 568,
+          "y": 340,
+          "scaleX": 1.510576115800353,
+          "scaleY": 1.489423884199647,
+          "angle": 0.8584157412165041,
+          "halo": null
+        },
+        {
+          "x": 568,
+          "y": 340,
+          "scaleX": 1.5031378929607897,
+          "scaleY": 1.4968621070392103,
+          "angle": 0.8995034270872111,
+          "halo": null
+        },
+        {
+          "x": 568,
+          "y": 340,
+          "scaleX": 1.500044970879676,
+          "scaleY": 1.499955029120324,
+          "angle": 0.8626473650284652,
+          "halo": null
+        }
+      ],
+      "angleDelta": 0.3048278620323117,
+      "vScaleDelta": 0.02582656540835715,
+      "errs": []
+    },
+    {
+      "ch": "lava",
+      "kind": "guide",
+      "pass": true,
+      "guide0": {
+        "x": 445,
+        "y": 176,
+        "scaleX": 1.8152505268077603,
+        "scaleY": 1.7847494731922398,
+        "angle": 0,
+        "halo": null
+      },
+      "guideSeries": [
+        {
+          "x": 445,
+          "y": 176,
+          "scaleX": 1.8280787366088056,
+          "scaleY": 1.7719212633911945,
+          "angle": 0,
+          "halo": null
+        },
+        {
+          "x": 445,
+          "y": 176,
+          "scaleX": 1.8159285790947226,
+          "scaleY": 1.7840714209052775,
+          "angle": 0,
+          "halo": null
+        },
+        {
+          "x": 445,
+          "y": 176,
+          "scaleX": 1.8040257895572824,
+          "scaleY": 1.7959742104427177,
+          "angle": 0,
+          "halo": null
+        },
+        {
+          "x": 445,
+          "y": 176,
+          "scaleX": 1.8,
+          "scaleY": 1.8,
+          "angle": 0,
+          "halo": null
+        },
+        {
+          "x": 445,
+          "y": 176,
+          "scaleX": 1.8058998968934161,
+          "scaleY": 1.794100103106584,
+          "angle": 0,
+          "halo": null
+        }
+      ],
+      "reason": {
+        "guideDelta": 0.028078736608805555,
+        "guideScaleOk": true,
+        "guideIdle": true,
+        "haloOk": true,
+        "haloDelta": null
+      },
+      "errs": []
+    },
+    {
+      "ch": "lava",
+      "kind": "shop",
+      "pass": true,
+      "vendor0": {
+        "x": 408,
+        "y": 307,
+        "scaleX": 1.3123226994456536,
+        "scaleY": 1.2876773005543465,
+        "angle": 0.1241723470720899,
+        "halo": null
+      },
+      "vendorSeries": [
+        {
+          "x": 408,
+          "y": 307,
+          "scaleX": 1.3228337608989995,
+          "scaleY": 1.2771662391010006,
+          "angle": 0.5686227759188114,
+          "halo": null
+        },
+        {
+          "x": 408,
+          "y": 307,
+          "scaleX": 1.3180111973793918,
+          "scaleY": 1.2819888026206083,
+          "angle": 0.7300978800739131,
+          "halo": null
+        },
+        {
+          "x": 408,
+          "y": 307,
+          "scaleX": 1.3102500848081737,
+          "scaleY": 1.2897499151918264,
+          "angle": 0.8468991693085854,
+          "halo": null
+        },
+        {
+          "x": 408,
+          "y": 307,
+          "scaleX": 1.303159703164971,
+          "scaleY": 1.296840296835029,
+          "angle": 0.8984701605963892,
+          "halo": null
+        },
+        {
+          "x": 408,
+          "y": 307,
+          "scaleX": 1.3000165824605818,
+          "scaleY": 1.2999834175394183,
+          "angle": 0.8758820199323054,
+          "halo": null
+        }
+      ],
+      "angleDelta": 0.3298473846775778,
+      "vScaleDelta": 0.022817178438417685,
+      "errs": []
+    },
+    {
+      "ch": "fort",
+      "kind": "guide",
+      "pass": true,
+      "guide0": {
+        "x": 384,
+        "y": 516,
+        "scaleX": 1.8140719123563511,
+        "scaleY": 1.785928087643649,
+        "angle": 0,
+        "halo": {
+          "x": 402,
+          "y": 564,
+          "alpha": 0.12198531571615284,
+          "visible": true,
+          "tex": "guideGlow",
+          "onScreen": true
+        }
+      },
+      "guideSeries": [
+        {
+          "x": 384,
+          "y": 516,
+          "scaleX": 1.8315114523620017,
+          "scaleY": 1.7684885476379983,
+          "angle": 0,
+          "halo": {
+            "x": 402,
+            "y": 564,
+            "alpha": 0.18107742488097334,
+            "visible": true,
+            "tex": "guideGlow",
+            "onScreen": true
+          }
+        },
+        {
+          "x": 384,
+          "y": 516,
+          "scaleX": 1.8252740421836722,
+          "scaleY": 1.774725957816328,
+          "angle": 0,
+          "halo": {
+            "x": 402,
+            "y": 564,
+            "alpha": 0.12529228815803156,
+            "visible": true,
+            "tex": "guideGlow",
+            "onScreen": true
+          }
+        },
+        {
+          "x": 384,
+          "y": 516,
+          "scaleX": 1.8148607794084988,
+          "scaleY": 1.7851392205915013,
+          "angle": 0,
+          "halo": {
+            "x": 402,
+            "y": 564,
+            "alpha": 0.14032905566981496,
+            "visible": true,
+            "tex": "guideGlow",
+            "onScreen": true
+          }
+        },
+        {
+          "x": 384,
+          "y": 516,
+          "scaleX": 1.8051783365467744,
+          "scaleY": 1.7948216634532257,
+          "angle": 0,
+          "halo": {
+            "x": 402,
+            "y": 564,
+            "alpha": 0.2037151193791862,
+            "visible": true,
+            "tex": "guideGlow",
+            "onScreen": true
+          }
+        },
+        {
+          "x": 384,
+          "y": 516,
+          "scaleX": 1.8003316149517097,
+          "scaleY": 1.7996683850482904,
+          "angle": 0,
+          "halo": {
+            "x": 402,
+            "y": 564,
+            "alpha": 0.21501593857010967,
+            "visible": true,
+            "tex": "guideGlow",
+            "onScreen": true
+          }
+        }
+      ],
+      "reason": {
+        "guideDelta": 0.031179837410292066,
+        "guideScaleOk": true,
+        "guideIdle": true,
+        "haloOk": true,
+        "haloDelta": 0.08972365041207811
+      },
+      "errs": []
+    },
+    {
+      "ch": "fort",
+      "kind": "shop",
+      "pass": true,
+      "vendor0": {
+        "x": 384,
+        "y": 649,
+        "scaleX": 1.6108848675105671,
+        "scaleY": 1.589115132489433,
+        "angle": 0.06163677207018736,
+        "halo": null
+      },
+      "vendorSeries": [
+        {
+          "x": 384,
+          "y": 649,
+          "scaleX": 1.6288,
+          "scaleY": 1.5712000000000002,
+          "angle": 0.4754708364380349,
+          "halo": null
+        },
+        {
+          "x": 384,
+          "y": 649,
+          "scaleX": 1.6251012854868745,
+          "scaleY": 1.5748987145131257,
+          "angle": 0.6493806998189484,
+          "halo": null
+        },
+        {
+          "x": 384,
+          "y": 649,
+          "scaleX": 1.6182677599865396,
+          "scaleY": 1.5817322400134606,
+          "angle": 0.7702463405654498,
+          "halo": null
+        },
+        {
+          "x": 384,
+          "y": 649,
+          "scaleX": 1.6079276336536596,
+          "scaleY": 1.5920723663463405,
+          "angle": 0.873520393088711,
+          "halo": null
+        },
+        {
+          "x": 384,
+          "y": 649,
+          "scaleX": 1.6015695060516877,
+          "scaleY": 1.5984304939483125,
+          "angle": 0.8999999999999773,
+          "halo": null
+        }
+      ],
+      "angleDelta": 0.42452916356194237,
+      "vScaleDelta": 0.02723049394831234,
+      "errs": []
+    }
+  ],
+  "allPass": true
+}

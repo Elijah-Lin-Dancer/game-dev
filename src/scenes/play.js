@@ -1366,14 +1366,15 @@ export class Play extends Phaser.Scene {
   }
 
   /* 大件摆件（宝箱 / 商店）随机落点可能压到顶部 HUD；用屏幕坐标再筛一遍。 */
-  findHudSafeSpot(minDist = 120, minScreenY = 138, minScreenX = 0, maxScreenX = 0) {
+  findHudSafeSpot(minDist = 120, minScreenY = 138, minScreenX = 0, maxScreenX = 0, maxScreenY = 0) {
     const cam = this.cameras.main;
     for (let i = 0; i < 40; i += 1) {
       const spot = this.findFreeSpot(minDist, 2, 132);
       const view = cam.worldView;
       const screenY = view.height ? (spot.y - view.y) * (cam.height / view.height) : 0;
       const screenX = view.width ? (spot.x - view.x) * (cam.width / view.width) : 0;
-      if (screenY >= minScreenY && screenX >= minScreenX && (!maxScreenX || screenX <= maxScreenX)) return spot;
+      if (screenY >= minScreenY && (!maxScreenY || screenY <= maxScreenY)
+        && screenX >= minScreenX && (!maxScreenX || screenX <= maxScreenX)) return spot;
     }
     return { x: RW / 2, y: RH * 0.62 };
   }
@@ -1652,6 +1653,44 @@ export class Play extends Phaser.Scene {
     spr.y = Phaser.Math.Clamp(spr.y, 8, RH - 8);
   }
 
+  /* G5-59：守堡人灯光的柔光贴图。用 Canvas 现生成 128×128 径向渐变，避免 aura 的圆环读成“法阵”。 */
+  ensureGuideGlow() {
+    if (this.textures.exists('guideGlow')) return;
+    const size = 128;
+    const tex = this.textures.createCanvas('guideGlow', size, size);
+    if (!tex) return;
+    const ctx = tex.getContext();
+    const g = ctx.createRadialGradient(size / 2, size / 2, 4, size / 2, size / 2, size / 2 - 2);
+    g.addColorStop(0, 'rgba(255,205,140,0.95)');
+    g.addColorStop(0.32, 'rgba(255,165,85,0.55)');
+    g.addColorStop(0.68, 'rgba(240,120,50,0.18)');
+    g.addColorStop(1, 'rgba(240,110,40,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, size, size);
+    tex.refresh();
+  }
+
+  /* G5-59：引路人 / 商贩的待机微动。幅度只有 ±1.8%，只求“人活着”，不改交互判定。
+     商贩原点在脚底，缩放 + 轻摆像呼吸；引路人原点在中心，缩放幅度再收一半。 */
+  idleNpc(prop, baseScale, sway = false) {
+    if (!prop || !prop.spr) return;
+    const spr = prop.spr;
+    const dur = 1500 + (Math.abs(Math.round(prop.x)) % 5) * 90;
+    const delay = Math.abs(Math.round(prop.x * 7 + prop.y)) % 600;
+    this.tweens.add({
+      targets: spr,
+      scaleX: baseScale * 1.018,
+      scaleY: baseScale * 0.982,
+      duration: dur, yoyo: true, repeat: -1, ease: 'Sine.easeInOut', delay,
+    });
+    if (sway) {
+      this.tweens.add({
+        targets: spr, angle: 0.9, duration: dur * 1.7, yoyo: true, repeat: -1,
+        ease: 'Sine.easeInOut', delay: delay + 200,
+      });
+    }
+  }
+
   /* ---------- 叙事：NPC、房间事件、周目 ---------- */
   spawnRoomProps(room, fromDir = null) {
     const put = (kind, type, x, y, sprite, pb) => {
@@ -1699,10 +1738,25 @@ export class Play extends Phaser.Scene {
       // G5-36：没有 GUIDE_PROFILE 的章节（隐藏关 / 条件关）原来走 findFreeSpot(120)，
       // 完全不校验相机，实测灰烬墓引路人落到屏幕上方 y=-88。统一改用相机安全的通用落点。
       const spot = guideSpot || (guideProfile
-        ? this.findHudSafeSpot(130, 170, this.cameras.main.width * 0.20, this.cameras.main.width * 0.78)
+        ? this.findHudSafeSpot(130, 170, this.cameras.main.width * 0.20, this.cameras.main.width * 0.78, this.cameras.main.height - 140)
         : this.findRoomPropSpot(room, fromDir, 48, 48, { needReach: true, padTop: 10, hudLeft: true }));
       const p = put('npc', 'guide', spot.x, spot.y, guideProfile ? guideProfile.asset : 'villager');
-      if (guideProfile) p.spr.setScale(guideProfile.scale);
+      if (guideProfile) {
+        p.spr.setScale(guideProfile.scale);
+        this.idleNpc(p, guideProfile.scale);
+        // G5-59：守堡人的提灯在地面投一圈暖光，随灯芯呼吸；aura 挂在 roomWrap，换房随房间一起销毁。
+        if (this.artChapter === 'fort') {
+          this.ensureGuideGlow();
+          const halo = this.add.image(spot.x + 18, spot.y + 48, 'guideGlow')
+            .setScale(1.55).setAlpha(0.22).setTint(0xffc890)
+            .setBlendMode(Phaser.BlendModes.ADD);
+          this.roomWrap.add(halo);
+          p.halo = halo;
+          this.tweens.add({
+            targets: halo, alpha: 0.12, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
+          });
+        }
+      }
     }
 
     const t = room.type || 'battle';
@@ -1760,6 +1814,8 @@ export class Play extends Phaser.Scene {
       } else {
         room.vendorProp = put('npc', 'vendor', spot.x, spot.y, 'villager2', true); room.vendorProp.spr.setTint(0xd8e7ff);
       }
+      // G5-59：商贩待机时轻微呼吸 + 左右摆 0.9°，货品原有浮动不变。
+      if (room.vendorProp) this.idleNpc(room.vendorProp, room.vendorProp.spr.scaleX, true);
       if (!room.shopStock) room.shopStock = this.rollShopStock();
       // 三件货就是三个悬浮图标：通用件摆在地上；四套有摊位的章节摆在柜台面上。
       const shelfShop = lavaRoom || desertRoom || bambooRoom || fortRoom || sunkenRoom;
