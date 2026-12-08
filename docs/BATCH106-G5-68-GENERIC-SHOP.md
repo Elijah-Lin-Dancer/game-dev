@@ -110,5 +110,9 @@ B13 / B16 一直留着一句「通用 `villager2` 小摊无牌」，B15 也留�
 ## 线上
 
 - Pages：`https://elijah-lin-dancer.github.io/game-dev/`
-- 线上版本：待本批推送后回填
-- 线上复核：待本批推送后回填
+- 线上版本：`e868d36` / `game.04ee9f7b.js` / `assets.5892c7f2.js` / SW `na-b18-1c7850fb`
+- 线上复核：960 五章商店 **5/5**、960 五章售罄 **5/5**、960 通用小摊 **1/1**、单文件通用小摊 **1/1**
+  - `docs/audit/PLAYTEST-G568-MAIN-SHOP-PAGES.json`
+  - `docs/audit/PLAYTEST-G568-SOLD-PAGES.json`
+  - `docs/audit/PLAYTEST-G568-GENERIC-PAGES.json`
+  - `docs/audit/PLAYTEST-G568-GENERIC-SINGLE-PAGES.json`
