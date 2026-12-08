@@ -104,13 +104,28 @@ customer.shopFoot = { x: spot.x, y: spot.y - 32, w: 176, h: 64 };
 - 35/35 过渡
 - **AUDIT OK**
 
-### 4.3 证据
+### 4.3 Pages 线上复核
+
+`main` 推送后 Pages 约 70s 从旧版 `game.ceea8b41.js / na-b18-fe62cd8b` 切到 `game.54748653.js / na-b18-aafd4278`。
+
+| 套件 | 结果 | JSON |
+|---|---|---|
+| 五章商店 960 | **5/5** | `docs/audit/PLAYTEST-G571-MAIN-SHOP-PAGES.json` |
+| 五章售罄 960 | **5/5** | `docs/audit/PLAYTEST-G571-SOLD-PAGES.json` |
+| 通用小摊 960 | **1/1** | `docs/audit/PLAYTEST-G571-GENERIC-PAGES.json` |
+| 单文件通用摊 960 | **1/1** | `docs/audit/PLAYTEST-G571-GENERIC-SINGLE-PAGES.json` |
+
+- `index.html`、`dist/game.54748653.js`、`dist/assets.2973b62c.js`、`web/game.html`、`web/atlas/core.png`、`web/fonts/game.woff2`、`sw.js` 均返回 200。
+- 线上截图：`docs/revamp/playtest/pages/g571p-*`。
+
+### 4.4 证据
 
 - 绕摊 7 帧条带：`docs/revamp/g5-3d/g571-route-strip.png`
 - 分帧原图：`docs/revamp/g5-3d/g571-strip/entry-00..03.png`、`leave-00..02.png`
 - 960 入场 / 落位：`docs/revamp/playtest/g571-bamboo-customer-enter-960.png`、`g571-bamboo-shop-customer-960.png`
 - 960 售罄 / 离场：`docs/revamp/playtest/g571-bamboo-sold-customer-960.png`、`g571-bamboo-leave-away-960.png`
 - 640 / 单文件对应 `docs/revamp/playtest/640/g571-*`、`docs/revamp/playtest/single/g571s-*`
+- Pages 对应 `docs/revamp/playtest/pages/g571p-*`
 
 ## 5. 已知限制
 
@@ -121,7 +136,14 @@ customer.shopFoot = { x: spot.x, y: spot.y - 32, w: 176, h: 64 };
 5. 自动验收是 Playwright 指针，不是真机触屏；触屏站位与走位手感未人工抽样。
 6. 本轮只收路线，不改摊位美术、货架、面板与售罄压暗。
 
-## 6. 建议下一步
+## 6. 提交与发布
+
+- 功能 + 验收 + 报告：`fc7f2b7`（`feat(g5-71): 顾客绕摊路线与摊位边界`），已 push `main`。
+- 线上：`https://elijah-lin-dancer.github.io/game-dev/`，当前 `game.54748653.js` / SW `na-b18-aafd4278`。
+- 飞书报告：`https://my.feishu.cn/file/MJHQbauaYoJTXnxfON0cKtuUndY`
+- 飞书图：绕摊条带 `UVuubiairoLfidxAIPscBIU2nCb`、入场 `Kl4obWKFaoJAJexet8lcQTWOnIe`、离场 `I86zbgS7LohbLcxuQSfcua2VnSh`、落位 `YWWLblydEorXjqxpUtDc8dmnnSd`、通用摊 `L3EcbGGWuowRHrxMf95ct32xnEf`
+
+## 7. 建议下一步
 
 **B24 · 摊位边界实体化（玩家绕柜台）**：把 `shopFoot` 变成只挡柜台正面的小碰撞盒，让玩家也必须从摊侧绕过去，而不是从摊主身上穿过去。需要同时回归 49 关机器人路径与商店 `needReach` 判定，风险高于本轮。
 
