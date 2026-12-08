@@ -1,8 +1,9 @@
 # BATCH101 / G5-63 五章中文店名：把符号吊牌换成竖排「茶摊 / 行商 / 炉铺 / 拾荒 / 货摊」
 
-飞书报告：TBD
-飞书店名对照：TBD
-飞书实拍：960 TBD；640 TBD
+飞书报告：https://my.feishu.cn/file/TiMqbnCjXoSzddxiUeecBWUNncg
+飞书店名素材对照：https://my.feishu.cn/file/PD1XbLCEQoowGOxOWnXcuUaOnYd
+飞书五章实机对照：https://my.feishu.cn/file/WJakbxKiLoc36gxBhsxcmNRannf
+飞书实拍：960 https://my.feishu.cn/file/VKbdbjO3YomYN7x5mAVcUFdpn3c；640 https://my.feishu.cn/file/EE9EbKLq0oioaKxbgAbcFU8jn5g
 
 ## 结论
 
@@ -105,6 +106,7 @@ BATCH98 给五章摊位挂了 48×48 章色吊牌，但牌面只有符号：竹�
 ## 线上
 
 - Pages：`https://elijah-lin-dancer.github.io/game-dev/`
-- 线上版本：TBD
-- 线上复核：TBD
-- 部署后轮询：TBD
+- 线上版本：`game.737f36d5.js` / `assets.fe0c6016.js` / SW `na-b18-f01e2c21`
+- 线上复核：常规商店 **5/5 PASS**（五章 `name.tex` 全对，`scale 1 / dx 0 / dy 24 / inView true`）；买空 **5/5 PASS**（售罄牌 / 空货架 / 摊主 0.72 / 吊牌 0.55 不回归）
+- 证据：`docs/audit/PLAYTEST-SHOP-NAME-G5-63-PAGES.json`、`docs/audit/PLAYTEST-SHOP-NAME-SOLD-G5-63-PAGES.json`；`docs/revamp/playtest/pages/g563-*-shop-960.png`、`g563-*-sold-960.png`
+- 部署后轮询：`index.html` 与 `sw.js` 均已切到上述版本
