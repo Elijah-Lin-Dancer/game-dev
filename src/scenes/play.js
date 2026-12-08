@@ -70,6 +70,17 @@ const SHOP_CUSTOMER = {
   generic: { tint: 0xf0d8b0, dx: 84, dy: 46, scale: 2.0, flip: true, name: '路人', line: '路边摊，三件货，银货两讫。', sold: '货卖完了，路人也该赶路了。' },
 };
 
+/* G5-68：没有章色套件的通用小摊（隐藏 / 条件关的 villager2 摊）也要有摊名与补货口吻。
+ * 吊牌 / 店名走 G5-68 新增的 shopSignGeneric / shopNameGeneric；店名两字「杂货」，
+ * 面板标题用三字「杂货摊」。售罄后摊主不报价目，只交代明早补货。 */
+const SHOP_GENERIC = {
+  name: '杂货摊',
+  vendorName: '杂货摊主',
+  text: '三件杂货摆在旧木板上，价钱用炭笔写在木牌上，不还价。',
+  sold: '摊主把空木架收了收：今日就这些了，明早去镇上补货。',
+  restock: '货架空了，明早去镇上补一批。',
+};
+
 /* G5-20：各章首房引路人的既有立绘 / 名字 / 首句；立绘全部来自世界 NPC，不新增图集切片。 */
 const GUIDE_PROFILE = {
   bamboo: { asset: 'bambooHermit', scale: 1.8, name: '竹隐', intro: '雾里有脚步声，跟紧竹节。' },
@@ -1825,21 +1836,25 @@ export class Play extends Phaser.Scene {
         room.vendorProp = put('npc', 'vendor', spot.x, spot.y, 'bambooShop', true); room.vendorProp.spr.setScale(1.5);
       } else {
         room.vendorProp = put('npc', 'vendor', spot.x, spot.y, 'villager2', true); room.vendorProp.spr.setTint(0xd8e7ff);
+        room.vendorProp.lineName = SHOP_GENERIC.vendorName;
+        room.vendorProp.restockLine = SHOP_GENERIC.restock;
       }
       // G5-59：商贩待机时轻微呼吸 + 左右摆 0.9°，货品原有浮动不变。
       if (room.vendorProp) this.idleNpc(room.vendorProp, room.vendorProp.spr.scaleX, true);
       // G5-60：五章摊位在摊主头顶挂一块章色吊牌；只做装饰，不进交互 / 碰撞。
       // 吊牌用容器把转轴放在上沿，轻摆时是「挂着的牌」而不是「脚底摇晃的牌」。
       const shopSignTex = fortRoom ? 'shopSignFort' : (sunkenRoom ? 'shopSignSunken'
-        : (lavaRoom ? 'shopSignLava' : (desertRoom ? 'shopSignDesert' : (bambooRoom ? 'shopSignBamboo' : null))));
+        : (lavaRoom ? 'shopSignLava' : (desertRoom ? 'shopSignDesert' : (bambooRoom ? 'shopSignBamboo' : 'shopSignGeneric'))));
       const shopNameTex = fortRoom ? 'shopNameFort' : (sunkenRoom ? 'shopNameSunken'
-        : (lavaRoom ? 'shopNameLava' : (desertRoom ? 'shopNameDesert' : (bambooRoom ? 'shopNameBamboo' : null))));
+        : (lavaRoom ? 'shopNameLava' : (desertRoom ? 'shopNameDesert' : (bambooRoom ? 'shopNameBamboo' : 'shopNameGeneric'))));
       if (shopSignTex && room.vendorProp) {
         const vSpr = room.vendorProp.spr;
         const board = this.add.image(0, 0, shopSignTex).setOrigin(0.5, 0);
         // G5-63：竖排中文店名叠在吊牌中心，24×40 正好盖住旧图标；容器缩放统一 1.22×。
         const namePlate = shopNameTex ? this.add.image(0, board.displayHeight / 2, shopNameTex) : null;
-        const holder = this.add.container(spot.x, vSpr.y - vSpr.displayHeight + 26 - board.displayHeight,
+        // G5-68：villager2 通用摊主比五章摊主矮，吊牌按五章高度会压到头顶；单独上提 14px。
+        const signLift = shopSignTex === 'shopSignGeneric' ? 34 : 0;
+        const holder = this.add.container(spot.x, vSpr.y - vSpr.displayHeight + 26 - board.displayHeight - signLift,
           namePlate ? [board, namePlate] : [board])
           .setDepth(vSpr.depth + 0.03).setScale(1.22);
         if (namePlate) holder.namePlate = namePlate;
@@ -2495,9 +2510,16 @@ export class Play extends Phaser.Scene {
       const lines = seen && npc.repeat
         ? [npc.repeat]
         : (guideProfile ? [guideProfile.intro, ...npc.lines] : npc.lines);
+      // G5-68：通用小摊卖空后，摊主只交代补货，不再弹空价目面板。
+      const shopSold = this.room.type === 'shop'
+        && !!(this.room.shopStock || []).every((o) => o.sold);
+      if (shopSold && p.restockLine) {
+        this.talk([p.restockLine], p.lineName || guideName);
+        return;
+      }
       // 商店里的行脚商：说完开场白直接接价目面板，免得玩家还要再找一次"货架"
       const shop = (this.room.type === 'shop') ? () => this.openShop(p) : null;
-      this.talk(lines, guideName, shop);
+      this.talk(lines, p.lineName || guideName, shop);
     } else if (p.kind === 'chest') {
       this.openChest(p);
     } else if (p.kind === 'rest') {
@@ -2791,10 +2813,13 @@ export class Play extends Phaser.Scene {
       fort: '旧堡的拾荒人把捡来的家伙摆在车板上，价钱刻在铁牌上，不还价。',
       sunken: '湿石板上的货用铜牌标价，水汽把字泡得发亮，不还价。',
     };
-    const shopTitle = SHOP_NAME[this.artChapter] || R.name || '商店';
-    const shopText = SHOP_TEXT[this.artChapter] || R.text || '三件货，明码标价，银货两讫。';
+    const hasChapterShop = !!(SHOP_NAME[this.artChapter] || SHOP_TEXT[this.artChapter]);
+    const shopTitle = SHOP_NAME[this.artChapter] || SHOP_GENERIC.name;
+    const shopText = SHOP_TEXT[this.artChapter] || SHOP_GENERIC.text;
     if (!available.length) {
-      this.showPanel(shopTitle, (R.soldText || '摊主把空货架收了收：今日就这些了。'), options, p);
+      this.showPanel(shopTitle, hasChapterShop
+        ? (R.soldText || '摊主把空货架收了收：今日就这些了。')
+        : SHOP_GENERIC.sold, options, p);
       return;
     }
     this.showPanel(shopTitle, shopText, options, p);
