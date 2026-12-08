@@ -22,11 +22,11 @@ const OUT_JSON = resolve(ROOT, process.env.OUT_JSON || 'docs/audit/G556-MAIN-SHO
 mkdirSync(SHOT_DIR, { recursive: true });
 
 const CASES = [
-  { ch: 'fort', idx: 1, rooms: 7, shopAt: 1, tex: 'fortShop', scale: 1.6, title: '拾荒摊', sign: 'shopSignFort' },
-  { ch: 'desert', idx: 1, rooms: 8, shopAt: 6, tex: 'desertShop', scale: 1.3, title: '沙海行商', sign: 'shopSignDesert' },
-  { ch: 'bamboo', idx: 1, rooms: 6, shopAt: 3, tex: 'bambooShop', scale: 1.5, title: '竹棚茶摊', sign: 'shopSignBamboo' },
-  { ch: 'lava', idx: 1, rooms: 10, shopAt: 7, tex: 'lavaShop', scale: 1.3, title: '熔渣铺', sign: 'shopSignLava' },
-  { ch: 'sunken', idx: 1, rooms: 8, shopAt: 4, tex: 'sunkenShop', scale: 1.5, title: '沉水货摊', sign: 'shopSignSunken' },
+  { ch: 'fort', idx: 1, rooms: 7, shopAt: 1, tex: 'fortShop', scale: 1.6, title: '拾荒摊', sign: 'shopSignFort', name: 'shopNameFort' },
+  { ch: 'desert', idx: 1, rooms: 8, shopAt: 6, tex: 'desertShop', scale: 1.3, title: '沙海行商', sign: 'shopSignDesert', name: 'shopNameDesert' },
+  { ch: 'bamboo', idx: 1, rooms: 6, shopAt: 3, tex: 'bambooShop', scale: 1.5, title: '竹棚茶摊', sign: 'shopSignBamboo', name: 'shopNameBamboo' },
+  { ch: 'lava', idx: 1, rooms: 10, shopAt: 7, tex: 'lavaShop', scale: 1.3, title: '熔渣铺', sign: 'shopSignLava', name: 'shopNameLava' },
+  { ch: 'sunken', idx: 1, rooms: 8, shopAt: 4, tex: 'sunkenShop', scale: 1.5, title: '沉水货摊', sign: 'shopSignSunken', name: 'shopNameSunken' },
 ];
 
 const browser = await chromium.launch({
@@ -83,6 +83,7 @@ for (const c of CASES) {
     const sign = s.props.find((x) => x.kind === 'sign');
     const view = s.cameras.main.worldView;
     const sb = sign && sign.spr ? sign.spr.getBounds() : null;
+    const np = sign && sign.spr ? sign.spr.namePlate : null;
     return {
       room: s.room && s.room.type,
       tex: v && v.spr.texture.key,
@@ -102,6 +103,13 @@ for (const c of CASES) {
         right: sb ? Math.round(sb.right) : null,
         inView: sb ? (sb.top >= view.y + 54 && sb.bottom <= view.bottom - 74 && sb.left >= view.x + 6 && sb.right <= view.right - 6) : false,
         aboveVendor: !!(v && sb && sb.bottom < v.spr.y - 40),
+        name: np ? {
+          tex: np.texture.key,
+          scale: Math.round(np.scaleX * 100) / 100,
+          dx: Math.round(np.x * 100) / 100,
+          dy: Math.round(np.y * 100) / 100,
+          inView: sign.inView !== false,
+        } : null,
       } : null,
     };
   });
@@ -127,13 +135,17 @@ for (const c of CASES) {
   const within = got.onScreen === true;
   const signOk = !!got.sign && got.sign.tex === c.sign && got.sign.scale === 1.22
     && got.sign.inView === true && got.sign.aboveVendor === true;
+  // G5-63：中文店名叠在吊牌中心，child 24×40，容器 1.22×；局部坐标 x=0、y=24。
+  const nameOk = !!got.sign && !!got.sign.name && got.sign.name.tex === c.name
+    && got.sign.name.scale === 1 && got.sign.name.dx === 0 && Math.abs(got.sign.name.dy - 24) < 0.1
+    && got.sign.name.inView === true;
   const tagOk = got.shelfTags.length === 3
     && got.shelfTags.map((t) => t.tex).join(',') === 'priceTag10,priceTag4,priceTag5'
     && got.shelfTags.every((t) => t.dx === 0 && t.dy >= 8 && t.dy <= 30 && t.inView);
-  const pass = jumped && planOk && vendorOk && shelfOk && panelOk && within && signOk && tagOk && errs.length === 0;
+  const pass = jumped && planOk && vendorOk && shelfOk && panelOk && within && signOk && tagOk && nameOk && errs.length === 0;
   if (!pass) bad.push(c.ch);
-  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ planChecks, got, panel, within, signOk, tagOk, errs })}`);
-  report.cases.push({ ch: c.ch, pass, planChecks, got, panel, within, signOk, tagOk, errs });
+  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ planChecks, got, panel, within, signOk, tagOk, nameOk, errs })}`);
+  report.cases.push({ ch: c.ch, pass, planChecks, got, panel, within, signOk, tagOk, nameOk, errs });
   await ctx.close();
 }
 

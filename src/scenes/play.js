@@ -1820,18 +1820,24 @@ export class Play extends Phaser.Scene {
       // 吊牌用容器把转轴放在上沿，轻摆时是「挂着的牌」而不是「脚底摇晃的牌」。
       const shopSignTex = fortRoom ? 'shopSignFort' : (sunkenRoom ? 'shopSignSunken'
         : (lavaRoom ? 'shopSignLava' : (desertRoom ? 'shopSignDesert' : (bambooRoom ? 'shopSignBamboo' : null))));
+      const shopNameTex = fortRoom ? 'shopNameFort' : (sunkenRoom ? 'shopNameSunken'
+        : (lavaRoom ? 'shopNameLava' : (desertRoom ? 'shopNameDesert' : (bambooRoom ? 'shopNameBamboo' : null))));
       if (shopSignTex && room.vendorProp) {
         const vSpr = room.vendorProp.spr;
         const board = this.add.image(0, 0, shopSignTex).setOrigin(0.5, 0);
-        const holder = this.add.container(spot.x, vSpr.y - vSpr.displayHeight + 26 - board.displayHeight, [board])
+        // G5-63：竖排中文店名叠在吊牌中心，24×40 正好盖住旧图标；容器缩放统一 1.22×。
+        const namePlate = shopNameTex ? this.add.image(0, board.displayHeight / 2, shopNameTex) : null;
+        const holder = this.add.container(spot.x, vSpr.y - vSpr.displayHeight + 26 - board.displayHeight,
+          namePlate ? [board, namePlate] : [board])
           .setDepth(vSpr.depth + 0.03).setScale(1.22);
+        if (namePlate) holder.namePlate = namePlate;
         this.tweens.add({
           targets: holder, angle: 1.1,
           duration: 2300 + (Math.abs(Math.round(spot.x)) % 5) * 110,
           yoyo: true, repeat: -1, ease: 'Sine.easeInOut',
         });
-        this.decor.push({ key: 'shopSign', spr: holder, x: spot.x, y: holder.y, scale: 1.22 });
-        this.props.push({ kind: 'sign', type: shopSignTex, spr: holder, x: spot.x, y: holder.y, used: true });
+        this.decor.push({ key: 'shopSign', spr: holder, name: shopNameTex, x: spot.x, y: holder.y, scale: 1.22 });
+        this.props.push({ kind: 'sign', type: shopSignTex, name: shopNameTex, spr: holder, x: spot.x, y: holder.y, used: true });
       }
       if (!room.shopStock) room.shopStock = this.rollShopStock();
       // 三件货就是三个悬浮图标：通用件摆在地上；四套有摊位的章节摆在柜台面上。

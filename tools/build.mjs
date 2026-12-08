@@ -275,6 +275,12 @@ const img = {
   shopSignLava: join(ROOT, 'assets/01-primary/world/shop-sign-lava.png'),
   shopSignFort: join(ROOT, 'assets/01-primary/world/shop-sign-fort.png'),
   shopSignSunken: join(ROOT, 'assets/01-primary/world/shop-sign-sunken.png'),
+  /* G5-63 五章竖排中文店名：24×40 单帧，叠在吊牌中心 */
+  shopNameBamboo: join(ROOT, 'assets/01-primary/world/shop-name-bamboo.png'),
+  shopNameDesert: join(ROOT, 'assets/01-primary/world/shop-name-desert.png'),
+  shopNameLava: join(ROOT, 'assets/01-primary/world/shop-name-lava.png'),
+  shopNameFort: join(ROOT, 'assets/01-primary/world/shop-name-fort.png'),
+  shopNameSunken: join(ROOT, 'assets/01-primary/world/shop-name-sunken.png'),
   /* G5-61 货架价签：34×18 单帧，三档价格 */
   priceTag4: join(ROOT, 'assets/01-primary/world/price-tag-4.png'),
   priceTag5: join(ROOT, 'assets/01-primary/world/price-tag-5.png'),
@@ -350,7 +356,7 @@ const FRAME = {
   fortTorch: [64, 64], fortBedroll: [64, 64], fortCampPot: [64, 64],
   forgeBrazier: [48, 64], forgeBrazierLit: [48, 64],
   desertShrine: [48, 64], sunkenShrine: [48, 64], bambooShrine: [48, 64], lavaShrine: [48, 64],
-  lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], shopSignBamboo: [48, 48], shopSignDesert: [48, 48], shopSignLava: [48, 48], shopSignFort: [48, 48], shopSignSunken: [48, 48], priceTag4: [34, 18], priceTag5: [34, 18], priceTag10: [34, 18], priceTagSold: [34, 18], desertShop: [64, 64], bambooShop: [64, 64], fortShop: [64, 64], fortGuide: [64, 64], sunkenShop: [64, 64], bambooRest: [48, 64], desertRest: [48, 64], sunkenRest: [48, 64], skyRest: [48, 64], sunkenChest: [48, 48],
+  lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], shopSignBamboo: [48, 48], shopSignDesert: [48, 48], shopSignLava: [48, 48], shopSignFort: [48, 48], shopSignSunken: [48, 48], shopNameBamboo: [24, 40], shopNameDesert: [24, 40], shopNameLava: [24, 40], shopNameFort: [24, 40], shopNameSunken: [24, 40], priceTag4: [34, 18], priceTag5: [34, 18], priceTag10: [34, 18], priceTagSold: [34, 18], desertShop: [64, 64], bambooShop: [64, 64], fortShop: [64, 64], fortGuide: [64, 64], sunkenShop: [64, 64], bambooRest: [48, 64], desertRest: [48, 64], sunkenRest: [48, 64], skyRest: [48, 64], sunkenChest: [48, 48],
   bambooChest: [48, 48], desertChest: [48, 48], fortChest: [48, 48],
   samRedIdle: [96, 96], samRedWalk: [96, 96], samRedSlash: [96, 96],
   samRedCharge: [96, 96], samRedRoar: [96, 96],
