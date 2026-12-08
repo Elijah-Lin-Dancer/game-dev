@@ -1855,12 +1855,28 @@ export class Play extends Phaser.Scene {
         const sold = !!o.sold;
         const spr = this.add.image(x, y, o.icon, o.frame || 0).setScale(iconScale).setDepth(3).setVisible(!sold);
         if (!sold) this.tweens.add({ targets: spr, y: y - 5, duration: 620, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-        // G5-61：货架价签挂在图标下沿，和货一起做 5px 浮动；价格不进交互，只做读价。
+        // G5-61：货架价签挂在图标下沿，和货一起做 5px 浮动。
         // G5-62：卖掉的货保留空位与「售罄」牌，重进房间也不刷新库存。
+        // G5-64：价签本身也是触屏 / 鼠标热区，扩大 4px/5px 内边距，点牌等于点货。
         const tagY = sold ? y : y + (shelfShop ? 20 : 22);
         const tag = this.add.image(x, tagY, sold ? 'priceTagSold' : `priceTag${o.price}`, 0).setScale(1.15).setDepth(2.9);
         if (!sold) this.tweens.add({ targets: tag, y: tagY - 5, duration: 620, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
         const shelf = { kind: 'shelf', type: o.kind, spr, tag, x, y, tagY, used: sold, sold, offer: o };
+        if (!sold) {
+          // 热区 38×28，围绕图心居中：宽 38×1.15≈43.7px，小于货架 44px 间距，不会串到隔壁价签。
+          tag.setInteractive(new Phaser.Geom.Rectangle(-19, -14, 38, 28), Phaser.Geom.Rectangle.Contains);
+          if (tag.input) tag.input.cursor = 'pointer';
+          tag.on('pointerdown', (pointer, localX, localY, event) => {
+            if (event && event.stopPropagation) event.stopPropagation();
+            if (this.panelOpen || this.talking || this.paused) return;
+            const d = Phaser.Math.Distance.Between(this.player.x, this.player.y, shelf.x, shelf.y);
+            if (d > 96) {
+              this.floatText(this.player.x, this.player.y - 24, '走近些再看货', '#ff8a7a');
+              return;
+            }
+            this.openShop(shelf);
+          });
+        }
         this.props.push(shelf);
       });
       if (room.shopStock.every((o) => o.sold)) this.markShopSold(room);
@@ -2626,6 +2642,8 @@ export class Play extends Phaser.Scene {
     }
     if (shelf.tag) {
       this.tweens.killTweensOf(shelf.tag);
+      shelf.tag.removeAllListeners('pointerdown');
+      shelf.tag.disableInteractive();
       shelf.tag.setTexture('priceTagSold').setY(shelf.y);
     }
     if (this.room && this.room.shopStock && this.room.shopStock.every((o) => o.sold)) {
@@ -2649,22 +2667,32 @@ export class Play extends Phaser.Scene {
     const R = (this.story.rooms || {}).shop || {};
     const stock = this.room.shopStock || [];
     const available = stock.filter((o) => !o.sold);
-    const options = available.map((o) => ({
-      label: `${o.label} · ${o.price} 金币${o.kind === 'key' ? '（本局持有 ' + this.keyCount + '）' : ''}`,
-      act: () => {
-        const shelf = this.props.find((x) => x.kind === 'shelf' && !x.sold && x.offer === o);
-        const ok = this.buy(o.price, () => {
-          if (o.kind === 'weapon') this.dropItem(p.spr.x + 28, p.spr.y - 4, 'weapon', null, o.id);
-          else if (o.kind === 'heal') this.heal(6);
-          else {
-            this.keyCount += 1;
-            this.floatText(this.player.x, this.player.y - 24, '钥匙 +1', '#ffd479');
-            this.sfx.bonus.play({ rate: 1.1, volume: 0.8 });
+    const options = available.map((o) => {
+      const poor = this.coins < o.price;
+      return {
+        label: `${o.label} · ${o.price} 金币${o.kind === 'key' ? '（本局持有 ' + this.keyCount + '）' : ''}${poor ? ' · 不足' : ''}`,
+        dim: poor,
+        act: () => {
+          // G5-64：买不起的选项只置灰 + 反馈，不再扣钱失败；金币在面板打开后不会变，poor 只在打开时算一次。
+          if (this.coins < o.price) {
+            this.floatText(this.player.x, this.player.y - 24, '金币不足', '#ff8a7a');
+            this.sfx.ui.play({ rate: 0.6, volume: 0.6 });
+            return;
           }
-        });
-        if (ok && shelf) this.sellShelf(shelf);
-      },
-    }));
+          const shelf = this.props.find((x) => x.kind === 'shelf' && !x.sold && x.offer === o);
+          const ok = this.buy(o.price, () => {
+            if (o.kind === 'weapon') this.dropItem(p.spr.x + 28, p.spr.y - 4, 'weapon', null, o.id);
+            else if (o.kind === 'heal') this.heal(6);
+            else {
+              this.keyCount += 1;
+              this.floatText(this.player.x, this.player.y - 24, '钥匙 +1', '#ffd479');
+              this.sfx.bonus.play({ rate: 1.1, volume: 0.8 });
+            }
+          });
+          if (ok && shelf) this.sellShelf(shelf);
+        },
+      };
+    });
     options.push({ label: (this.story.ui || {}).leave || '离开', act: () => {} });
     // G5-16：沙海行商有柜台 / 布棚，不能再沿用通用「把三件货摆在地上」的文案。
     const SHOP_NAME = {

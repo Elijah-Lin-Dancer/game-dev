@@ -94,6 +94,7 @@ for (const c of CASES) {
         sold: !!x.sold,
         visible: x.spr.visible,
         tag: x.tag ? x.tag.texture.key : null,
+        tagHit: !!(x.tag && x.tag.input && x.tag.input.enabled),
         tagY: x.tag ? Math.round(x.tag.y) : null,
         baseY: Math.round(x.y),
       })),
@@ -129,7 +130,7 @@ for (const c of CASES) {
 
   const soldOk = state.stockSold.length === 3 && state.stockSold.every(Boolean)
     && state.shelves.length === 3
-    && state.shelves.every((x) => x.sold && x.visible === false && x.tag === 'priceTagSold');
+    && state.shelves.every((x) => x.sold && x.visible === false && x.tag === 'priceTagSold' && x.tagHit === false);
   const dimOk = state.vendorAlpha <= 0.75 && state.signAlpha <= 0.60;
   const nearOk = state.nearKind !== 'shelf';
   const panelOk = panel.title === c.title && panel.opts.length === 1

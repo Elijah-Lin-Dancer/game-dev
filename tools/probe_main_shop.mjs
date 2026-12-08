@@ -69,6 +69,8 @@ for (const c of CASES) {
   await page.waitForTimeout(1000);
   await page.evaluate(() => { if (window.__playScene.talentOpen) window.__dbg.pick(0); });
   await page.waitForTimeout(350);
+  // G5-64：给 20 金币让常规面板三项都可买；另开一轮 0 金币验证置灰 / 不足。
+  await page.evaluate(() => { const s = window.__playScene; s.coins = 20; s.updateHud(); });
 
   const got = await page.evaluate(() => {
     const s = window.__playScene;
@@ -79,6 +81,13 @@ for (const c of CASES) {
       dx: x.tag ? Math.round(x.tag.x - x.spr.x) : null,
       dy: x.tag ? Math.round(x.tag.y - x.spr.y) : null,
       inView: x.tag ? s.cameras.main.worldView.contains(x.tag.x, x.tag.y) : false,
+      hit: x.tag && x.tag.input ? {
+        enabled: x.tag.input.enabled === true,
+        x: Math.round(x.tag.input.hitArea.x),
+        w: Math.round(x.tag.input.hitArea.width),
+        h: Math.round(x.tag.input.hitArea.height),
+        cx: Math.round(x.tag.input.hitArea.x + x.tag.input.hitArea.width / 2),
+      } : null,
     }));
     const sign = s.props.find((x) => x.kind === 'sign');
     const view = s.cameras.main.worldView;
@@ -113,25 +122,118 @@ for (const c of CASES) {
       } : null,
     };
   });
+
+  // 价签本身可点：把玩家挪到第一件货旁，真实鼠标 / 触屏点价签中心，应直接开商店；测完复位。
+  // 相机跟玩家有 lerp，先瞬移 + centerOn，等镜头稳定后再算屏幕坐标，否则点的是旧位置。
+  const tapBackup = await page.evaluate(() => {
+    const s = window.__playScene;
+    const shelf = s.props.find((x) => x.kind === 'shelf');
+    const px = s.player.x;
+    const py = s.player.y;
+    if (shelf) {
+      s.player.setPosition(shelf.x, shelf.y + 30);
+      s.cameras.main.centerOn(shelf.x, shelf.y + 30);
+    }
+    return { px, py };
+  });
+  await page.waitForTimeout(350);
+  const tapPoint = await page.evaluate(() => {
+    const s = window.__playScene;
+    const shelf = s.props.find((x) => x.kind === 'shelf');
+    const cam = s.cameras.main;
+    const r = document.querySelector('canvas').getBoundingClientRect();
+    return {
+      x: r.x + (shelf.tag.x - cam.worldView.x) * cam.zoom * (r.width / cam.width),
+      y: r.y + (shelf.tag.y - cam.worldView.y) * cam.zoom * (r.height / cam.height),
+    };
+  });
+  await page.mouse.click(tapPoint.x, tapPoint.y);
+  await page.waitForTimeout(300);
+  const tap = await page.evaluate(({ px, py }) => {
+    const s = window.__playScene;
+    const opened = !!s.panelOpen;
+    const gotTitle = s.panel && s.panel.title ? String(s.panel.title.text) : null;
+    s.closePanel();
+    s.player.setPosition(px, py);
+    return { opened, gotTitle };
+  }, { px: tapBackup.px, py: tapBackup.py });
+  const tagTapOk = tap.opened && tap.gotTitle === c.title;
+  await page.waitForTimeout(220);
   await page.screenshot({ path: `${SHOT_DIR}/${TAG}-${c.ch}-shop-${VP}.png` });
 
-  const panel = await page.evaluate(() => {
+  // 离得远点价签：只提示，不应开面板。
+  const far = await page.evaluate(() => {
+    const s = window.__playScene;
+    const shelf = s.props.find((x) => x.kind === 'shelf');
+    const px = s.player.x;
+    const py = s.player.y;
+    s.player.setPosition(shelf.x + 220, shelf.y);
+    shelf.tag.emit('pointerdown', { stopPropagation() {} }, 0, 0, { stopPropagation() {} });
+    const opened = !!s.panelOpen;
+    if (s.panelOpen) s.closePanel();
+    s.player.setPosition(px, py);
+    return { opened };
+  });
+  const farOk = far.opened === false;
+
+  // 20 金币面板：先开着截图，再读选项并关掉。
+  await page.evaluate(() => {
     const s = window.__playScene;
     s.openShop(s.room.vendorProp);
-    const P = s.panel;
-    return {
-      title: P && P.title ? String(P.title.text) : null,
-      body: P && P.text ? String(P.text.text) : null,
-      opts: P ? P.options.map((o) => o.label) : [],
-    };
   });
   await page.waitForTimeout(250);
   await page.screenshot({ path: `${SHOT_DIR}/${TAG}-${c.ch}-shop-panel-${VP}.png` });
+  const panel = await page.evaluate(() => {
+    const s = window.__playScene;
+    const P = s.panel;
+    const out = {
+      title: P && P.title ? String(P.title.text) : null,
+      body: P && P.text ? String(P.text.text) : null,
+      opts: P ? P.options.map((o) => ({ label: o.label, dim: !!o.dim })) : [],
+    };
+    s.closePanel();
+    return out;
+  });
+
+  // 0 金币：三项货都应变 locked + 「不足」，离开仍可用；先拍开着的面板再读。
+  await page.evaluate(() => {
+    const s = window.__playScene;
+    s.coins = 0;
+    s.updateHud();
+    s.openShop(s.room.vendorProp);
+  });
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: `${SHOT_DIR}/${TAG}-${c.ch}-shop-poor-${VP}.png` });
+  const poor = await page.evaluate(() => {
+    const s = window.__playScene;
+    const P = s.panel;
+    const out = {
+      title: P && P.title ? String(P.title.text) : null,
+      opts: P ? P.options.map((o) => ({ label: o.label, dim: !!o.dim })) : [],
+    };
+    s.closePanel();
+    return out;
+  });
+  const poorClick = await page.evaluate(() => {
+    const s = window.__playScene;
+    const shelf = s.props.find((x) => x.kind === 'shelf');
+    s.coins = 0;
+    s.updateHud();
+    s.openShop(s.room.vendorProp);
+    s.choose(0);
+    return { coins: s.coins, sold: !!(shelf && shelf.sold), panelOpen: !!s.panelOpen };
+  });
 
   const planOk = planChecks.rooms === c.rooms && planChecks.shopAt === c.shopAt;
   const vendorOk = got.room === 'shop' && got.tex === c.tex && Math.abs((got.scale || 0) - c.scale) < 0.04;
   const shelfOk = got.shelves === 3 && got.stock.join(',') === 'weapon,heal,key';
-  const panelOk = panel.title === c.title && panel.opts.length === 4;
+  const panelOk = panel.title === c.title && panel.opts.length === 4
+    && panel.opts.slice(0, 3).every((o) => !o.dim);
+  const poorOk = poor.title === c.title && poor.opts.length === 4
+    && poor.opts.slice(0, 3).every((o) => o.dim && o.label.indexOf('不足') >= 0)
+    && poor.opts[3].dim === false;
+  const poorClickOk = poorClick.coins === 0 && poorClick.sold === false && poorClick.panelOpen === false;
+  const tagHitOk = got.shelfTags.length === 3 && got.shelfTags.every((t) => t.hit && t.hit.enabled && t.hit.w >= 36 && t.hit.h >= 28 && t.hit.cx === 0);
   const within = got.onScreen === true;
   const signOk = !!got.sign && got.sign.tex === c.sign && got.sign.scale === 1.22
     && got.sign.inView === true && got.sign.aboveVendor === true;
@@ -142,10 +244,10 @@ for (const c of CASES) {
   const tagOk = got.shelfTags.length === 3
     && got.shelfTags.map((t) => t.tex).join(',') === 'priceTag10,priceTag4,priceTag5'
     && got.shelfTags.every((t) => t.dx === 0 && t.dy >= 8 && t.dy <= 30 && t.inView);
-  const pass = jumped && planOk && vendorOk && shelfOk && panelOk && within && signOk && tagOk && nameOk && errs.length === 0;
+  const pass = jumped && planOk && vendorOk && shelfOk && panelOk && poorOk && poorClickOk && tagHitOk && tagTapOk && farOk && within && signOk && tagOk && nameOk && errs.length === 0;
   if (!pass) bad.push(c.ch);
-  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ planChecks, got, panel, within, signOk, tagOk, nameOk, errs })}`);
-  report.cases.push({ ch: c.ch, pass, planChecks, got, panel, within, signOk, tagOk, nameOk, errs });
+  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ planChecks, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, poorOk, poorClickOk, farOk, errs })}`);
+  report.cases.push({ ch: c.ch, pass, planChecks, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, poorOk, poorClickOk, farOk, errs });
   await ctx.close();
 }
 
