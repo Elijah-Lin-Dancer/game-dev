@@ -1,5 +1,13 @@
 # BATCH108 / G5-70：通用杂货摊棚体与五章吊牌绳索
 
+## 飞书归档
+
+- 报告：https://my.feishu.cn/file/RHH7bT1Ypogo75xGvUIcxDN7nCg
+- 五章吊牌对照：https://my.feishu.cn/file/LcwvbUXysonNm9xf1d6cq5y8n2d
+- 通用摊前后对照：https://my.feishu.cn/file/H3vdbvKKComFd3xbcGFczJ5MnRe
+- 64×64 素材：https://my.feishu.cn/file/TTE2bh51PoH5sVxi5cYc7vtPnIf
+- 竹林绳索近景：https://my.feishu.cn/file/Ld7Mb8bBNo1sXzxkzB3ciq4rn3b
+
 ## 结论
 
 B22 收口。通用小摊不再是一张 `villager2` 蓝染 NPC 加三件悬浮货，改成一套 64×64 的 ink-studio 杂货摊：蓝白布棚、旧木柜台、蓝袍草帽摊主、台面陶罐竹篮，三件货回到柜台面上。五章与通用摊的吊牌都补了短木臂 + 双绳，吊牌不再是一块悬空的牌。
@@ -57,7 +65,9 @@ B22 收口。通用小摊不再是一张 `villager2` 蓝染 NPC 加三件悬浮�
 - 单文件 `web/game.html` **2,423,582 bytes / 2367 KB**。
 - 字体 `web/fonts/game.woff2` 133,832 bytes。
 - 首屏图集 `web/atlas/core.png` 162,956 bytes；SW `na-b18-fe62cd8b`。
-- Pages 部署后待补线上版本与四套 Pages 复核。
+- Pages 已部署：`game.ceea8b41.js` / `assets.2973b62c.js` / SW `na-b18-fe62cd8b`，资源 200。
+- Pages 复核：五章商店 5/5、五章售罄 5/5、通用小摊 1/1、单文件通用 1/1。
+- Pages JSON：`docs/audit/PLAYTEST-G570-MAIN-SHOP-PAGES.json`、`PLAYTEST-G570-SOLD-PAGES.json`、`PLAYTEST-G570-GENERIC-PAGES.json`、`PLAYTEST-G570-GENERIC-SINGLE-PAGES.json`。
 
 ## 实拍
 
