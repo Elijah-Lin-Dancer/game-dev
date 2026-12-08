@@ -72,6 +72,7 @@ BATCH95–103 把五章商店的摊主、货架、价签、售罄和买不起的
 3. 每位顾客只有一句固定见闻；售罄后会换一句通用台词，但没有逐章差别。
 4. 顾客不挡路、不参与碰撞，站在摊前也不会影响货架 / 价签 / 摊主交互。
 5. 自动验证是 Playwright 指针与页面状态断言，不是真机触屏；触屏点顾客的手感仍需人工抽样。
+6. 960 实拍是 640×360 画布按 1.5× 放大（`image-rendering: pixelated`），12px 字体在非整数倍放大下会呈阶梯 / 加粗感；640 为 1:1，更锐利。已核实对话框只有 1 个 Text、无 shadow / stroke，不是文字双写；Pages 960 同理。
 
 ## 改动文件
 
@@ -87,5 +88,9 @@ BATCH95–103 把五章商店的摊主、货架、价签、售罄和买不起的
 ## 线上
 
 - Pages：`https://elijah-lin-dancer.github.io/game-dev/`
-- 线上版本：待本批推送后回填
-- 线上复核：待本批推送后回填
+- 线上版本：`532b151` / `game.d031aa9d.js` / `assets.fe0c6016.js` / SW `na-b18-e3cfd119`
+- 线上复核：960 顾客 **5/5**、单文件顾客 **5/5**、960 售罄 **5/5**、单文件售罄 **5/5**
+  - `docs/audit/PLAYTEST-G566-CUSTOMER-PAGES.json`
+  - `docs/audit/PLAYTEST-G566-CUSTOMER-SINGLE-PAGES.json`
+  - `docs/audit/PLAYTEST-G566-SOLD-PAGES.json`
+  - `docs/audit/PLAYTEST-G566-SOLD-SINGLE-PAGES.json`
