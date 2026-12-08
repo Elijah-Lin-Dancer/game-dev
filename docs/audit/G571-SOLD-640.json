@@ -1,0 +1,534 @@
+{
+  "vp": 640,
+  "base": "http://127.0.0.1:8123",
+  "page": "/index.html",
+  "single": false,
+  "cases": [
+    {
+      "ch": "fort",
+      "pass": true,
+      "state": {
+        "room": "shop",
+        "stockSold": [
+          true,
+          true,
+          true
+        ],
+        "customer": {
+          "name": "拾荒客",
+          "soldLine": "灯油卖完了，拾荒客要去别处捡。",
+          "alpha": 1,
+          "gone": false
+        },
+        "shelves": [
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 477,
+            "baseY": 477
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 477,
+            "baseY": 477
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 477,
+            "baseY": 477
+          }
+        ],
+        "vendorAlpha": 0.72,
+        "signAlpha": 0.55,
+        "nearKind": "npc"
+      },
+      "soldTalk": {
+        "found": true,
+        "panelOpen": false,
+        "talking": true,
+        "line": "灯油卖完了，拾荒客要去别处捡。",
+        "name": "拾荒客"
+      },
+      "soldDlg": {
+        "name": "拾荒客",
+        "line": "灯油卖完了，拾荒客要去别处捡。",
+        "body": "灯油卖完了，拾荒客要去别处捡。"
+      },
+      "leaveMid": {
+        "found": true,
+        "gone": true,
+        "x": 418,
+        "y": 545,
+        "target": 454,
+        "targetY": 545,
+        "leaveLeg": "away",
+        "walkKey": "villager-walk-left",
+        "anim": "villager-walk-left",
+        "playing": true,
+        "alpha": 1
+      },
+      "leave": {
+        "customerCount": 0,
+        "gone": false,
+        "hasSpr": false,
+        "roomCustomer": false
+      },
+      "panel": {
+        "title": "拾荒摊",
+        "body": "摊主把空货架收了收：今日就这些了。",
+        "opts": [
+          "离开"
+        ]
+      },
+      "soldOk": true,
+      "customerSoldOk": true,
+      "soldTalkOk": true,
+      "leaveOk": true,
+      "leaveWalkOk": true,
+      "leaveAway": {
+        "found": true,
+        "gone": true,
+        "x": 394,
+        "y": 578,
+        "target": 454,
+        "targetY": 545,
+        "leaveLeg": "away",
+        "alpha": 0.39
+      },
+      "leaveAwayOk": true,
+      "dimOk": true,
+      "nearOk": true,
+      "panelOk": true,
+      "errs": []
+    },
+    {
+      "ch": "desert",
+      "pass": true,
+      "state": {
+        "room": "shop",
+        "stockSold": [
+          true,
+          true,
+          true
+        ],
+        "customer": {
+          "name": "歇脚人",
+          "soldLine": "水囊还在，货没了；歇脚人也该走了。",
+          "alpha": 1,
+          "gone": false
+        },
+        "shelves": [
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 493,
+            "baseY": 493
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 493,
+            "baseY": 493
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 493,
+            "baseY": 493
+          }
+        ],
+        "vendorAlpha": 0.72,
+        "signAlpha": 0.55,
+        "nearKind": "npc"
+      },
+      "soldTalk": {
+        "found": true,
+        "panelOpen": false,
+        "talking": true,
+        "line": "水囊还在，货没了；歇脚人也该走了。",
+        "name": "歇脚人"
+      },
+      "soldDlg": {
+        "name": "歇脚人",
+        "line": "水囊还在，货没了；歇脚人也该走了。",
+        "body": "水囊还在，货没了；歇脚人也该走了。"
+      },
+      "leaveMid": {
+        "found": true,
+        "gone": true,
+        "x": 418,
+        "y": 545,
+        "target": 454,
+        "targetY": 545,
+        "leaveLeg": "away",
+        "walkKey": "villager-walk-left",
+        "anim": "villager-walk-left",
+        "playing": true,
+        "alpha": 1
+      },
+      "leave": {
+        "customerCount": 0,
+        "gone": false,
+        "hasSpr": false,
+        "roomCustomer": false
+      },
+      "panel": {
+        "title": "沙海行商",
+        "body": "摊主把空货架收了收：今日就这些了。",
+        "opts": [
+          "离开"
+        ]
+      },
+      "soldOk": true,
+      "customerSoldOk": true,
+      "soldTalkOk": true,
+      "leaveOk": true,
+      "leaveWalkOk": true,
+      "leaveAway": {
+        "found": true,
+        "gone": true,
+        "x": 396,
+        "y": 575,
+        "target": 454,
+        "targetY": 545,
+        "leaveLeg": "away",
+        "alpha": 0.44
+      },
+      "leaveAwayOk": true,
+      "dimOk": true,
+      "nearOk": true,
+      "panelOk": true,
+      "errs": []
+    },
+    {
+      "ch": "bamboo",
+      "pass": true,
+      "state": {
+        "room": "shop",
+        "stockSold": [
+          true,
+          true,
+          true
+        ],
+        "customer": {
+          "name": "挑茶客",
+          "soldLine": "茶摊空了，挑茶客也该回去看灶了。",
+          "alpha": 1,
+          "gone": false
+        },
+        "shelves": [
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 493,
+            "baseY": 493
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 493,
+            "baseY": 493
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 493,
+            "baseY": 493
+          }
+        ],
+        "vendorAlpha": 0.72,
+        "signAlpha": 0.55,
+        "nearKind": "npc"
+      },
+      "soldTalk": {
+        "found": true,
+        "panelOpen": false,
+        "talking": true,
+        "line": "茶摊空了，挑茶客也该回去看灶了。",
+        "name": "挑茶客"
+      },
+      "soldDlg": {
+        "name": "挑茶客",
+        "line": "茶摊空了，挑茶客也该回去看灶了。",
+        "body": "茶摊空了，挑茶客也该回去看灶了。"
+      },
+      "leaveMid": {
+        "found": true,
+        "gone": true,
+        "x": 419,
+        "y": 545,
+        "target": 454,
+        "targetY": 545,
+        "leaveLeg": "side",
+        "walkKey": "villager-walk-left",
+        "anim": "villager-walk-left",
+        "playing": true,
+        "alpha": 1
+      },
+      "leave": {
+        "customerCount": 0,
+        "gone": false,
+        "hasSpr": false,
+        "roomCustomer": false
+      },
+      "panel": {
+        "title": "竹棚茶摊",
+        "body": "摊主把空货架收了收：今日就这些了。",
+        "opts": [
+          "离开"
+        ]
+      },
+      "soldOk": true,
+      "customerSoldOk": true,
+      "soldTalkOk": true,
+      "leaveOk": true,
+      "leaveWalkOk": true,
+      "leaveAway": {
+        "found": true,
+        "gone": true,
+        "x": 403,
+        "y": 567,
+        "target": 454,
+        "targetY": 545,
+        "leaveLeg": "away",
+        "alpha": 0.6
+      },
+      "leaveAwayOk": true,
+      "dimOk": true,
+      "nearOk": true,
+      "panelOk": true,
+      "errs": []
+    },
+    {
+      "ch": "lava",
+      "pass": true,
+      "state": {
+        "room": "shop",
+        "stockSold": [
+          true,
+          true,
+          true
+        ],
+        "customer": {
+          "name": "守炉人",
+          "soldLine": "炉铺空了，守炉人还得回去添煤。",
+          "alpha": 1,
+          "gone": false
+        },
+        "shelves": [
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 493,
+            "baseY": 493
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 493,
+            "baseY": 493
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 493,
+            "baseY": 493
+          }
+        ],
+        "vendorAlpha": 0.72,
+        "signAlpha": 0.55,
+        "nearKind": "npc"
+      },
+      "soldTalk": {
+        "found": true,
+        "panelOpen": false,
+        "talking": true,
+        "line": "炉铺空了，守炉人还得回去添煤。",
+        "name": "守炉人"
+      },
+      "soldDlg": {
+        "name": "守炉人",
+        "line": "炉铺空了，守炉人还得回去添煤。",
+        "body": "炉铺空了，守炉人还得回去添煤。"
+      },
+      "leaveMid": {
+        "found": true,
+        "gone": true,
+        "x": 418,
+        "y": 545,
+        "target": 454,
+        "targetY": 545,
+        "leaveLeg": "away",
+        "walkKey": "villager-walk-left",
+        "anim": "villager-walk-left",
+        "playing": true,
+        "alpha": 1
+      },
+      "leave": {
+        "customerCount": 0,
+        "gone": false,
+        "hasSpr": false,
+        "roomCustomer": false
+      },
+      "panel": {
+        "title": "熔渣铺",
+        "body": "摊主把空货架收了收：今日就这些了。",
+        "opts": [
+          "离开"
+        ]
+      },
+      "soldOk": true,
+      "customerSoldOk": true,
+      "soldTalkOk": true,
+      "leaveOk": true,
+      "leaveWalkOk": true,
+      "leaveAway": {
+        "found": true,
+        "gone": true,
+        "x": 397,
+        "y": 575,
+        "target": 454,
+        "targetY": 545,
+        "leaveLeg": "away",
+        "alpha": 0.44
+      },
+      "leaveAwayOk": true,
+      "dimOk": true,
+      "nearOk": true,
+      "panelOk": true,
+      "errs": []
+    },
+    {
+      "ch": "sunken",
+      "pass": true,
+      "state": {
+        "room": "shop",
+        "stockSold": [
+          true,
+          true,
+          true
+        ],
+        "customer": {
+          "name": "水客",
+          "soldLine": "摊子空了，水客要下潜了。",
+          "alpha": 1,
+          "gone": false
+        },
+        "shelves": [
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 481,
+            "baseY": 481
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 481,
+            "baseY": 481
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 481,
+            "baseY": 481
+          }
+        ],
+        "vendorAlpha": 0.72,
+        "signAlpha": 0.55,
+        "nearKind": "npc"
+      },
+      "soldTalk": {
+        "found": true,
+        "panelOpen": false,
+        "talking": true,
+        "line": "摊子空了，水客要下潜了。",
+        "name": "水客"
+      },
+      "soldDlg": {
+        "name": "水客",
+        "line": "摊子空了，水客要下潜了。",
+        "body": "摊子空了，水客要下潜了。"
+      },
+      "leaveMid": {
+        "found": true,
+        "gone": true,
+        "x": 350,
+        "y": 545,
+        "target": 314,
+        "targetY": 545,
+        "leaveLeg": "away",
+        "walkKey": "villager-walk-right",
+        "anim": "villager-walk-right",
+        "playing": true,
+        "alpha": 1
+      },
+      "leave": {
+        "customerCount": 0,
+        "gone": false,
+        "hasSpr": false,
+        "roomCustomer": false
+      },
+      "panel": {
+        "title": "沉水货摊",
+        "body": "摊主把空货架收了收：今日就这些了。",
+        "opts": [
+          "离开"
+        ]
+      },
+      "soldOk": true,
+      "customerSoldOk": true,
+      "soldTalkOk": true,
+      "leaveOk": true,
+      "leaveWalkOk": true,
+      "leaveAway": {
+        "found": true,
+        "gone": true,
+        "x": 372,
+        "y": 576,
+        "target": 314,
+        "targetY": 545,
+        "leaveLeg": "away",
+        "alpha": 0.43
+      },
+      "leaveAwayOk": true,
+      "dimOk": true,
+      "nearOk": true,
+      "panelOk": true,
+      "errs": []
+    }
+  ],
+  "allPass": true
+}

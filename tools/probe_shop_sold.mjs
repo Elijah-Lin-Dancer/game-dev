@@ -59,9 +59,10 @@ for (const c of CASES) {
 
   await boot(page, c);
   const jumped = await page.evaluate(() => window.__dbg.jumpType('shop'));
-  await page.waitForTimeout(1000);
+  // 顾客要等天赋面板关掉才起步；沙漠天赋可能 1s 后才挂上，不能只等 1000ms 再碰运气。
+  await page.waitForFunction(() => window.__playScene.talentOpen, null, { timeout: 1600 }).catch(() => {});
   await page.evaluate(() => { if (window.__playScene.talentOpen) window.__dbg.pick(0); });
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(1000);
 
   // 99 金币，按面板第一项把三件货依次买空。
   for (let i = 0; i < 3; i += 1) {
@@ -130,8 +131,13 @@ for (const c of CASES) {
       line: s.dlg ? s.dlg.lines[s.dlg.i] : null, name: s.dlg ? s.dlg.name : null,
     };
   });
-  // 等打字机自己走完；不要 dlgAdvance，短句在 320ms 时已经打完，再按一次会直接关对话并触发离场。
-  await page.waitForTimeout(1000);
+  // 等打字机自己走完；不要 dlgAdvance，再按一次会直接关对话并触发离场。
+  await page.waitForFunction(() => {
+    const s = window.__playScene;
+    if (!s.dlg) return true;
+    return String(s.dlg.ui[2].text) === s.dlg.lines[s.dlg.i];
+  }, null, { timeout: 2000 }).catch(() => {});
+  await page.waitForTimeout(120);
   await page.screenshot({ path: `${SHOT_DIR}/${TAG}-${c.ch}-sold-customer-${VP}.png` });
   const soldDlg = await page.evaluate(() => {
     const s = window.__playScene;
@@ -146,15 +152,27 @@ for (const c of CASES) {
     const c = s.props.find((x) => x.type === 'shopCustomer');
     if (!c || !c.spr) return { found: false };
     return {
-      found: true, gone: !!c.gone, x: Math.round(c.spr.x), target: Math.round(c.x),
-      walkKey: c.walkKey,
+      found: true, gone: !!c.gone, x: Math.round(c.spr.x), y: Math.round(c.spr.y), target: Math.round(c.x), targetY: Math.round(c.y),
+      leaveLeg: c.leaveLeg, walkKey: c.walkKey,
       anim: c.spr.anims.currentAnim ? c.spr.anims.currentAnim.key : null,
       playing: !!c.spr.anims.isPlaying,
       alpha: Math.round(c.spr.alpha * 100) / 100,
     };
   });
-  await page.screenshot({ path: `${SHOT_DIR}/${TAG}-${c.ch}-leave-mid-${VP}.png` });
-  await page.waitForTimeout(850);
+  // 先抓第二段斜向离场，再截图；截图本身会吃掉一百多毫秒，不能放在抓拍前面。
+  await page.waitForTimeout(300);
+  const leaveAway = await page.evaluate(() => {
+    const s = window.__playScene;
+    const c = s.props.find((x) => x.type === 'shopCustomer');
+    if (!c || !c.spr) return { found: false };
+    return {
+      found: true, gone: !!c.gone, x: Math.round(c.spr.x), y: Math.round(c.spr.y),
+      target: Math.round(c.x), targetY: Math.round(c.y), leaveLeg: c.leaveLeg,
+      alpha: Math.round(c.spr.alpha * 100) / 100,
+    };
+  });
+  await page.screenshot({ path: `${SHOT_DIR}/${TAG}-${c.ch}-leave-away-${VP}.png` });
+  await page.waitForTimeout(400);
   await page.screenshot({ path: `${SHOT_DIR}/${TAG}-${c.ch}-sold-leave-${VP}.png` });
   const leave = await page.evaluate(() => {
     const s = window.__playScene;
@@ -193,16 +211,19 @@ for (const c of CASES) {
     && !!soldDlg && soldDlg.body === c.soldLine;
   const leaveOk = leave.customerCount === 0 && !leave.roomCustomer;
   const leaveWalkOk = leaveMid.found && leaveMid.gone && leaveMid.anim === leaveMid.walkKey
-    && leaveMid.playing === true && Math.abs(leaveMid.x - leaveMid.target) >= 12
-    && leaveMid.alpha > 0.3;
+    && leaveMid.playing === true && (leaveMid.leaveLeg === 'side' || leaveMid.leaveLeg === 'away')
+    && Math.abs(leaveMid.x - leaveMid.target) >= 24 && leaveMid.alpha > 0.3;
+  const leaveAwayOk = leaveAway.found && leaveAway.gone && leaveAway.leaveLeg === 'away'
+    && Math.abs(leaveAway.x - leaveAway.target) >= 30
+    && leaveAway.y >= leaveAway.targetY + 12 && leaveAway.alpha > 0.05;
   const dimOk = state.vendorAlpha <= 0.75 && state.signAlpha <= 0.60;
   const nearOk = state.nearKind !== 'shelf';
   const panelOk = panel.title === c.title && panel.opts.length === 1
     && String(panel.body).indexOf('空货架') >= 0;
-  const pass = jumped && soldOk && customerSoldOk && soldTalkOk && leaveOk && leaveWalkOk && dimOk && nearOk && panelOk && errs.length === 0;
+  const pass = jumped && soldOk && customerSoldOk && soldTalkOk && leaveOk && leaveWalkOk && leaveAwayOk && dimOk && nearOk && panelOk && errs.length === 0;
   if (!pass) bad.push(c.ch);
-  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ state, soldTalk, soldDlg, leaveMid, leave, panel, soldOk, customerSoldOk, soldTalkOk, leaveOk, leaveWalkOk, dimOk, nearOk, panelOk, errs })}`);
-  report.cases.push({ ch: c.ch, pass, state, soldTalk, soldDlg, leaveMid, leave, panel, soldOk, customerSoldOk, soldTalkOk, leaveOk, leaveWalkOk, dimOk, nearOk, panelOk, errs });
+  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ state, soldTalk, soldDlg, leaveMid, leave, panel, soldOk, customerSoldOk, soldTalkOk, leaveOk, leaveWalkOk, leaveAway, leaveAwayOk, dimOk, nearOk, panelOk, errs })}`);
+  report.cases.push({ ch: c.ch, pass, state, soldTalk, soldDlg, leaveMid, leave, panel, soldOk, customerSoldOk, soldTalkOk, leaveOk, leaveWalkOk, leaveAway, leaveAwayOk, dimOk, nearOk, panelOk, errs });
   await ctx.close();
 }
 

@@ -83,7 +83,12 @@ for (const c of CASES) {
       playing: !!c.spr.anims.isPlaying,
       frame: c.spr.frame && c.spr.frame.name,
       x: Math.round(c.spr.x),
+      y: Math.round(c.spr.y),
       target: Math.round(c.x),
+      targetY: Math.round(c.y),
+      routeX: Math.round(c.routeX),
+      routeY: Math.round(c.routeY),
+      entryLeg: c.entryLeg,
       spawnDx: c.spawnDx,
       alpha: Math.round(c.spr.alpha * 100) / 100,
     };
@@ -137,6 +142,9 @@ for (const c of CASES) {
         line: customer.line,
         soldLine: customer.soldLine,
         spawnDx: customer.spawnDx,
+        routeX: customer.routeX,
+        routeY: customer.routeY,
+        shopFoot: customer.shopFoot,
         walkKey: customer.walkKey,
         exitDir: customer.exitDir,
         idleFrame: customer.idleFrame,
@@ -318,11 +326,17 @@ for (const c of CASES) {
   const within = got.onScreen === true;
   const customerOk = got.customerCount === 1 && !!got.customer && got.customer.tex === 'villager'
     && got.customer.name === c.customer && got.customer.inView === true
-    && got.customer.enterOk === true && Math.abs(got.customer.spawnDx) >= 8
+    && got.customer.enterOk === true && Math.abs(got.customer.spawnDx) >= 18
     && got.customer.soldLine === c.sold;
+  const customerRouteOk = !!got.customer && !!got.customer.shopFoot
+    && Math.abs(got.customer.routeX - got.customer.shopFoot.x) >= got.customer.shopFoot.w / 2 + 12
+    && (got.customer.y - got.customer.shopFoot.y) > got.customer.shopFoot.h / 2;
   const walkOk = enter.found && enter.walkKey === got.customer.walkKey
-    && enter.anim === got.customer.walkKey && enter.playing === true
-    && Math.abs(enter.x - enter.target) >= 6
+    && enter.anim === 'villager-walk-down' && enter.playing === true
+    && enter.entryLeg === 'side'
+    && Math.abs(enter.x - enter.routeX) <= 2
+    && enter.y > enter.routeY + 4 && enter.y < enter.targetY - 4
+    && Math.abs(enter.x - enter.target) >= 18
     && got.customer.playing === false && got.customer.idleFrame === (got.customer.exitDir > 0 ? 3 : 2);
   const customerTalkOk = customerTalk.found && customerTalk.panelOpen === false
     && customerTalk.talking === true && customerTalk.hasDlg === true
@@ -337,10 +351,10 @@ for (const c of CASES) {
   const tagOk = got.shelfTags.length === 3
     && got.shelfTags.map((t) => t.tex).join(',') === 'priceTag10,priceTag4,priceTag5'
     && got.shelfTags.every((t) => t.dx === 0 && t.dy >= 8 && t.dy <= 30 && t.inView);
-  const pass = jumped && planOk && vendorOk && shelfOk && panelOk && poorOk && poorClickOk && tagGoodOk && tagPoorOk && tagHitOk && tagTapOk && farOk && within && signOk && tagOk && nameOk && customerOk && customerTalkOk && walkOk && errs.length === 0;
+  const pass = jumped && planOk && vendorOk && shelfOk && panelOk && poorOk && poorClickOk && tagGoodOk && tagPoorOk && tagHitOk && tagTapOk && farOk && within && signOk && tagOk && nameOk && customerOk && customerRouteOk && customerTalkOk && walkOk && errs.length === 0;
   if (!pass) bad.push(c.ch);
-  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ planChecks, enter, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, tagGoodOk, tagPoorOk, poorOk, poorClickOk, farOk, customerOk, customerTalk, customerTalkOk, walkOk, customerDlg, errs })}`);
-  report.cases.push({ ch: c.ch, pass, planChecks, enter, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, tagGoodOk, tagPoorOk, poorOk, poorClickOk, farOk, customerOk, customerTalk, customerTalkOk, walkOk, customerDlg, errs });
+  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ planChecks, enter, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, tagGoodOk, tagPoorOk, poorOk, poorClickOk, farOk, customerOk, customerRouteOk, customerTalk, customerTalkOk, walkOk, customerDlg, errs })}`);
+  report.cases.push({ ch: c.ch, pass, planChecks, enter, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, tagGoodOk, tagPoorOk, poorOk, poorClickOk, farOk, customerOk, customerRouteOk, customerTalk, customerTalkOk, walkOk, customerDlg, errs });
   await ctx.close();
 }
 

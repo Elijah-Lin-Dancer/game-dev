@@ -1,11 +1,11 @@
-/* G5-69 单章走路 / 离场分帧证据：只拍一位顾客，裁到顾客周围，输出 4 帧入场 + 4 帧离场。 */
+/* G5-71 单章绕摊分帧证据：只拍一位顾客，裁到顾客周围，输出 4 帧入场 + 3 帧离场。 */
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 const PW = process.env.PLAYWRIGHT_PATH || '/opt/vm/preinstall/npm-global/lib/node_modules/playwright/index.mjs';
 const { chromium } = await import(PW);
 const ROOT = resolve(new URL('..', import.meta.url).pathname);
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8123';
-const OUT = resolve(ROOT, process.env.OUT_DIR || 'docs/revamp/g5-3d/g569-strip');
+const OUT = resolve(ROOT, process.env.OUT_DIR || 'docs/revamp/g5-3d/g571-strip');
 mkdirSync(OUT, { recursive: true });
 const W = 960, H = 540;
 const browser = await chromium.launch({ executablePath: '/opt/vm/preinstall/ms-playwright/chromium-1169/chrome-linux/chrome', args: ['--no-sandbox','--disable-gpu','--no-proxy-server'] });
@@ -27,6 +27,8 @@ await page.waitForTimeout(900);
 await page.evaluate(() => window.__dbg.jumpType('shop'));
 await page.waitForFunction(() => window.__playScene.talentOpen, null, { timeout: 1200 }).catch(() => {});
 await page.evaluate(() => { if (window.__playScene.talentOpen) window.__dbg.pick(0); });
+// 证据脚本用 0.25× 慢放，截图本身有 100~200ms 开销，不放慢抓不到两段中间态。
+await page.evaluate(() => { window.__playScene.tweens.timeScale = 0.25; });
 
 async function snap(name, extra = 0) {
   await page.waitForTimeout(extra);
@@ -38,7 +40,9 @@ async function snap(name, extra = 0) {
     const r = document.querySelector('canvas').getBoundingClientRect();
     const sx = r.x + (c.spr.x - cam.worldView.x) * cam.zoom * (r.width / cam.width);
     const sy = r.y + (c.spr.y - cam.worldView.y) * cam.zoom * (r.height / cam.height);
-    return { found:true, sx, sy, x:Math.round(c.spr.x), target:Math.round(c.x),
+    return { found:true, sx, sy, x:Math.round(c.spr.x), y:Math.round(c.spr.y),
+      target:Math.round(c.x), targetY:Math.round(c.y),
+      routeX:Math.round(c.routeX), routeY:Math.round(c.routeY), leg:c.entryLeg || c.leaveLeg,
       anim:c.spr.anims.currentAnim ? c.spr.anims.currentAnim.key : null,
       playing:!!c.spr.anims.isPlaying, alpha:Math.round(c.spr.alpha*100)/100 };
   });
@@ -49,7 +53,10 @@ async function snap(name, extra = 0) {
 }
 
 const entry = {};
-for (const [k, wait] of [['00',80],['01',100],['02',120],['03',160]]) entry[k] = await snap('entry-' + k, wait);
+for (const [k, wait] of [['00',80],['01',600],['02',600],['03',600]]) entry[k] = await snap('entry-' + k, wait);
+// 恢复正常速度，让入场收尾，再进入购买流程。
+await page.evaluate(() => { window.__playScene.tweens.timeScale = 1; });
+await page.waitForTimeout(900);
 
 // 买空三件货，触发售罄离场
 for (let i=0;i<3;i++) {
@@ -61,7 +68,8 @@ for (let i=0;i<3;i++) {
 await page.evaluate(() => window.__playScene.interactWith(window.__playScene.props.find(x => x.type === 'shopCustomer')));
 await page.waitForTimeout(1000);
 await page.evaluate(() => { if (window.__playScene.dlg) window.__playScene.closeTalk(); });
+await page.evaluate(() => { window.__playScene.tweens.timeScale = 0.25; });
 const leave = {};
-for (const [k, wait] of [['00',0],['01',220],['02',230]]) leave[k] = await snap('leave-' + k, wait);
+for (const [k, wait] of [['00',0],['01',600],['02',900]]) leave[k] = await snap('leave-' + k, wait);
 console.log(JSON.stringify({ entry, leave }));
 await browser.close();

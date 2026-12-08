@@ -1699,22 +1699,37 @@ export class Play extends Phaser.Scene {
     tex.refresh();
   }
 
-  /* G5-69：顾客入场要等天赋 / 面板关掉再开始，避免走路被弹窗遮住。 */
+  /* G5-71：顾客入场要等天赋 / 面板关掉再开始，避免走路被弹窗遮住。
+     先沿摊位外侧向下走到摊前，再横一步站进摊位线；两段都走四帧，方向键分开。 */
   queueCustomerEntry(prop, profile) {
     const alive = () => !!(prop && prop.spr && prop.spr.scene && this.scene && this.scene.isActive());
     const start = () => {
       if (!alive()) return;
       prop.entryPending = false;
+      prop.entryLeg = 'side';
+      const spr = prop.spr;
+      spr.play('villager-walk-down');
       this.tweens.add({
-        targets: prop.spr,
-        x: prop.x, y: prop.y, alpha: 1,
-        duration: 680, ease: 'Sine.easeOut',
+        targets: spr,
+        x: prop.routeX, y: prop.y, alpha: 0.78,
+        duration: 300, ease: 'Sine.easeOut',
         onComplete: () => {
           // 审计 / 换房会 stop(play)；延迟回调不能在已销毁的 Sprite 上再停动画。
-          if (!alive() || !prop.spr.anims) return;
-          prop.spr.anims.stop();
-          prop.spr.setFrame(prop.idleFrame);
-          this.idleNpc(prop, profile.scale, true);
+          if (!alive() || !spr.anims) return;
+          prop.entryLeg = 'front';
+          spr.play(prop.walkKey);
+          this.tweens.add({
+            targets: spr,
+            x: prop.x, y: prop.y, alpha: 1,
+            duration: 380, ease: 'Sine.easeInOut',
+            onComplete: () => {
+              if (!alive() || !spr.anims) return;
+              prop.entryLeg = 'done';
+              spr.anims.stop();
+              spr.setFrame(prop.idleFrame);
+              this.idleNpc(prop, profile.scale, true);
+            },
+          });
         },
       });
     };
@@ -1978,12 +1993,14 @@ export class Play extends Phaser.Scene {
         }
         this.props.push(shelf);
       });
-      // G5-66：摊前再站一位路人。朝房间中线一侧站，避免被推到屏幕角落；
-      // 用 props 而不是纯 decor，键盘 / 触屏都能交谈，但交谈不接价目面板。
+      // G5-71：顾客从摊位外侧绕到摊前：先在摊侧往下走，再横一步站进摊前。
+      // 摊位只作路径边界，不参与玩家碰撞，避免挡住原有走位。
       const customerProfile = SHOP_CUSTOMER[this.artChapter] || SHOP_CUSTOMER.generic;
       const customerY = spot.y + customerProfile.dy;
       const customerDir = spot.x < RW * 0.5 ? 1 : -1;
       const customerX = Phaser.Math.Clamp(spot.x + customerDir * Math.abs(customerProfile.dx), 46, RW - 46);
+      const routeX = Phaser.Math.Clamp(customerX + customerDir * 36, 32, RW - 32);
+      const routeY = customerY - 68;
       const customer = put('npc', 'shopCustomer', customerX, customerY, 'villager', true);
       customer.spr.setScale(customerProfile.scale).setFlipX(customerDir > 0).setDepth(3.05);
       if (customerProfile.tint) customer.spr.setTint(customerProfile.tint);
@@ -1992,14 +2009,17 @@ export class Play extends Phaser.Scene {
       customer.lineName = customerProfile.name;
       customer.shopCustomer = true;
       customer.exitDir = customerDir;
-      // G5-69：从摊外侧两步走位变成四帧走路；spawn 拉到 40px，让玩家看见抬脚而不是滑入。
+      // 摊位边界：底部 64px 柜台区，宽按通用 clusterW。顾客路线始终从边界外侧绕。
+      customer.shopFoot = { x: spot.x, y: spot.y - 32, w: 176, h: 64 };
+      // G5-69：四帧走路；G5-71 入场先播 down，再横步切回左右。
       // prop 坐标先落在终点，交互判定不等动画。
       customer.walkKey = customerDir > 0 ? 'villager-walk-right' : 'villager-walk-left';
       customer.idleFrame = customerDir > 0 ? 3 : 2;
-      const spawnX = Phaser.Math.Clamp(customerX + customerDir * 40, 32, RW - 32);
-      customer.spawnDx = Math.round(spawnX - customerX);
-      customer.spr.setPosition(spawnX, customerY + 4).setAlpha(0.55);
-      customer.spr.play(customer.walkKey);
+      customer.routeX = routeX;
+      customer.routeY = routeY;
+      customer.spawnDx = Math.round(routeX - customerX);
+      customer.spr.setPosition(routeX, routeY).setAlpha(0.55);
+      customer.spr.play('villager-walk-down');
       customer.entryPending = true;
       // G5-69：进房时可能刚好弹出天赋面板。先别让路人走完，等面板关掉再起步，
       // 否则整段走路都藏在弹窗后面，玩家只看到一个已经站好的路人。
@@ -2704,29 +2724,31 @@ export class Play extends Phaser.Scene {
 
   /* G5-67：售罄后的顾客说完最后一句就往外走，不从屏幕里凭空消失。
      先把 prop 标成 gone，交互 / 提示都不再选中它；走完再销毁并移出 props。
-     G5-69：离场改成「先侧身让开摊前，再提步走远」两段，并播放四帧行走。 */
+     G5-69：离场改成两段并播放四帧行走。
+     G5-71：先绕到摊侧，再斜向下走出摊前，不穿过柜台边界。 */
   customerLeave(p) {
     if (!p || p.gone || !p.spr) return;
     p.gone = true;
     const spr = p.spr;
     const dir = p.exitDir || 1;
-    const startX = spr.x;
+    const routeX = p.routeX != null ? p.routeX : spr.x + dir * 36;
     this.tweens.killTweensOf(spr);
     spr.setFlipX(dir > 0);
     spr.play(p.walkKey || (dir > 0 ? 'villager-walk-right' : 'villager-walk-left'));
+    p.leaveLeg = 'side';
     this.tweens.add({
       targets: spr,
-      x: startX + dir * 20,
-      y: spr.y + 2,
-      duration: 240, ease: 'Sine.easeOut',
+      x: routeX, y: spr.y,
+      duration: 220, ease: 'Sine.easeOut',
       onComplete: () => {
         if (!p.spr) return;
+        p.leaveLeg = 'away';
         this.tweens.add({
           targets: spr,
-          x: startX + dir * 86,
-          y: spr.y + 4,
+          x: routeX + dir * 38,
+          y: spr.y + 54,
           alpha: 0,
-          duration: 440, ease: 'Sine.easeIn',
+          duration: 460, ease: 'Sine.easeIn',
           onComplete: () => {
             if (spr.scene) spr.destroy();
             p.spr = null;

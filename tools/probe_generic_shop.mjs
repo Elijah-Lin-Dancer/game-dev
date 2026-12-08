@@ -76,7 +76,10 @@ const enter = await page.evaluate(() => {
     found: true, walkKey: c.walkKey,
     anim: c.spr.anims.currentAnim ? c.spr.anims.currentAnim.key : null,
     playing: !!c.spr.anims.isPlaying,
-    x: Math.round(c.spr.x), target: Math.round(c.x), spawnDx: c.spawnDx,
+    x: Math.round(c.spr.x), y: Math.round(c.spr.y),
+    target: Math.round(c.x), targetY: Math.round(c.y),
+    routeX: Math.round(c.routeX), routeY: Math.round(c.routeY),
+    entryLeg: c.entryLeg, spawnDx: c.spawnDx,
     alpha: Math.round(c.spr.alpha * 100) / 100,
   };
 });
@@ -130,10 +133,14 @@ const got = await page.evaluate(() => {
       line: customer.line,
       sold: customer.soldLine,
       dxVendor: v ? Math.round(customer.spr.x - v.spr.x) : null,
+      x: Math.round(customer.spr.x), y: Math.round(customer.spr.y),
       enterOk: Math.abs(customer.spr.x - customer.x) <= 2,
       walkKey: customer.walkKey,
       exitDir: customer.exitDir,
       idleFrame: customer.idleFrame,
+      routeX: customer.routeX,
+      routeY: customer.routeY,
+      shopFoot: customer.shopFoot,
       playing: !!customer.spr.anims.isPlaying,
     } : null,
     textures: {
@@ -258,9 +265,15 @@ const checks = {
   vendorTalkOk: vendorTalk.panelOpen === false && vendorTalk.talking === true && vendorDlg && vendorDlg.name === '杂货摊主',
   customerOk: customerTalk.found && customerTalk.panelOpen === false && customerTalk.talking === true
     && customerDlg && customerDlg.name === '路人',
+  routeOk: !!got.customer && !!got.customer.shopFoot
+    && Math.abs(got.customer.routeX - got.customer.shopFoot.x) >= got.customer.shopFoot.w / 2 + 12
+    && (got.customer.y - got.customer.shopFoot.y) > got.customer.shopFoot.h / 2,
   walkOk: enter.found && got.customer && enter.walkKey === got.customer.walkKey
-    && enter.anim === got.customer.walkKey && enter.playing === true
-    && Math.abs(enter.x - enter.target) >= 6
+    && enter.anim === 'villager-walk-down' && enter.playing === true
+    && enter.entryLeg === 'side'
+    && Math.abs(enter.x - enter.routeX) <= 2
+    && enter.y > enter.routeY + 4 && enter.y < enter.targetY - 4
+    && Math.abs(enter.x - enter.target) >= 18
     && got.customer.playing === false && got.customer.idleFrame === (got.customer.exitDir > 0 ? 3 : 2),
   soldOk: sold.allSold && sold.vendorAlpha === 0.72 && sold.signAlpha === 0.55,
   restockOk: restock.found && restock.panelOpen === false && restock.talking === true
