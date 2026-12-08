@@ -1844,12 +1844,13 @@ export class Play extends Phaser.Scene {
     }
 
     if (t === 'shop') {
-      // 商店是「摊主 + 三件货」的整组：摊主 83–96px 高，通用摊的货架还会往下挂 50px。
+      // 商店是「摊主 + 三件货」的整组：摊主 83–96px 高；G5-70 起通用摊也有完整棚体。
       // G5-17：竹林茶摊额外避开左侧武器栏 / 右侧累计金币，否则 960 下会钻到 HUD 下面。
       // G5-35：整组按真实进门相机落屏，不再只看摊主中心点。
-      const shelfShopSize = lavaRoom || desertRoom || bambooRoom || fortRoom || sunkenRoom;
-      const vendorH = bambooRoom ? 96 : (fortRoom ? 104 : (sunkenRoom ? 100 : (lavaRoom || desertRoom ? 83 : 64)));
-      const clusterW = shelfShopSize ? 176 : 168;
+      // G5-70：通用杂货摊也有完整棚体，和五章摊位一样占 176×96 的整组包围盒。
+      const shelfShopSize = true;
+      const vendorH = bambooRoom ? 96 : (fortRoom ? 104 : (sunkenRoom ? 100 : (lavaRoom || desertRoom ? 83 : 96)));
+      const clusterW = 176;
       const spot = this.findRoomPropSpot(room, fromDir, clusterW, vendorH, {
         needReach: true,
         padTop: 8,
@@ -1859,7 +1860,7 @@ export class Play extends Phaser.Scene {
           : undefined,
       });
       // G5-14：熔岩地心用「熔渣铺」；G5-16：沙海用「沙海行商」；G5-17：竹林用「竹棚茶摊」；
-      // G5-56：旧堡用「拾荒摊」；其他无商店章节仍用 villager2 蓝染。
+      // G5-56：旧堡用「拾荒摊」；G5-70：其他无章色章节用通用杂货摊。
       if (fortRoom) {
         room.vendorProp = put('npc', 'vendor', spot.x, spot.y, 'fortShop', true); room.vendorProp.spr.setScale(1.6);
       } else if (sunkenRoom) {
@@ -1871,7 +1872,9 @@ export class Play extends Phaser.Scene {
       } else if (bambooRoom) {
         room.vendorProp = put('npc', 'vendor', spot.x, spot.y, 'bambooShop', true); room.vendorProp.spr.setScale(1.5);
       } else {
-        room.vendorProp = put('npc', 'vendor', spot.x, spot.y, 'villager2', true); room.vendorProp.spr.setTint(0xd8e7ff);
+        // G5-70：通用摊从“villager2 + 三件悬浮货”升级为蓝白布棚 + 旧木柜台 + 蓝袍摊主。
+        room.vendorProp = put('npc', 'vendor', spot.x, spot.y, 'genericShop', true);
+        room.vendorProp.spr.setScale(1.5);
         room.vendorProp.lineName = SHOP_GENERIC.vendorName;
         room.vendorProp.restockLine = SHOP_GENERIC.restock;
       }
@@ -1888,11 +1891,43 @@ export class Play extends Phaser.Scene {
         const board = this.add.image(0, 0, shopSignTex).setOrigin(0.5, 0);
         // G5-63：竖排中文店名叠在吊牌中心，24×40 正好盖住旧图标；容器缩放统一 1.22×。
         const namePlate = shopNameTex ? this.add.image(0, board.displayHeight / 2, shopNameTex) : null;
-        // G5-68：villager2 通用摊主比五章摊主矮，吊牌按五章高度会压到头顶；单独上提 14px。
-        const signLift = shopSignTex === 'shopSignGeneric' ? 34 : 0;
-        const holder = this.add.container(spot.x, vSpr.y - vSpr.displayHeight + 26 - board.displayHeight - signLift,
-          namePlate ? [board, namePlate] : [board])
+        // G5-70：五章 / 通用摊都用同一套木臂 + 双绳吊挂；木臂先画在吊牌后面，
+        // 绳子从横臂垂到牌顶，摆动时整组一起转，不再是一块悬空的牌。
+        const rig = this.add.graphics();
+        // 横臂只比牌顶高 10px，两端留短木节；两根绳垂到牌顶。
+        // 不画高立柱，避免在 64px 摊位上方出现一副“球门框”。
+        rig.lineStyle(2, 0x2a1c12, 0.95);
+        rig.beginPath();
+        rig.moveTo(-23, -10);
+        rig.lineTo(23, -10);
+        rig.strokePath();
+        rig.lineStyle(1, 0x7a5730, 0.9);
+        rig.beginPath();
+        rig.moveTo(-23, -11);
+        rig.lineTo(23, -11);
+        rig.strokePath();
+        rig.fillStyle(0x2a1c12, 0.95);
+        rig.fillRect(-24, -12, 7, 4);
+        rig.fillRect(18, -12, 7, 4);
+        rig.lineStyle(2, 0x2a1c12, 0.95);
+        rig.beginPath();
+        rig.moveTo(-18, -10);
+        rig.lineTo(-18, -1);
+        rig.moveTo(18, -10);
+        rig.lineTo(18, -1);
+        rig.strokePath();
+        rig.lineStyle(1, 0xd8b078, 0.95);
+        rig.beginPath();
+        rig.moveTo(-18, -11);
+        rig.lineTo(-18, -1);
+        rig.moveTo(18, -11);
+        rig.lineTo(18, -1);
+        rig.strokePath();
+        rig.setData('shopSignRig', true);
+        const holder = this.add.container(spot.x, vSpr.y - vSpr.displayHeight + 26 - board.displayHeight,
+          namePlate ? [rig, board, namePlate] : [rig, board])
           .setDepth(vSpr.depth + 0.03).setScale(1.22);
+        holder.setData('shopSignRig', rig);
         if (namePlate) holder.namePlate = namePlate;
         this.tweens.add({
           targets: holder, angle: 1.1,
@@ -1903,10 +1938,11 @@ export class Play extends Phaser.Scene {
         this.props.push({ kind: 'sign', type: shopSignTex, name: shopNameTex, spr: holder, x: spot.x, y: holder.y, used: true });
       }
       if (!room.shopStock) room.shopStock = this.rollShopStock();
-      // 三件货就是三个悬浮图标：通用件摆在地上；四套有摊位的章节摆在柜台面上。
-      const shelfShop = lavaRoom || desertRoom || bambooRoom || fortRoom || sunkenRoom;
-      const spread = shelfShop ? 44 : 36;
-      const shelfY = shelfShop ? spot.y - (fortRoom ? 22 : (sunkenRoom ? 18 : 6)) : spot.y + 26;
+      // 三件货就是三个悬浮图标：五章 + 通用摊都摆在柜台面上。
+      // G5-70：通用摊也把三件货摆上柜台，不再落到地面；价签仍贴着货的下沿。
+      const shelfShop = true;
+      const spread = 44;
+      const shelfY = spot.y - (fortRoom ? 22 : (sunkenRoom ? 18 : 6));
       room.shopStock.forEach((o, i) => {
         const x = spot.x - spread + i * spread;
         const y = shelfY;

@@ -120,6 +120,7 @@ const got = await page.evaluate(() => {
         dy: Math.round(np.y * 100) / 100,
         inView: sb ? (sb.top >= view.y + 54 && sb.bottom <= view.bottom - 74) : false,
       } : null,
+      hasRig: !!(sign.spr && sign.spr.getData && sign.spr.getData('shopSignRig')),
     } : null,
     shelves: shelves.length,
     stock: (s.room.shopStock || []).map((o) => o.kind),
@@ -248,8 +249,8 @@ await page.waitForTimeout(200);
 
 const checks = {
   artGeneric: got.artChapter === null,
-  vendorOk: got.vendor && got.vendor.tex === 'villager2' && got.vendor.lineName === '杂货摊主',
-  signOk: got.sign && got.sign.tex === 'shopSignGeneric' && got.sign.inView && got.sign.aboveVendor,
+  vendorOk: got.vendor && got.vendor.tex === 'genericShop' && Math.abs(got.vendor.scale - 1.5) < 0.05 && got.vendor.lineName === '杂货摊主',
+  signOk: got.sign && got.sign.tex === 'shopSignGeneric' && got.sign.inView && got.sign.aboveVendor && got.sign.hasRig === true,
   nameOk: got.sign && got.sign.name && got.sign.name.tex === 'shopNameGeneric'
     && got.sign.name.scale === 1 && got.sign.name.dx === 0 && got.sign.name.inView,
   texOk: got.textures.sign && got.textures.name,
