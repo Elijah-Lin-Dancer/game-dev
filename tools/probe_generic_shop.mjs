@@ -64,8 +64,24 @@ const forced = await page.evaluate(() => {
 });
 if (!forced) bad.push('no-room-to-force');
 await page.evaluate(() => window.__dbg.jumpType('shop'));
-await page.waitForTimeout(900);
+// G5-69：通用小摊的路人也走同一套四帧入场；等天赋弹窗真正挂上、选掉，再抓半程。
+await page.waitForFunction(() => window.__playScene.talentOpen, null, { timeout: 1200 }).catch(() => {});
 await page.evaluate(() => { if (window.__playScene.talentOpen) window.__dbg.pick(0); });
+await page.waitForTimeout(180);
+const enter = await page.evaluate(() => {
+  const s = window.__playScene;
+  const c = s.props.find((x) => x.type === 'shopCustomer');
+  if (!c || !c.spr) return { found: false };
+  return {
+    found: true, walkKey: c.walkKey,
+    anim: c.spr.anims.currentAnim ? c.spr.anims.currentAnim.key : null,
+    playing: !!c.spr.anims.isPlaying,
+    x: Math.round(c.spr.x), target: Math.round(c.x), spawnDx: c.spawnDx,
+    alpha: Math.round(c.spr.alpha * 100) / 100,
+  };
+});
+await page.screenshot({ path: `${SHOT_DIR}/${TAG}-generic-enter-${VP}.png` });
+await page.waitForTimeout(660);
 await page.waitForTimeout(300);
 
 const got = await page.evaluate(() => {
@@ -114,6 +130,10 @@ const got = await page.evaluate(() => {
       sold: customer.soldLine,
       dxVendor: v ? Math.round(customer.spr.x - v.spr.x) : null,
       enterOk: Math.abs(customer.spr.x - customer.x) <= 2,
+      walkKey: customer.walkKey,
+      exitDir: customer.exitDir,
+      idleFrame: customer.idleFrame,
+      playing: !!customer.spr.anims.isPlaying,
     } : null,
     textures: {
       sign: s.textures.exists('shopSignGeneric'),
@@ -237,6 +257,10 @@ const checks = {
   vendorTalkOk: vendorTalk.panelOpen === false && vendorTalk.talking === true && vendorDlg && vendorDlg.name === '杂货摊主',
   customerOk: customerTalk.found && customerTalk.panelOpen === false && customerTalk.talking === true
     && customerDlg && customerDlg.name === '路人',
+  walkOk: enter.found && got.customer && enter.walkKey === got.customer.walkKey
+    && enter.anim === got.customer.walkKey && enter.playing === true
+    && Math.abs(enter.x - enter.target) >= 6
+    && got.customer.playing === false && got.customer.idleFrame === (got.customer.exitDir > 0 ? 3 : 2),
   soldOk: sold.allSold && sold.vendorAlpha === 0.72 && sold.signAlpha === 0.55,
   restockOk: restock.found && restock.panelOpen === false && restock.talking === true
     && restockDlg && restockDlg.name === '杂货摊主' && /明早去镇上补一批/.test(restockDlg.line || ''),
@@ -245,6 +269,7 @@ const checks = {
 };
 const pass = Object.values(checks).every(Boolean);
 report.forced = forced;
+report.enter = enter;
 report.got = got;
 report.panel = panel;
 report.vendorTalk = vendorTalk;

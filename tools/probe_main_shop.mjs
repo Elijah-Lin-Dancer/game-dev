@@ -66,8 +66,30 @@ for (const c of CASES) {
   };
 
   const jumped = await page.evaluate(() => window.__dbg.jumpType('shop'));
-  await page.waitForTimeout(1000);
+  // G5-69：入场四帧走路只有 680ms。天赋弹窗在进房后延时出现，等它真正挂上再选掉；
+  // 选完立刻抓半程，此时顾客仍在走，画面也不会被弹窗盖住。
+  await page.waitForFunction(() => window.__playScene.talentOpen, null, { timeout: 1200 }).catch(() => {});
   await page.evaluate(() => { if (window.__playScene.talentOpen) window.__dbg.pick(0); });
+  // 面板关掉后，排队入场会在下一个 60ms 轮询起步；180ms 时正好走到半程。
+  await page.waitForTimeout(180);
+  const enter = await page.evaluate(() => {
+    const s = window.__playScene;
+    const c = s.props.find((x) => x.type === 'shopCustomer');
+    if (!c || !c.spr) return { found: false };
+    return {
+      found: true,
+      walkKey: c.walkKey,
+      anim: c.spr.anims.currentAnim ? c.spr.anims.currentAnim.key : null,
+      playing: !!c.spr.anims.isPlaying,
+      frame: c.spr.frame && c.spr.frame.name,
+      x: Math.round(c.spr.x),
+      target: Math.round(c.x),
+      spawnDx: c.spawnDx,
+      alpha: Math.round(c.spr.alpha * 100) / 100,
+    };
+  });
+  await page.screenshot({ path: `${SHOT_DIR}/${TAG}-${c.ch}-customer-enter-${VP}.png` });
+  await page.waitForTimeout(820);
   await page.waitForTimeout(350);
   // G5-64：给 20 金币让常规面板三项都可买；另开一轮 0 金币验证置灰 / 不足。
   await page.evaluate(() => { const s = window.__playScene; s.coins = 20; s.updateHud(); });
@@ -115,7 +137,11 @@ for (const c of CASES) {
         line: customer.line,
         soldLine: customer.soldLine,
         spawnDx: customer.spawnDx,
+        walkKey: customer.walkKey,
+        exitDir: customer.exitDir,
+        idleFrame: customer.idleFrame,
         enterOk: Math.abs(customer.spr.x - customer.x) <= 2,
+        playing: !!customer.spr.anims.isPlaying,
         inView: view.contains(customer.spr.x, customer.spr.y - 24),
       } : null,
       customerCount: s.props.filter((x) => x.type === 'shopCustomer').length,
@@ -294,6 +320,10 @@ for (const c of CASES) {
     && got.customer.name === c.customer && got.customer.inView === true
     && got.customer.enterOk === true && Math.abs(got.customer.spawnDx) >= 8
     && got.customer.soldLine === c.sold;
+  const walkOk = enter.found && enter.walkKey === got.customer.walkKey
+    && enter.anim === got.customer.walkKey && enter.playing === true
+    && Math.abs(enter.x - enter.target) >= 6
+    && got.customer.playing === false && got.customer.idleFrame === (got.customer.exitDir > 0 ? 3 : 2);
   const customerTalkOk = customerTalk.found && customerTalk.panelOpen === false
     && customerTalk.talking === true && customerTalk.hasDlg === true
     && !!customerDlg && customerDlg.name === c.customer
@@ -307,10 +337,10 @@ for (const c of CASES) {
   const tagOk = got.shelfTags.length === 3
     && got.shelfTags.map((t) => t.tex).join(',') === 'priceTag10,priceTag4,priceTag5'
     && got.shelfTags.every((t) => t.dx === 0 && t.dy >= 8 && t.dy <= 30 && t.inView);
-  const pass = jumped && planOk && vendorOk && shelfOk && panelOk && poorOk && poorClickOk && tagGoodOk && tagPoorOk && tagHitOk && tagTapOk && farOk && within && signOk && tagOk && nameOk && customerOk && customerTalkOk && errs.length === 0;
+  const pass = jumped && planOk && vendorOk && shelfOk && panelOk && poorOk && poorClickOk && tagGoodOk && tagPoorOk && tagHitOk && tagTapOk && farOk && within && signOk && tagOk && nameOk && customerOk && customerTalkOk && walkOk && errs.length === 0;
   if (!pass) bad.push(c.ch);
-  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ planChecks, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, tagGoodOk, tagPoorOk, poorOk, poorClickOk, farOk, customerOk, customerTalkOk, customerDlg, errs })}`);
-  report.cases.push({ ch: c.ch, pass, planChecks, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, tagGoodOk, tagPoorOk, poorOk, poorClickOk, farOk, customerOk, customerTalkOk, customerDlg, errs });
+  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ planChecks, enter, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, tagGoodOk, tagPoorOk, poorOk, poorClickOk, farOk, customerOk, customerTalk, customerTalkOk, walkOk, customerDlg, errs })}`);
+  report.cases.push({ ch: c.ch, pass, planChecks, enter, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, tagGoodOk, tagPoorOk, poorOk, poorClickOk, farOk, customerOk, customerTalk, customerTalkOk, walkOk, customerDlg, errs });
   await ctx.close();
 }
 

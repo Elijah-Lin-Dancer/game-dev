@@ -139,7 +139,22 @@ for (const c of CASES) {
     return d ? { name: d.name, line: d.lines[d.i], body: String(d.ui[2].text) } : null;
   });
   await page.evaluate(() => { const s = window.__playScene; if (s.dlg) s.closeTalk(); });
-  await page.waitForTimeout(1000);
+  // G5-69：离场先侧身 20px、再走远；250ms 时抓半程，确认脚在走、人已离开原位。
+  await page.waitForTimeout(250);
+  const leaveMid = await page.evaluate(() => {
+    const s = window.__playScene;
+    const c = s.props.find((x) => x.type === 'shopCustomer');
+    if (!c || !c.spr) return { found: false };
+    return {
+      found: true, gone: !!c.gone, x: Math.round(c.spr.x), target: Math.round(c.x),
+      walkKey: c.walkKey,
+      anim: c.spr.anims.currentAnim ? c.spr.anims.currentAnim.key : null,
+      playing: !!c.spr.anims.isPlaying,
+      alpha: Math.round(c.spr.alpha * 100) / 100,
+    };
+  });
+  await page.screenshot({ path: `${SHOT_DIR}/${TAG}-${c.ch}-leave-mid-${VP}.png` });
+  await page.waitForTimeout(850);
   await page.screenshot({ path: `${SHOT_DIR}/${TAG}-${c.ch}-sold-leave-${VP}.png` });
   const leave = await page.evaluate(() => {
     const s = window.__playScene;
@@ -177,14 +192,17 @@ for (const c of CASES) {
     && soldTalk.line === c.soldLine && soldTalk.name === c.customer
     && !!soldDlg && soldDlg.body === c.soldLine;
   const leaveOk = leave.customerCount === 0 && !leave.roomCustomer;
+  const leaveWalkOk = leaveMid.found && leaveMid.gone && leaveMid.anim === leaveMid.walkKey
+    && leaveMid.playing === true && Math.abs(leaveMid.x - leaveMid.target) >= 12
+    && leaveMid.alpha > 0.3;
   const dimOk = state.vendorAlpha <= 0.75 && state.signAlpha <= 0.60;
   const nearOk = state.nearKind !== 'shelf';
   const panelOk = panel.title === c.title && panel.opts.length === 1
     && String(panel.body).indexOf('空货架') >= 0;
-  const pass = jumped && soldOk && customerSoldOk && soldTalkOk && leaveOk && dimOk && nearOk && panelOk && errs.length === 0;
+  const pass = jumped && soldOk && customerSoldOk && soldTalkOk && leaveOk && leaveWalkOk && dimOk && nearOk && panelOk && errs.length === 0;
   if (!pass) bad.push(c.ch);
-  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ state, soldTalk, soldDlg, leave, panel, soldOk, customerSoldOk, soldTalkOk, leaveOk, dimOk, nearOk, panelOk, errs })}`);
-  report.cases.push({ ch: c.ch, pass, state, soldTalk, soldDlg, leave, panel, soldOk, customerSoldOk, soldTalkOk, leaveOk, dimOk, nearOk, panelOk, errs });
+  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ state, soldTalk, soldDlg, leaveMid, leave, panel, soldOk, customerSoldOk, soldTalkOk, leaveOk, leaveWalkOk, dimOk, nearOk, panelOk, errs })}`);
+  report.cases.push({ ch: c.ch, pass, state, soldTalk, soldDlg, leaveMid, leave, panel, soldOk, customerSoldOk, soldTalkOk, leaveOk, leaveWalkOk, dimOk, nearOk, panelOk, errs });
   await ctx.close();
 }
 

@@ -57,6 +57,15 @@ export class Boot extends Phaser.Scene {
         });
       });
     });
+    // G5-69：摊前路人的四向行走帧。villager 是 4×4 图集，列是朝向、行是步帧；
+    // 不能复用 walk 的动画键，因为那套键绑的是玩家贴图 walk，不是 villager。
+    Object.entries(DIRS).forEach(([dir, col]) => {
+      this.anims.create({
+        key: 'villager-walk-' + dir,
+        frames: [0, 4, 8, 12].map((row) => ({ key: 'villager', frame: row + col })),
+        frameRate: 9, repeat: -1,
+      });
+    });
     // 批 5：三套角色皮肤（忍者沿用 walk/idle，法师与骑士各自一套）
     const SKIN = { ninja: ['walk', 'idle'], mage: ['walkMage', 'idleMage'], knight: ['walkKnight', 'idleKnight'] };
     Object.entries(SKIN).forEach(([skin, [wk, ik]]) => {

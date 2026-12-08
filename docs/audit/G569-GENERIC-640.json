@@ -1,0 +1,144 @@
+{
+  "vp": 640,
+  "base": "http://127.0.0.1:8123",
+  "page": "/index.html",
+  "single": false,
+  "forced": {
+    "idx": 1,
+    "x": 1,
+    "y": 2
+  },
+  "enter": {
+    "found": true,
+    "walkKey": "villager-walk-left",
+    "anim": "villager-walk-left",
+    "playing": true,
+    "x": 422,
+    "target": 448,
+    "spawnDx": -40,
+    "alpha": 0.7
+  },
+  "got": {
+    "artChapter": null,
+    "room": "shop",
+    "vendor": {
+      "tex": "villager2",
+      "scale": 2.03,
+      "tint": 14215167,
+      "lineName": "杂货摊主",
+      "restockLine": "货架空了，明早去镇上补一批。",
+      "y": 496
+    },
+    "sign": {
+      "tex": "shopSignGeneric",
+      "scale": 1.22,
+      "top": 407,
+      "bottom": 467,
+      "left": 502,
+      "right": 561,
+      "inView": true,
+      "aboveVendor": true,
+      "name": {
+        "tex": "shopNameGeneric",
+        "scale": 1,
+        "dx": 0,
+        "dy": 24,
+        "inView": true
+      }
+    },
+    "shelves": 3,
+    "stock": [
+      "weapon",
+      "heal",
+      "key"
+    ],
+    "customer": {
+      "tex": "villager",
+      "name": "路人",
+      "line": "路边摊，三件货，银货两讫。",
+      "sold": "货卖完了，路人也该赶路了。",
+      "dxVendor": -84,
+      "enterOk": true,
+      "walkKey": "villager-walk-left",
+      "exitDir": -1,
+      "idleFrame": 2,
+      "playing": false
+    },
+    "textures": {
+      "sign": true,
+      "name": true
+    }
+  },
+  "panel": {
+    "title": "杂货摊",
+    "body": "三件杂货摆在旧木板上，价钱用炭笔写在木牌上，不还价。",
+    "opts": [
+      "武器 · 苦无 · 10 金币 · 差 10",
+      "回血 +6 · 4 金币 · 差 4",
+      "钥匙 ×1 · 5 金币（本局持有 0） · 差 5",
+      "离开"
+    ]
+  },
+  "vendorTalk": {
+    "panelOpen": false,
+    "talking": true,
+    "hasDlg": true
+  },
+  "vendorDlg": {
+    "name": "杂货摊主",
+    "line": "金币是好东西，但带不出去，花掉才值钱。",
+    "body": "金币是好东西，但带不出去，花掉才值钱。"
+  },
+  "customerTalk": {
+    "found": true,
+    "panelOpen": false,
+    "talking": true,
+    "hasDlg": true
+  },
+  "customerDlg": {
+    "name": "路人",
+    "line": "路边摊，三件货，银货两讫。",
+    "body": "路边摊，三件货，银货两讫。"
+  },
+  "sold": {
+    "allSold": true,
+    "vendorAlpha": 0.72,
+    "vendorTint": 9407104,
+    "signAlpha": 0.55
+  },
+  "restock": {
+    "found": true,
+    "panelOpen": false,
+    "talking": true,
+    "hasDlg": true
+  },
+  "restockDlg": {
+    "name": "杂货摊主",
+    "line": "货架空了，明早去镇上补一批。",
+    "body": "货架空了，明早去镇上补一批。"
+  },
+  "soldPanel": {
+    "title": "杂货摊",
+    "body": "摊主把空木架收了收：今日就这些了，明早去镇上补货。",
+    "opts": [
+      "离开"
+    ]
+  },
+  "checks": {
+    "artGeneric": true,
+    "vendorOk": true,
+    "signOk": true,
+    "nameOk": true,
+    "texOk": true,
+    "panelOk": true,
+    "vendorTalkOk": true,
+    "customerOk": true,
+    "walkOk": true,
+    "soldOk": true,
+    "restockOk": true,
+    "soldPanelOk": true,
+    "noErrs": true
+  },
+  "pass": true,
+  "errs": []
+}

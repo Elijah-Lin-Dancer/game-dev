@@ -627,6 +627,9 @@ export class Play extends Phaser.Scene {
     this.closePanel();
 
     this.entry = fromDir ? OPPOSITE[fromDir] : null;
+    // G5-69：本房若会在 240ms 后弹天赋，先挂住顾客入场；否则路人会在弹窗前跑完。
+    const nextRoomsEntered = (this.roomsEntered || 0) + 1;
+    this.talentPending = nextRoomsEntered > 1 && nextRoomsEntered % 2 === 0 && !room.isBoss;
     this.paintFloorAndWalls(room);
     if (this.markSeen) this.markSeen('rooms', t);
     this.spawnRoomEnemies(room);
@@ -660,8 +663,11 @@ export class Play extends Phaser.Scene {
       this.hp = Math.min(this.maxHp(), this.hp + this.mods.healOnRoom);
       this.floatText(this.player.x, this.player.y - 30, '+' + this.mods.healOnRoom + ' HP', '#9be27a');
     }
-    if (this.roomsEntered > 1 && this.roomsEntered % 2 === 0 && !room.isBoss) {
-      this.time.delayedCall(240, () => this.offerTalent());
+    if (this.talentPending) {
+      this.time.delayedCall(240, () => {
+        this.talentPending = false;
+        this.offerTalent();
+      });
     }
     const RD = (this.story.rooms || {})[t] || {};
 
@@ -1693,6 +1699,36 @@ export class Play extends Phaser.Scene {
     tex.refresh();
   }
 
+  /* G5-69：顾客入场要等天赋 / 面板关掉再开始，避免走路被弹窗遮住。 */
+  queueCustomerEntry(prop, profile) {
+    const alive = () => !!(prop && prop.spr && prop.spr.scene && this.scene && this.scene.isActive());
+    const start = () => {
+      if (!alive()) return;
+      prop.entryPending = false;
+      this.tweens.add({
+        targets: prop.spr,
+        x: prop.x, y: prop.y, alpha: 1,
+        duration: 680, ease: 'Sine.easeOut',
+        onComplete: () => {
+          // 审计 / 换房会 stop(play)；延迟回调不能在已销毁的 Sprite 上再停动画。
+          if (!alive() || !prop.spr.anims) return;
+          prop.spr.anims.stop();
+          prop.spr.setFrame(prop.idleFrame);
+          this.idleNpc(prop, profile.scale, true);
+        },
+      });
+    };
+    const wait = () => {
+      if (!alive()) return;
+      if (this.talentPending || this.panelOpen || this.talentOpen) {
+        this.time.delayedCall(60, wait);
+        return;
+      }
+      start();
+    };
+    wait();
+  }
+
   /* G5-59：引路人 / 商贩的待机微动。幅度只有 ±1.8%，只求“人活着”，不改交互判定。
      商贩原点在脚底，缩放 + 轻摆像呼吸；引路人原点在中心，缩放幅度再收一半。 */
   idleNpc(prop, baseScale, sway = false) {
@@ -1920,17 +1956,19 @@ export class Play extends Phaser.Scene {
       customer.lineName = customerProfile.name;
       customer.shopCustomer = true;
       customer.exitDir = customerDir;
-      // G5-67：从摊外侧半步滑进来，不凭空出现；prop 坐标先落在终点，交互判定不等动画。
-      const spawnX = Phaser.Math.Clamp(customerX + customerDir * 26, 32, RW - 32);
+      // G5-69：从摊外侧两步走位变成四帧走路；spawn 拉到 40px，让玩家看见抬脚而不是滑入。
+      // prop 坐标先落在终点，交互判定不等动画。
+      customer.walkKey = customerDir > 0 ? 'villager-walk-right' : 'villager-walk-left';
+      customer.idleFrame = customerDir > 0 ? 3 : 2;
+      const spawnX = Phaser.Math.Clamp(customerX + customerDir * 40, 32, RW - 32);
       customer.spawnDx = Math.round(spawnX - customerX);
       customer.spr.setPosition(spawnX, customerY + 4).setAlpha(0.55);
-      this.tweens.add({
-        targets: customer.spr,
-        x: customerX, y: customerY, alpha: 1,
-        duration: 560, ease: 'Sine.easeOut',
-      });
+      customer.spr.play(customer.walkKey);
+      customer.entryPending = true;
+      // G5-69：进房时可能刚好弹出天赋面板。先别让路人走完，等面板关掉再起步，
+      // 否则整段走路都藏在弹窗后面，玩家只看到一个已经站好的路人。
+      this.queueCustomerEntry(customer, customerProfile);
       room.customerProp = customer;
-      this.idleNpc(customer, customerProfile.scale, true);
       if (room.shopStock.every((o) => o.sold)) this.markShopSold(room);
       return;
     }
@@ -2629,25 +2667,37 @@ export class Play extends Phaser.Scene {
   }
 
   /* G5-67：售罄后的顾客说完最后一句就往外走，不从屏幕里凭空消失。
-     先把 prop 标成 gone，交互 / 提示都不再选中它；走完再销毁并移出 props。 */
+     先把 prop 标成 gone，交互 / 提示都不再选中它；走完再销毁并移出 props。
+     G5-69：离场改成「先侧身让开摊前，再提步走远」两段，并播放四帧行走。 */
   customerLeave(p) {
     if (!p || p.gone || !p.spr) return;
     p.gone = true;
     const spr = p.spr;
     const dir = p.exitDir || 1;
+    const startX = spr.x;
     this.tweens.killTweensOf(spr);
-    spr.setFlipX(dir < 0);
+    spr.setFlipX(dir > 0);
+    spr.play(p.walkKey || (dir > 0 ? 'villager-walk-right' : 'villager-walk-left'));
     this.tweens.add({
       targets: spr,
-      x: spr.x + dir * 86,
-      y: spr.y + 6,
-      alpha: 0,
-      duration: 680, ease: 'Sine.easeIn',
+      x: startX + dir * 20,
+      y: spr.y + 2,
+      duration: 240, ease: 'Sine.easeOut',
       onComplete: () => {
-        spr.destroy();
-        p.spr = null;
-        this.props = this.props.filter((x) => x !== p);
-        if (this.room && this.room.customerProp === p) this.room.customerProp = null;
+        if (!p.spr) return;
+        this.tweens.add({
+          targets: spr,
+          x: startX + dir * 86,
+          y: spr.y + 4,
+          alpha: 0,
+          duration: 440, ease: 'Sine.easeIn',
+          onComplete: () => {
+            if (spr.scene) spr.destroy();
+            p.spr = null;
+            this.props = this.props.filter((x) => x !== p);
+            if (this.room && this.room.customerProp === p) this.room.customerProp = null;
+          },
+        });
       },
     });
   }
