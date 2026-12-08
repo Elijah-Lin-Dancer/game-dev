@@ -90,12 +90,14 @@ BATCH101 把五章吊牌做出了「茶摊 / 行商 / 炉铺 / 拾荒 / 货摊�
 - 修改：`docs/BACKLOG.md`（B14 回填、新增 B17、B5 预算）
 - 新增：`docs/BATCH102-G5-64-SHOP-UX.md`
 - 新增：`docs/revamp/g5-3d/g564-shop-ux-sheet.png`、`g564-shop-ux-panel.png`、`g564-shop-ux-640.png`
-- 新增审计：`docs/audit/G564-SHOP-UX-{960,640,SINGLE}.json`、`G564-SHOP-SOLD-{960,640,SINGLE}.json`
-- 新增截图：`docs/revamp/playtest/g564-*-shop-960.png`、`-shop-panel-960.png`、`-shop-poor-960.png`、`-sold-960.png`、`-sold-panel-960.png`；`640/`、`single/` 同名族
+- 新增审计：`docs/audit/G564-SHOP-UX-{960,640,SINGLE}.json`、`G564-SHOP-SOLD-{960,640,SINGLE}.json`、`docs/audit/PLAYTEST-SHOP-UX-G5-64-PAGES.json`、`PLAYTEST-SHOP-SOLD-G5-64-PAGES.json`
+- 新增截图：`docs/revamp/playtest/g564-*-shop-960.png`、`-shop-panel-960.png`、`-shop-poor-960.png`、`-sold-960.png`、`-sold-panel-960.png`；`640/`、`single/`、`pages/` 同名族
 - 构建：`index.html`、`sw.js`、`dist/game.17299f75.js`、`web/game.html`、`web/fonts/game.woff2`
 
 ## 线上
 
 - Pages：`https://elijah-lin-dancer.github.io/game-dev/`
-- 线上版本：待本批推送后回填
-- 线上复核：待本批推送后回填
+- 线上版本：`game.17299f75.js` / `assets.fe0c6016.js` / SW `na-b18-7261c285`
+- 线上复核：常规商店 **5/5 PASS**（五章价签 `hit {enabled:true,x:-19,w:38,h:28,cx:0}`，真实点击开对应面板，远点不开，0 币三项 dim）；买空 **5/5 PASS**（三枚售罄牌 `tagHit:false`、摊主 0.72、吊牌 0.55、面板只剩「离开」）
+- 证据：`docs/audit/PLAYTEST-SHOP-UX-G5-64-PAGES.json`、`docs/audit/PLAYTEST-SHOP-SOLD-G5-64-PAGES.json`；`docs/revamp/playtest/pages/g564-*-shop-960.png`、`g564-*-sold-960.png` 等
+- 部署后轮询：`index.html` 与 `sw.js` 均已切到上述版本
