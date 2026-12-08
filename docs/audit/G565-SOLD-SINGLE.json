@@ -1,0 +1,274 @@
+{
+  "vp": 960,
+  "base": "http://127.0.0.1:8123",
+  "page": "/web/game.html",
+  "single": true,
+  "cases": [
+    {
+      "ch": "fort",
+      "pass": true,
+      "state": {
+        "room": "shop",
+        "stockSold": [
+          true,
+          true,
+          true
+        ],
+        "shelves": [
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 477,
+            "baseY": 477
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 477,
+            "baseY": 477
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 477,
+            "baseY": 477
+          }
+        ],
+        "vendorAlpha": 0.72,
+        "signAlpha": 0.55,
+        "nearKind": "npc"
+      },
+      "panel": {
+        "title": "拾荒摊",
+        "body": "摊主把空货架收了收：今日就这些了。",
+        "opts": [
+          "离开"
+        ]
+      },
+      "soldOk": true,
+      "dimOk": true,
+      "nearOk": true,
+      "panelOk": true,
+      "errs": []
+    },
+    {
+      "ch": "desert",
+      "pass": true,
+      "state": {
+        "room": "shop",
+        "stockSold": [
+          true,
+          true,
+          true
+        ],
+        "shelves": [
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 493,
+            "baseY": 493
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 493,
+            "baseY": 493
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 493,
+            "baseY": 493
+          }
+        ],
+        "vendorAlpha": 0.72,
+        "signAlpha": 0.55,
+        "nearKind": "npc"
+      },
+      "panel": {
+        "title": "沙海行商",
+        "body": "摊主把空货架收了收：今日就这些了。",
+        "opts": [
+          "离开"
+        ]
+      },
+      "soldOk": true,
+      "dimOk": true,
+      "nearOk": true,
+      "panelOk": true,
+      "errs": []
+    },
+    {
+      "ch": "bamboo",
+      "pass": true,
+      "state": {
+        "room": "shop",
+        "stockSold": [
+          true,
+          true,
+          true
+        ],
+        "shelves": [
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 493,
+            "baseY": 493
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 493,
+            "baseY": 493
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 493,
+            "baseY": 493
+          }
+        ],
+        "vendorAlpha": 0.72,
+        "signAlpha": 0.55,
+        "nearKind": "npc"
+      },
+      "panel": {
+        "title": "竹棚茶摊",
+        "body": "摊主把空货架收了收：今日就这些了。",
+        "opts": [
+          "离开"
+        ]
+      },
+      "soldOk": true,
+      "dimOk": true,
+      "nearOk": true,
+      "panelOk": true,
+      "errs": []
+    },
+    {
+      "ch": "lava",
+      "pass": true,
+      "state": {
+        "room": "shop",
+        "stockSold": [
+          true,
+          true,
+          true
+        ],
+        "shelves": [
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 493,
+            "baseY": 493
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 493,
+            "baseY": 493
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 493,
+            "baseY": 493
+          }
+        ],
+        "vendorAlpha": 0.72,
+        "signAlpha": 0.55,
+        "nearKind": "npc"
+      },
+      "panel": {
+        "title": "熔渣铺",
+        "body": "摊主把空货架收了收：今日就这些了。",
+        "opts": [
+          "离开"
+        ]
+      },
+      "soldOk": true,
+      "dimOk": true,
+      "nearOk": true,
+      "panelOk": true,
+      "errs": []
+    },
+    {
+      "ch": "sunken",
+      "pass": true,
+      "state": {
+        "room": "shop",
+        "stockSold": [
+          true,
+          true,
+          true
+        ],
+        "shelves": [
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 481,
+            "baseY": 481
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 481,
+            "baseY": 481
+          },
+          {
+            "sold": true,
+            "visible": false,
+            "tag": "priceTagSold",
+            "tagHit": false,
+            "tagY": 481,
+            "baseY": 481
+          }
+        ],
+        "vendorAlpha": 0.72,
+        "signAlpha": 0.55,
+        "nearKind": "npc"
+      },
+      "panel": {
+        "title": "沉水货摊",
+        "body": "摊主把空货架收了收：今日就这些了。",
+        "opts": [
+          "离开"
+        ]
+      },
+      "soldOk": true,
+      "dimOk": true,
+      "nearOk": true,
+      "panelOk": true,
+      "errs": []
+    }
+  ],
+  "allPass": true
+}

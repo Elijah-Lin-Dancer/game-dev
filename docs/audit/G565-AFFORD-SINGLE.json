@@ -1,0 +1,844 @@
+{
+  "vp": 960,
+  "base": "http://127.0.0.1:8123",
+  "page": "/web/game.html",
+  "single": true,
+  "cases": [
+    {
+      "ch": "fort",
+      "pass": true,
+      "planChecks": {
+        "rooms": 7,
+        "shopAt": 1
+      },
+      "got": {
+        "room": "shop",
+        "tex": "fortShop",
+        "scale": 1.6233681440390288,
+        "shelves": 3,
+        "shelfTags": [
+          {
+            "tex": "priceTag10",
+            "dx": 0,
+            "dy": 20,
+            "inView": true,
+            "hit": {
+              "enabled": true,
+              "x": -19,
+              "w": 38,
+              "h": 28,
+              "cx": 0
+            },
+            "tint": null,
+            "alpha": 1
+          },
+          {
+            "tex": "priceTag4",
+            "dx": 0,
+            "dy": 20,
+            "inView": true,
+            "hit": {
+              "enabled": true,
+              "x": -19,
+              "w": 38,
+              "h": 28,
+              "cx": 0
+            },
+            "tint": null,
+            "alpha": 1
+          },
+          {
+            "tex": "priceTag5",
+            "dx": 0,
+            "dy": 20,
+            "inView": true,
+            "hit": {
+              "enabled": true,
+              "x": -19,
+              "w": 38,
+              "h": 28,
+              "cx": 0
+            },
+            "tint": null,
+            "alpha": 1
+          }
+        ],
+        "stock": [
+          "weapon",
+          "heal",
+          "key"
+        ],
+        "vendorX": 230,
+        "vendorY": 499,
+        "onScreen": true,
+        "sign": {
+          "tex": "shopSignFort",
+          "scale": 1.22,
+          "top": 374,
+          "bottom": 434,
+          "left": 200,
+          "right": 260,
+          "inView": true,
+          "aboveVendor": true,
+          "name": {
+            "tex": "shopNameFort",
+            "scale": 1,
+            "dx": 0,
+            "dy": 24,
+            "inView": true
+          }
+        }
+      },
+      "panel": {
+        "title": "拾荒摊",
+        "body": "旧堡的拾荒人把捡来的家伙摆在车板上，价钱刻在铁牌上，不还价。",
+        "opts": [
+          {
+            "label": "武器 · 苦无 · 10 金币",
+            "dim": false
+          },
+          {
+            "label": "回血 +6 · 4 金币",
+            "dim": false
+          },
+          {
+            "label": "钥匙 ×1 · 5 金币（本局持有 0）",
+            "dim": false
+          },
+          {
+            "label": "离开",
+            "dim": false
+          }
+        ]
+      },
+      "poor": {
+        "title": "拾荒摊",
+        "opts": [
+          {
+            "label": "武器 · 苦无 · 10 金币 · 差 10",
+            "dim": true
+          },
+          {
+            "label": "回血 +6 · 4 金币 · 差 4",
+            "dim": true
+          },
+          {
+            "label": "钥匙 ×1 · 5 金币（本局持有 0） · 差 5",
+            "dim": true
+          },
+          {
+            "label": "离开",
+            "dim": false
+          }
+        ],
+        "tags": [
+          {
+            "tint": 9407104,
+            "alpha": 0.72
+          },
+          {
+            "tint": 9407104,
+            "alpha": 0.72
+          },
+          {
+            "tint": 9407104,
+            "alpha": 0.72
+          }
+        ]
+      },
+      "tap": {
+        "opened": true,
+        "gotTitle": "拾荒摊"
+      },
+      "poorClick": {
+        "coins": 0,
+        "sold": false,
+        "panelOpen": false
+      },
+      "far": {
+        "opened": false
+      },
+      "within": true,
+      "signOk": true,
+      "tagOk": true,
+      "nameOk": true,
+      "tagHitOk": true,
+      "tagTapOk": true,
+      "tagGoodOk": true,
+      "tagPoorOk": true,
+      "poorOk": true,
+      "poorClickOk": true,
+      "farOk": true,
+      "errs": []
+    },
+    {
+      "ch": "desert",
+      "pass": true,
+      "planChecks": {
+        "rooms": 8,
+        "shopAt": 6
+      },
+      "got": {
+        "room": "shop",
+        "tex": "desertShop",
+        "scale": 1.3197875770032899,
+        "shelves": 3,
+        "shelfTags": [
+          {
+            "tex": "priceTag10",
+            "dx": 0,
+            "dy": 20,
+            "inView": true,
+            "hit": {
+              "enabled": true,
+              "x": -19,
+              "w": 38,
+              "h": 28,
+              "cx": 0
+            },
+            "tint": null,
+            "alpha": 1
+          },
+          {
+            "tex": "priceTag4",
+            "dx": 0,
+            "dy": 20,
+            "inView": true,
+            "hit": {
+              "enabled": true,
+              "x": -19,
+              "w": 38,
+              "h": 28,
+              "cx": 0
+            },
+            "tint": null,
+            "alpha": 1
+          },
+          {
+            "tex": "priceTag5",
+            "dx": 0,
+            "dy": 20,
+            "inView": true,
+            "hit": {
+              "enabled": true,
+              "x": -19,
+              "w": 38,
+              "h": 28,
+              "cx": 0
+            },
+            "tint": null,
+            "alpha": 1
+          }
+        ],
+        "stock": [
+          "weapon",
+          "heal",
+          "key"
+        ],
+        "vendorX": 538,
+        "vendorY": 499,
+        "onScreen": true,
+        "sign": {
+          "tex": "shopSignDesert",
+          "scale": 1.22,
+          "top": 394,
+          "bottom": 453,
+          "left": 508,
+          "right": 567,
+          "inView": true,
+          "aboveVendor": true,
+          "name": {
+            "tex": "shopNameDesert",
+            "scale": 1,
+            "dx": 0,
+            "dy": 24,
+            "inView": true
+          }
+        }
+      },
+      "panel": {
+        "title": "沙海行商",
+        "body": "沙海的风很大，三件货摆在台上，价钱写在木牌上，不还价。",
+        "opts": [
+          {
+            "label": "武器 · 巨剑 · 10 金币",
+            "dim": false
+          },
+          {
+            "label": "回血 +6 · 4 金币",
+            "dim": false
+          },
+          {
+            "label": "钥匙 ×1 · 5 金币（本局持有 0）",
+            "dim": false
+          },
+          {
+            "label": "离开",
+            "dim": false
+          }
+        ]
+      },
+      "poor": {
+        "title": "沙海行商",
+        "opts": [
+          {
+            "label": "武器 · 巨剑 · 10 金币 · 差 10",
+            "dim": true
+          },
+          {
+            "label": "回血 +6 · 4 金币 · 差 4",
+            "dim": true
+          },
+          {
+            "label": "钥匙 ×1 · 5 金币（本局持有 0） · 差 5",
+            "dim": true
+          },
+          {
+            "label": "离开",
+            "dim": false
+          }
+        ],
+        "tags": [
+          {
+            "tint": 9407104,
+            "alpha": 0.72
+          },
+          {
+            "tint": 9407104,
+            "alpha": 0.72
+          },
+          {
+            "tint": 9407104,
+            "alpha": 0.72
+          }
+        ]
+      },
+      "tap": {
+        "opened": true,
+        "gotTitle": "沙海行商"
+      },
+      "poorClick": {
+        "coins": 0,
+        "sold": false,
+        "panelOpen": false
+      },
+      "far": {
+        "opened": false
+      },
+      "within": true,
+      "signOk": true,
+      "tagOk": true,
+      "nameOk": true,
+      "tagHitOk": true,
+      "tagTapOk": true,
+      "tagGoodOk": true,
+      "tagPoorOk": true,
+      "poorOk": true,
+      "poorClickOk": true,
+      "farOk": true,
+      "errs": []
+    },
+    {
+      "ch": "bamboo",
+      "pass": true,
+      "planChecks": {
+        "rooms": 6,
+        "shopAt": 3
+      },
+      "got": {
+        "room": "shop",
+        "tex": "bambooShop",
+        "scale": 1.5219076350365897,
+        "shelves": 3,
+        "shelfTags": [
+          {
+            "tex": "priceTag10",
+            "dx": 0,
+            "dy": 20,
+            "inView": true,
+            "hit": {
+              "enabled": true,
+              "x": -19,
+              "w": 38,
+              "h": 28,
+              "cx": 0
+            },
+            "tint": null,
+            "alpha": 1
+          },
+          {
+            "tex": "priceTag4",
+            "dx": 0,
+            "dy": 20,
+            "inView": true,
+            "hit": {
+              "enabled": true,
+              "x": -19,
+              "w": 38,
+              "h": 28,
+              "cx": 0
+            },
+            "tint": null,
+            "alpha": 1
+          },
+          {
+            "tex": "priceTag5",
+            "dx": 0,
+            "dy": 20,
+            "inView": true,
+            "hit": {
+              "enabled": true,
+              "x": -19,
+              "w": 38,
+              "h": 28,
+              "cx": 0
+            },
+            "tint": null,
+            "alpha": 1
+          }
+        ],
+        "stock": [
+          "weapon",
+          "heal",
+          "key"
+        ],
+        "vendorX": 230,
+        "vendorY": 499,
+        "onScreen": true,
+        "sign": {
+          "tex": "shopSignBamboo",
+          "scale": 1.22,
+          "top": 381,
+          "bottom": 440,
+          "left": 200,
+          "right": 260,
+          "inView": true,
+          "aboveVendor": true,
+          "name": {
+            "tex": "shopNameBamboo",
+            "scale": 1,
+            "dx": 0,
+            "dy": 24,
+            "inView": true
+          }
+        }
+      },
+      "panel": {
+        "title": "竹棚茶摊",
+        "body": "竹棚里很静，三件货摆在竹台上，价钱写在竹牌上，不还价。",
+        "opts": [
+          {
+            "label": "武器 · 苦无 · 10 金币",
+            "dim": false
+          },
+          {
+            "label": "回血 +6 · 4 金币",
+            "dim": false
+          },
+          {
+            "label": "钥匙 ×1 · 5 金币（本局持有 0）",
+            "dim": false
+          },
+          {
+            "label": "离开",
+            "dim": false
+          }
+        ]
+      },
+      "poor": {
+        "title": "竹棚茶摊",
+        "opts": [
+          {
+            "label": "武器 · 苦无 · 10 金币 · 差 10",
+            "dim": true
+          },
+          {
+            "label": "回血 +6 · 4 金币 · 差 4",
+            "dim": true
+          },
+          {
+            "label": "钥匙 ×1 · 5 金币（本局持有 0） · 差 5",
+            "dim": true
+          },
+          {
+            "label": "离开",
+            "dim": false
+          }
+        ],
+        "tags": [
+          {
+            "tint": 9407104,
+            "alpha": 0.72
+          },
+          {
+            "tint": 9407104,
+            "alpha": 0.72
+          },
+          {
+            "tint": 9407104,
+            "alpha": 0.72
+          }
+        ]
+      },
+      "tap": {
+        "opened": true,
+        "gotTitle": "竹棚茶摊"
+      },
+      "poorClick": {
+        "coins": 0,
+        "sold": false,
+        "panelOpen": false
+      },
+      "far": {
+        "opened": false
+      },
+      "within": true,
+      "signOk": true,
+      "tagOk": true,
+      "nameOk": true,
+      "tagHitOk": true,
+      "tagTapOk": true,
+      "tagGoodOk": true,
+      "tagPoorOk": true,
+      "poorOk": true,
+      "poorClickOk": true,
+      "farOk": true,
+      "errs": []
+    },
+    {
+      "ch": "lava",
+      "pass": true,
+      "planChecks": {
+        "rooms": 10,
+        "shopAt": 7
+      },
+      "got": {
+        "room": "shop",
+        "tex": "lavaShop",
+        "scale": 1.3194740429147036,
+        "shelves": 3,
+        "shelfTags": [
+          {
+            "tex": "priceTag10",
+            "dx": 0,
+            "dy": 20,
+            "inView": true,
+            "hit": {
+              "enabled": true,
+              "x": -19,
+              "w": 38,
+              "h": 28,
+              "cx": 0
+            },
+            "tint": null,
+            "alpha": 1
+          },
+          {
+            "tex": "priceTag4",
+            "dx": 0,
+            "dy": 20,
+            "inView": true,
+            "hit": {
+              "enabled": true,
+              "x": -19,
+              "w": 38,
+              "h": 28,
+              "cx": 0
+            },
+            "tint": null,
+            "alpha": 1
+          },
+          {
+            "tex": "priceTag5",
+            "dx": 0,
+            "dy": 20,
+            "inView": true,
+            "hit": {
+              "enabled": true,
+              "x": -19,
+              "w": 38,
+              "h": 28,
+              "cx": 0
+            },
+            "tint": null,
+            "alpha": 1
+          }
+        ],
+        "stock": [
+          "weapon",
+          "heal",
+          "key"
+        ],
+        "vendorX": 230,
+        "vendorY": 499,
+        "onScreen": true,
+        "sign": {
+          "tex": "shopSignLava",
+          "scale": 1.22,
+          "top": 394,
+          "bottom": 453,
+          "left": 200,
+          "right": 260,
+          "inView": true,
+          "aboveVendor": true,
+          "name": {
+            "tex": "shopNameLava",
+            "scale": 1,
+            "dx": 0,
+            "dy": 24,
+            "inView": true
+          }
+        }
+      },
+      "panel": {
+        "title": "熔渣铺",
+        "body": "柜台被炉火烤得发焦，三件货压在铁砣下，不还价。",
+        "opts": [
+          {
+            "label": "武器 · 魔杖 · 10 金币",
+            "dim": false
+          },
+          {
+            "label": "回血 +6 · 4 金币",
+            "dim": false
+          },
+          {
+            "label": "钥匙 ×1 · 5 金币（本局持有 0）",
+            "dim": false
+          },
+          {
+            "label": "离开",
+            "dim": false
+          }
+        ]
+      },
+      "poor": {
+        "title": "熔渣铺",
+        "opts": [
+          {
+            "label": "武器 · 魔杖 · 10 金币 · 差 10",
+            "dim": true
+          },
+          {
+            "label": "回血 +6 · 4 金币 · 差 4",
+            "dim": true
+          },
+          {
+            "label": "钥匙 ×1 · 5 金币（本局持有 0） · 差 5",
+            "dim": true
+          },
+          {
+            "label": "离开",
+            "dim": false
+          }
+        ],
+        "tags": [
+          {
+            "tint": 9407104,
+            "alpha": 0.72
+          },
+          {
+            "tint": 9407104,
+            "alpha": 0.72
+          },
+          {
+            "tint": 9407104,
+            "alpha": 0.72
+          }
+        ]
+      },
+      "tap": {
+        "opened": true,
+        "gotTitle": "熔渣铺"
+      },
+      "poorClick": {
+        "coins": 0,
+        "sold": false,
+        "panelOpen": false
+      },
+      "far": {
+        "opened": false
+      },
+      "within": true,
+      "signOk": true,
+      "tagOk": true,
+      "nameOk": true,
+      "tagHitOk": true,
+      "tagTapOk": true,
+      "tagGoodOk": true,
+      "tagPoorOk": true,
+      "poorOk": true,
+      "poorClickOk": true,
+      "farOk": true,
+      "errs": []
+    },
+    {
+      "ch": "sunken",
+      "pass": true,
+      "planChecks": {
+        "rooms": 8,
+        "shopAt": 4
+      },
+      "got": {
+        "room": "shop",
+        "tex": "sunkenShop",
+        "scale": 1.5234356886367866,
+        "shelves": 3,
+        "shelfTags": [
+          {
+            "tex": "priceTag10",
+            "dx": 0,
+            "dy": 20,
+            "inView": true,
+            "hit": {
+              "enabled": true,
+              "x": -19,
+              "w": 38,
+              "h": 28,
+              "cx": 0
+            },
+            "tint": null,
+            "alpha": 1
+          },
+          {
+            "tex": "priceTag4",
+            "dx": 0,
+            "dy": 20,
+            "inView": true,
+            "hit": {
+              "enabled": true,
+              "x": -19,
+              "w": 38,
+              "h": 28,
+              "cx": 0
+            },
+            "tint": null,
+            "alpha": 1
+          },
+          {
+            "tex": "priceTag5",
+            "dx": 0,
+            "dy": 20,
+            "inView": true,
+            "hit": {
+              "enabled": true,
+              "x": -19,
+              "w": 38,
+              "h": 28,
+              "cx": 0
+            },
+            "tint": null,
+            "alpha": 1
+          }
+        ],
+        "stock": [
+          "weapon",
+          "heal",
+          "key"
+        ],
+        "vendorX": 538,
+        "vendorY": 499,
+        "onScreen": true,
+        "sign": {
+          "tex": "shopSignSunken",
+          "scale": 1.22,
+          "top": 381,
+          "bottom": 440,
+          "left": 508,
+          "right": 567,
+          "inView": true,
+          "aboveVendor": true,
+          "name": {
+            "tex": "shopNameSunken",
+            "scale": 1,
+            "dx": 0,
+            "dy": 24,
+            "inView": true
+          }
+        }
+      },
+      "panel": {
+        "title": "沉水货摊",
+        "body": "湿石板上的货用铜牌标价，水汽把字泡得发亮，不还价。",
+        "opts": [
+          {
+            "label": "武器 · 巨剑 · 10 金币",
+            "dim": false
+          },
+          {
+            "label": "回血 +6 · 4 金币",
+            "dim": false
+          },
+          {
+            "label": "钥匙 ×1 · 5 金币（本局持有 0）",
+            "dim": false
+          },
+          {
+            "label": "离开",
+            "dim": false
+          }
+        ]
+      },
+      "poor": {
+        "title": "沉水货摊",
+        "opts": [
+          {
+            "label": "武器 · 巨剑 · 10 金币 · 差 10",
+            "dim": true
+          },
+          {
+            "label": "回血 +6 · 4 金币 · 差 4",
+            "dim": true
+          },
+          {
+            "label": "钥匙 ×1 · 5 金币（本局持有 0） · 差 5",
+            "dim": true
+          },
+          {
+            "label": "离开",
+            "dim": false
+          }
+        ],
+        "tags": [
+          {
+            "tint": 9407104,
+            "alpha": 0.72
+          },
+          {
+            "tint": 9407104,
+            "alpha": 0.72
+          },
+          {
+            "tint": 9407104,
+            "alpha": 0.72
+          }
+        ]
+      },
+      "tap": {
+        "opened": true,
+        "gotTitle": "沉水货摊"
+      },
+      "poorClick": {
+        "coins": 0,
+        "sold": false,
+        "panelOpen": false
+      },
+      "far": {
+        "opened": false
+      },
+      "within": true,
+      "signOk": true,
+      "tagOk": true,
+      "nameOk": true,
+      "tagHitOk": true,
+      "tagTapOk": true,
+      "tagGoodOk": true,
+      "tagPoorOk": true,
+      "poorOk": true,
+      "poorClickOk": true,
+      "farOk": true,
+      "errs": []
+    }
+  ],
+  "allPass": true
+}

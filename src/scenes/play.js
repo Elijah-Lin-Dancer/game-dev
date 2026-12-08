@@ -2651,6 +2651,23 @@ export class Play extends Phaser.Scene {
     }
   }
 
+  /* G5-65：价签随金币变灰——买得起保持原色，买不起压灰 + 降 alpha；
+     钱够回来（拾取 / 卖出 / 重开面板）会 clearTint 复原。售罄牌不参与。 */
+  syncShelfTags() {
+    if (!this.props || !this.props.length) return;
+    for (const p of this.props) {
+      if (!p || p.kind !== 'shelf' || !p.tag || p.sold) continue;
+      const price = p.offer ? p.offer.price : 0;
+      if (this.coins < price) {
+        p.tag.setTint(0x8f8a80);
+        p.tag.setAlpha(0.72);
+      } else {
+        p.tag.clearTint();
+        p.tag.setAlpha(1);
+      }
+    }
+  }
+
   markShopSold(room) {
     room.shopSold = true;
     const vendor = room.vendorProp;
@@ -2670,7 +2687,7 @@ export class Play extends Phaser.Scene {
     const options = available.map((o) => {
       const poor = this.coins < o.price;
       return {
-        label: `${o.label} · ${o.price} 金币${o.kind === 'key' ? '（本局持有 ' + this.keyCount + '）' : ''}${poor ? ' · 不足' : ''}`,
+        label: `${o.label} · ${o.price} 金币${o.kind === 'key' ? '（本局持有 ' + this.keyCount + '）' : ''}${poor ? ' · 差 ' + (o.price - this.coins) : ''}`,
         dim: poor,
         act: () => {
           // G5-64：买不起的选项只置灰 + 反馈，不再扣钱失败；金币在面板打开后不会变，poor 只在打开时算一次。
@@ -6260,6 +6277,7 @@ export class Play extends Phaser.Scene {
     );
     this.fitInfo();
     this.updateTimerHud();
+    this.syncShelfTags();
 
     // 精英光环跟着走，怪物死了就藏起来（sprite 由清尸循环销毁）
     this.enemies.forEach((e) => {

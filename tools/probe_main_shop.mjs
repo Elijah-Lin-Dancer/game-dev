@@ -88,6 +88,8 @@ for (const c of CASES) {
         h: Math.round(x.tag.input.hitArea.height),
         cx: Math.round(x.tag.input.hitArea.x + x.tag.input.hitArea.width / 2),
       } : null,
+      tint: x.tag && x.tag.isTinted ? x.tag.tintTopLeft : null,
+      alpha: x.tag ? Math.round(x.tag.alpha * 100) / 100 : null,
     }));
     const sign = s.props.find((x) => x.kind === 'sign');
     const view = s.cameras.main.worldView;
@@ -210,10 +212,16 @@ for (const c of CASES) {
     const out = {
       title: P && P.title ? String(P.title.text) : null,
       opts: P ? P.options.map((o) => ({ label: o.label, dim: !!o.dim })) : [],
+      tags: s.props.filter((x) => x.kind === 'shelf').map((x) => ({
+        tint: x.tag && x.tag.isTinted ? x.tag.tintTopLeft : null,
+        alpha: x.tag ? Math.round(x.tag.alpha * 100) / 100 : null,
+      })),
     };
     s.closePanel();
     return out;
   });
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: `${SHOT_DIR}/${TAG}-${c.ch}-shop-poor-tags-${VP}.png` });
   const poorClick = await page.evaluate(() => {
     const s = window.__playScene;
     const shelf = s.props.find((x) => x.kind === 'shelf');
@@ -230,8 +238,12 @@ for (const c of CASES) {
   const panelOk = panel.title === c.title && panel.opts.length === 4
     && panel.opts.slice(0, 3).every((o) => !o.dim);
   const poorOk = poor.title === c.title && poor.opts.length === 4
-    && poor.opts.slice(0, 3).every((o) => o.dim && o.label.indexOf('不足') >= 0)
+    && poor.opts.slice(0, 3).every((o) => o.dim && o.label.indexOf('差 ') >= 0)
     && poor.opts[3].dim === false;
+  const tagGoodOk = got.shelfTags.length === 3
+    && got.shelfTags.every((t) => t.tint === null && t.alpha === 1);
+  const tagPoorOk = poor.tags.length === 3
+    && poor.tags.every((t) => t.tint !== null && t.alpha <= 0.75);
   const poorClickOk = poorClick.coins === 0 && poorClick.sold === false && poorClick.panelOpen === false;
   const tagHitOk = got.shelfTags.length === 3 && got.shelfTags.every((t) => t.hit && t.hit.enabled && t.hit.w >= 36 && t.hit.h >= 28 && t.hit.cx === 0);
   const within = got.onScreen === true;
@@ -244,10 +256,10 @@ for (const c of CASES) {
   const tagOk = got.shelfTags.length === 3
     && got.shelfTags.map((t) => t.tex).join(',') === 'priceTag10,priceTag4,priceTag5'
     && got.shelfTags.every((t) => t.dx === 0 && t.dy >= 8 && t.dy <= 30 && t.inView);
-  const pass = jumped && planOk && vendorOk && shelfOk && panelOk && poorOk && poorClickOk && tagHitOk && tagTapOk && farOk && within && signOk && tagOk && nameOk && errs.length === 0;
+  const pass = jumped && planOk && vendorOk && shelfOk && panelOk && poorOk && poorClickOk && tagGoodOk && tagPoorOk && tagHitOk && tagTapOk && farOk && within && signOk && tagOk && nameOk && errs.length === 0;
   if (!pass) bad.push(c.ch);
-  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ planChecks, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, poorOk, poorClickOk, farOk, errs })}`);
-  report.cases.push({ ch: c.ch, pass, planChecks, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, poorOk, poorClickOk, farOk, errs });
+  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ planChecks, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, tagGoodOk, tagPoorOk, poorOk, poorClickOk, farOk, errs })}`);
+  report.cases.push({ ch: c.ch, pass, planChecks, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, tagGoodOk, tagPoorOk, poorOk, poorClickOk, farOk, errs });
   await ctx.close();
 }
 
