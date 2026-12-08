@@ -98,5 +98,9 @@ BATCH104 让五章商店摊前有了人，但那位顾客是「站桩」：从�
 ## 线上
 
 - Pages：`https://elijah-lin-dancer.github.io/game-dev/`
-- 线上版本：待本批推送后回填
-- 线上复核：待本批推送后回填
+- 线上版本：`09ed690` / `game.939c52f9.js` / `assets.fe0c6016.js` / SW `na-b18-20a71e86`
+- 线上复核：960 主流程 **5/5**、单文件主流程 **5/5**、960 售罄 **5/5**、单文件售罄 **5/5**
+  - `docs/audit/PLAYTEST-G567-CUSTOMER-PAGES.json`
+  - `docs/audit/PLAYTEST-G567-CUSTOMER-SINGLE-PAGES.json`
+  - `docs/audit/PLAYTEST-G567-SOLD-PAGES.json`
+  - `docs/audit/PLAYTEST-G567-SOLD-SINGLE-PAGES.json`
