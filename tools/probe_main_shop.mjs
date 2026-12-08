@@ -22,11 +22,11 @@ const OUT_JSON = resolve(ROOT, process.env.OUT_JSON || 'docs/audit/G556-MAIN-SHO
 mkdirSync(SHOT_DIR, { recursive: true });
 
 const CASES = [
-  { ch: 'fort', idx: 1, rooms: 7, shopAt: 1, tex: 'fortShop', scale: 1.6, title: '拾荒摊', sign: 'shopSignFort', name: 'shopNameFort' },
-  { ch: 'desert', idx: 1, rooms: 8, shopAt: 6, tex: 'desertShop', scale: 1.3, title: '沙海行商', sign: 'shopSignDesert', name: 'shopNameDesert' },
-  { ch: 'bamboo', idx: 1, rooms: 6, shopAt: 3, tex: 'bambooShop', scale: 1.5, title: '竹棚茶摊', sign: 'shopSignBamboo', name: 'shopNameBamboo' },
-  { ch: 'lava', idx: 1, rooms: 10, shopAt: 7, tex: 'lavaShop', scale: 1.3, title: '熔渣铺', sign: 'shopSignLava', name: 'shopNameLava' },
-  { ch: 'sunken', idx: 1, rooms: 8, shopAt: 4, tex: 'sunkenShop', scale: 1.5, title: '沉水货摊', sign: 'shopSignSunken', name: 'shopNameSunken' },
+  { ch: 'fort', idx: 1, rooms: 7, shopAt: 1, tex: 'fortShop', scale: 1.6, title: '拾荒摊', sign: 'shopSignFort', name: 'shopNameFort', customer: '拾荒客' },
+  { ch: 'desert', idx: 1, rooms: 8, shopAt: 6, tex: 'desertShop', scale: 1.3, title: '沙海行商', sign: 'shopSignDesert', name: 'shopNameDesert', customer: '歇脚人' },
+  { ch: 'bamboo', idx: 1, rooms: 6, shopAt: 3, tex: 'bambooShop', scale: 1.5, title: '竹棚茶摊', sign: 'shopSignBamboo', name: 'shopNameBamboo', customer: '挑茶客' },
+  { ch: 'lava', idx: 1, rooms: 10, shopAt: 7, tex: 'lavaShop', scale: 1.3, title: '熔渣铺', sign: 'shopSignLava', name: 'shopNameLava', customer: '守炉人' },
+  { ch: 'sunken', idx: 1, rooms: 8, shopAt: 4, tex: 'sunkenShop', scale: 1.5, title: '沉水货摊', sign: 'shopSignSunken', name: 'shopNameSunken', customer: '水客' },
 ];
 
 const browser = await chromium.launch({
@@ -92,6 +92,7 @@ for (const c of CASES) {
       alpha: x.tag ? Math.round(x.tag.alpha * 100) / 100 : null,
     }));
     const sign = s.props.find((x) => x.kind === 'sign');
+    const customer = s.props.find((x) => x.type === 'shopCustomer');
     const view = s.cameras.main.worldView;
     const sb = sign && sign.spr ? sign.spr.getBounds() : null;
     const np = sign && sign.spr ? sign.spr.namePlate : null;
@@ -102,6 +103,19 @@ for (const c of CASES) {
       shelves: shelves.length,
       shelfTags,
       stock: (s.room.shopStock || []).map((o) => o.kind),
+      customer: customer ? {
+        tex: customer.spr.texture.key,
+        x: Math.round(customer.spr.x),
+        y: Math.round(customer.spr.y),
+        dxVendor: v ? Math.round(customer.spr.x - v.spr.x) : null,
+        scale: Math.round(customer.spr.scaleX * 100) / 100,
+        flipX: !!customer.spr.flipX,
+        tint: customer.spr.isTinted ? customer.spr.tintTopLeft : null,
+        name: customer.lineName,
+        line: customer.line,
+        inView: view.contains(customer.spr.x, customer.spr.y - 24),
+      } : null,
+      customerCount: s.props.filter((x) => x.type === 'shopCustomer').length,
       vendorX: v ? Math.round(v.spr.x) : null,
       vendorY: v ? Math.round(v.spr.y) : null,
       onScreen: v ? s.cameras.main.worldView.contains(v.spr.x, v.spr.y - 20) : false,
@@ -124,6 +138,32 @@ for (const c of CASES) {
       } : null,
     };
   });
+
+  // G5-66：顾客可交谈，但不能被当成摊主直接开出价目面板。
+  const customerTalk = await page.evaluate(() => {
+    const s = window.__playScene;
+    const customer = s.props.find((x) => x.type === 'shopCustomer');
+    if (!customer) return { found: false, panelOpen: false, talking: false };
+    s.interactWith(customer);
+    return { found: true, panelOpen: !!s.panelOpen, talking: !!s.talking, hasDlg: !!s.dlg };
+  });
+  await page.waitForTimeout(320);
+  await page.evaluate(() => {
+    const s = window.__playScene;
+    if (s.dlg && !s.panelOpen) s.dlgAdvance();
+  });
+  await page.waitForTimeout(180);
+  await page.screenshot({ path: `${SHOT_DIR}/${TAG}-${c.ch}-shop-customer-${VP}.png` });
+  const customerDlg = await page.evaluate(() => {
+    const s = window.__playScene;
+    const d = s.dlg;
+    return d ? { name: d.name, line: d.lines[d.i], body: String(d.ui[2].text) } : null;
+  });
+  await page.evaluate(() => {
+    const s = window.__playScene;
+    if (s.dlg) s.closeTalk();
+  });
+  await page.waitForTimeout(200);
 
   // 价签本身可点：把玩家挪到第一件货旁，真实鼠标 / 触屏点价签中心，应直接开商店；测完复位。
   // 相机跟玩家有 lerp，先瞬移 + centerOn，等镜头稳定后再算屏幕坐标，否则点的是旧位置。
@@ -247,6 +287,12 @@ for (const c of CASES) {
   const poorClickOk = poorClick.coins === 0 && poorClick.sold === false && poorClick.panelOpen === false;
   const tagHitOk = got.shelfTags.length === 3 && got.shelfTags.every((t) => t.hit && t.hit.enabled && t.hit.w >= 36 && t.hit.h >= 28 && t.hit.cx === 0);
   const within = got.onScreen === true;
+  const customerOk = got.customerCount === 1 && !!got.customer && got.customer.tex === 'villager'
+    && got.customer.name === c.customer && got.customer.inView === true;
+  const customerTalkOk = customerTalk.found && customerTalk.panelOpen === false
+    && customerTalk.talking === true && customerTalk.hasDlg === true
+    && !!customerDlg && customerDlg.name === c.customer
+    && customerDlg.line === got.customer.line && customerDlg.body === got.customer.line;
   const signOk = !!got.sign && got.sign.tex === c.sign && got.sign.scale === 1.22
     && got.sign.inView === true && got.sign.aboveVendor === true;
   // G5-63：中文店名叠在吊牌中心，child 24×40，容器 1.22×；局部坐标 x=0、y=24。
@@ -256,10 +302,10 @@ for (const c of CASES) {
   const tagOk = got.shelfTags.length === 3
     && got.shelfTags.map((t) => t.tex).join(',') === 'priceTag10,priceTag4,priceTag5'
     && got.shelfTags.every((t) => t.dx === 0 && t.dy >= 8 && t.dy <= 30 && t.inView);
-  const pass = jumped && planOk && vendorOk && shelfOk && panelOk && poorOk && poorClickOk && tagGoodOk && tagPoorOk && tagHitOk && tagTapOk && farOk && within && signOk && tagOk && nameOk && errs.length === 0;
+  const pass = jumped && planOk && vendorOk && shelfOk && panelOk && poorOk && poorClickOk && tagGoodOk && tagPoorOk && tagHitOk && tagTapOk && farOk && within && signOk && tagOk && nameOk && customerOk && customerTalkOk && errs.length === 0;
   if (!pass) bad.push(c.ch);
-  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ planChecks, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, tagGoodOk, tagPoorOk, poorOk, poorClickOk, farOk, errs })}`);
-  report.cases.push({ ch: c.ch, pass, planChecks, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, tagGoodOk, tagPoorOk, poorOk, poorClickOk, farOk, errs });
+  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ planChecks, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, tagGoodOk, tagPoorOk, poorOk, poorClickOk, farOk, customerOk, customerTalkOk, customerDlg, errs })}`);
+  report.cases.push({ ch: c.ch, pass, planChecks, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, tagGoodOk, tagPoorOk, poorOk, poorClickOk, farOk, customerOk, customerTalkOk, customerDlg, errs });
   await ctx.close();
 }
 

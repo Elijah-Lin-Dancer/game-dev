@@ -58,6 +58,18 @@ const SHRINE_PROFILE = {
   lava: { tex: 'lavaShrine', scale: 1.35, w: 65, h: 86 },
 };
 
+/* G5-66：商店摊前的一位路人。复用既有 villager2 立绘，只换章节色、朝向和一句短台词；
+ * 不新增图集切片，目的是让「摊主 + 三件货」不再像一座孤零零的功能台。
+ * dx 是相对摊主中心点的横移；顾客站在货架外侧，避免压住价签。 */
+const SHOP_CUSTOMER = {
+  bamboo: { tint: 0xd8e8a0, dx: 84, dy: 46, scale: 2.05, flip: true, name: '挑茶客', line: '这茶摊的钥匙比村口便宜五枚，我每回都捎一把。' },
+  desert: { tint: 0xffd6a0, dx: -84, dy: 46, scale: 2.05, flip: false, name: '歇脚人', line: '行商的水囊不卖，只卖货；别问他水在哪。' },
+  fort: { tint: 0xd8c2a8, dx: 84, dy: 46, scale: 2.0, flip: true, name: '拾荒客', line: '拾荒摊的灯油味重，东西倒是真。' },
+  lava: { tint: 0xffb08a, dx: -84, dy: 46, scale: 2.0, flip: false, name: '守炉人', line: '炉铺的价签一热就发红，别看花了眼。' },
+  sunken: { tint: 0xb8e4dc, dx: 84, dy: 46, scale: 2.05, flip: true, name: '水客', line: '货摊的老板耳朵背，价签写多少就是多少。' },
+  generic: { tint: 0xf0d8b0, dx: 84, dy: 46, scale: 2.0, flip: true, name: '路人', line: '路边摊，三件货，银货两讫。' },
+};
+
 /* G5-20：各章首房引路人的既有立绘 / 名字 / 首句；立绘全部来自世界 NPC，不新增图集切片。 */
 const GUIDE_PROFILE = {
   bamboo: { asset: 'bambooHermit', scale: 1.8, name: '竹隐', intro: '雾里有脚步声，跟紧竹节。' },
@@ -1879,6 +1891,20 @@ export class Play extends Phaser.Scene {
         }
         this.props.push(shelf);
       });
+      // G5-66：摊前再站一位路人。朝房间中线一侧站，避免被推到屏幕角落；
+      // 用 props 而不是纯 decor，键盘 / 触屏都能交谈，但交谈不接价目面板。
+      const customerProfile = SHOP_CUSTOMER[this.artChapter] || SHOP_CUSTOMER.generic;
+      const customerY = spot.y + customerProfile.dy;
+      const customerDir = spot.x < RW * 0.5 ? 1 : -1;
+      const customerX = Phaser.Math.Clamp(spot.x + customerDir * Math.abs(customerProfile.dx), 46, RW - 46);
+      const customer = put('npc', 'shopCustomer', customerX, customerY, 'villager', true);
+      customer.spr.setScale(customerProfile.scale).setFlipX(customerDir > 0).setDepth(3.05);
+      if (customerProfile.tint) customer.spr.setTint(customerProfile.tint);
+      customer.line = customerProfile.line;
+      customer.soldLine = '货都卖完了，摊主在数钱。';
+      customer.lineName = customerProfile.name;
+      customer.shopCustomer = true;
+      this.idleNpc(customer, customerProfile.scale, true);
       if (room.shopStock.every((o) => o.sold)) this.markShopSold(room);
       return;
     }
@@ -2442,6 +2468,11 @@ export class Play extends Phaser.Scene {
     if (!p || this.dead || this.won || this.talking || this.panelOpen) return;
     if (p.kind === 'gate') { this.pullGate(p); return; }
     if (p.kind === 'brazier') { this.lightBrazier(p); return; }
+    if (p.kind === 'npc' && p.type === 'shopCustomer') {
+      const sold = !!(this.room && this.room.shopStock && this.room.shopStock.every((o) => o.sold));
+      this.talk([sold ? (p.soldLine || '货都卖完了。') : (p.line || '……')], p.lineName || '路人');
+      return;
+    }
     if (p.kind === 'npc') {
       const npc = (this.story.npc || {})[p.type] || { name: '陌生人', lines: ['……'] };
       const seen = this.meta && this.meta.kills > 0;
