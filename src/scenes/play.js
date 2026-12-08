@@ -62,12 +62,12 @@ const SHRINE_PROFILE = {
  * 不新增图集切片，目的是让「摊主 + 三件货」不再像一座孤零零的功能台。
  * dx 是相对摊主中心点的横移；顾客站在货架外侧，避免压住价签。 */
 const SHOP_CUSTOMER = {
-  bamboo: { tint: 0xd8e8a0, dx: 84, dy: 46, scale: 2.05, flip: true, name: '挑茶客', line: '这茶摊的钥匙比村口便宜五枚，我每回都捎一把。' },
-  desert: { tint: 0xffd6a0, dx: -84, dy: 46, scale: 2.05, flip: false, name: '歇脚人', line: '行商的水囊不卖，只卖货；别问他水在哪。' },
-  fort: { tint: 0xd8c2a8, dx: 84, dy: 46, scale: 2.0, flip: true, name: '拾荒客', line: '拾荒摊的灯油味重，东西倒是真。' },
-  lava: { tint: 0xffb08a, dx: -84, dy: 46, scale: 2.0, flip: false, name: '守炉人', line: '炉铺的价签一热就发红，别看花了眼。' },
-  sunken: { tint: 0xb8e4dc, dx: 84, dy: 46, scale: 2.05, flip: true, name: '水客', line: '货摊的老板耳朵背，价签写多少就是多少。' },
-  generic: { tint: 0xf0d8b0, dx: 84, dy: 46, scale: 2.0, flip: true, name: '路人', line: '路边摊，三件货，银货两讫。' },
+  bamboo: { tint: 0xd8e8a0, dx: 84, dy: 46, scale: 2.05, flip: true, name: '挑茶客', line: '这茶摊的钥匙比村口便宜五枚，我每回都捎一把。', sold: '茶摊空了，挑茶客也该回去看灶了。' },
+  desert: { tint: 0xffd6a0, dx: -84, dy: 46, scale: 2.05, flip: false, name: '歇脚人', line: '行商的水囊不卖，只卖货；别问他水在哪。', sold: '水囊还在，货没了；歇脚人也该走了。' },
+  fort: { tint: 0xd8c2a8, dx: 84, dy: 46, scale: 2.0, flip: true, name: '拾荒客', line: '拾荒摊的灯油味重，东西倒是真。', sold: '灯油卖完了，拾荒客要去别处捡。' },
+  lava: { tint: 0xffb08a, dx: -84, dy: 46, scale: 2.0, flip: false, name: '守炉人', line: '炉铺的价签一热就发红，别看花了眼。', sold: '炉铺空了，守炉人还得回去添煤。' },
+  sunken: { tint: 0xb8e4dc, dx: 84, dy: 46, scale: 2.05, flip: true, name: '水客', line: '货摊的老板耳朵背，价签写多少就是多少。', sold: '摊子空了，水客要下潜了。' },
+  generic: { tint: 0xf0d8b0, dx: 84, dy: 46, scale: 2.0, flip: true, name: '路人', line: '路边摊，三件货，银货两讫。', sold: '货卖完了，路人也该赶路了。' },
 };
 
 /* G5-20：各章首房引路人的既有立绘 / 名字 / 首句；立绘全部来自世界 NPC，不新增图集切片。 */
@@ -1901,9 +1901,20 @@ export class Play extends Phaser.Scene {
       customer.spr.setScale(customerProfile.scale).setFlipX(customerDir > 0).setDepth(3.05);
       if (customerProfile.tint) customer.spr.setTint(customerProfile.tint);
       customer.line = customerProfile.line;
-      customer.soldLine = '货都卖完了，摊主在数钱。';
+      customer.soldLine = customerProfile.sold || '货都卖完了，摊主在数钱。';
       customer.lineName = customerProfile.name;
       customer.shopCustomer = true;
+      customer.exitDir = customerDir;
+      // G5-67：从摊外侧半步滑进来，不凭空出现；prop 坐标先落在终点，交互判定不等动画。
+      const spawnX = Phaser.Math.Clamp(customerX + customerDir * 26, 32, RW - 32);
+      customer.spawnDx = Math.round(spawnX - customerX);
+      customer.spr.setPosition(spawnX, customerY + 4).setAlpha(0.55);
+      this.tweens.add({
+        targets: customer.spr,
+        x: customerX, y: customerY, alpha: 1,
+        duration: 560, ease: 'Sine.easeOut',
+      });
+      room.customerProp = customer;
       this.idleNpc(customer, customerProfile.scale, true);
       if (room.shopStock.every((o) => o.sold)) this.markShopSold(room);
       return;
@@ -2423,6 +2434,7 @@ export class Play extends Phaser.Scene {
   nearestProp(maxDist) {
     let best = null, bd = maxDist;
     for (const p of this.props) {
+      if (p.gone) continue;
       if (p.kind === 'sign') continue;
       if (p.kind === 'shelf' && p.sold) continue;
       if (p.used && p.kind === 'event' && p.type !== 'vendor') continue;
@@ -2439,6 +2451,7 @@ export class Play extends Phaser.Scene {
     const sx = x + cam.scrollX, sy = y + cam.scrollY;
     const inside = [];
     for (const p of this.props || []) {
+      if (p.gone) continue;
       if (!p.spr || !p.spr.active || p.kind === 'sign') continue;
       if (p.kind === 'shelf' && p.sold) continue;
       const b = p.spr.getBounds();
@@ -2470,7 +2483,8 @@ export class Play extends Phaser.Scene {
     if (p.kind === 'brazier') { this.lightBrazier(p); return; }
     if (p.kind === 'npc' && p.type === 'shopCustomer') {
       const sold = !!(this.room && this.room.shopStock && this.room.shopStock.every((o) => o.sold));
-      this.talk([sold ? (p.soldLine || '货都卖完了。') : (p.line || '……')], p.lineName || '路人');
+      const line = sold ? (p.soldLine || '货都卖完了。') : (p.line || '……');
+      this.talk([line], p.lineName || '路人', sold ? () => this.customerLeave(p) : null);
       return;
     }
     if (p.kind === 'npc') {
@@ -2590,6 +2604,30 @@ export class Play extends Phaser.Scene {
     this.talking = false;
     if (this.hint) this.hint.setVisible(true);
     if (cb) cb();
+  }
+
+  /* G5-67：售罄后的顾客说完最后一句就往外走，不从屏幕里凭空消失。
+     先把 prop 标成 gone，交互 / 提示都不再选中它；走完再销毁并移出 props。 */
+  customerLeave(p) {
+    if (!p || p.gone || !p.spr) return;
+    p.gone = true;
+    const spr = p.spr;
+    const dir = p.exitDir || 1;
+    this.tweens.killTweensOf(spr);
+    spr.setFlipX(dir < 0);
+    this.tweens.add({
+      targets: spr,
+      x: spr.x + dir * 86,
+      y: spr.y + 6,
+      alpha: 0,
+      duration: 680, ease: 'Sine.easeIn',
+      onComplete: () => {
+        spr.destroy();
+        p.spr = null;
+        this.props = this.props.filter((x) => x !== p);
+        if (this.room && this.room.customerProp === p) this.room.customerProp = null;
+      },
+    });
   }
 
   /* 面板通用外壳：事件 / 商店 / 篝火 / 宝箱共用 */

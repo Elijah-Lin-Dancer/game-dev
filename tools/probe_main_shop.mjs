@@ -22,11 +22,11 @@ const OUT_JSON = resolve(ROOT, process.env.OUT_JSON || 'docs/audit/G556-MAIN-SHO
 mkdirSync(SHOT_DIR, { recursive: true });
 
 const CASES = [
-  { ch: 'fort', idx: 1, rooms: 7, shopAt: 1, tex: 'fortShop', scale: 1.6, title: '拾荒摊', sign: 'shopSignFort', name: 'shopNameFort', customer: '拾荒客' },
-  { ch: 'desert', idx: 1, rooms: 8, shopAt: 6, tex: 'desertShop', scale: 1.3, title: '沙海行商', sign: 'shopSignDesert', name: 'shopNameDesert', customer: '歇脚人' },
-  { ch: 'bamboo', idx: 1, rooms: 6, shopAt: 3, tex: 'bambooShop', scale: 1.5, title: '竹棚茶摊', sign: 'shopSignBamboo', name: 'shopNameBamboo', customer: '挑茶客' },
-  { ch: 'lava', idx: 1, rooms: 10, shopAt: 7, tex: 'lavaShop', scale: 1.3, title: '熔渣铺', sign: 'shopSignLava', name: 'shopNameLava', customer: '守炉人' },
-  { ch: 'sunken', idx: 1, rooms: 8, shopAt: 4, tex: 'sunkenShop', scale: 1.5, title: '沉水货摊', sign: 'shopSignSunken', name: 'shopNameSunken', customer: '水客' },
+  { ch: 'fort', idx: 1, rooms: 7, shopAt: 1, tex: 'fortShop', scale: 1.6, title: '拾荒摊', sign: 'shopSignFort', name: 'shopNameFort', customer: '拾荒客', sold: '灯油卖完了，拾荒客要去别处捡。' },
+  { ch: 'desert', idx: 1, rooms: 8, shopAt: 6, tex: 'desertShop', scale: 1.3, title: '沙海行商', sign: 'shopSignDesert', name: 'shopNameDesert', customer: '歇脚人', sold: '水囊还在，货没了；歇脚人也该走了。' },
+  { ch: 'bamboo', idx: 1, rooms: 6, shopAt: 3, tex: 'bambooShop', scale: 1.5, title: '竹棚茶摊', sign: 'shopSignBamboo', name: 'shopNameBamboo', customer: '挑茶客', sold: '茶摊空了，挑茶客也该回去看灶了。' },
+  { ch: 'lava', idx: 1, rooms: 10, shopAt: 7, tex: 'lavaShop', scale: 1.3, title: '熔渣铺', sign: 'shopSignLava', name: 'shopNameLava', customer: '守炉人', sold: '炉铺空了，守炉人还得回去添煤。' },
+  { ch: 'sunken', idx: 1, rooms: 8, shopAt: 4, tex: 'sunkenShop', scale: 1.5, title: '沉水货摊', sign: 'shopSignSunken', name: 'shopNameSunken', customer: '水客', sold: '摊子空了，水客要下潜了。' },
 ];
 
 const browser = await chromium.launch({
@@ -113,6 +113,9 @@ for (const c of CASES) {
         tint: customer.spr.isTinted ? customer.spr.tintTopLeft : null,
         name: customer.lineName,
         line: customer.line,
+        soldLine: customer.soldLine,
+        spawnDx: customer.spawnDx,
+        enterOk: Math.abs(customer.spr.x - customer.x) <= 2,
         inView: view.contains(customer.spr.x, customer.spr.y - 24),
       } : null,
       customerCount: s.props.filter((x) => x.type === 'shopCustomer').length,
@@ -288,7 +291,9 @@ for (const c of CASES) {
   const tagHitOk = got.shelfTags.length === 3 && got.shelfTags.every((t) => t.hit && t.hit.enabled && t.hit.w >= 36 && t.hit.h >= 28 && t.hit.cx === 0);
   const within = got.onScreen === true;
   const customerOk = got.customerCount === 1 && !!got.customer && got.customer.tex === 'villager'
-    && got.customer.name === c.customer && got.customer.inView === true;
+    && got.customer.name === c.customer && got.customer.inView === true
+    && got.customer.enterOk === true && Math.abs(got.customer.spawnDx) >= 8
+    && got.customer.soldLine === c.sold;
   const customerTalkOk = customerTalk.found && customerTalk.panelOpen === false
     && customerTalk.talking === true && customerTalk.hasDlg === true
     && !!customerDlg && customerDlg.name === c.customer

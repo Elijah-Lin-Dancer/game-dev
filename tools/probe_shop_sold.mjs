@@ -21,11 +21,11 @@ const OUT_JSON = resolve(ROOT, process.env.OUT_JSON || 'docs/audit/G562-SHOP-SOL
 mkdirSync(SHOT_DIR, { recursive: true });
 
 const CASES = [
-  { ch: 'fort', idx: 1, rooms: 7, shopAt: 1, title: '拾荒摊' },
-  { ch: 'desert', idx: 1, rooms: 8, shopAt: 6, title: '沙海行商' },
-  { ch: 'bamboo', idx: 1, rooms: 6, shopAt: 3, title: '竹棚茶摊' },
-  { ch: 'lava', idx: 1, rooms: 10, shopAt: 7, title: '熔渣铺' },
-  { ch: 'sunken', idx: 1, rooms: 8, shopAt: 4, title: '沉水货摊' },
+  { ch: 'fort', idx: 1, rooms: 7, shopAt: 1, title: '拾荒摊', customer: '拾荒客', soldLine: '灯油卖完了，拾荒客要去别处捡。' },
+  { ch: 'desert', idx: 1, rooms: 8, shopAt: 6, title: '沙海行商', customer: '歇脚人', soldLine: '水囊还在，货没了；歇脚人也该走了。' },
+  { ch: 'bamboo', idx: 1, rooms: 6, shopAt: 3, title: '竹棚茶摊', customer: '挑茶客', soldLine: '茶摊空了，挑茶客也该回去看灶了。' },
+  { ch: 'lava', idx: 1, rooms: 10, shopAt: 7, title: '熔渣铺', customer: '守炉人', soldLine: '炉铺空了，守炉人还得回去添煤。' },
+  { ch: 'sunken', idx: 1, rooms: 8, shopAt: 4, title: '沉水货摊', customer: '水客', soldLine: '摊子空了，水客要下潜了。' },
 ];
 
 const browser = await chromium.launch({
@@ -87,9 +87,16 @@ for (const c of CASES) {
     if (shelves[0]) s.player.setPosition(shelves[0].x, shelves[0].y + 30);
     const near = s.nearestProp(56);
     s.player.setPosition(px, py);
+    const customer = room.customerProp || s.props.find((x) => x.type === 'shopCustomer');
     return {
       room: room.type,
       stockSold: (room.shopStock || []).map((o) => !!o.sold),
+      customer: customer ? {
+        name: customer.lineName,
+        soldLine: customer.soldLine,
+        alpha: Math.round(customer.spr.alpha * 100) / 100,
+        gone: !!customer.gone,
+      } : null,
       shelves: shelves.map((x) => ({
         sold: !!x.sold,
         visible: x.spr.visible,
@@ -112,6 +119,39 @@ for (const c of CASES) {
   await page.waitForTimeout(120);
   await page.screenshot({ path: `${SHOT_DIR}/${TAG}-${c.ch}-sold-${VP}.png` });
 
+  // G5-67：售罄后顾客只剩一句逐章台词；说完这句就向外走掉，不凭空消失。
+  const soldTalk = await page.evaluate(() => {
+    const s = window.__playScene;
+    const c = s.props.find((x) => x.type === 'shopCustomer');
+    if (!c) return { found: false, panelOpen: false, talking: false, line: null, name: null };
+    s.interactWith(c);
+    return {
+      found: true, panelOpen: !!s.panelOpen, talking: !!s.talking,
+      line: s.dlg ? s.dlg.lines[s.dlg.i] : null, name: s.dlg ? s.dlg.name : null,
+    };
+  });
+  // 等打字机自己走完；不要 dlgAdvance，短句在 320ms 时已经打完，再按一次会直接关对话并触发离场。
+  await page.waitForTimeout(1000);
+  await page.screenshot({ path: `${SHOT_DIR}/${TAG}-${c.ch}-sold-customer-${VP}.png` });
+  const soldDlg = await page.evaluate(() => {
+    const s = window.__playScene;
+    const d = s.dlg;
+    return d ? { name: d.name, line: d.lines[d.i], body: String(d.ui[2].text) } : null;
+  });
+  await page.evaluate(() => { const s = window.__playScene; if (s.dlg) s.closeTalk(); });
+  await page.waitForTimeout(1000);
+  await page.screenshot({ path: `${SHOT_DIR}/${TAG}-${c.ch}-sold-leave-${VP}.png` });
+  const leave = await page.evaluate(() => {
+    const s = window.__playScene;
+    const c = s.props.find((x) => x.type === 'shopCustomer');
+    const cp = s.room && s.room.customerProp;
+    return {
+      customerCount: s.props.filter((x) => x.type === 'shopCustomer').length,
+      gone: !!c && !!c.gone, hasSpr: !!c && !!c.spr,
+      roomCustomer: !!cp,
+    };
+  });
+
   // 售罄后打开面板：只应剩「离开」，正文提示空货架。
   await page.evaluate(() => window.__playScene.openShop(window.__playScene.room.vendorProp));
   await page.waitForTimeout(250);
@@ -131,14 +171,20 @@ for (const c of CASES) {
   const soldOk = state.stockSold.length === 3 && state.stockSold.every(Boolean)
     && state.shelves.length === 3
     && state.shelves.every((x) => x.sold && x.visible === false && x.tag === 'priceTagSold' && x.tagHit === false);
+  const customerSoldOk = !!state.customer && state.customer.name === c.customer
+    && state.customer.soldLine === c.soldLine && state.customer.gone === false;
+  const soldTalkOk = soldTalk.found && !soldTalk.panelOpen && soldTalk.talking
+    && soldTalk.line === c.soldLine && soldTalk.name === c.customer
+    && !!soldDlg && soldDlg.body === c.soldLine;
+  const leaveOk = leave.customerCount === 0 && !leave.roomCustomer;
   const dimOk = state.vendorAlpha <= 0.75 && state.signAlpha <= 0.60;
   const nearOk = state.nearKind !== 'shelf';
   const panelOk = panel.title === c.title && panel.opts.length === 1
     && String(panel.body).indexOf('空货架') >= 0;
-  const pass = jumped && soldOk && dimOk && nearOk && panelOk && errs.length === 0;
+  const pass = jumped && soldOk && customerSoldOk && soldTalkOk && leaveOk && dimOk && nearOk && panelOk && errs.length === 0;
   if (!pass) bad.push(c.ch);
-  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ state, panel, soldOk, dimOk, nearOk, panelOk, errs })}`);
-  report.cases.push({ ch: c.ch, pass, state, panel, soldOk, dimOk, nearOk, panelOk, errs });
+  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ state, soldTalk, soldDlg, leave, panel, soldOk, customerSoldOk, soldTalkOk, leaveOk, dimOk, nearOk, panelOk, errs })}`);
+  report.cases.push({ ch: c.ch, pass, state, soldTalk, soldDlg, leave, panel, soldOk, customerSoldOk, soldTalkOk, leaveOk, dimOk, nearOk, panelOk, errs });
   await ctx.close();
 }
 
