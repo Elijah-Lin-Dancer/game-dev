@@ -4,6 +4,7 @@
 飞书 20 金币 / 0 金币价签两态：https://my.feishu.cn/file/KYhqbFQxyoMGIKxKvmDcsWd9nqb
 飞书五章 0 金币货架：https://my.feishu.cn/file/Pd70bYVpmoGandxW70Zc8zcpn1f
 飞书面板差额 960 / 640：https://my.feishu.cn/file/OwZfbV2hGo2ZhJx7AXNcaKX8n9c
+飞书 Pages 960 20 金币 / 0 金币：https://my.feishu.cn/file/I8q9bFVwXo8mM9xjFhWcZRMknEf 、https://my.feishu.cn/file/YYw7bbqdbomcmnxMsSBc5bkKnZc
 
 ## 结论
 
@@ -85,5 +86,6 @@ BATCH102 把「买不起」收进了面板：选项置灰、点下去不扣钱�
 ## 线上
 
 - Pages：`https://elijah-lin-dancer.github.io/game-dev/`
-- 线上版本：待本批推送后回填
-- 线上复核：待本批推送后回填
+- 线上版本：`c93b994`；`index.html` 指向 `game.94816fef.js`、`assets.fe0c6016.js`；`sw.js` 为 `na-b18-ae2e08fc`
+- 线上复核：960 与单文件价签两态 **各 5/5 PASS**；960 与单文件买空 **各 5/5 PASS**；证据 `docs/audit/PLAYTEST-SHOP-AFFORD-G5-65-PAGES.json`、`PLAYTEST-SHOP-AFFORD-SINGLE-G5-65-PAGES.json`、`PLAYTEST-G565-SOLD-PAGES.json`、`PLAYTEST-G565-SOLD-SINGLE-PAGES.json`
+- Pages 实拍：`docs/revamp/playtest/pages/g565-*-shop-960.png`、`-shop-poor-tags-960.png`、`-shop-poor-960.png`
