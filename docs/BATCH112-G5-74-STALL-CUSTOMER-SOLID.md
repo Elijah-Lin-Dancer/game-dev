@@ -143,8 +143,11 @@ canPlayerStep(spr, x, y, r) {
 ## 6. 提交、发布与飞书归档
 
 - 实现提交：`241d114` `feat(g5-74): 商店棚体全高碰撞与顾客实体`，已 push 到 `origin/main`。
+- Pages 证据与报告回填：`6f7b5b8` `docs(g5-74): Pages 复核与报告回填`，已 push 到 `origin/main`。
 - Pages：推送后约 65s 切换完成，`na-b18-ae8667a2` / `game.db77e8a5.js` 已上线。
-- 报告与 BACKLOG / Pages 证据回填：见后续 commit；飞书归档链接待上传后在本节回填。
+- 飞书归档（Drive 根目录）：
+  - 报告：https://my.feishu.cn/file/YekSbFeIAoamMkxg0C4cKU7D6Kb
+  - 四格对照条带：https://my.feishu.cn/file/KRNjbrvCWoSnT3x3vmocxZ4J68g
 
 ## 7. 建议下一步
 
