@@ -139,6 +139,21 @@ moveActor(spr, dx, dy, r) {
 - 640：`docs/revamp/playtest/640/g572-*-shop-block-{front,around}-640.png`
 - 单文件：`docs/revamp/playtest/single/g572s-*-shop-block-{front,around}-960.png`
 
+### 4.4 Pages 线上复核
+
+`main` 推送后 Pages 约 70s 从旧版 `game.54748653.js / na-b18-aafd4278` 切到 `game.604d0751.js / na-b18-51119a07`。
+
+| 套件 | 960 线上 | 单文件线上 | 证据 |
+|---|---:|---:|---|
+| 五章商店（回归） | **5/5** | **5/5** | `docs/audit/PLAYTEST-G572-MAIN-SHOP-PAGES.json` / `PLAYTEST-G572-MAIN-SHOP-SINGLE-PAGES.json` |
+| 五章售罄离场（回归） | **5/5** | **5/5** | `docs/audit/PLAYTEST-G572-SOLD-PAGES.json` / `PLAYTEST-G572-SOLD-SINGLE-PAGES.json` |
+| 通用小摊（回归） | **1/1** | **1/1** | `docs/audit/PLAYTEST-G572-GENERIC-SHOP-PAGES.json` / `PLAYTEST-G572-GENERIC-SHOP-SINGLE-PAGES.json` |
+| 摊位边界（新增） | **6/6** | **6/6** | `docs/audit/PLAYTEST-G572-SHOP-BLOCK-PAGES.json` / `PLAYTEST-G572-SHOP-BLOCK-SINGLE-PAGES.json` |
+
+- 线上 960 摊位边界：六套 `geoOk / frontOk / interactOk / aroundOk / neverInside / slid / noErrs` 全 true，页面错误 0；停点距柜台下缘 10.0–11.6px；绕摊采样 16–20 帧；旧堡 / 竹林 `dialog`，其余四套 `panel`（与本地一致）；`wallInBlock` 全 false。
+- 线上单文件：同样 6/6；停点 10.0–11.6px；采样 17–20 帧；`wallInBlock` 全 false。
+- 截图：960 `docs/revamp/playtest/pages/g572p-*`（36 张），单文件 `docs/revamp/playtest/pages/g572sp-*`（36 张）。
+
 ## 5. 已知限制
 
 1. 只挡柜台正面那一块（宽 51–70px / 高 16.9–22.5px），不是整座摊：棚体上半部与吊牌都没有碰撞，玩家可以从左右绕到摊主背后。
@@ -151,7 +166,9 @@ moveActor(spr, dx, dy, r) {
 
 ## 6. 提交与发布
 
-- 待提交：功能 + 探针 + 验收 JSON + 报告 + BACKLOG（`feat(g5-72): 摊位边界实体化（玩家绕柜台）`）。
+- 功能 + 探针 + 验收 JSON + 报告 + BACKLOG：`ef9f72e`（`feat(g5-72): 摊位边界实体化（玩家绕柜台）`）。
+- Pages：`https://elijah-lin-dancer.github.io/game-dev/` → `game.604d0751.js` / SW `na-b18-51119a07`。
+- 本批 Pages 复核 JSON、线上截图与报告回填随后续文档提交推送。
 
 ## 7. 建议下一步
 
