@@ -1,0 +1,96 @@
+{
+  "chapter": "bamboo",
+  "stages": [
+    {
+      "stage": "bamboo:1",
+      "stageIndex": 1,
+      "attempt": 1,
+      "startHp": 20,
+      "maxHp": 20,
+      "weapon": "katana",
+      "rooms": [
+        {
+          "key": "2,0",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 20,
+          "enemiesAt": 3,
+          "startedAt": 1797582135654
+        },
+        {
+          "key": "1,0",
+          "idx": 1,
+          "type": "treasure",
+          "hpAt": 17,
+          "enemiesAt": 2,
+          "startedAt": 1797582153862
+        },
+        {
+          "key": "0,0",
+          "idx": 2,
+          "type": "shrine",
+          "hpAt": 17,
+          "enemiesAt": 0,
+          "startedAt": 1797582164649
+        },
+        {
+          "key": "0,1",
+          "idx": 3,
+          "type": "shop",
+          "hpAt": 17,
+          "enemiesAt": 0,
+          "startedAt": 1797582171504
+        },
+        {
+          "key": "1,1",
+          "idx": 4,
+          "type": "rest",
+          "hpAt": 17,
+          "enemiesAt": 0,
+          "startedAt": 1797582179617
+        },
+        {
+          "key": "2,1",
+          "idx": 5,
+          "type": "boss",
+          "hpAt": 17,
+          "enemiesAt": 1,
+          "startedAt": 1797582195677
+        }
+      ],
+      "startedAt": 1797582135617,
+      "maxRoom": 5,
+      "minHp": 17,
+      "hitsApprox": 1,
+      "talents": [
+        "重击",
+        "稳手"
+      ],
+      "rest": 0,
+      "ended": "win",
+      "endHp": 20,
+      "endRoom": 5,
+      "endRoomKey": "2,1",
+      "endedAt": 1797582207452,
+      "durationMs": 71835,
+      "kills": 6,
+      "coins": 1,
+      "gems": 4,
+      "talentsFinal": [
+        "heavy",
+        "steady"
+      ],
+      "bossKind": "frog",
+      "bossEnd": null,
+      "endEnemies": [],
+      "endPx": 86,
+      "endPy": 463,
+      "error": "",
+      "screenshot": "docs/revamp/playtest/ch1-1-a1-win.png"
+    }
+  ],
+  "errors": [],
+  "mode": "real-keyboard-input",
+  "notes": "Real movement / attack / doors / talent panel; no __dbg.next or __dbg.win.",
+  "passed": true
+}

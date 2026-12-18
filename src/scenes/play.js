@@ -81,17 +81,23 @@ const SHOP_GENERIC = {
   restock: '货架空了，明早去镇上补一批。',
 };
 
-/* G5-72：摊位边界实体化——只挡柜台正面的小碰撞盒（玩家专用；顾客路线仍走 shopFoot）。
- * 坐标是 64×64 摊位贴图里的像素框，运行时乘摊主缩放落到世界坐标；
- * 只取柜台下半部（柜台正面 + 底座），不挡遮阳棚上方，玩家可以从左右摊侧绕过去。 */
-const SHOP_COUNTER = {
-  fortShop: { x0: 10, x1: 54, y0: 38, y1: 51 },
-  desertShop: { x0: 10, x1: 54, y0: 38, y1: 51 },
-  bambooShop: { x0: 9, x1: 55, y0: 40, y1: 55 },
-  lavaShop: { x0: 11, x1: 53, y0: 38, y1: 51 },
-  sunkenShop: { x0: 10, x1: 54, y0: 38, y1: 51 },
-  genericShop: { x0: 15, x1: 49, y0: 33, y1: 48 },
+/* G5-74：摊位边界实体化（二阶段）——整座摊棚（棚顶 + 立柱 + 摊主 + 柜台）的碰撞盒。
+ * 取代 G5-72 的柜台正面小盒：底边保持不变（y1 与旧柜台盒相同，摊前站位 / 交互距离不变），
+ * 上沿补满到棚顶、左右补到棚体外沿，玩家不能再从左右或背后穿进摊主身后。
+ * 坐标取 64×64 贴图不透明像素的外接框（像素边坐标），运行时乘摊主缩放落到世界坐标；
+ * 只挡玩家（不写进 walls / 寻路），顾客路线仍走 shopFoot。 */
+const SHOP_STALL = {
+  fortShop: { x0: 8, x1: 56, y0: 7, y1: 51 },
+  desertShop: { x0: 8, x1: 56, y0: 7, y1: 51 },
+  bambooShop: { x0: 7, x1: 58, y0: 10, y1: 55 },
+  lavaShop: { x0: 9, x1: 55, y0: 8, y1: 51 },
+  sunkenShop: { x0: 8, x1: 56, y0: 7, y1: 51 },
+  genericShop: { x0: 14, x1: 50, y0: 13, y1: 48 },
 };
+
+/* G5-74：摊前顾客站定后的身体碰撞盒（世界像素，随摊贩缩放固定，中心在脚底上方 13px）。
+ * 覆盖立绘的躯干与腿（villager 16×16 帧 × 2.0–2.05 缩放约 32×33px），入场 / 离场途中不启用。 */
+const CUSTOMER_BOX = { w: 24, h: 26, cy: -13 };
 
 /* G5-20：各章首房引路人的既有立绘 / 名字 / 首句；立绘全部来自世界 NPC，不新增图集切片。 */
 const GUIDE_PROFILE = {
@@ -1690,7 +1696,7 @@ export class Play extends Phaser.Scene {
     return true;
   }
 
-  /* G5-72：柜台正面碰撞盒，只给玩家走位用；墙仍是 32px 格子，不写进 walls / 寻路。 */
+  /* G5-74：整座摊棚碰撞盒，只给玩家走位用；墙仍是 32px 格子，不写进 walls / 寻路。 */
   hitsShopBlock(px, py, r) {
     const b = this.shopBlock;
     if (!b) return false;
@@ -1698,13 +1704,30 @@ export class Play extends Phaser.Scene {
       && py + r > b.y - b.h / 2 && py - r < b.y + b.h / 2;
   }
 
+  /* G5-74：摊前顾客站定后也有实体（只挡玩家）。入场 tween / 离场（gone）途中不启用，
+   * 避免顾客走路时推着玩家走，或售罄后还留一堵看不见的墙。 */
+  hitsCustomer(px, py, r) {
+    for (const p of this.props) {
+      if (p.kind !== 'npc' || p.type !== 'shopCustomer' || p.gone || p.entryLeg !== 'done' || !p.spr) continue;
+      const cx = p.x, cy = p.y + CUSTOMER_BOX.cy;
+      const hw = CUSTOMER_BOX.w / 2, hh = CUSTOMER_BOX.h / 2;
+      if (px + r > cx - hw && px - r < cx + hw && py + r > cy - hh && py - r < cy + hh) return true;
+    }
+    return false;
+  }
+
+  /* G5-74：玩家分轴移动前逐障碍判定——棚体 / 顾客各自「已重叠则放行」，互不阻塞（防换房 / 顾客落位后卡死）。 */
+  canPlayerStep(spr, x, y, r) {
+    if (spr !== this.player) return true;
+    if (!this.hitsShopBlock(spr.x, spr.y, r) && this.hitsShopBlock(x, y, r)) return false;
+    if (!this.hitsCustomer(spr.x, spr.y, r) && this.hitsCustomer(x, y, r)) return false;
+    return true;
+  }
+
   moveActor(spr, dx, dy, r) {
-    // G5-72：玩家正面撞柜台会停住，斜走时沿柜台边滑开；已与柜台重叠时放行，避免传送 / 换房后卡死。
-    const inShop = spr === this.player && this.hitsShopBlock(spr.x, spr.y, r);
-    if (dx && !this.isWall(spr.x + dx, spr.y, r)
-      && (inShop || !this.hitsShopBlock(spr.x + dx, spr.y, r))) spr.x += dx;
-    if (dy && !this.isWall(spr.x, spr.y + dy, r)
-      && (inShop || !this.hitsShopBlock(spr.x, spr.y + dy, r))) spr.y += dy;
+    // G5-74：棚体 / 顾客都只挡玩家；分轴判定，斜走时沿棚体或顾客边缘滑开。
+    if (dx && !this.isWall(spr.x + dx, spr.y, r) && this.canPlayerStep(spr, spr.x + dx, spr.y, r)) spr.x += dx;
+    if (dy && !this.isWall(spr.x, spr.y + dy, r) && this.canPlayerStep(spr, spr.x, spr.y + dy, r)) spr.y += dy;
     spr.x = Phaser.Math.Clamp(spr.x, 8, RW - 8);
     spr.y = Phaser.Math.Clamp(spr.y, 8, RH - 8);
   }
@@ -1922,16 +1945,16 @@ export class Play extends Phaser.Scene {
       }
       // G5-59：商贩待机时轻微呼吸 + 左右摆 0.9°，货品原有浮动不变。
       if (room.vendorProp) this.idleNpc(room.vendorProp, room.vendorProp.spr.scaleX, true);
-      // G5-72：柜台正面实体化。只挡玩家走位，不写进 walls / 寻路，也不改顾客的 shopFoot。
+      // G5-74：整座摊棚实体化（G5-72 柜台盒向上补满到棚顶、向两侧补到棚体外沿）。只挡玩家走位，不写进 walls / 寻路，也不改顾客的 shopFoot。
       if (room.vendorProp) {
         const vSpr = room.vendorProp.spr;
-        const ctr = SHOP_COUNTER[vSpr.texture.key];
-        if (ctr) {
+        const stall = SHOP_STALL[vSpr.texture.key];
+        if (stall) {
           const sc = vSpr.scaleX;
-          const left = spot.x - (32 - ctr.x0) * sc;
-          const right = spot.x + (ctr.x1 - 32) * sc;
-          const top = spot.y - (64 - ctr.y0) * sc;
-          const bottom = spot.y - (64 - ctr.y1) * sc;
+          const left = spot.x - (32 - stall.x0) * sc;
+          const right = spot.x + (stall.x1 - 32) * sc;
+          const top = spot.y - (64 - stall.y0) * sc;
+          const bottom = spot.y - (64 - stall.y1) * sc;
           this.shopBlock = { x: (left + right) / 2, y: (top + bottom) / 2, w: right - left, h: bottom - top };
         }
       }
@@ -2033,8 +2056,7 @@ export class Play extends Phaser.Scene {
         }
         this.props.push(shelf);
       });
-      // G5-71：顾客从摊位外侧绕到摊前：先在摊侧往下走，再横一步站进摊前。
-      // 摊位只作路径边界，不参与玩家碰撞，避免挡住原有走位。
+      // G5-71 / G5-74：顾客从摊位外侧绕到摊前；入场途中只作路径边界，站定后（entryLeg='done'）由 hitsCustomer 挡玩家。
       const customerProfile = SHOP_CUSTOMER[this.artChapter] || SHOP_CUSTOMER.generic;
       const customerY = spot.y + customerProfile.dy;
       const customerDir = spot.x < RW * 0.5 ? 1 : -1;
