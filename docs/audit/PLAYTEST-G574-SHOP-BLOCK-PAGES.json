@@ -1,0 +1,890 @@
+{
+  "vp": 960,
+  "base": "http://127.0.0.1:8124/game-dev",
+  "page": "/index.html",
+  "single": false,
+  "cases": [
+    {
+      "ch": "fort",
+      "pass": true,
+      "checks": {
+        "geoOk": true,
+        "frontOk": true,
+        "interactOk": true,
+        "sideOk": true,
+        "topOk": true,
+        "custOk": true,
+        "orbitOk": true,
+        "neverInside": true,
+        "slid": true,
+        "noErrs": true
+      },
+      "geo": {
+        "block": {
+          "x": 230.4,
+          "y": 443.2,
+          "w": 76.8,
+          "h": 70.4,
+          "left": 192,
+          "right": 268.79999999999995,
+          "top": 408,
+          "bottom": 478.4
+        },
+        "foot": {
+          "left": 142.39999999999998,
+          "right": 318.4,
+          "top": 435.2,
+          "bottom": 499.2
+        },
+        "vendor": {
+          "tex": "fortShop",
+          "scale": 1.63,
+          "x": 230.39999999999998,
+          "y": 499.2
+        },
+        "customer": {
+          "x": 314.4,
+          "y": 545.2,
+          "r": 350.4,
+          "ry": 477.20000000000005,
+          "entryLeg": "done"
+        },
+        "customerOut": true,
+        "wallHits": 0
+      },
+      "placed": {
+        "x": 230.4,
+        "y": 512.4,
+        "ok": true
+      },
+      "front": {
+        "x": 230.4,
+        "y": 490,
+        "bottom": 478.4,
+        "inside": false,
+        "stepUpBlocked": true,
+        "wall": false,
+        "stoppedBelow": true
+      },
+      "talk": {
+        "talking": true,
+        "panelOpen": false,
+        "mode": "dialog",
+        "dlg": {
+          "name": "行脚商",
+          "line": "金币是好东西，但带不出去，花掉才值钱。",
+          "body": "金币是好东"
+        },
+        "panelTitle": null,
+        "prompt": null
+      },
+      "placedSide": {
+        "x": 302.8,
+        "y": 443.2,
+        "ok": true
+      },
+      "side": {
+        "x": 281.7,
+        "y": 443.2,
+        "right": 268.8,
+        "inside": false,
+        "stepLeftBlocked": true,
+        "wall": false,
+        "stoppedRight": true
+      },
+      "placedTop": {
+        "x": 230.4,
+        "y": 374,
+        "ok": true
+      },
+      "top": {
+        "x": 230.4,
+        "y": 398,
+        "top": 408,
+        "inside": false,
+        "stepDownBlocked": true,
+        "wall": false,
+        "stoppedAbove": true
+      },
+      "custInfo": {
+        "ok": true,
+        "entryLeg": "done",
+        "dir": 1,
+        "key": "ArrowLeft",
+        "axis": "x",
+        "towardX": -1,
+        "towardY": 0,
+        "x": 354.4,
+        "y": 532.2,
+        "cx": 314.4,
+        "cy": 532.2,
+        "box": {
+          "left": 302.4,
+          "right": 326.4,
+          "top": 519.2,
+          "bottom": 545.2
+        }
+      },
+      "cust": {
+        "x": 340,
+        "y": 532.2,
+        "dist": 25.6,
+        "moved": 14.4,
+        "inside": false,
+        "stepBlocked": true,
+        "wall": false,
+        "shopInside": false
+      },
+      "placed2": {
+        "x": 230.4,
+        "y": 512.4
+      },
+      "orbitEnd": {
+        "x": 515.4,
+        "y": 257.6,
+        "right": 268.8,
+        "top": 408,
+        "inside": false,
+        "cust": false,
+        "wall": false
+      },
+      "slid": true,
+      "samples": 52,
+      "errs": []
+    },
+    {
+      "ch": "desert",
+      "pass": true,
+      "checks": {
+        "geoOk": true,
+        "frontOk": true,
+        "interactOk": true,
+        "sideOk": true,
+        "topOk": true,
+        "custOk": true,
+        "orbitOk": true,
+        "neverInside": true,
+        "slid": true,
+        "noErrs": true
+      },
+      "geo": {
+        "block": {
+          "x": 537.6,
+          "y": 453.7,
+          "w": 62.4,
+          "h": 57.2,
+          "left": 506.39999999999986,
+          "right": 568.8,
+          "top": 425.09999999999997,
+          "bottom": 482.3
+        },
+        "foot": {
+          "left": 449.5999999999999,
+          "right": 625.5999999999999,
+          "top": 435.2,
+          "bottom": 499.2
+        },
+        "vendor": {
+          "tex": "desertShop",
+          "scale": 1.32,
+          "x": 537.5999999999999,
+          "y": 499.2
+        },
+        "customer": {
+          "x": 453.5999999999999,
+          "y": 545.2,
+          "r": 417.5999999999999,
+          "ry": 477.20000000000005,
+          "entryLeg": "done"
+        },
+        "customerOut": true,
+        "wallHits": 0
+      },
+      "placed": {
+        "x": 537.6,
+        "y": 516.3,
+        "ok": true
+      },
+      "front": {
+        "x": 537.6,
+        "y": 493.9,
+        "bottom": 482.3,
+        "inside": false,
+        "stepUpBlocked": true,
+        "wall": false,
+        "stoppedBelow": true
+      },
+      "talk": {
+        "talking": false,
+        "panelOpen": true,
+        "mode": "panel",
+        "dlg": null,
+        "panelTitle": "沙海行商",
+        "prompt": "E 看货"
+      },
+      "placedSide": {
+        "x": 602.8,
+        "y": 453.7,
+        "ok": true
+      },
+      "side": {
+        "x": 579.8,
+        "y": 453.7,
+        "right": 568.8,
+        "inside": false,
+        "stepLeftBlocked": true,
+        "wall": false,
+        "stoppedRight": true
+      },
+      "placedTop": {
+        "x": 537.6,
+        "y": 391.1,
+        "ok": true
+      },
+      "top": {
+        "x": 537.6,
+        "y": 413.7,
+        "top": 425.1,
+        "inside": false,
+        "stepDownBlocked": true,
+        "wall": false,
+        "stoppedAbove": true
+      },
+      "custInfo": {
+        "ok": true,
+        "entryLeg": "done",
+        "dir": -1,
+        "key": "ArrowRight",
+        "axis": "x",
+        "towardX": 1,
+        "towardY": 0,
+        "x": 413.6,
+        "y": 532.2,
+        "cx": 453.5999999999999,
+        "cy": 532.2,
+        "box": {
+          "left": 441.5999999999999,
+          "right": 465.5999999999999,
+          "top": 519.2,
+          "bottom": 545.2
+        }
+      },
+      "cust": {
+        "x": 431.2,
+        "y": 532.2,
+        "dist": 22.4,
+        "moved": 17.6,
+        "inside": false,
+        "stepBlocked": true,
+        "wall": false,
+        "shopInside": false
+      },
+      "placed2": {
+        "x": 537.6,
+        "y": 516.3
+      },
+      "orbitEnd": {
+        "x": 725.3,
+        "y": 304.2,
+        "right": 568.8,
+        "top": 425.1,
+        "inside": false,
+        "cust": false,
+        "wall": false
+      },
+      "slid": true,
+      "samples": 52,
+      "errs": []
+    },
+    {
+      "ch": "bamboo",
+      "pass": true,
+      "checks": {
+        "geoOk": true,
+        "frontOk": true,
+        "interactOk": true,
+        "sideOk": true,
+        "topOk": true,
+        "custOk": true,
+        "orbitOk": true,
+        "neverInside": true,
+        "slid": true,
+        "noErrs": true
+      },
+      "geo": {
+        "block": {
+          "x": 231.15,
+          "y": 451.95,
+          "w": 76.5,
+          "h": 67.5,
+          "left": 192.89999999999998,
+          "right": 269.4,
+          "top": 418.2,
+          "bottom": 485.7
+        },
+        "foot": {
+          "left": 142.39999999999998,
+          "right": 318.4,
+          "top": 435.2,
+          "bottom": 499.2
+        },
+        "vendor": {
+          "tex": "bambooShop",
+          "scale": 1.52,
+          "x": 230.39999999999998,
+          "y": 499.2
+        },
+        "customer": {
+          "x": 314.4,
+          "y": 545.2,
+          "r": 350.4,
+          "ry": 477.20000000000005,
+          "entryLeg": "done"
+        },
+        "customerOut": true,
+        "wallHits": 0
+      },
+      "placed": {
+        "x": 231.2,
+        "y": 519.7,
+        "ok": true
+      },
+      "front": {
+        "x": 231.2,
+        "y": 495.7,
+        "bottom": 485.7,
+        "inside": false,
+        "stepUpBlocked": true,
+        "wall": false,
+        "stoppedBelow": true
+      },
+      "talk": {
+        "talking": true,
+        "panelOpen": false,
+        "mode": "dialog",
+        "dlg": {
+          "name": "行脚商",
+          "line": "金币是好东西，但带不出去，花掉才值钱。",
+          "body": "金币是好东西，但带不出"
+        },
+        "panelTitle": null,
+        "prompt": null
+      },
+      "placedSide": {
+        "x": 303.4,
+        "y": 452,
+        "ok": true
+      },
+      "side": {
+        "x": 282.1,
+        "y": 452,
+        "right": 269.4,
+        "inside": false,
+        "stepLeftBlocked": true,
+        "wall": false,
+        "stoppedRight": true
+      },
+      "placedTop": {
+        "x": 231.2,
+        "y": 384.2,
+        "ok": true
+      },
+      "top": {
+        "x": 231.2,
+        "y": 406.6,
+        "top": 418.2,
+        "inside": false,
+        "stepDownBlocked": true,
+        "wall": false,
+        "stoppedAbove": true
+      },
+      "custInfo": {
+        "ok": true,
+        "entryLeg": "done",
+        "dir": 1,
+        "key": "ArrowLeft",
+        "axis": "x",
+        "towardX": -1,
+        "towardY": 0,
+        "x": 354.4,
+        "y": 532.2,
+        "cx": 314.4,
+        "cy": 532.2,
+        "box": {
+          "left": 302.4,
+          "right": 326.4,
+          "top": 519.2,
+          "bottom": 545.2
+        }
+      },
+      "cust": {
+        "x": 338.6,
+        "y": 532.2,
+        "dist": 24.2,
+        "moved": 15.8,
+        "inside": false,
+        "stepBlocked": true,
+        "wall": false,
+        "shopInside": false
+      },
+      "placed2": {
+        "x": 231.2,
+        "y": 519.7
+      },
+      "orbitEnd": {
+        "x": 462.2,
+        "y": 314.8,
+        "right": 269.4,
+        "top": 418.2,
+        "inside": false,
+        "cust": false,
+        "wall": false
+      },
+      "slid": true,
+      "samples": 52,
+      "errs": []
+    },
+    {
+      "ch": "lava",
+      "pass": true,
+      "checks": {
+        "geoOk": true,
+        "frontOk": true,
+        "interactOk": true,
+        "sideOk": true,
+        "topOk": true,
+        "custOk": true,
+        "orbitOk": true,
+        "neverInside": true,
+        "slid": true,
+        "noErrs": true
+      },
+      "geo": {
+        "block": {
+          "x": 537.6,
+          "y": 454.35,
+          "w": 59.8,
+          "h": 55.9,
+          "left": 507.69999999999993,
+          "right": 567.4999999999999,
+          "top": 426.4,
+          "bottom": 482.30000000000007
+        },
+        "foot": {
+          "left": 449.5999999999999,
+          "right": 625.5999999999999,
+          "top": 435.2,
+          "bottom": 499.2
+        },
+        "vendor": {
+          "tex": "lavaShop",
+          "scale": 1.32,
+          "x": 537.5999999999999,
+          "y": 499.2
+        },
+        "customer": {
+          "x": 453.5999999999999,
+          "y": 545.2,
+          "r": 417.5999999999999,
+          "ry": 477.20000000000005,
+          "entryLeg": "done"
+        },
+        "customerOut": true,
+        "wallHits": 0
+      },
+      "placed": {
+        "x": 537.6,
+        "y": 516.3,
+        "ok": true
+      },
+      "front": {
+        "x": 537.6,
+        "y": 493.9,
+        "bottom": 482.3,
+        "inside": false,
+        "stepUpBlocked": true,
+        "wall": false,
+        "stoppedBelow": true
+      },
+      "talk": {
+        "talking": true,
+        "panelOpen": false,
+        "mode": "dialog",
+        "dlg": {
+          "name": "行脚商",
+          "line": "金币是好东西，但带不出去，花掉才值钱。",
+          "body": "金币是好东西，但"
+        },
+        "panelTitle": null,
+        "prompt": null
+      },
+      "placedSide": {
+        "x": 601.5,
+        "y": 454.4,
+        "ok": true
+      },
+      "side": {
+        "x": 579.6,
+        "y": 454.4,
+        "right": 567.5,
+        "inside": false,
+        "stepLeftBlocked": true,
+        "wall": false,
+        "stoppedRight": true
+      },
+      "placedTop": {
+        "x": 537.6,
+        "y": 392.4,
+        "ok": true
+      },
+      "top": {
+        "x": 537.6,
+        "y": 415.8,
+        "top": 426.4,
+        "inside": false,
+        "stepDownBlocked": true,
+        "wall": false,
+        "stoppedAbove": true
+      },
+      "custInfo": {
+        "ok": true,
+        "entryLeg": "done",
+        "dir": -1,
+        "key": "ArrowRight",
+        "axis": "x",
+        "towardX": 1,
+        "towardY": 0,
+        "x": 413.6,
+        "y": 532.2,
+        "cx": 453.5999999999999,
+        "cy": 532.2,
+        "box": {
+          "left": 441.5999999999999,
+          "right": 465.5999999999999,
+          "top": 519.2,
+          "bottom": 545.2
+        }
+      },
+      "cust": {
+        "x": 430.7,
+        "y": 532.2,
+        "dist": 22.9,
+        "moved": 17.1,
+        "inside": false,
+        "stepBlocked": true,
+        "wall": false,
+        "shopInside": false
+      },
+      "placed2": {
+        "x": 537.6,
+        "y": 516.3
+      },
+      "orbitEnd": {
+        "x": 724.8,
+        "y": 292.4,
+        "right": 567.5,
+        "top": 426.4,
+        "inside": false,
+        "cust": false,
+        "wall": false
+      },
+      "slid": true,
+      "samples": 52,
+      "errs": []
+    },
+    {
+      "ch": "sunken",
+      "pass": true,
+      "checks": {
+        "geoOk": true,
+        "frontOk": true,
+        "interactOk": true,
+        "sideOk": true,
+        "topOk": true,
+        "custOk": true,
+        "orbitOk": true,
+        "neverInside": true,
+        "slid": true,
+        "noErrs": true
+      },
+      "geo": {
+        "block": {
+          "x": 537.6,
+          "y": 446.7,
+          "w": 72,
+          "h": 66,
+          "left": 501.5999999999999,
+          "right": 573.5999999999999,
+          "top": 413.7,
+          "bottom": 479.7
+        },
+        "foot": {
+          "left": 449.5999999999999,
+          "right": 625.5999999999999,
+          "top": 435.2,
+          "bottom": 499.2
+        },
+        "vendor": {
+          "tex": "sunkenShop",
+          "scale": 1.52,
+          "x": 537.5999999999999,
+          "y": 499.2
+        },
+        "customer": {
+          "x": 453.5999999999999,
+          "y": 545.2,
+          "r": 417.5999999999999,
+          "ry": 477.20000000000005,
+          "entryLeg": "done"
+        },
+        "customerOut": true,
+        "wallHits": 0
+      },
+      "placed": {
+        "x": 537.6,
+        "y": 513.7,
+        "ok": true
+      },
+      "front": {
+        "x": 537.6,
+        "y": 491.3,
+        "bottom": 479.7,
+        "inside": false,
+        "stepUpBlocked": true,
+        "wall": false,
+        "stoppedBelow": true
+      },
+      "talk": {
+        "talking": true,
+        "panelOpen": false,
+        "mode": "dialog",
+        "dlg": {
+          "name": "行脚商",
+          "line": "金币是好东西，但带不出去，花掉才值钱。",
+          "body": "金币是好东西，但带不出去"
+        },
+        "panelTitle": null,
+        "prompt": null
+      },
+      "placedSide": {
+        "x": 607.6,
+        "y": 446.7,
+        "ok": true
+      },
+      "side": {
+        "x": 584.6,
+        "y": 446.7,
+        "right": 573.6,
+        "inside": false,
+        "stepLeftBlocked": true,
+        "wall": false,
+        "stoppedRight": true
+      },
+      "placedTop": {
+        "x": 537.6,
+        "y": 379.7,
+        "ok": true
+      },
+      "top": {
+        "x": 537.6,
+        "y": 403.1,
+        "top": 413.7,
+        "inside": false,
+        "stepDownBlocked": true,
+        "wall": false,
+        "stoppedAbove": true
+      },
+      "custInfo": {
+        "ok": true,
+        "entryLeg": "done",
+        "dir": -1,
+        "key": "ArrowRight",
+        "axis": "x",
+        "towardX": 1,
+        "towardY": 0,
+        "x": 413.6,
+        "y": 532.2,
+        "cx": 453.5999999999999,
+        "cy": 532.2,
+        "box": {
+          "left": 441.5999999999999,
+          "right": 465.5999999999999,
+          "top": 519.2,
+          "bottom": 545.2
+        }
+      },
+      "cust": {
+        "x": 431.2,
+        "y": 532.2,
+        "dist": 22.4,
+        "moved": 17.6,
+        "inside": false,
+        "stepBlocked": true,
+        "wall": false,
+        "shopInside": false
+      },
+      "placed2": {
+        "x": 537.6,
+        "y": 513.7
+      },
+      "orbitEnd": {
+        "x": 724.4,
+        "y": 300.6,
+        "right": 573.6,
+        "top": 413.7,
+        "inside": false,
+        "cust": false,
+        "wall": false
+      },
+      "slid": true,
+      "samples": 52,
+      "errs": []
+    },
+    {
+      "ch": "generic",
+      "pass": true,
+      "checks": {
+        "geoOk": true,
+        "frontOk": true,
+        "interactOk": true,
+        "sideOk": true,
+        "topOk": true,
+        "custOk": true,
+        "orbitOk": true,
+        "neverInside": true,
+        "slid": true,
+        "noErrs": true
+      },
+      "geo": {
+        "block": {
+          "x": 537.6,
+          "y": 448.95,
+          "w": 54,
+          "h": 52.5,
+          "left": 510.5999999999999,
+          "right": 564.5999999999999,
+          "top": 422.7,
+          "bottom": 475.2
+        },
+        "foot": {
+          "left": 449.5999999999999,
+          "right": 625.5999999999999,
+          "top": 435.2,
+          "bottom": 499.2
+        },
+        "vendor": {
+          "tex": "genericShop",
+          "scale": 1.52,
+          "x": 537.5999999999999,
+          "y": 499.2
+        },
+        "customer": {
+          "x": 453.5999999999999,
+          "y": 545.2,
+          "r": 417.5999999999999,
+          "ry": 477.20000000000005,
+          "entryLeg": "done"
+        },
+        "customerOut": true,
+        "wallHits": 0
+      },
+      "placed": {
+        "x": 537.6,
+        "y": 509.2,
+        "ok": true
+      },
+      "front": {
+        "x": 537.6,
+        "y": 486.8,
+        "bottom": 475.2,
+        "inside": false,
+        "stepUpBlocked": true,
+        "wall": false,
+        "stoppedBelow": true
+      },
+      "talk": {
+        "talking": false,
+        "panelOpen": true,
+        "mode": "panel",
+        "dlg": null,
+        "panelTitle": "杂货摊",
+        "prompt": "E 看货"
+      },
+      "placedSide": {
+        "x": 598.6,
+        "y": 449,
+        "ok": true
+      },
+      "side": {
+        "x": 575.4,
+        "y": 449,
+        "right": 564.6,
+        "inside": false,
+        "stepLeftBlocked": true,
+        "wall": false,
+        "stoppedRight": true
+      },
+      "placedTop": {
+        "x": 537.6,
+        "y": 388.7,
+        "ok": true
+      },
+      "top": {
+        "x": 537.6,
+        "y": 410.5,
+        "top": 422.7,
+        "inside": false,
+        "stepDownBlocked": true,
+        "wall": false,
+        "stoppedAbove": true
+      },
+      "custInfo": {
+        "ok": true,
+        "entryLeg": "done",
+        "dir": -1,
+        "key": "ArrowRight",
+        "axis": "x",
+        "towardX": 1,
+        "towardY": 0,
+        "x": 413.6,
+        "y": 532.2,
+        "cx": 453.5999999999999,
+        "cy": 532.2,
+        "box": {
+          "left": 441.5999999999999,
+          "right": 465.5999999999999,
+          "top": 519.2,
+          "bottom": 545.2
+        }
+      },
+      "cust": {
+        "x": 429.6,
+        "y": 532.2,
+        "dist": 24,
+        "moved": 16,
+        "inside": false,
+        "stepBlocked": true,
+        "wall": false,
+        "shopInside": false
+      },
+      "placed2": {
+        "x": 537.6,
+        "y": 509.2
+      },
+      "orbitEnd": {
+        "x": 723.4,
+        "y": 221.3,
+        "right": 564.6,
+        "top": 422.7,
+        "inside": false,
+        "cust": false,
+        "wall": false
+      },
+      "slid": true,
+      "samples": 52,
+      "errs": []
+    }
+  ],
+  "allPass": true,
+  "bad": []
+}
