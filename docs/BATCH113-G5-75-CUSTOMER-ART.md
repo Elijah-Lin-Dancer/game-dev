@@ -132,9 +132,15 @@ BATCH107 / G5-69 给摊前顾客补了四向行走，BATCH109 / G5-71 补了绕�
 - 640 复测曾触发探针容差边界（`generic slid=false` 一次、`topOk` 间隙 13.7px 越界一次），已按单帧步长放宽并保留 `inside=false` / 步进阻挡断言；异常样本 `docs/audit/G575-SHOP-BLOCK-640-residual.json` 留存（其中 `sunken wallHits=2` 与随后 `fort wallHits=12` 由 `clearTop: 48` 修复后不再出现）。
 - 机器人 `bamboo:1` 第 1 次尝试失败已如实记录，未调参重刷；`passed=true` 来自第 2 次尝试。
 
-## 6. 提交、发布与飞书归档（待推送后回填）
+## 6. 提交、发布与飞书归档
 
-- 待提交 / 推送 / Pages 上线后回填 commit、线上哈希与飞书链接。
+- 实现提交：`3f234b4` `feat(g5-75): 六套摊前顾客专属立绘与棚顶清墙`，已 push 到 `origin/main`。
+- Pages 证据与报告回填：`ad3bded` `docs(g5-75): Pages 复核与报告回填`，已 push 到 `origin/main`。
+- Pages：推送后约 3 分钟切换完成，`na-b18-34c1701b` / `game.242d4c59.js` / `assets.9d22c6c0.js` 已上线。
+- 飞书归档（Drive 根目录）：
+  - 报告：https://my.feishu.cn/file/D3BAbKjC9o9rfkx0xd9citvG6kh
+  - 六套顾客素材预览板：https://my.feishu.cn/file/T9O2bdhHbo2a6CxF3LscA4dz61g
+  - 六章游戏内实拍拼图：https://my.feishu.cn/file/OOPNbVqnJoj442xerLhcvVhJ6vc
 
 ## 7. 建议下一步
 
