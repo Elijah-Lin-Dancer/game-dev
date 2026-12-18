@@ -66,7 +66,9 @@ BATCH113 / G5-75 的六套顾客立绘只有 2 帧行走（idle ↔ 迈步交替
 
 ### 4.4 Pages 线上复核
 
-_待推送后回填。_
+- 推送 `c08b87f` 后约 2 分钟 Pages 切到新版本（SW `na-b18-03f5857f`）；重启本机只读代理清缓存后核对四文件 sha1 与本地一致：`dist/game.c1ec1600.js` 429,153 B / `5386cf3060…`、`dist/assets.e78359d5.js` 137,605 B / `b33137fb8f…`、`web/atlas/core.png` 181,101 B / `d8aee1cb85…`、`web/game.html` 2,010,996 B / `1808c2627e…`；`web/vendor/phaser.min.js` 742,494 B / `fbbac38289…` 不变。
+- Pages 标准 960 与单文件 960 四套探针全 PASS：8 份 JSON 为 `docs/audit/PLAYTEST-G576-{MAIN-SHOP,SOLD,GENERIC-SHOP,SHOP-BLOCK}-{PAGES,SINGLE-PAGES}.json`；截图 `docs/revamp/playtest/pages/g576p-*`、`g576sp-*`。首轮 `main_shop` / `generic_shop` / `shop_sold` 因代理冷启动拉取新文件超过 20s 场景启动等待而超时，单套重跑后 5/5、1/1、5/5 全过，未改代码。
+- `tools/audit_pages.mjs`（临时替换 SITE 为代理地址）：`passed=true`、`errors=[]`；entry 6 章 36 关 / 支线 6 / 隐藏 3 / 条件 4 / 36 屏 / 6 Boss，scripts `[phaser.min.js, assets.e78359d5.js, game.c1ec1600.js]`，`sw=true`；`lava:9` 10 房、`save.star=3`；`mire-6` `lampTex=true`；`missing=[]`、`visible=1312`。结果写入 `docs/audit/PAGES-AUDIT.json`。
 
 ## 5. 已知限制与遗留
 
@@ -77,4 +79,5 @@ _待推送后回填。_
 
 ## 6. 提交与发布
 
-_待回填。_
+- 代码与素材提交：`c08b87f feat(g5-76): 顾客四相步态、朝向映射修复与沙海头巾打磨`（已 push 到 `main`）。
+- 报告、Pages 复核 JSON / 截图与文档回填随本报告一并提交；飞书归档：报告 `https://my.feishu.cn/file/NGZFbev7Nomrz6xhjF7cwImL6ah`、步态预览板 `https://my.feishu.cn/file/HhXqb1jHmoqIZrxkpDxcD54s6zc`、沙海头巾对照 `https://my.feishu.cn/file/PMUHbMIQyoLzNjxh6PmczgXq6Td`、六章实拍 `https://my.feishu.cn/file/UVUUbjgvaoTwGDxKR7lcF1Tm6xD`。
