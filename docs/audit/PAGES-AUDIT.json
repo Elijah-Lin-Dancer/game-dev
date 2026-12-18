@@ -9,8 +9,8 @@
     "bosses": 6,
     "scripts": [
       "./web/vendor/phaser.min.js",
-      "./dist/assets.111a2f71.js",
-      "./dist/game.40a18c49.js"
+      "./dist/assets.2973b62c.js",
+      "./dist/game.604d0751.js"
     ],
     "sw": true
   },
@@ -21,7 +21,7 @@
       "0:battle",
       "1:battle",
       "2:battle",
-      "3:battle",
+      "3:shrine",
       "4:elite",
       "5:elite",
       "6:treasure",

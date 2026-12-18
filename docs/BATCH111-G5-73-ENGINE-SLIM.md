@@ -84,6 +84,20 @@ BATCH88 / BATCH89 已把地板、Boss 石台 / 符印拆成按章懒加载，首
 
 `python3 tools/audit_glyphs.py`：`CHARS 1514 / CMAP 3943 / MISSING 1`，仅 `≈(U+2248)`。与 BATCH110 相同（HEAD 全量引擎时期的字体同样缺该字符），非本批回归。
 
+### 4.5 Pages 线上复核
+
+`main` 推送后 Pages 约 65s 从旧版 SW `na-b18-51119a07` / 引擎 1,181,917 B 切到 `na-b18-1e387a5f` / 引擎 742,494 B；逻辑仍是 `game.604d0751.js`、素材 `assets.2973b62c.js`（哈希不变）。
+
+| 套件 | 960 线上 | 单文件线上 | 证据 |
+|---|---:|---:|---|
+| 五章商店 | **5/5** | **5/5** | `docs/audit/PLAYTEST-G573-MAIN-SHOP-{PAGES,SINGLE-PAGES}.json` |
+| 五章售罄离场 | **5/5** | **5/5** | `docs/audit/PLAYTEST-G573-SOLD-{PAGES,SINGLE-PAGES}.json` |
+| 通用小摊 | **1/1** | **1/1** | `docs/audit/PLAYTEST-G573-GENERIC-SHOP-{PAGES,SINGLE-PAGES}.json` |
+| 摊位边界 | **6/6** | **6/6** | `docs/audit/PLAYTEST-G573-SHOP-BLOCK-{PAGES,SINGLE-PAGES}.json` |
+
+- `node tools/audit_pages.mjs`（Pages 线上入口审计）：**passed true**、errors 0；入口 6 章 / 36 关 / 36 屏 / 6 Boss；`lava:9` 10 房逐房走通并写星 3；世界 `mire-6`（36/36 屏）`missing: []`；`scripts` 仍为 vendor + assets + game 三份；SW 已接管（`docs/audit/PAGES-AUDIT.json`）。
+- 线上截图：960 `docs/revamp/playtest/pages/g573p-*`（72 张），单文件 `docs/revamp/playtest/pages/g573sp-*`（72 张）。
+
 ## 5. 已知限制
 
 1. 自定义精简引擎只含当前用到的 Phaser 模块：以后若写 `add.group / physics / Tilemaps / BitmapText / Video / RenderTexture / Layer / Zone / Phaser.Actions / Phaser.Curves` 等会被裁掉的 API，会在运行时才报错。新增用法时先补 `tools/build_phaser.mjs` 的入口并重跑 `npm run build:engine`（本报告 §2.1 有清单）。
@@ -95,7 +109,9 @@ BATCH88 / BATCH89 已把地板、Boss 石台 / 符印拆成按章懒加载，首
 
 ## 6. 提交与发布
 
-- 待提交：引擎精简构建 + 构建脚本 + 字体 / SW 修正 + 验收 JSON / 截图 + 报告 + BACKLOG（`perf(g5-73): 精简 Phaser 引擎包（首屏 1998 → 1569 KB）`）。
+- 功能 + 构建脚本 + 字体 / SW 修正 + 本地验收 JSON / 截图 + 报告 + BACKLOG：`b34da91`（`perf(g5-73): 精简 Phaser 引擎包（首屏 1998 → 1569 KB）`）。
+- Pages：`https://elijah-lin-dancer.github.io/game-dev/` → 引擎 742,494 B（精简版）、SW `na-b18-1e387a5f`、逻辑 `game.604d0751.js`。
+- 本批 Pages 复核 JSON、线上截图与报告回填随后续文档提交推送。
 
 ## 7. 建议下一步
 
