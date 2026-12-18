@@ -59,6 +59,21 @@ for (const c of CASES) {
   await page.waitForFunction(() => !!(window.__playScene && window.__playScene.spec), null, { timeout: 20000 });
   await page.waitForTimeout(900);
 
+  // G5-76：六套顾客行走动画的帧映射必须固定为 前4-7 / 左8-11 / 后12-15 / 右16-19，
+  // 不能跟 DIRS（down/up/left/right）的枚举顺序混用。
+  const animMap = await page.evaluate(() => {
+    const out = {};
+    for (const ch of ['bamboo', 'desert', 'fort', 'lava', 'sunken', 'generic']) {
+      for (const dir of ['down', 'left', 'up', 'right']) {
+        const a = window.__game.anims.get(ch + 'Customer-walk-' + dir);
+        out[ch + '-' + dir] = a ? a.frames.map((f) => f.textureFrame) : null;
+      }
+    }
+    return out;
+  });
+  const EXPECT_CUST_FRAMES = { down: [4, 5, 6, 7], left: [8, 9, 10, 11], up: [12, 13, 14, 15], right: [16, 17, 18, 19] };
+  const animMapOk = Object.entries(animMap).every(([k, fr]) => JSON.stringify(fr) === JSON.stringify(EXPECT_CUST_FRAMES[k.split('-')[1]]));
+
   const plan = await page.evaluate(() => window.__dbg.plan());
   const planChecks = {
     rooms: plan.length,
@@ -82,6 +97,7 @@ for (const c of CASES) {
       anim: c.spr.anims.currentAnim ? c.spr.anims.currentAnim.key : null,
       playing: !!c.spr.anims.isPlaying,
       frame: c.spr.frame && c.spr.frame.name,
+      frames: c.spr.anims.currentAnim ? c.spr.anims.currentAnim.frames.map((f) => f.textureFrame) : [],
       x: Math.round(c.spr.x),
       y: Math.round(c.spr.y),
       target: Math.round(c.x),
@@ -335,6 +351,7 @@ for (const c of CASES) {
   const walkOk = enter.found && enter.walkKey === got.customer.walkKey
     && got.customer.walkKey === c.custSheet + '-walk-' + (enter.routeX > enter.target ? 'right' : 'left')
     && enter.anim === c.custSheet + '-walk-down' && enter.playing === true
+    && enter.frames.join(',') === '4,5,6,7' && animMapOk
     && enter.entryLeg === 'side'
     && Math.abs(enter.x - enter.routeX) <= 2
     && enter.y > enter.routeY + 4 && enter.y < enter.targetY - 4
@@ -353,10 +370,10 @@ for (const c of CASES) {
   const tagOk = got.shelfTags.length === 3
     && got.shelfTags.map((t) => t.tex).join(',') === 'priceTag10,priceTag4,priceTag5'
     && got.shelfTags.every((t) => t.dx === 0 && t.dy >= 8 && t.dy <= 30 && t.inView);
-  const pass = jumped && planOk && vendorOk && shelfOk && panelOk && poorOk && poorClickOk && tagGoodOk && tagPoorOk && tagHitOk && tagTapOk && farOk && within && signOk && tagOk && nameOk && customerOk && customerRouteOk && customerTalkOk && walkOk && errs.length === 0;
+  const pass = jumped && planOk && vendorOk && shelfOk && panelOk && poorOk && poorClickOk && tagGoodOk && tagPoorOk && tagHitOk && tagTapOk && farOk && within && signOk && tagOk && nameOk && customerOk && customerRouteOk && customerTalkOk && walkOk && animMapOk && errs.length === 0;
   if (!pass) bad.push(c.ch);
-  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ planChecks, enter, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, tagGoodOk, tagPoorOk, poorOk, poorClickOk, farOk, customerOk, customerRouteOk, customerTalk, customerTalkOk, walkOk, customerDlg, errs })}`);
-  report.cases.push({ ch: c.ch, pass, planChecks, enter, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, tagGoodOk, tagPoorOk, poorOk, poorClickOk, farOk, customerOk, customerRouteOk, customerTalk, customerTalkOk, walkOk, customerDlg, errs });
+  console.log(`${c.ch}: ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ planChecks, enter, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, tagGoodOk, tagPoorOk, poorOk, poorClickOk, farOk, customerOk, customerRouteOk, customerTalk, customerTalkOk, walkOk, animMapOk, animMap, customerDlg, errs })}`);
+  report.cases.push({ ch: c.ch, pass, planChecks, enter, got, panel, poor, tap, poorClick, far, within, signOk, tagOk, nameOk, tagHitOk, tagTapOk, tagGoodOk, tagPoorOk, poorOk, poorClickOk, farOk, customerOk, customerRouteOk, customerTalk, customerTalkOk, walkOk, animMapOk, customerDlg, errs });
   await ctx.close();
 }
 

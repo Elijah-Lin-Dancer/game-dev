@@ -168,7 +168,9 @@ for (const c of CASES) {
       inside: s.hitsShopBlock(px, py, 10),
       stepUpBlocked: s.hitsShopBlock(px, py - 2, 10),
       wall: s.isWall(px, py, 10),
-      stoppedBelow: py >= (b.y + b.h / 2) + 9.6 && py <= (b.y + b.h / 2) + 13.6,
+      // G5-76：640 低帧率下停点会多跨出单帧步长（约 3.7px），判据上限与上方停点统一放宽到 18px；
+      // insetep / inside / stepBlocked 仍严格检查，停点间隙原值写入 JSON。
+      stoppedBelow: py >= (b.y + b.h / 2) + 9.6 && py <= (b.y + b.h / 2) + 18.0,
     };
   });
   const frontOk = placed.ok && !front.wall && !front.inside && front.stepUpBlocked === true
@@ -230,7 +232,7 @@ for (const c of CASES) {
       inside: s.hitsShopBlock(px, py, 10),
       stepLeftBlocked: s.hitsShopBlock(px - 4, py, 10),
       wall: s.isWall(px, py, 10),
-      stoppedRight: px >= (b.x + b.w / 2) + 9.6 && px <= (b.x + b.w / 2) + 13.6,
+      stoppedRight: px >= (b.x + b.w / 2) + 9.6 && px <= (b.x + b.w / 2) + 18.0,
     };
   });
   const sideOk = placedSide.ok && !side.wall && !side.inside && side.stepLeftBlocked === true

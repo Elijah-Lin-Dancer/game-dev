@@ -1,5 +1,5 @@
-/* G5-75：六套摊位前顾客专属 3D 像素立绘（五章 + 通用杂货摊）。
- * 64×64 帧，四向（0 前 / 1 左 / 2 后 / 3 右）+ 两姿态（idle / walk，walk 只改步幅与摆臂）。
+/* G5-75 / G5-76：六套摊位前顾客专属 3D 像素立绘（五章 + 通用杂货摊）。
+ * 64×64 帧，四向（0 前 / 1 左 / 2 后 / 3 右）+ idle + walk 四相步态（opt.phase 0..3：正步 / 收步 / 反步 / 收步）。
  * 每章按摊前顾客身份建一个独立剪影：
  *   竹林 挑茶客（斗笠 + 茶篓）/ 沙海 歇脚人（头巾 + 水囊）/ 旧堡 拾荒客（兜帽披风 + 废料袋）
  *   熔岩 守炉人（皮围裙 + 铁桶）/ 沉水 水客（贝帽 + 渔网袋）/ 通用 路人（布帽 + 行囊）
@@ -91,10 +91,12 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => ({
   build(seed, opt = {}) {
     const ch = opt.chapter || 'bamboo';
     const cfg = CFG[ch] || CFG.generic;
-    const pose = opt.pose || 'idle';
-    const walk = pose === 'walk';
-    const stride = walk ? 0.16 : 0;
-    const swing = walk ? 0.09 : 0;
+    const walk = (opt.pose || 'idle') === 'walk';
+    const phase = walk ? (((Number(opt.phase) || 0) % 4) + 4) % 4 : 0;
+    // 四帧循环：正步 → 收步 → 反步 → 收步；stride 可正可负，左右腿自然交替前后。
+    const cycle = walk ? [1, 0.4, -1, -0.4][phase] : 0;
+    const stride = 0.19 * cycle;
+    const swing = 0.11 * cycle;
     const B = makeBuilder(cfg.seed + (walk ? 17 : 0), cfg.P);
     const S = K.sculpt(makeSculpt(B));
     const dark = { r: [0, 1] };
@@ -136,7 +138,8 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => ({
     // 双臂：走路时前后摆。熔岩用厚手套，其余露手。
     const sleeve = ch === 'lava' ? tD : cM;
     for (const sx of [-1, 1]) {
-      const zs = sx > 0 ? 0.05 + swing : 0.05 - swing;
+      // 走路时手臂与同侧腿反向摆：右腿在前时右臂向后。
+      const zs = sx > 0 ? 0.05 - swing : 0.05 + swing;
       S.tube([[sx * 0.30, 1.03, 0.03], [sx * 0.42, 0.80, zs], [sx * 0.36, 0.56, zs + 0.04]], 0.10, 0.072, sleeve, { res: 0.022 });
       if (ch === 'lava') {
         S.ball([sx * 0.36, 0.52, zs + 0.04], [0.115, 0.125, 0.105], aD, { res: 0.015, rd: 0.02 });
@@ -164,10 +167,13 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => ({
       // 斗笠下沿的系带
       S.tube([[-0.21, 1.58, 0.14], [-0.13, 1.30, 0.17], [0, 1.26, 0.18], [0.13, 1.30, 0.17], [0.21, 1.58, 0.14]], 0.018, 0.015, aD, { res: 0.008 });
     } else if (cfg.hat === 'turban') {
-      // 沙海头巾：多层缠布 + 一侧垂尾，面纱遮下半脸。
-      S.ball([0, 1.66, 0.01], [0.31, 0.20, 0.28], cL, { res: 0.022, rd: 0.04 });
-      S.ball([0, 1.55, 0.02], [0.34, 0.085, 0.30], cM, { res: 0.02, rd: 0.03 });
-      S.tube([[0.25, 1.62, -0.02], [0.36, 1.42, -0.08], [0.34, 1.16, -0.14]], 0.07, 0.035, cL, { res: 0.018 });
+      // 沙海头巾：沙褐主布 + 深色缠布带 + 一侧垂尾；避免浅奶油色在 34px 下像金发。
+      S.ball([0, 1.66, 0.01], [0.31, 0.20, 0.28], cM, { res: 0.022, rd: 0.04 });
+      S.ball([0, 1.55, 0.02], [0.34, 0.085, 0.30], cD, { res: 0.02, rd: 0.03 });
+      S.tube([[-0.29, 1.59, 0.14], [-0.04, 1.72, 0.26], [0.29, 1.61, 0.13]], 0.05, 0.038, tM, { res: 0.014 });
+      S.ball([0.28, 1.61, 0.07], [0.075, 0.065, 0.075], cD, { res: 0.016, rd: 0.025 });
+      S.tube([[0.25, 1.62, -0.02], [0.36, 1.42, -0.08], [0.34, 1.16, -0.14]], 0.07, 0.035, cM, { res: 0.018 });
+      S.box([0.34, 1.18, -0.14], [0.075, 0.045, 0.065], cD, { res: 0.016 });
       S.box([0, 1.38, 0.195], [0.215, 0.115, 0.065], tM, { res: 0.016, rd: 0.03 });
       S.tube([[-0.225, 1.43, 0.16], [0, 1.45, 0.25], [0.225, 1.43, 0.16]], 0.022, 0.02, aD, { res: 0.010 });
     } else if (cfg.hat === 'hood') {

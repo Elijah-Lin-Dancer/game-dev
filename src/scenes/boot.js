@@ -66,15 +66,18 @@ export class Boot extends Phaser.Scene {
         frameRate: 9, repeat: -1,
       });
     });
-    // G5-75：六套摊前顾客的专属 3D 立绘。8 帧横条：0-3 站立四向 / 4-7 迈步四向，
-    // 行走动画在“站立帧 ↔ 迈步帧”间交替，保留原 G5-69 的两段入场 / 离场节奏。
+    // G5-75 / G5-76：六套摊前顾客的专属 3D 立绘。20 帧横条：
+    // 0-3 站立四向（前 / 左 / 后 / 右），4-19 行走（前 4-7 / 左 8-11 / 后 12-15 / 右 16-19，每向四相步态）。
+    // 立绘横条的数据顺序是 前/左/后/右，而 DIRS 是 down/up/left/right；这里显式映射，
+    // 避免用 DIRS 列号导致 left 取到背面、up 取到左侧（G5-76 修复）。
+    const CUSTOMER_DIR = { down: 0, left: 1, up: 2, right: 3 };
     ['bamboo', 'desert', 'fort', 'lava', 'sunken', 'generic'].forEach((ch) => {
       const key = ch + 'Customer';
-      Object.entries(DIRS).forEach(([dir, col]) => {
+      Object.entries(CUSTOMER_DIR).forEach(([dir, d]) => {
         this.anims.create({
           key: key + '-walk-' + dir,
-          frames: [{ key, frame: col }, { key, frame: 4 + col }],
-          frameRate: 6, repeat: -1,
+          frames: [0, 1, 2, 3].map((p) => ({ key, frame: 4 + d * 4 + p })),
+          frameRate: 9, repeat: -1,
         });
       });
     });

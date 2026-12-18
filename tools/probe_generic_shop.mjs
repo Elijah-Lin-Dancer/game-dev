@@ -51,6 +51,18 @@ await page.evaluate(() => {
 await page.waitForFunction(() => !!(window.__playScene && window.__playScene.spec), null, { timeout: 20000 });
 await page.waitForTimeout(1000);
 
+// G5-76：通用顾客也走 20 帧横条，帧映射固定为 前4-7 / 左8-11 / 后12-15 / 右16-19。
+const animMap = await page.evaluate(() => {
+  const out = {};
+  for (const dir of ['down', 'left', 'up', 'right']) {
+    const a = window.__game.anims.get('genericCustomer-walk-' + dir);
+    out[dir] = a ? a.frames.map((f) => f.textureFrame) : null;
+  }
+  return out;
+});
+const EXPECT_CUST_FRAMES = { down: [4, 5, 6, 7], left: [8, 9, 10, 11], up: [12, 13, 14, 15], right: [16, 17, 18, 19] };
+const animMapOk = Object.entries(animMap).every(([dir, fr]) => JSON.stringify(fr) === JSON.stringify(EXPECT_CUST_FRAMES[dir]));
+
 // 隐藏关没有章色套件；把一间未建的中段房改成 shop，专测通用小摊。
 const forced = await page.evaluate(() => {
   const s = window.__playScene;
@@ -75,6 +87,7 @@ const enter = await page.evaluate(() => {
   return {
     found: true, walkKey: c.walkKey,
     anim: c.spr.anims.currentAnim ? c.spr.anims.currentAnim.key : null,
+    frames: c.spr.anims.currentAnim ? c.spr.anims.currentAnim.frames.map((f) => f.textureFrame) : [],
     playing: !!c.spr.anims.isPlaying,
     x: Math.round(c.spr.x), y: Math.round(c.spr.y),
     target: Math.round(c.x), targetY: Math.round(c.y),
@@ -270,6 +283,7 @@ const checks = {
     && (got.customer.y - got.customer.shopFoot.y) > got.customer.shopFoot.h / 2,
   walkOk: enter.found && got.customer && enter.walkKey === got.customer.walkKey
     && enter.anim === 'genericCustomer-walk-down' && enter.playing === true
+    && enter.frames.join(',') === '4,5,6,7' && animMapOk
     && enter.entryLeg === 'side'
     && Math.abs(enter.x - enter.routeX) <= 2
     && enter.y > enter.routeY + 4 && enter.y < enter.targetY - 4
@@ -284,6 +298,8 @@ const checks = {
 const pass = Object.values(checks).every(Boolean);
 report.forced = forced;
 report.enter = enter;
+report.animMap = animMap;
+report.animMapOk = animMapOk;
 report.got = got;
 report.panel = panel;
 report.vendorTalk = vendorTalk;
