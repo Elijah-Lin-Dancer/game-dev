@@ -144,10 +144,10 @@
 
 ## B25 · 商店棚体全高碰撞与顾客实体
 
-- **状态**：**已完成（2026-12-18，BATCH112 / G5-74）**。六套摊位 `shopBlock` 由 G5-72 的柜台正面小盒扩为 64×64 贴图不透明像素外接框 × 摊主缩放（宽 54–76.8px / 高 52.5–70.4px；底边与旧柜台盒一致，摊前站位与交互距离不变；六套实测盒内无墙）。玩家不能再从左右 / 背后穿进摊主身后。摊前顾客在 `entryLeg='done'` 后启用 24×26 身体碰撞盒（`hitsCustomer`），入场 / 离场途中与 `gone` 后不挡。`moveActor` 改走 `canPlayerStep` 逐障碍分轴判定（已重叠则放行防卡死）；只挡玩家，不写 `walls` / 寻路，不改 `shopFoot` 与 L 形路线。`tools/probe_shop_block.mjs` 扩为几何 + 正面 + 右侧 + 背后 + 顾客 + 斜走绕行 10 项断言 6/6；本地 960 / 640 / 单文件 + Pages 四套全过；`bamboo:1` 真实键盘机器人一次通关。证据见 `docs/BATCH112-G5-74-STALL-CUSTOMER-SOLID.md`。
+- **状态**：**已完成（2026-12-18，BATCH112 / G5-74；寻路侧 BATCH115 / G5-77 补齐）**。六套摊位 `shopBlock` 由 G5-72 的柜台正面小盒扩为 64×64 贴图不透明像素外接框 × 摊主缩放（宽 54–76.8px / 高 52.5–70.4px；底边与旧柜台盒一致，摊前站位与交互距离不变；六套实测盒内无墙）。玩家不能再从左右 / 背后穿进摊主身后。摊前顾客在 `entryLeg='done'` 后启用 24×26 身体碰撞盒（`hitsCustomer`），入场 / 离场途中与 `gone` 后不挡。`moveActor` 改走 `canPlayerStep` 逐障碍分轴判定（已重叠则放行防卡死）；只挡玩家，不写 `walls` / 寻路，不改 `shopFoot` 与 L 形路线。`tools/probe_shop_block.mjs` 扩为几何 + 正面 + 右侧 + 背后 + 顾客 + 斜走绕行 10 项断言 6/6；本地 960 / 640 / 单文件 + Pages 四套全过；`bamboo:1` 真实键盘机器人一次通关。证据见 `docs/BATCH112-G5-74-STALL-CUSTOMER-SOLID.md` BATCH115 / G5-77 补上寻路侧：`play.js` 新增 `solidTiles(r=11)` 把 `shopBlock` 与站定顾客的 `CUSTOMER_BOX` 折算成 32px 挡路格并经 `__dbg.solid` 暴露，`playtest_ch1.mjs` 的 10 处 BFS 统一改读 `walls + solid`；新增 `tools/probe_bot_solid.mjs` 六套商店断言 `solidNonEmpty / stallCenterBlocked / customerInSolid / entryToDoor / noLeakNextRoom / noErrs` 全过（挡路格 6–11 格，其中顾客固定 2 格，柜台可站 8–12 格），证据见 `docs/BATCH115-G5-77-BOT-SOLID.md`。
 - **为什么做**：B24 只挡柜台正面，玩家能从左右或背后绕到摊主身后，摊前顾客也只是贴图不挡路；摊位与摊前的人需要像摆在地面上的实体。
 - **代价**：无新素材 / 新图集切片；只改 `play.js`（`SHOP_STALL`、`CUSTOMER_BOX`、`hitsCustomer`、`canPlayerStep`、`moveActor`、商店生成处）与 `probe_shop_block.mjs`。逻辑 428,244→428,594 B（+350），首屏 1570 KB（gzip 673），单文件 1,985,509→1,985,859 B，SW `na-b18-ae8667a2`。
-- **遗留**：吊牌 / 店名 / 绳索仍无碰撞（纯装饰）；只作用于玩家（敌人 / 弹道 / 其它 NPC 不参与）；顾客入场 / 离场途中不挡，已与顾客重叠时放行可短暂穿过；机器人 BFS 仍不读取棚体 / 顾客（本轮只重跑 `bamboo:1`，其余章节未重跑）；棚顶悬挑部分按整张外接框实体化，摊后上方空间不可站；`findRoomPropSpot` 对棚顶清墙的漏项已在 BATCH113 / G5-75 补 `clearTop: 48`（随机房间复测不再出现棚顶压墙格）。
+- **遗留**：吊牌 / 店名 / 绳索仍无碰撞（纯装饰）；只作用于玩家（敌人 / 弹道 / 其它 NPC 不参与）；顾客入场 / 离场途中不挡，已与顾客重叠时放行可短暂穿过；~~机器人 BFS 仍不读取棚体 / 顾客~~ 已在 BATCH115 / G5-77 接入 `walls + solid`，但机器人仍无商店交互分支（买不买东西不在寻路范围内），且 `r=11` 的格心采样会把摊前 1 格判为不可走（安全侧倾斜，绕行多 1–2 格）；棚顶悬挑部分按整张外接框实体化，摊后上方空间不可站；`findRoomPropSpot` 对棚顶清墙的漏项已在 BATCH113 / G5-75 补 `clearTop: 48`（随机房间复测不再出现棚顶压墙格）。
 
 ## B26 · 六套摊前顾客专属 3D 立绘
 
