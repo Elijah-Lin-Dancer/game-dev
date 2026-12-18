@@ -168,7 +168,8 @@ moveActor(spr, dx, dy, r) {
 
 - 功能 + 探针 + 验收 JSON + 报告 + BACKLOG：`ef9f72e`（`feat(g5-72): 摊位边界实体化（玩家绕柜台）`）。
 - Pages：`https://elijah-lin-dancer.github.io/game-dev/` → `game.604d0751.js` / SW `na-b18-51119a07`。
-- 本批 Pages 复核 JSON、线上截图与报告回填随后续文档提交推送。
+- 本批 Pages 复核 JSON、线上截图与报告回填随后续文档提交推送（`4bec55c`，`docs(g5-72): Pages 复核与报告回填`）。
+- 飞书归档：报告 `https://my.feishu.cn/file/AggxbZynoobodpxAVe5crx106Je`；对照条带 `https://my.feishu.cn/file/XXVfbCCGrohj5vxkS2yc2YGf6ug`。
 
 ## 7. 建议下一步
 
