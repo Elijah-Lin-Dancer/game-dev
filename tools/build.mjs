@@ -539,7 +539,10 @@ writeFileSync(join(ROOT, 'dist', assetsName), assetsCode);
 /* ---------- PWA：service worker 预缓存首屏；index.html 走网络优先 ---------- */
 const coreSha = sha(readFileSync(join(ROOT, 'web/atlas/core.png')));
 const bossArtCoreEntries = bossArtFiles.map((f) => `  './web/atlas/${f}.png',`).join('\n');
-const swVersion = `na-b18-${sha(assetsName + gameName + coreSha + floorShaList.join('') + bossArtShaList.join(''))}`;
+/* G5-73：把引擎与字体也算进 SW 版本——两者都是缓存优先，改任一文件都必须换缓存名。 */
+const phaserSha = sha(readFileSync(join(ROOT, 'web/vendor/phaser.min.js')));
+const fontSha = sha(readFileSync(join(ROOT, 'web/fonts/game.woff2')));
+const swVersion = `na-b18-${sha(assetsName + gameName + coreSha + phaserSha + fontSha + floorShaList.join('') + bossArtShaList.join(''))}`;
 const swCode = `/* 自动生成：批 18 PWA 首屏缓存。改 tools/build.mjs 后重新构建。 */
 const CACHE = '${swVersion}';
 const CORE = [
@@ -667,10 +670,10 @@ const firstGzip = gzipSync(readFileSync(join(ROOT, 'index.html'))).length
   + gzipSync(readFileSync(join(ROOT, 'dist', gameName))).length;
 /* 首屏预算分两档：
  * 2.00 MB 是目标线（超出只警告，不拦发布）；2.25 MB 是硬上限（拦发布）。
- * G5-43/44 连续补两个章节地形套件，每套 +12KB 左右；引擎 phaser 固定 1154KB，
- * 2.00 MB 目标线原本只剩 7KB 余量，不足以承载后续内容增长。
- * G5-50 起六张地面板（127KB）已拆成 web/atlas/floor-*.png 按章懒加载（BACKLOG B5），
- * 首屏降到 2026KB；石台 / 符印仍是后续可拆项，引擎与逻辑包才是下一个量级。 */
+ * G5-50 六张地面板按章懒加载；G5-51 石台 / 符印按章懒加载（BACKLOG B5 前两阶段）。
+ * G5-73 第三阶段：web/vendor/phaser.min.js 改为 tools/build_phaser.mjs 产出的精简引擎
+ * （Phaser 3.80.1 按实际用法裁剪，1154 → 725 KB），首屏从 1998 KB 降到 1569 KB，
+ * 2.00 MB 目标线余量回到约 479 KB。 */
 console.log(`首屏预算       ${kb(firstBytes)} / 2.00 MB（gzip ${kb(firstGzip)}）`);
 if (firstBytes > 2.25 * 1024 * 1024) {
   console.error('首屏预算超限：关键文件合计超过 2.25 MB 硬上限');
@@ -679,7 +682,7 @@ if (firstBytes > 2.25 * 1024 * 1024) {
   console.warn('首屏预算提示：超过 2.00 MB 目标线（未超 2.25 MB 硬上限，不拦发布）');
 }
 console.log(`已生成 index.html`);
-console.log(`  引擎(单独缓存) ${kb(statSync(join(ROOT, 'web/vendor/phaser.min.js')).size)}  → web/vendor/phaser.min.js`);
+console.log(`  引擎(单独缓存) ${kb(statSync(join(ROOT, 'web/vendor/phaser.min.js')).size)}  → web/vendor/phaser.min.js（G5-73 精简版）`);
 console.log(`  字体           ${kb(FONT_SIZE)}  → web/fonts/game.woff2（NinjaPixel，子集）`);
 console.log(`  图集           ${kb(statSync(join(ROOT, 'web/atlas/core.png')).size)}  → web/atlas/core.png（${Object.keys(PACK_META.sheets).length} 张切片）`);
 console.log(`  章节地板       ${kb(floorBytes)}  → web/atlas/floor-*.png（6 张，按章懒加载）`);

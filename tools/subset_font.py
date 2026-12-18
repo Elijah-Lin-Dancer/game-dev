@@ -67,6 +67,8 @@ def rename(font, family, style):
 def main(src, out):
     chars = scan_chars()
     font = TTFont(src)
+    # 不重算 head.modified：否则每次构建都写入当前时间，woff2 字节漂移、git 每次都显示字体被改。
+    font.recalcTimestamp = False
     opts = Options()
     opts.layout_features = []
     opts.hinting = False

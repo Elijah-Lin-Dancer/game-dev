@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",
+    "build:engine": "node tools/build_phaser.mjs",
     "build:single": "node tools/build.mjs --single",
     "dev": "node tools/build.mjs --serve",
     "smoke": "node tools/smoke.mjs",
@@ -31,5 +32,8 @@
   },
   "dependencies": {
     "esbuild": "^0.24.2"
+  },
+  "devDependencies": {
+    "phaser": "^3.80.1"
   }
 }
