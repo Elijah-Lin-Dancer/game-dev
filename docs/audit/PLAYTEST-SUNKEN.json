@@ -1,0 +1,191 @@
+{
+  "chapter": "sunken",
+  "stages": [
+    {
+      "stage": "sunken:1",
+      "stageIndex": 1,
+      "attempt": 1,
+      "startHp": 20,
+      "maxHp": 20,
+      "weapon": "katana",
+      "rooms": [
+        {
+          "key": "2,0",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 20,
+          "enemiesAt": 4,
+          "startedAt": 1797593780767
+        }
+      ],
+      "startedAt": 1797593780731,
+      "maxRoom": 0,
+      "minHp": 0,
+      "hitsApprox": 9,
+      "talents": [],
+      "rest": 0,
+      "ended": "dead",
+      "endHp": 0,
+      "endRoom": 0,
+      "endRoomKey": "2,0",
+      "endedAt": 1797593811236,
+      "durationMs": 30505,
+      "kills": 2,
+      "coins": 0,
+      "gems": 0,
+      "talentsFinal": [],
+      "bossKind": "",
+      "bossEnd": null,
+      "endEnemies": [
+        {
+          "k": "axolot",
+          "x": 725,
+          "y": 789,
+          "hp": 5
+        },
+        {
+          "k": "mollusc",
+          "x": 303,
+          "y": 295,
+          "hp": 23
+        }
+      ],
+      "endPx": 668,
+      "endPy": 788,
+      "error": "",
+      "screenshot": "docs/revamp/playtest/g577-sunken-1-a1-dead.png"
+    },
+    {
+      "stage": "sunken:1",
+      "stageIndex": 1,
+      "attempt": 2,
+      "startHp": 20,
+      "maxHp": 20,
+      "weapon": "katana",
+      "rooms": [
+        {
+          "key": "0,0",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 20,
+          "enemiesAt": 3,
+          "startedAt": 1797593813080
+        },
+        {
+          "key": "1,0",
+          "idx": 1,
+          "type": "battle",
+          "hpAt": 16,
+          "enemiesAt": 4,
+          "startedAt": 1797593855349
+        }
+      ],
+      "startedAt": 1797593813051,
+      "maxRoom": 1,
+      "minHp": 0,
+      "hitsApprox": 10,
+      "talents": [
+        "厚皮"
+      ],
+      "rest": 0,
+      "ended": "dead",
+      "endHp": 0,
+      "endRoom": 1,
+      "endRoomKey": "1,0",
+      "endedAt": 1797593872548,
+      "durationMs": 59497,
+      "kills": 4,
+      "coins": 1,
+      "gems": 0,
+      "talentsFinal": [
+        "tough"
+      ],
+      "bossKind": "",
+      "bossEnd": null,
+      "endEnemies": [
+        {
+          "k": "octopus",
+          "x": 64,
+          "y": 572,
+          "hp": 16
+        },
+        {
+          "k": "octopus",
+          "x": 240,
+          "y": 579,
+          "hp": 16
+        },
+        {
+          "k": "axolot",
+          "x": 130,
+          "y": 561,
+          "hp": 15
+        }
+      ],
+      "endPx": 247,
+      "endPy": 466,
+      "error": "",
+      "screenshot": "docs/revamp/playtest/g577-sunken-1-a2-dead.png"
+    },
+    {
+      "stage": "sunken:1",
+      "stageIndex": 1,
+      "attempt": 3,
+      "startHp": 20,
+      "maxHp": 20,
+      "weapon": "katana",
+      "rooms": [
+        {
+          "key": "2,0",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 20,
+          "enemiesAt": 3,
+          "startedAt": 1797593874230
+        }
+      ],
+      "startedAt": 1797593874205,
+      "maxRoom": 0,
+      "minHp": 0,
+      "hitsApprox": 10,
+      "talents": [],
+      "rest": 0,
+      "ended": "dead",
+      "endHp": 0,
+      "endRoom": 0,
+      "endRoomKey": "2,0",
+      "endedAt": 1797593903463,
+      "durationMs": 29258,
+      "kills": 1,
+      "coins": 0,
+      "gems": 0,
+      "talentsFinal": [],
+      "bossKind": "",
+      "bossEnd": null,
+      "endEnemies": [
+        {
+          "k": "fish",
+          "x": 170,
+          "y": 779,
+          "hp": 12
+        },
+        {
+          "k": "axolot",
+          "x": 410,
+          "y": 107,
+          "hp": 15
+        }
+      ],
+      "endPx": 439,
+      "endPy": 238,
+      "error": "",
+      "screenshot": "docs/revamp/playtest/g577-sunken-1-a3-dead.png"
+    }
+  ],
+  "errors": [
+    "stage 1 dead after 3 attempts; abort remaining stages"
+  ],
+  "mode": "real-keyboard-input",
+  "notes": "Real movement / attack / doors / talent panel; no __dbg.next or __dbg.win.",
+  "passed": false
+}

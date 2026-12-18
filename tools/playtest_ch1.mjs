@@ -58,6 +58,8 @@ function keyFor(dx, dy) {
   return dy > 0 ? 's' : 'w';
 }
 function tileOf(x, y) { return [Math.max(1, Math.min(COLS - 1, Math.floor(x / TILE))), Math.max(1, Math.min(ROWS - 1, Math.floor(y / TILE)))]; }
+// G5-77：机器人寻路把摊棚 / 站定顾客也当墙，否则会径直撞向摊位、顶在棚体上原地打转。
+function solidOf(s) { return [...(s.walls || []), ...(s.solid || [])]; }
 function pathTo(walls, sx, sy, gx, gy) {
   const wall = (x, y) => walls.has(x + ',' + y) || x < 1 || x >= COLS - 1 || y < 1 || y >= ROWS - 1;
   if (wall(gx, gy)) return null;
@@ -131,7 +133,7 @@ function pathClosest(walls, sx, sy, gx, gy) {
 
 // 沿某个方向最多还能走多远（像素）。用于躲避弹幕时优先选不撞墙的一侧。
 function openRun(s, dir, max = 72) {
-  const walls = new Set(s.walls || []);
+  const walls = new Set(solidOf(s));
   const [dx, dy] = dir === 'a' ? [-1, 0] : dir === 'd' ? [1, 0] : dir === 'w' ? [0, -1] : [0, 1];
   for (let d = 16; d <= max; d += 16) {
     const [tx, ty] = tileOf(s.px + dx * d, s.py + dy * d);
@@ -148,6 +150,8 @@ async function state(page) {
     return {
       hp: st.hp, maxHp: st.maxHp, px: st.px, py: st.py, roomIdx: p.room.idx, roomKey: p.roomKey, roomType: p.room.type || 'battle',
       roomTotal: st.total, cleared: !!p.room.cleared, doors: Object.keys(p.room.doors || {}), walls: Array.from(p.walls || []),
+      // G5-77：摊棚 / 站定顾客折算的挡路格（只给机器人寻路用，不在 p.walls 里）
+      solid: window.__dbg && window.__dbg.solid ? window.__dbg.solid() : [],
       nextDoors: Object.entries(p.room.doors || {}).map(([dir, key]) => { const r = p.dungeon && p.dungeon.rooms && p.dungeon.rooms.get(key); return { dir, targetIdx: r ? r.idx : -1 }; }).filter((x) => x.targetIdx > p.room.idx),
       enemies: foes, dead: !!p.dead, won: !!p.won, panelOpen: !!p.panelOpen, panelType: pnl && pnl.type,
       talking: !!p.talking, facing: p.facing, stageKey: st.stageKey, weapon: st.weapon, weaponKind: p.weapon && p.weapon.kind, kills: st.kills,
@@ -400,7 +404,7 @@ async function runStage(page, stageIndex, attempt) {
           await page.waitForTimeout(220);
           continue;
         }
-        const addPath = pathNear(new Set(s.walls), ...tileOf(s.px, s.py), ...tileOf(add.x, add.y));
+        const addPath = pathNear(new Set(solidOf(s)), ...tileOf(s.px, s.py), ...tileOf(add.x, add.y));
         const addWant = stepKey(s, addPath) || awant;
         if (addWant !== held) { await release(); await page.keyboard.down(addWant); held = addWant; }
         await page.waitForTimeout(100);
@@ -469,8 +473,8 @@ async function runStage(page, stageIndex, attempt) {
         }
       } else {
         // Boss 房有柱子和窄门，直接朝 Boss 走会顶墙；沿真实可走路径绕。
-        const path = pathNear(new Set(s.walls), ...tileOf(s.px, s.py), ...tileOf(b.x, b.y))
-          || pathClosest(new Set(s.walls), ...tileOf(s.px, s.py), ...tileOf(b.x, b.y));
+        const path = pathNear(new Set(solidOf(s)), ...tileOf(s.px, s.py), ...tileOf(b.x, b.y))
+          || pathClosest(new Set(solidOf(s)), ...tileOf(s.px, s.py), ...tileOf(b.x, b.y));
         const moveWant = stepKey(s, path) || bwant;
         if (moveWant !== held) { await release(); await page.keyboard.down(moveWant); held = moveWant; }
       }
@@ -491,7 +495,7 @@ async function runStage(page, stageIndex, attempt) {
       const heart = (s.drops || []).find((d) => d.k === 'heart');
       if (heart) {
         const [sx0, sy0] = tileOf(s.px, s.py), [gx0, gy0] = tileOf(heart.x, heart.y);
-        const path = pathNear(new Set(s.walls), sx0, sy0, gx0, gy0);
+        const path = pathNear(new Set(solidOf(s)), sx0, sy0, gx0, gy0);
         const dist = Math.hypot(heart.x - s.px, heart.y - s.py);
         if (dist > 16 && path && path.length <= 8) {
           const moveWant = stepKey(s, path) || keyFor(heart.x - s.px, heart.y - s.py);
@@ -508,8 +512,8 @@ async function runStage(page, stageIndex, attempt) {
       let e = null, epath = null, bestLen = 1e9;
       for (const foe of s.enemies) {
         const [sx0, sy0] = tileOf(s.px, s.py), [gx0, gy0] = tileOf(foe.x, foe.y);
-        const p0 = pathNear(new Set(s.walls), sx0, sy0, gx0, gy0)
-          || pathClosest(new Set(s.walls), sx0, sy0, gx0, gy0);
+        const p0 = pathNear(new Set(solidOf(s)), sx0, sy0, gx0, gy0)
+          || pathClosest(new Set(solidOf(s)), sx0, sy0, gx0, gy0);
         const len = p0 ? p0.length : 999;
         if (len < bestLen) { bestLen = len; e = foe; epath = p0; }
       }
@@ -597,7 +601,7 @@ async function runStage(page, stageIndex, attempt) {
         const [sx, sy] = tileOf(s.px, s.py), [gx, gy] = tileOf(drop.x, drop.y);
         const dist = Math.hypot(drop.x - s.px, drop.y - s.py);
         if (dist > 18) {
-          const path = pathNear(new Set(s.walls), sx, sy, gx, gy);
+          const path = pathNear(new Set(solidOf(s)), sx, sy, gx, gy);
           const moveWant = stepKey(s, path) || keyFor(drop.x - s.px, drop.y - s.py);
           if (await travelDash(moveWant, dist)) continue;
           if (moveWant !== held) { await release(); await page.keyboard.down(moveWant); held = moveWant; }
@@ -618,7 +622,7 @@ async function runStage(page, stageIndex, attempt) {
           await page.waitForTimeout(260);
           continue;
         }
-        const path = pathNear(new Set(s.walls), sx, sy, gx, gy);
+        const path = pathNear(new Set(solidOf(s)), sx, sy, gx, gy);
         const moveWant = stepKey(s, path) || keyFor(rest.x - s.px, rest.y - s.py);
         if (await travelDash(moveWant, dist)) continue;
         if (moveWant !== held) { await release(); await page.keyboard.down(moveWant); held = moveWant; }
@@ -636,7 +640,7 @@ async function runStage(page, stageIndex, attempt) {
           await page.waitForTimeout(260);
           continue;
         }
-        const path = pathNear(new Set(s.walls), sx, sy, gx, gy);
+        const path = pathNear(new Set(solidOf(s)), sx, sy, gx, gy);
         const moveWant = stepKey(s, path) || keyFor(gate.x - s.px, gate.y - s.py);
         if (await travelDash(moveWant, dist)) continue;
         if (moveWant !== held) { await release(); await page.keyboard.down(moveWant); held = moveWant; }
@@ -649,7 +653,7 @@ async function runStage(page, stageIndex, attempt) {
       if (dir) {
         const target = dir === 'l' ? [1, 13] : dir === 'r' ? [22, 13] : dir === 'u' ? [12, 1] : [12, 24];
         const [sx, sy] = tileOf(s.px, s.py);
-        const path = pathTo(new Set(s.walls), sx, sy, target[0], target[1]);
+        const path = pathTo(new Set(solidOf(s)), sx, sy, target[0], target[1]);
         let want;
         const step = stepKey(s, path);
         want = step || (dir === 'l' ? 'a' : dir === 'r' ? 'd' : dir === 'u' ? 'w' : 's');

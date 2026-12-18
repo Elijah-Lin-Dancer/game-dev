@@ -601,6 +601,7 @@ export class Play extends Phaser.Scene {
         }),
         pickChar: (id) => this.scene.restart({ char: id }),
         wallAt: (x, y, h) => this.isWall(x, y, h || 10),
+        solid: () => this.solidTiles(),
         bossInfo: () => { const b = this.enemies.find((e) => e.type === 'boss'); return b ? { x: Math.round(b.spr.x), y: Math.round(b.spr.y), ph: b.phase, hp: b.hp, maxHp: b.maxHp, p2: !!b.phase2, ring: b.ring ? { x: Math.round(b.ring.x), y: Math.round(b.ring.y), r: b.ring.radius } : null, dist: Math.round(Phaser.Math.Distance.Between(b.spr.x, b.spr.y, this.player.x, this.player.y)), px: Math.round(this.player.x), py: Math.round(this.player.y), speed: b.speed, blockedW: this.isWall(b.spr.x, b.spr.y, b.half) } : null; },
         slowNow: () => (this.time.now < this.slowUntil ? Math.round(this.slowUntil - this.time.now) : 0),
         webAt: () => { this.slowUntil = this.time.now + CFG.spider.webSlowMs; return Math.round(this.slowUntil - this.time.now); },
@@ -1717,6 +1718,32 @@ export class Play extends Phaser.Scene {
       if (px + r > cx - hw && px - r < cx + hw && py + r > cy - hh && py - r < cy + hh) return true;
     }
     return false;
+  }
+
+  /* G5-77：调试用——把摊棚 / 已站定顾客的碰撞盒折算成 32px 格子，供机器人 BFS 绕行。
+   * 只服务探针寻路（__dbg.solid），不写进 walls，也不改玩家 / 敌人运行时碰撞。
+   * 半径取 11：玩家移动判定用 r=10，多留 1px 余量，格子中心落在盒边时也判为不可站。 */
+  solidTiles(r = 11) {
+    const out = new Set();
+    const T = 32;
+    const mark = (x0, y0, x1, y1) => {
+      const tx0 = Math.floor((x0 - r) / T) - 1, tx1 = Math.floor((x1 + r) / T) + 1;
+      const ty0 = Math.floor((y0 - r) / T) - 1, ty1 = Math.floor((y1 + r) / T) + 1;
+      for (let ty = ty0; ty <= ty1; ty++) {
+        for (let tx = tx0; tx <= tx1; tx++) {
+          const cx = tx * T + T / 2, cy = ty * T + T / 2;
+          if (cx > x0 - r && cx < x1 + r && cy > y0 - r && cy < y1 + r) out.add(tx + ',' + ty);
+        }
+      }
+    };
+    const b = this.shopBlock;
+    if (b) mark(b.x - b.w / 2, b.y - b.h / 2, b.x + b.w / 2, b.y + b.h / 2);
+    for (const p of this.props) {
+      if (p.kind !== 'npc' || p.type !== 'shopCustomer' || p.gone || p.entryLeg !== 'done' || !p.spr) continue;
+      const cx = p.x, cy = p.y + CUSTOMER_BOX.cy;
+      mark(cx - CUSTOMER_BOX.w / 2, cy - CUSTOMER_BOX.h / 2, cx + CUSTOMER_BOX.w / 2, cy + CUSTOMER_BOX.h / 2);
+    }
+    return Array.from(out);
   }
 
   /* G5-74：玩家分轴移动前逐障碍判定——棚体 / 顾客各自「已重叠则放行」，互不阻塞（防换房 / 顾客落位后卡死）。 */

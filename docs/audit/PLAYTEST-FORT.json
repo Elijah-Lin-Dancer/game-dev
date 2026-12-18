@@ -10,93 +10,215 @@
       "weapon": "katana",
       "rooms": [
         {
+          "key": "0,0",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 20,
+          "enemiesAt": 2,
+          "startedAt": 1797593248408
+        },
+        {
+          "key": "1,0",
+          "idx": 1,
+          "type": "shop",
+          "hpAt": 18,
+          "enemiesAt": 0,
+          "startedAt": 1797593267286
+        },
+        {
+          "key": "2,0",
+          "idx": 2,
+          "type": "rest",
+          "hpAt": 18,
+          "enemiesAt": 0,
+          "startedAt": 1797593277800
+        }
+      ],
+      "startedAt": 1797593248365,
+      "maxRoom": 2,
+      "minHp": 18,
+      "hitsApprox": 1,
+      "talents": [
+        "重击"
+      ],
+      "rest": 0,
+      "ended": "",
+      "endHp": 18,
+      "endRoom": 2,
+      "endRoomKey": "2,0",
+      "endedAt": 1797593398584,
+      "durationMs": 150219,
+      "kills": 6,
+      "coins": 0,
+      "gems": 0,
+      "talentsFinal": [
+        "heavy"
+      ],
+      "bossKind": "",
+      "bossEnd": null,
+      "endEnemies": [],
+      "endPx": 432,
+      "endPy": 480,
+      "error": "timeout",
+      "screenshot": "docs/revamp/playtest/g577-fort-1-a1-timeout.png"
+    },
+    {
+      "stage": "fort:1",
+      "stageIndex": 1,
+      "attempt": 2,
+      "startHp": 20,
+      "maxHp": 20,
+      "weapon": "katana",
+      "rooms": [
+        {
           "key": "0,2",
           "idx": 0,
           "type": "battle",
           "hpAt": 20,
           "enemiesAt": 2,
-          "startedAt": 1795770443750
+          "startedAt": 1797593404402
         },
         {
           "key": "1,2",
           "idx": 1,
-          "type": "battle",
+          "type": "shop",
           "hpAt": 18,
-          "enemiesAt": 2,
-          "startedAt": 1795770456963
+          "enemiesAt": 0,
+          "startedAt": 1797593421146
         },
         {
           "key": "2,2",
           "idx": 2,
           "type": "rest",
-          "hpAt": 12,
+          "hpAt": 19,
           "enemiesAt": 0,
-          "startedAt": 1795770476724
+          "startedAt": 1797593434209
+        }
+      ],
+      "startedAt": 1797593404369,
+      "maxRoom": 2,
+      "minHp": 18,
+      "hitsApprox": 1,
+      "talents": [
+        "铁胃"
+      ],
+      "rest": 0,
+      "ended": "",
+      "endHp": 19,
+      "endRoom": 2,
+      "endRoomKey": "2,2",
+      "endedAt": 1797593554512,
+      "durationMs": 150143,
+      "kills": 6,
+      "coins": 0,
+      "gems": 0,
+      "talentsFinal": [
+        "ironstomach"
+      ],
+      "bossKind": "",
+      "bossEnd": null,
+      "endEnemies": [],
+      "endPx": 411,
+      "endPy": 434,
+      "error": "timeout",
+      "screenshot": "docs/revamp/playtest/g577-fort-1-a2-timeout.png"
+    },
+    {
+      "stage": "fort:1",
+      "stageIndex": 1,
+      "attempt": 3,
+      "startHp": 20,
+      "maxHp": 20,
+      "weapon": "katana",
+      "rooms": [
+        {
+          "key": "2,0",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 20,
+          "enemiesAt": 2,
+          "startedAt": 1797593560127
         },
         {
-          "key": "2,1",
+          "key": "1,0",
+          "idx": 1,
+          "type": "shop",
+          "hpAt": 18,
+          "enemiesAt": 0,
+          "startedAt": 1797593578961
+        },
+        {
+          "key": "0,0",
+          "idx": 2,
+          "type": "rest",
+          "hpAt": 18,
+          "enemiesAt": 0,
+          "startedAt": 1797593589796
+        },
+        {
+          "key": "0,1",
           "idx": 3,
-          "type": "battle",
+          "type": "treasure",
           "hpAt": 18,
           "enemiesAt": 2,
-          "startedAt": 1795770485515
+          "startedAt": 1797593597035
         },
         {
           "key": "1,1",
           "idx": 4,
           "type": "gate",
-          "hpAt": 14,
+          "hpAt": 18,
           "enemiesAt": 1,
-          "startedAt": 1795770505637
+          "startedAt": 1797593611962
         },
         {
-          "key": "0,1",
+          "key": "2,1",
           "idx": 5,
           "type": "rest",
-          "hpAt": 14,
+          "hpAt": 18,
           "enemiesAt": 0,
-          "startedAt": 1795770546722
+          "startedAt": 1797593628854
         },
         {
-          "key": "0,0",
+          "key": "2,2",
           "idx": 6,
           "type": "boss",
           "hpAt": 22,
           "enemiesAt": 1,
-          "startedAt": 1795770559909
+          "startedAt": 1797593640614
         }
       ],
-      "startedAt": 1795770443714,
+      "startedAt": 1797593560093,
       "maxRoom": 6,
-      "minHp": 12,
-      "hitsApprox": 6,
+      "minHp": 16,
+      "hitsApprox": 3,
       "talents": [
-        "重击",
-        "轻步",
+        "吸血",
+        "稳手",
         "厚皮"
       ],
-      "rest": 2,
+      "rest": 1,
       "ended": "win",
       "endHp": 22,
       "endRoom": 6,
-      "endRoomKey": "0,0",
-      "endedAt": 1795770569825,
-      "durationMs": 126111,
-      "kills": 23,
-      "coins": 1,
-      "gems": 3,
+      "endRoomKey": "2,2",
+      "endedAt": 1797593663542,
+      "durationMs": 103449,
+      "kills": 19,
+      "coins": 3,
+      "gems": 5,
       "talentsFinal": [
-        "heavy",
-        "light",
+        "vampire",
+        "steady",
         "tough"
       ],
       "bossKind": "sam",
       "bossEnd": null,
       "endEnemies": [],
-      "endPx": 402,
-      "endPy": 419,
+      "endPx": 396,
+      "endPy": 489,
       "error": "",
-      "screenshot": "docs/revamp/playtest/fort-1-a1-win.png"
+      "screenshot": "docs/revamp/playtest/g577-fort-1-a3-win.png"
     }
   ],
   "errors": [],
