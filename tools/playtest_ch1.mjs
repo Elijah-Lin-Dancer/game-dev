@@ -80,6 +80,22 @@ function keyFor(dx, dy) {
 function tileOf(x, y) { return [Math.max(1, Math.min(COLS - 1, Math.floor(x / TILE))), Math.max(1, Math.min(ROWS - 1, Math.floor(y / TILE)))]; }
 // G5-77：机器人寻路把摊棚 / 站定顾客也当墙，否则会径直撞向摊位、顶在棚体上原地打转。
 function solidOf(s) { return [...(s.walls || []), ...(s.solid || [])]; }
+// BATCH117 / G5-79：会掉血的地面圈（灼烧地裂 / 毒雾 / 火雨落点）折算成「尽量绕开」的格子。
+// 只在寻路时当作软障碍：绕不开时还会退回普通路径，由危险区规避分支兜底。
+function zoneTiles(s, pad = 12) {
+  const out = [];
+  for (const h of s.hazards || []) {
+    if (!['burn', 'poison', 'rain'].includes(h.k)) continue;
+    const r = h.r + pad;
+    const t0 = Math.floor((h.x - r) / TILE), t1 = Math.floor((h.x + r) / TILE);
+    const u0 = Math.floor((h.y - r) / TILE), u1 = Math.floor((h.y + r) / TILE);
+    for (let tx = t0; tx <= t1; tx++) for (let ty = u0; ty <= u1; ty++) {
+      const cx = tx * TILE + TILE / 2, cy = ty * TILE + TILE / 2;
+      if (Math.hypot(cx - h.x, cy - h.y) < r) out.push(tx + ',' + ty);
+    }
+  }
+  return out;
+}
 function pathTo(walls, sx, sy, gx, gy) {
   const wall = (x, y) => walls.has(x + ',' + y) || x < 1 || x >= COLS - 1 || y < 1 || y >= ROWS - 1;
   if (wall(gx, gy)) return null;
@@ -251,6 +267,7 @@ async function runStage(page, stageIndex, attempt) {
   const rooms = new Map();
   let lastRoom = null, held = null, lastAtk = 0, lastQ = 0, lastSnapAt = 0, lastHp = start.hp, lastTraceAt = 0;
   let lastPosAt = Date.now(), lastPosX = start.px, lastPosY = start.py;
+  let dashMemo = null;
   const t0 = Date.now();
   const release = async () => { if (held) { await page.keyboard.up(held); held = null; } };
   while (Date.now() - t0 < STAGE_TIMEOUT) {
@@ -267,7 +284,14 @@ async function runStage(page, stageIndex, attempt) {
       });
       if (rec.trace.length > 60) rec.trace.shift();
     }
-    if (s.hp < lastHp) rec.hitsApprox += 1;
+    if (s.hp < lastHp) {
+      rec.hitsApprox += 1;
+      if (process.env.PT_DEBUG) {
+        const nearShot = (s.shots || []).map((x) => Math.round(Math.hypot(x.x - s.px, x.y - s.py))).sort((a, b) => a - b)[0];
+        const nearFoe = (s.enemies || []).map((e) => e.k + ':' + Math.round(Math.hypot(e.x - s.px, e.y - s.py))).sort((a, b) => parseInt(a.split(':')[1]) - parseInt(b.split(':')[1]))[0];
+        console.error('HIT ' + JSON.stringify({ t: Date.now() - t0, hp: s.hp, dmg: lastHp - s.hp, px: s.px, py: s.py, nearShot, nearFoe, hz: (s.hazards || []).filter((h) => ['burn', 'rain', 'poison'].includes(h.k) && Math.hypot(h.x - s.px, h.y - s.py) < h.r).map((h) => h.k).join('+'), held }));
+      }
+    }
     lastHp = s.hp; rec.minHp = Math.min(rec.minHp, s.hp);
     if (!rooms.has(s.roomKey)) {
       rooms.set(s.roomKey, { key: s.roomKey, idx: s.roomIdx, type: s.roomType, hpAt: s.hp, enemiesAt: s.enemies.length, startedAt: Date.now() });
@@ -277,7 +301,7 @@ async function runStage(page, stageIndex, attempt) {
     }
     if (process.env.PT_DEBUG && Date.now() - lastTraceAt > 1500) {
       lastTraceAt = Date.now();
-      console.error('TRACE ' + JSON.stringify({ t: Date.now() - t0, room: s.roomKey, idx: s.roomIdx, type: s.roomType, cleared: s.cleared, hp: s.hp, px: s.px, py: s.py, held, qready: s.qready, qleft: s.qleft, slowLeft: s.slowLeft, doors: s.doors, nextDoors: s.nextDoors, enemies: s.enemies.map((e) => ({ k: e.k, x: e.x, y: e.y, hp: e.hp })) }));
+      console.error('TRACE ' + JSON.stringify({ t: Date.now() - t0, room: s.roomKey, idx: s.roomIdx, type: s.roomType, cleared: s.cleared, hp: s.hp, px: s.px, py: s.py, held, qready: s.qready, qleft: s.qleft, slowLeft: s.slowLeft, doors: s.doors, nextDoors: s.nextDoors, nsh: (s.shots || []).length, ifr: s.iframe, near: s.enemies.map((e) => e.k + ':' + Math.round(Math.hypot(e.x - s.px, e.y - s.py)) + ':' + e.hp).join(' '), enemies: s.enemies.map((e) => ({ k: e.k, x: e.x, y: e.y, hp: e.hp })) }));
     }
     if (s.dead) { rec.ended = 'dead'; break; }
     if (s.won) { rec.ended = 'win'; break; }
@@ -310,33 +334,6 @@ async function runStage(page, stageIndex, attempt) {
       await page.keyboard.press('Escape'); await page.waitForTimeout(160); continue;
     }
     if (s.talking) { await release(); await page.keyboard.press('Space'); await page.waitForTimeout(140); continue; }
-
-    // BATCH116 / G5-78：站在会掉血的危险区（余烬 / 火雨落点 / 毒雾）里就先走出来。
-    // 熔岩 / 沉水首房连死的直接观感就是机器人贴着地面火圈站桩输出。
-    if (s.hazards && s.hazards.length) {
-      const DK = { burn: 1, rain: 1, poison: 1 };
-      const dmg = s.hazards.filter((h) => DK[h.k]);
-      const inside = dmg.filter((h) => Math.hypot(h.x - s.px, h.y - s.py) < h.r - 2);
-      if (inside.length) {
-        const opts = ['a', 'd', 'w', 's'].map((k) => {
-          const [dx, dy] = k === 'a' ? [-1, 0] : k === 'd' ? [1, 0] : k === 'w' ? [0, -1] : [0, 1];
-          const nx = s.px + dx * 34, ny = s.py + dy * 34;
-          const [tx, ty] = tileOf(nx, ny);
-          const blocked = new Set(solidOf(s)).has(tx + ',' + ty);
-          const hit = dmg.filter((h) => Math.hypot(h.x - nx, h.y - ny) < h.r - 2).length;
-          const clear = Math.min(...dmg.map((h) => Math.hypot(h.x - nx, h.y - ny) - h.r));
-          return { k, score: (blocked ? -999 : 0) - hit * 100 + clear };
-        });
-        opts.sort((a, b) => b.score - a.score);
-        const best = opts[0];
-        if (best && best.score > -900) {
-          if (held !== best.k) { await release(); await page.keyboard.down(best.k); held = best.k; }
-          rec.hazardEscapes = (rec.hazardEscapes || 0) + 1;
-          await page.waitForTimeout(170);
-          continue;
-        }
-      }
-    }
 
     // 顶墙脱困：机器人按路径顶住墙时，会一直保持同一方向直到超时。
     // 连续 1.2s 几乎没位移就反方向退一步，下一轮重新算路径。
@@ -373,12 +370,28 @@ async function runStage(page, stageIndex, attempt) {
       for (const sh of s.shots || []) {
         const rx = s.px - sh.x, ry = s.py - sh.y;
         const vv = sh.vx * sh.vx + sh.vy * sh.vy || 1;
-        const t = -(rx * sh.vx + ry * sh.vy) / vv;
+        // BATCH117 / G5-79：弹道预判的两处符号修正。
+        // ① 最近接近时刻 t = (r·v)/|v|²（r 是「弹→玩家」），原式多了一个负号：
+        //    迎面飞来的弹 t<0 被 continue 跳过，已经擦身而过的弹反而被当成威胁。
+        // ② 最近接近点 r − v·t 原来写成了 r + v·t，等于沿弹道方向翻倍，垂直距离越大算出来越离谱。
+        const t = (rx * sh.vx + ry * sh.vy) / vv;
         if (t < 0 || t > 0.85) continue;
-        const cx = rx + sh.vx * t, cy = ry + sh.vy * t;
+        // 最近接近点：r(τ) = r − v·τ（r 是「弹→玩家」），所以是减不是加。
+        const cx = rx - sh.vx * t, cy = ry - sh.vy * t;
         const d = Math.hypot(cx, cy);
-        if (d < 42 && t < dangerT) { danger = { sh, d }; dangerT = t; }
+        // BATCH117 / G5-79：弹体命中半径只有 16px（updateShots），d<42 / t<0.85 的旧窗口把
+        // 「擦边过」「还有 0.8 秒才到」的弹全当成威胁 —— 熔岩两只熔灵错开 0.85s 轮流开火时
+        // 机器人整段时间都在侧移、一刀不出（实测 90s 两只满血熔灵贴脸绕圈、击杀 0）。
+        // 收紧成「确实会擦中（d<34）」且「很快到（t<0.5）」才躲；漏判由下一拍继续收敛。
+        if (d < 34 && t < 0.5 && t < dangerT) { danger = { sh, d }; dangerT = t; }
       }
+    }
+    if (process.env.PT_DEBUG === '2') {
+      const near = (s.shots || []).map((x) => Math.round(Math.hypot(x.x - s.px, x.y - s.py)) + '@' + Math.round(x.vx) + ',' + Math.round(x.vy) + '[' + Math.round(x.x - s.px) + ',' + Math.round(x.y - s.py) + ']').join(' ');
+      const fz = s.enemies.map((e) => e.k + ':' + Math.round(Math.hypot(e.x - s.px, e.y - s.py)) + ':' + e.hp + ':' + (e.ph || '-') + '@' + Math.round(e.x) + ',' + Math.round(e.y)).join(' ');
+      const dz = (s.hazards || []).filter((h) => ['burn', 'rain', 'poison'].includes(h.k));
+      const hzin = dz.filter((h) => Math.hypot(h.x - s.px, h.y - s.py) < h.r - 2).length;
+      console.error('TICK ' + JSON.stringify({ t: Date.now() - t0, hp: s.hp, px: Math.round(s.px), py: Math.round(s.py), held, ifr: s.iframe, q: s.qready, danger: danger ? +dangerT.toFixed(2) : 0, nsh: (s.shots || []).length, near, fz, hzin, hz: dz.map((h) => h.k + '@' + h.x + ',' + h.y).join(' ') }));
     }
     if (danger) {
       let side;
@@ -389,13 +402,27 @@ async function runStage(page, stageIndex, attempt) {
         // 纵向弹：左右躲。
         side = s.px < 384 ? 'd' : 'a';
       }
-      // 选垂直弹道、且实际有空间的一侧；贴墙时原地侧移会直接撞墙吃弹。
+      // BATCH117 / G5-79：按「真正会拉大距离的一侧」选，而不是永远挑房间中线一侧。
+      // 旧写法只看 openRun，两侧一样大就固定取第一个（横向弹永远 's'），实测弹从下方斜着飞来时
+      // 往 s 躲等于迎着弹线走（垂直间距 15.6px → 越躲越小 → 21px 处吃弹）。
+      // 改成 0.5s 前向推演：把当前所有弹体按速度外推，对比向两侧各走一步后「与所有弹的最小距离」。
       const cands = Math.abs(danger.sh.vx) > Math.abs(danger.sh.vy) ? ['s', 'w'] : ['d', 'a'];
-      let bestRun = -1;
-      for (const k of cands) {
+      const simScore = (k) => {
+        const [ex, ey] = k === 'd' ? [1, 0] : k === 'a' ? [-1, 0] : k === 's' ? [0, 1] : [0, -1];
         const run = openRun(s, k, 72);
-        if (run > bestRun) { bestRun = run; side = k; }
-      }
+        let worst = 1e9;
+        for (let tt = 0.05; tt <= 0.5; tt += 0.05) {
+          const mv = Math.min(run, 96 * tt);
+          const px = s.px + ex * mv, py = s.py + ey * mv;
+          for (const sh of s.shots || []) {
+            const d2 = Math.hypot(px - (sh.x + sh.vx * tt), py - (sh.y + sh.vy * tt));
+            if (d2 < worst) worst = d2;
+          }
+        }
+        return worst;
+      };
+      let bestScore = -1;
+      for (const k of cands) { const sc = simScore(k); if (sc > bestScore) { bestScore = sc; side = k; } }
       // 低血时用疾影冲刺吃无敌帧穿弹，不再靠两条腿硬躲。
       if (s.hp <= 18 && s.qready && now - lastQ > 1200) {
         await release();
@@ -560,15 +587,93 @@ async function runStage(page, stageIndex, attempt) {
       await page.waitForTimeout(100);
       continue;
     }
-    // 独眼/蜥蜴蓄力冲刺：横向侧移，别沿冲锋线后退（后退必吃）。
-    const dashThreat = s.enemies.find((e) => (e.k === 'cyclope' || e.k === 'lizard') && (e.ph === 'windup' || e.ph === 'dash'));
+    // 独眼/蜥蜴蓄力冲刺、炎魔蓄力冲撞：横向侧移，别沿冲锋线后退（后退必吃）。
+    // BATCH117 / G5-79：炎魔冲撞（windup 380ms → charge 220px/s×240ms，5 点伤害）此前完全不在
+    // 闪避名单里，机器人贴着炎魔砍时被正面撞中三次（HIT nearFoe demon:17/26/29）。
+    const dashThreat = s.enemies.find((e) => (e.k === 'cyclope' || e.k === 'lizard' || e.k === 'demon')
+      && (e.ph === 'windup' || e.ph === 'dash' || e.ph === 'charge'));
     if (dashThreat) {
       const ddx = dashThreat.x - s.px, ddy = dashThreat.y - s.py;
-      const side = Math.abs(ddx) >= Math.abs(ddy) ? (s.py < 416 ? 's' : 'w') : (s.px < 416 ? 'd' : 'a');
+      // BATCH117 / G5-79：炎魔的 aim 在前摇开始时锁定（updateDemonFoe：e.aim = dirv.clone()），
+      // 整段前摇 380ms + 冲撞 240ms 方向都不变 —— 只要横移出这条线 ≥24px 就绝对安全。
+      // 旧写法每拍用「怪→玩家」当前连线的主轴选 s/w 或 a/d，玩家一横移主轴就翻转
+      // （a → s → … 震荡，实测 260ms 只挪了 18px），还在原地被冲撞追尾。
+      // 现在第一次看到蓄力时把瞄准方向记下来（dashMemo），之后始终按这条固定直线的
+      // 垂直距离打分选方向，不再翻转。
+      if (!dashMemo || dashMemo.k !== dashThreat.k || now - dashMemo.t > 900) {
+        const L = Math.hypot(ddx, ddy) || 1;
+        dashMemo = { k: dashThreat.k, t: now, ux: ddx / L, uy: ddy / L };
+      }
+      const ux = dashMemo.ux, uy = dashMemo.uy;
+      let side = 's', bestRun = -1, bestScore = -1e9;
+      for (const k of ['a', 'd', 'w', 's']) {
+        const run = openRun(s, k, 72);
+        const [ex, ey] = k === 'd' ? [1, 0] : k === 'a' ? [-1, 0] : k === 's' ? [0, 1] : [0, -1];
+        const mv = Math.min(run, 48);
+        const nx = s.px + ex * mv, ny = s.py + ey * mv;
+        const perp = Math.abs(ux * (ny - dashThreat.y) - uy * (nx - dashThreat.x));
+        const nearOther = Math.min(999, ...s.enemies.filter((e) => e !== dashThreat).map((e) => Math.hypot(e.x - nx, e.y - ny)));
+        const score = Math.min(perp, 70) * 2 + Math.min(run, 72) * 0.3 + Math.min(nearOther, 90) * 0.5;
+        if (score > bestScore) { bestScore = score; bestRun = run; side = k; }
+      }
+      // 冲刺前摇 380ms 只够走 36px，紧贴时两条腿只够擦边。Q 位移 110px + 300ms 无敌，当作硬保命。
+      const dashK = (dashThreat.k === 'demon' && dashThreat.ph === 'windup') || (dashThreat.ph === 'charge' && bestRun < 40);
+      if (dashK && s.qready && now - lastQ > 1200) {
+        await release();
+        await page.keyboard.down(side); await page.waitForTimeout(30); await page.keyboard.up(side);
+        await page.keyboard.press('q'); lastQ = now;
+        await page.waitForTimeout(140);
+        continue;
+      }
       if (held !== side) { await release(); await page.keyboard.down(side); held = side; }
-      await page.waitForTimeout(180);
+      await page.waitForTimeout(160);
       continue;
     }
+    // BATCH117 / G5-79：接触圈护栏。任何小怪贴到 38px 以内（接触判定 24px）立刻反向拉开。
+    // 实测两次状态读取之间（~200ms）炎魔就能从 32px 挤进 24px，靠「保持刀距」分支慢慢算来不及。
+    if (!(s.iframe > 0) && s.enemies.length) {
+      let near = null, nd = 1e9;
+      for (const e of s.enemies) { const d = Math.hypot(e.x - s.px, e.y - s.py); if (d < nd) { nd = d; near = e; } }
+      if (near && nd < 38) {
+        const gdx = near.x - s.px, gdy = near.y - s.py;
+        const gwant = Math.abs(gdx) >= Math.abs(gdy) ? (gdx > 0 ? 'd' : 'a') : (gdy > 0 ? 's' : 'w');
+        const gaway = { d: 'a', a: 'd', s: 'w', w: 's' }[gwant];
+        if (held !== gaway) { await release(); await page.keyboard.down(gaway); held = gaway; }
+        await page.waitForTimeout(90);
+        continue;
+      }
+    }
+    // BATCH116 / G5-78：站在会掉血的危险区（余烬 / 火雨落点 / 毒雾）里就先走出来。
+    // BATCH117 / G5-79：这一支放到弹幕 / 冲撞 / 接触护栏之后 —— 原来它排最前且内部 170ms 一轮 continue，
+    // 站在灼烧圈里时整段循环被它独占，炎魔凑到 24px 接触圈、冲撞前摇都没人管（10s 内连吃两个 5 点）。
+    if (s.hazards && s.hazards.length) {
+      const DK = { burn: 1, rain: 1, poison: 1 };
+      const dmg = s.hazards.filter((h) => DK[h.k]);
+      // BATCH117 / G5-79：判定半径用 h.r + 4。updateZones 的扣血条件是 d <= z.radius，
+      // 原来用 h.r - 2 当「在里面」的阈值，机器人会贴着圈边站（实测 41–43px，半径 44），
+      // 每 650ms 吃 1 点灼烧，却永远不触发规避。
+      const inside = dmg.filter((h) => Math.hypot(h.x - s.px, h.y - s.py) < h.r + 4);
+      if (inside.length) {
+        const opts = ['a', 'd', 'w', 's'].map((k) => {
+          const [dx, dy] = k === 'a' ? [-1, 0] : k === 'd' ? [1, 0] : k === 'w' ? [0, -1] : [0, 1];
+          const nx = s.px + dx * 40, ny = s.py + dy * 40;
+          const [tx, ty] = tileOf(nx, ny);
+          const blocked = new Set(solidOf(s)).has(tx + ',' + ty);
+          const hit = dmg.filter((h) => Math.hypot(h.x - nx, h.y - ny) < h.r + 4).length;
+          const clear = Math.min(...dmg.map((h) => Math.hypot(h.x - nx, h.y - ny) - h.r));
+          return { k, score: (blocked ? -999 : 0) - hit * 100 + clear };
+        });
+        opts.sort((a, b) => b.score - a.score);
+        const best = opts[0];
+        if (best && best.score > -900) {
+          if (held !== best.k) { await release(); await page.keyboard.down(best.k); held = best.k; }
+          rec.hazardEscapes = (rec.hazardEscapes || 0) + 1;
+          await page.waitForTimeout(120);
+          continue;
+        }
+      }
+    }
+
     // 低血先吃地上的心：旧堡第二房经常打到 4–6 血，清完再捡已经来不及。
     if (s.hp <= Math.max(8, Math.floor(s.maxHp * 0.35))) {
       const heart = (s.drops || []).find((d) => d.k === 'heart');
@@ -586,15 +691,26 @@ async function runStage(page, stageIndex, attempt) {
     }
     if (s.enemies.length) {
       // 风筝/远程怪：蜘蛛、骷髅会站在 120+ 距离持续放弹幕，近身后要贴死，不能打一刀就退。
-      const KITE = ['spider', 'skull', 'eye', 'octopus', 'flam', 'demon', 'lantern', 'spirit', 'mush'];
+      const KITE = ['spider', 'skull', 'eye', 'octopus', 'flam', 'demon', 'lantern', 'spirit', 'mush', 'axolot', 'dragon'];
       // 按“真实可走路径”选目标，而不是直线距离：隔墙的敌人会让我方穿过整房吃弹幕。
       // BATCH116 / G5-78：集火残血。原来是「路径最短优先」，同等距离下会来回换目标，
       // 结果三四只怪都掉一半血、没有一只死，机器人一直被围着打（熔岩首房连死的直接原因）。
       let e = null, epath = null, bestLen = 1e9, bestScore = 1e9;
+      // BATCH117 / G5-79：寻路绕开灼烧地裂 / 毒雾 / 火雨圈。原地形 BFS 不看危险区，
+      // 目标在圈对侧时直线穿圈 → 规避分支往回推、追怪分支往里走，两边拉扯成原地抖动。
+      const zt = zoneTiles(s), zset = new Set(zt);
+      const wallsPlain = new Set(solidOf(s));
+      const wallsZoned = zt.length ? new Set([...solidOf(s), ...zt]) : wallsPlain;
       for (const foe of s.enemies) {
         const [sx0, sy0] = tileOf(s.px, s.py), [gx0, gy0] = tileOf(foe.x, foe.y);
-        const p0 = pathNear(new Set(solidOf(s)), sx0, sy0, gx0, gy0)
-          || pathClosest(new Set(solidOf(s)), sx0, sy0, gx0, gy0);
+        const pPlain = pathNear(wallsPlain, sx0, sy0, gx0, gy0) || pathClosest(wallsPlain, sx0, sy0, gx0, gy0);
+        const pZ = zt.length ? (pathNear(wallsZoned, sx0, sy0, gx0, gy0) || pathClosest(wallsZoned, sx0, sy0, gx0, gy0)) : null;
+        const lenPlain = pPlain ? pPlain.length : 999;
+        const lenZ = pZ ? pZ.length : 999;
+        const cross = pPlain ? pPlain.filter(([tx, ty]) => zset.has(tx + ',' + ty)).length : 0;
+        // 只有「原路径确实横穿危险区 3 格以上」且「绕行多走不超过 8 格」时才绕；
+        // 否则说明目标贴着圈边，退回普通路径（由危险区规避分支兜底）。
+        const p0 = (cross >= 3 && pZ && lenZ <= lenPlain + 8) ? pZ : pPlain;
         const len = p0 ? p0.length : 999;
         const hpPen = Math.min(20, foe.hp || 0) * 1.8;
         const score = len * 10 + hpPen;
@@ -658,19 +774,28 @@ async function runStage(page, stageIndex, attempt) {
         }
         await page.keyboard.press('Space'); lastAtk = now;
         // 近战小怪：打一刀就退，等冷却再进。
-        // 风筝怪：不能退，一退它就重新拉开 120px，整场都在追；贴着连续砍到死。
-        const hold = KITE.includes(e.k) ? want : away;
-        if (held !== hold) { await release(); await page.keyboard.down(hold); held = hold; }
+        // 风筝怪：不能退太远（一退它又拉开 120px），也不能一直按着前进——
+        // BATCH117 / G5-79：原来 hold=want 一路挤到 24px 接触圈里吃碰撞伤害（炎魔/熔灵 dmg 2–5）。
+        // 刀口距离是 13–57px（reach 30 ± 半盒 17 + 怪 half），所以 44–58 这段既砍得到、又不碰身体。
+        // BATCH117 / G5-79：砍完那一刀后不再按 want 前压。原来 dist>52 时按住 want 走满 230ms（+22px），
+        // 从 57px 直接挤进 35px 再进 24px 接触圈 —— 炎魔 5 点、熔灵 2 点都是这么挨的。站在刀口等下一刀即可。
+        const hold = KITE.includes(e.k) ? (dist < 46 ? away : null) : away;
+        if (held !== hold) { await release(); if (hold) await page.keyboard.down(hold); held = hold; }
         await page.waitForTimeout(230); continue;
       }
-      // 攻击冷却中且贴脸：近战小怪退半步避免站桩吃碰撞；风筝怪必须继续贴住，
-      // 否则一退它又拉开 120px，整场都在追（蜘蛛/骷髅实机软锁的根因）。
+      // 攻击冷却中且贴脸：近战小怪退半步避免站桩吃碰撞；风筝怪停在 44–58 的刀口环带里，
+      // 太近退半步、太远（怪在后退）贴回去，正好卡在攻击距离内。
       if (dist < 46) {
-        const hold = KITE.includes(e.k) ? want : away;
-        if (held !== hold) { await release(); await page.keyboard.down(hold); held = hold; }
+        const hold = KITE.includes(e.k) ? (dist < 44 ? away : dist > 52 ? want : null) : away;
+        if (held !== hold) { await release(); if (hold) await page.keyboard.down(hold); held = hold; }
         await page.waitForTimeout(120); continue;
       }
       if (dist > 48) {
+        // BATCH117 / G5-79：已在刀口外沿（48–58）时不再前压，原地等冷却刀；只有 >58 才真的追。
+        if (KITE.includes(e.k) && dist <= 58) {
+          if (held) await release();
+          await page.waitForTimeout(70); continue;
+        }
         const path = epath;
         const moveWant = stepKey(s, path) || want;
         // BATCH116 / G5-78：追远程风筝怪（flam / lantern / dragon）时光靠走追不进 58px，
