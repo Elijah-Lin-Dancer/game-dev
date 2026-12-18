@@ -95,9 +95,27 @@ BATCH107 / G5-69 给摊前顾客补了四向行走，BATCH109 / G5-71 补了绕�
 - 结果另存 `docs/audit/PLAYTEST-G575-BAMBOO-S1.json` 与 `docs/revamp/playtest/g575-bamboo-s1-bot-win.png`；历史 `PLAYTEST-CH1.json` / `ch1-1-a1-win.png` 已 `git checkout` 还原；本次新增的 `ch1-1-a2-win.png` 已移走清理。
 - 机器人 BFS 仍只读 `s.walls`，不读 `shopBlock` / 顾客；本批只重跑 `bamboo:1`，不能据此宣称全 49 关机器人回归通过。
 
-### 4.4 Pages 线上复核（待推送后回填）
+### 4.4 Pages 线上复核
 
-- 待推送后核验线上 SW / 逻辑包 / 单文件哈希，再跑四套探针 × 标准 / 单文件与 `tools/audit_pages.mjs`。
+- 线上版本（推送后约 3 分钟切换完成）：`sw.js` = `na-b18-34c1701b`；`index.html` 引用 `assets.9d22c6c0.js` + `game.242d4c59.js`。
+- 直接拉取字节逐一比对本地 sha1，四份关键文件全部一致：
+  - `dist/game.242d4c59.js` 429,113 B / sha1 `9711853520…`；
+  - `dist/assets.9d22c6c0.js` 137,611 B / sha1 `e79a083097…`；
+  - `web/vendor/phaser.min.js` 742,494 B / sha1 `fbbac38289…`；
+  - `web/game.html` 1,999,230 B / sha1 `a5327a09cd…`。
+- 本批部署前 Pages 直连仍偶发 503；部署完成后 `sw.js` / `index.html` 直连可取得新版本。为稳定跑完 8 套浏览器探针，沿用只读重试代理（`127.0.0.1:8124`，重启清空旧缓存后取新字节，不修改内容）；因此 8 份 Pages JSON 的 `base` 字段记录为 `http://127.0.0.1:8124/game-dev`。`tools/audit_pages.mjs` 用同一代理运行（仅临时替换 `SITE` 常量，临时文件已删除、未提交）。
+- Pages 960（标准入口）与 Pages 单文件（`/web/game.html`）各四套：
+
+| 探针 | Pages 960 | Pages 单文件 960 |
+|---|---|---|
+| `probe_main_shop.mjs` | 5/5 PASS | 5/5 PASS |
+| `probe_shop_sold.mjs` | 5/5 PASS | 5/5 PASS |
+| `probe_generic_shop.mjs` | 1/1 PASS | 1/1 PASS |
+| `probe_shop_block.mjs` | 6/6 PASS | 6/6 PASS |
+
+- 8 份 JSON：`docs/audit/PLAYTEST-G575-{MAIN-SHOP,SOLD,GENERIC-SHOP,SHOP-BLOCK}-{PAGES,SINGLE-PAGES}.json`；截图 84 张 / 组：`docs/revamp/playtest/pages/g575p-*`、`g575sp-*`。
+- `docs/audit/PAGES-AUDIT.json`：`passed=true`、`errors=[]`；入口 6 章 36 关 / 支线 6 / 隐藏 3 / 条件 4 / 36 屏 / 6 Boss；`scripts=[phaser.min.js, assets.9d22c6c0.js, game.242d4c59.js]`、`sw=true`；代表关 `lava:9` 10 房 `save.star=3`；第 36 屏 `mire-6` 加载 `lampTex=true`、`missing=[]`、`visible=1312`。
+- 复跑中曾遇到一次 Pages 探针输出仅 `Node.js v22.23.4`（疑似首次取字节 / 启动阶段失败），单独重跑 `probe_main_shop` / `probe_shop_sold` 后均 5/5 PASS；上方最终 8 份 JSON 均为重跑后的完整结果。
 
 ### 4.5 视觉验收
 
