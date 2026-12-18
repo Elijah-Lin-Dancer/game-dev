@@ -10,57 +10,775 @@
       "weapon": "katana",
       "rooms": [
         {
-          "key": "0,0",
+          "key": "2,0",
           "idx": 0,
           "type": "battle",
           "hpAt": 20,
           "enemiesAt": 2,
-          "startedAt": 1797593248408
+          "startedAt": 1797597892862
         },
         {
           "key": "1,0",
           "idx": 1,
           "type": "shop",
-          "hpAt": 18,
+          "hpAt": 20,
           "enemiesAt": 0,
-          "startedAt": 1797593267286
+          "startedAt": 1797597911035
         },
         {
-          "key": "2,0",
+          "key": "0,0",
           "idx": 2,
           "type": "rest",
-          "hpAt": 18,
+          "hpAt": 20,
           "enemiesAt": 0,
-          "startedAt": 1797593277800
+          "startedAt": 1797597925677
+        },
+        {
+          "key": "0,1",
+          "idx": 3,
+          "type": "treasure",
+          "hpAt": 20,
+          "enemiesAt": 2,
+          "startedAt": 1797597933017
+        },
+        {
+          "key": "1,1",
+          "idx": 4,
+          "type": "gate",
+          "hpAt": 17,
+          "enemiesAt": 1,
+          "startedAt": 1797597950522
+        },
+        {
+          "key": "2,1",
+          "idx": 5,
+          "type": "rest",
+          "hpAt": 17,
+          "enemiesAt": 0,
+          "startedAt": 1797597965725
+        },
+        {
+          "key": "2,2",
+          "idx": 6,
+          "type": "boss",
+          "hpAt": 16,
+          "enemiesAt": 1,
+          "startedAt": 1797597977441
         }
       ],
-      "startedAt": 1797593248365,
-      "maxRoom": 2,
-      "minHp": 18,
-      "hitsApprox": 1,
+      "startedAt": 1797597892813,
+      "maxRoom": 6,
+      "minHp": 0,
+      "hitsApprox": 7,
       "talents": [
-        "重击"
+        "铁胃",
+        "狂战",
+        "贪婪"
       ],
       "rest": 0,
-      "ended": "",
-      "endHp": 18,
-      "endRoom": 2,
-      "endRoomKey": "2,0",
-      "endedAt": 1797593398584,
-      "durationMs": 150219,
-      "kills": 6,
-      "coins": 0,
+      "ended": "dead",
+      "trace": [
+        {
+          "t": 82677,
+          "hp": 16,
+          "x": 403,
+          "y": 780,
+          "r": 5,
+          "rt": "rest",
+          "hz": "",
+          "sh": 0,
+          "en": 0
+        },
+        {
+          "t": 83145,
+          "hp": 16,
+          "x": 403,
+          "y": 785,
+          "r": 5,
+          "rt": "rest",
+          "hz": "",
+          "sh": 0,
+          "en": 0
+        },
+        {
+          "t": 83412,
+          "hp": 16,
+          "x": 403,
+          "y": 801,
+          "r": 5,
+          "rt": "rest",
+          "hz": "",
+          "sh": 0,
+          "en": 0
+        },
+        {
+          "t": 83690,
+          "hp": 16,
+          "x": 403,
+          "y": 784,
+          "r": 5,
+          "rt": "rest",
+          "hz": "",
+          "sh": 0,
+          "en": 0
+        },
+        {
+          "t": 83983,
+          "hp": 16,
+          "x": 403,
+          "y": 803,
+          "r": 5,
+          "rt": "rest",
+          "hz": "",
+          "sh": 0,
+          "en": 0
+        },
+        {
+          "t": 84242,
+          "hp": 16,
+          "x": 403,
+          "y": 788,
+          "r": 5,
+          "rt": "rest",
+          "hz": "",
+          "sh": 0,
+          "en": 0
+        },
+        {
+          "t": 84628,
+          "hp": 16,
+          "x": 384,
+          "y": 80,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 85055,
+          "hp": 16,
+          "x": 400,
+          "y": 97,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 85447,
+          "hp": 16,
+          "x": 400,
+          "y": 133,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 85708,
+          "hp": 16,
+          "x": 400,
+          "y": 158,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 86076,
+          "hp": 16,
+          "x": 400,
+          "y": 195,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 86466,
+          "hp": 16,
+          "x": 400,
+          "y": 226,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 86730,
+          "hp": 16,
+          "x": 400,
+          "y": 255,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 87081,
+          "hp": 16,
+          "x": 400,
+          "y": 292,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 87458,
+          "hp": 16,
+          "x": 400,
+          "y": 327,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 87814,
+          "hp": 16,
+          "x": 400,
+          "y": 363,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 88172,
+          "hp": 16,
+          "x": 400,
+          "y": 397,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 88533,
+          "hp": 16,
+          "x": 400,
+          "y": 432,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 88787,
+          "hp": 16,
+          "x": 400,
+          "y": 447,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 89042,
+          "hp": 16,
+          "x": 400,
+          "y": 459,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 89428,
+          "hp": 16,
+          "x": 400,
+          "y": 464,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 89919,
+          "hp": 16,
+          "x": 400,
+          "y": 480,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 90491,
+          "hp": 13,
+          "x": 406,
+          "y": 473,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 90830,
+          "hp": 13,
+          "x": 409,
+          "y": 470,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 91153,
+          "hp": 13,
+          "x": 411,
+          "y": 568,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 91446,
+          "hp": 9,
+          "x": 430,
+          "y": 568,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 91812,
+          "hp": 9,
+          "x": 447,
+          "y": 547,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 92306,
+          "hp": 9,
+          "x": 442,
+          "y": 544,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 92630,
+          "hp": 9,
+          "x": 430,
+          "y": 544,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 92910,
+          "hp": 9,
+          "x": 434,
+          "y": 555,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 93232,
+          "hp": 9,
+          "x": 434,
+          "y": 559,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 93565,
+          "hp": 9,
+          "x": 410,
+          "y": 556,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 93887,
+          "hp": 9,
+          "x": 430,
+          "y": 556,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 94148,
+          "hp": 5,
+          "x": 448,
+          "y": 555,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 94612,
+          "hp": 5,
+          "x": 497,
+          "y": 567,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 94870,
+          "hp": 5,
+          "x": 498,
+          "y": 557,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 95297,
+          "hp": 5,
+          "x": 480,
+          "y": 565,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 95629,
+          "hp": 5,
+          "x": 480,
+          "y": 565,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 95982,
+          "hp": 5,
+          "x": 466,
+          "y": 552,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 96436,
+          "hp": 5,
+          "x": 475,
+          "y": 569,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 96797,
+          "hp": 5,
+          "x": 511,
+          "y": 569,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 97114,
+          "hp": 5,
+          "x": 527,
+          "y": 558,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 97706,
+          "hp": 5,
+          "x": 511,
+          "y": 554,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 97989,
+          "hp": 5,
+          "x": 535,
+          "y": 554,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 98385,
+          "hp": 5,
+          "x": 566,
+          "y": 554,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 98656,
+          "hp": 5,
+          "x": 575,
+          "y": 554,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 98927,
+          "hp": 5,
+          "x": 601,
+          "y": 554,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 99287,
+          "hp": 5,
+          "x": 709,
+          "y": 554,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 99670,
+          "hp": 5,
+          "x": 709,
+          "y": 557,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 100083,
+          "hp": 5,
+          "x": 693,
+          "y": 565,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 100490,
+          "hp": 5,
+          "x": 681,
+          "y": 553,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 100922,
+          "hp": 5,
+          "x": 678,
+          "y": 556,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 101337,
+          "hp": 1,
+          "x": 673,
+          "y": 552,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 101602,
+          "hp": 1,
+          "x": 700,
+          "y": 554,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 101985,
+          "hp": 1,
+          "x": 726,
+          "y": 569,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 102393,
+          "hp": 1,
+          "x": 714,
+          "y": 556,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 102726,
+          "hp": 1,
+          "x": 710,
+          "y": 556,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 103072,
+          "hp": 1,
+          "x": 714,
+          "y": 581,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 103505,
+          "hp": 1,
+          "x": 714,
+          "y": 589,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        },
+        {
+          "t": 103856,
+          "hp": 1,
+          "x": 707,
+          "y": 593,
+          "r": 6,
+          "rt": "boss",
+          "hz": "",
+          "sh": 0,
+          "en": 2
+        }
+      ],
+      "shopTry": {
+        "1,0": 1
+      },
+      "endHp": 0,
+      "endRoom": 6,
+      "endRoomKey": "2,2",
+      "endedAt": 1797597996966,
+      "durationMs": 104153,
+      "kills": 16,
+      "coins": 1,
       "gems": 0,
       "talentsFinal": [
-        "heavy"
+        "ironstomach",
+        "berserk",
+        "greed"
       ],
-      "bossKind": "",
-      "bossEnd": null,
-      "endEnemies": [],
-      "endPx": 432,
-      "endPy": 480,
-      "error": "timeout",
-      "screenshot": "docs/revamp/playtest/g577-fort-1-a1-timeout.png"
+      "bossKind": "sam",
+      "bossEnd": {
+        "ph": "slashHit",
+        "hp": 19,
+        "maxHp": 39
+      },
+      "endEnemies": [
+        {
+          "k": "boss",
+          "x": 670,
+          "y": 546,
+          "hp": 19
+        },
+        {
+          "k": "beast",
+          "x": 684,
+          "y": 587,
+          "hp": 7
+        }
+      ],
+      "endPx": 707,
+      "endPy": 604,
+      "error": "",
+      "screenshot": "docs/revamp/playtest/g578r-1-a1-dead.png"
     },
     {
       "stage": "fort:1",
@@ -71,81 +789,20 @@
       "weapon": "katana",
       "rooms": [
         {
-          "key": "0,2",
-          "idx": 0,
-          "type": "battle",
-          "hpAt": 20,
-          "enemiesAt": 2,
-          "startedAt": 1797593404402
-        },
-        {
-          "key": "1,2",
-          "idx": 1,
-          "type": "shop",
-          "hpAt": 18,
-          "enemiesAt": 0,
-          "startedAt": 1797593421146
-        },
-        {
-          "key": "2,2",
-          "idx": 2,
-          "type": "rest",
-          "hpAt": 19,
-          "enemiesAt": 0,
-          "startedAt": 1797593434209
-        }
-      ],
-      "startedAt": 1797593404369,
-      "maxRoom": 2,
-      "minHp": 18,
-      "hitsApprox": 1,
-      "talents": [
-        "铁胃"
-      ],
-      "rest": 0,
-      "ended": "",
-      "endHp": 19,
-      "endRoom": 2,
-      "endRoomKey": "2,2",
-      "endedAt": 1797593554512,
-      "durationMs": 150143,
-      "kills": 6,
-      "coins": 0,
-      "gems": 0,
-      "talentsFinal": [
-        "ironstomach"
-      ],
-      "bossKind": "",
-      "bossEnd": null,
-      "endEnemies": [],
-      "endPx": 411,
-      "endPy": 434,
-      "error": "timeout",
-      "screenshot": "docs/revamp/playtest/g577-fort-1-a2-timeout.png"
-    },
-    {
-      "stage": "fort:1",
-      "stageIndex": 1,
-      "attempt": 3,
-      "startHp": 20,
-      "maxHp": 20,
-      "weapon": "katana",
-      "rooms": [
-        {
           "key": "2,0",
           "idx": 0,
           "type": "battle",
           "hpAt": 20,
           "enemiesAt": 2,
-          "startedAt": 1797593560127
+          "startedAt": 1797597999048
         },
         {
           "key": "1,0",
           "idx": 1,
           "type": "shop",
-          "hpAt": 18,
+          "hpAt": 20,
           "enemiesAt": 0,
-          "startedAt": 1797593578961
+          "startedAt": 1797598015515
         },
         {
           "key": "0,0",
@@ -153,7 +810,7 @@
           "type": "rest",
           "hpAt": 18,
           "enemiesAt": 0,
-          "startedAt": 1797593589796
+          "startedAt": 1797598027136
         },
         {
           "key": "0,1",
@@ -161,23 +818,23 @@
           "type": "treasure",
           "hpAt": 18,
           "enemiesAt": 2,
-          "startedAt": 1797593597035
+          "startedAt": 1797598035932
         },
         {
           "key": "1,1",
           "idx": 4,
           "type": "gate",
-          "hpAt": 18,
+          "hpAt": 22,
           "enemiesAt": 1,
-          "startedAt": 1797593611962
+          "startedAt": 1797598053901
         },
         {
           "key": "2,1",
           "idx": 5,
           "type": "rest",
-          "hpAt": 18,
+          "hpAt": 22,
           "enemiesAt": 0,
-          "startedAt": 1797593628854
+          "startedAt": 1797598069190
         },
         {
           "key": "2,2",
@@ -185,40 +842,43 @@
           "type": "boss",
           "hpAt": 22,
           "enemiesAt": 1,
-          "startedAt": 1797593640614
+          "startedAt": 1797598080969
         }
       ],
-      "startedAt": 1797593560093,
+      "startedAt": 1797597999009,
       "maxRoom": 6,
-      "minHp": 16,
-      "hitsApprox": 3,
+      "minHp": 18,
+      "hitsApprox": 2,
       "talents": [
         "吸血",
-        "稳手",
-        "厚皮"
+        "厚皮",
+        "铁胃"
       ],
-      "rest": 1,
+      "rest": 0,
       "ended": "win",
+      "shopTry": {
+        "1,0": 1
+      },
       "endHp": 22,
       "endRoom": 6,
       "endRoomKey": "2,2",
-      "endedAt": 1797593663542,
-      "durationMs": 103449,
+      "endedAt": 1797598103439,
+      "durationMs": 104430,
       "kills": 19,
-      "coins": 3,
+      "coins": 4,
       "gems": 5,
       "talentsFinal": [
         "vampire",
-        "steady",
-        "tough"
+        "tough",
+        "ironstomach"
       ],
       "bossKind": "sam",
       "bossEnd": null,
       "endEnemies": [],
-      "endPx": 396,
-      "endPy": 489,
+      "endPx": 400,
+      "endPy": 560,
       "error": "",
-      "screenshot": "docs/revamp/playtest/g577-fort-1-a3-win.png"
+      "screenshot": "docs/revamp/playtest/g578r-1-a2-win.png"
     }
   ],
   "errors": [],

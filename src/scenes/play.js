@@ -539,6 +539,13 @@ export class Play extends Phaser.Scene {
         },
         zonesList: () => this.zones.map((z) => [Math.round(z.x), Math.round(z.y), Math.round(z.radius), z.spr.alpha]),
         zoneKinds: () => this.zones.map((z) => z.kind + ':' + (z.spr && z.spr.type)),
+        // BATCH116 / G5-78：危险区（流沙 / 余烬 / 毒雾 / 火雨落点）位置，给自动试玩机器人躲用。
+        hazards: () => {
+          const out = [];
+          (this.zones || []).forEach((z) => { if (z.spr && z.spr.active !== false) out.push({ k: z.kind, x: Math.round(z.x), y: Math.round(z.y), r: Math.round(z.radius || 32) }); });
+          (this.fireRain || []).forEach((r) => out.push({ k: 'rain', x: Math.round(r.x), y: Math.round(r.y), r: Math.round(r.r || 34) }));
+          return out;
+        },
         pressure: () => ({ waterSlow: this.waterSlow || 0, envSpeed: this.envSpeedMul(), currents: (this.currents || []).map((c) => [c.y, c.vx]), zones: this.zones.filter((z) => z.kind === 'quicksand').length, burn: this.zones.filter((z) => z.kind === 'burn').length, fireRain: (this.fireRain || []).length, rainT: Math.round(this.fireRainT || 0) }),
         bossKind: () => this.bossKind || '',
         boss: (k) => { this.forceKind = k; this.spawnBoss(); return this.bossKind; },

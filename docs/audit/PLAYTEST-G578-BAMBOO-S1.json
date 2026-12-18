@@ -1,0 +1,101 @@
+{
+  "chapter": "bamboo",
+  "stages": [
+    {
+      "stage": "bamboo:1",
+      "stageIndex": 1,
+      "attempt": 1,
+      "startHp": 20,
+      "maxHp": 20,
+      "weapon": "katana",
+      "rooms": [
+        {
+          "key": "0,2",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 20,
+          "enemiesAt": 3,
+          "startedAt": 1797597789680
+        },
+        {
+          "key": "1,2",
+          "idx": 1,
+          "type": "treasure",
+          "hpAt": 20,
+          "enemiesAt": 2,
+          "startedAt": 1797597803976
+        },
+        {
+          "key": "2,2",
+          "idx": 2,
+          "type": "shrine",
+          "hpAt": 20,
+          "enemiesAt": 0,
+          "startedAt": 1797597819648
+        },
+        {
+          "key": "2,1",
+          "idx": 3,
+          "type": "shop",
+          "hpAt": 20,
+          "enemiesAt": 0,
+          "startedAt": 1797597835543
+        },
+        {
+          "key": "1,1",
+          "idx": 4,
+          "type": "rest",
+          "hpAt": 21,
+          "enemiesAt": 0,
+          "startedAt": 1797597851400
+        },
+        {
+          "key": "0,1",
+          "idx": 5,
+          "type": "boss",
+          "hpAt": 22,
+          "enemiesAt": 1,
+          "startedAt": 1797597859573
+        }
+      ],
+      "startedAt": 1797597789648,
+      "maxRoom": 5,
+      "minHp": 20,
+      "hitsApprox": 0,
+      "talents": [
+        "铁胃",
+        "稳手",
+        "厚皮"
+      ],
+      "rest": 0,
+      "ended": "win",
+      "shopTry": {
+        "2,1": 1
+      },
+      "endHp": 24,
+      "endRoom": 5,
+      "endRoomKey": "0,1",
+      "endedAt": 1797597879161,
+      "durationMs": 89513,
+      "kills": 6,
+      "coins": 1,
+      "gems": 5,
+      "talentsFinal": [
+        "ironstomach",
+        "steady",
+        "tough"
+      ],
+      "bossKind": "frog",
+      "bossEnd": null,
+      "endEnemies": [],
+      "endPx": 526,
+      "endPy": 181,
+      "error": "",
+      "screenshot": "docs/revamp/playtest/g578r-1-a1-win.png"
+    }
+  ],
+  "errors": [],
+  "mode": "real-keyboard-input",
+  "notes": "Real movement / attack / doors / talent panel; no __dbg.next or __dbg.win.",
+  "passed": true
+}

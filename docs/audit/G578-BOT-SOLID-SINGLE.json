@@ -1,0 +1,289 @@
+{
+  "base": "http://127.0.0.1:8123",
+  "page": "/web/game.html",
+  "cases": [
+    {
+      "ch": "bamboo",
+      "pass": true,
+      "checks": {
+        "solidNonEmpty": true,
+        "stallCenterBlocked": true,
+        "customerInSolid": true,
+        "entryToDoor": true,
+        "noLeakNextRoom": true,
+        "noErrs": true
+      },
+      "solidCount": 13,
+      "stallTiles": 9,
+      "customerTiles": 4,
+      "counterStandable": 8,
+      "counterPhysOk": 8,
+      "shopBlock": {
+        "x": 472.75,
+        "y": 496.75,
+        "w": 76.5,
+        "h": 67.5
+      },
+      "stallTile": [
+        14,
+        15
+      ],
+      "playerTile": [
+        12,
+        13
+      ],
+      "door": {
+        "dir": "r",
+        "targetIdx": 4
+      },
+      "doorTarget": [
+        22,
+        13
+      ],
+      "pathToDoorLen": 12,
+      "after": {
+        "roomIdx": 4,
+        "roomType": "rest",
+        "solid": [],
+        "shopBlock": false
+      },
+      "errs": []
+    },
+    {
+      "ch": "desert",
+      "pass": true,
+      "checks": {
+        "solidNonEmpty": true,
+        "stallCenterBlocked": true,
+        "customerInSolid": true,
+        "entryToDoor": true,
+        "noLeakNextRoom": true,
+        "noErrs": true
+      },
+      "solidCount": 8,
+      "stallTiles": 6,
+      "customerTiles": 2,
+      "counterStandable": 11,
+      "counterPhysOk": 12,
+      "shopBlock": {
+        "x": 537.5999999999999,
+        "y": 453.7,
+        "w": 62.400000000000034,
+        "h": 57.200000000000045
+      },
+      "stallTile": [
+        16,
+        14
+      ],
+      "playerTile": [
+        12,
+        13
+      ],
+      "door": {
+        "dir": "l",
+        "targetIdx": 7
+      },
+      "doorTarget": [
+        1,
+        13
+      ],
+      "pathToDoorLen": 13,
+      "after": {
+        "roomIdx": 7,
+        "roomType": "boss",
+        "solid": [],
+        "shopBlock": false
+      },
+      "errs": []
+    },
+    {
+      "ch": "fort",
+      "pass": true,
+      "checks": {
+        "solidNonEmpty": true,
+        "stallCenterBlocked": true,
+        "customerInSolid": true,
+        "entryToDoor": true,
+        "noLeakNextRoom": true,
+        "noErrs": true
+      },
+      "solidCount": 11,
+      "stallTiles": 9,
+      "customerTiles": 2,
+      "counterStandable": 11,
+      "counterPhysOk": 11,
+      "shopBlock": {
+        "x": 537.5999999999999,
+        "y": 443.2,
+        "w": 76.79999999999995,
+        "h": 70.39999999999998
+      },
+      "stallTile": [
+        16,
+        13
+      ],
+      "playerTile": [
+        12,
+        13
+      ],
+      "door": {
+        "dir": "l",
+        "targetIdx": 2
+      },
+      "doorTarget": [
+        1,
+        13
+      ],
+      "pathToDoorLen": 11,
+      "after": {
+        "roomIdx": 2,
+        "roomType": "rest",
+        "solid": [],
+        "shopBlock": false
+      },
+      "errs": []
+    },
+    {
+      "ch": "lava",
+      "pass": true,
+      "checks": {
+        "solidNonEmpty": true,
+        "stallCenterBlocked": true,
+        "customerInSolid": true,
+        "entryToDoor": true,
+        "noLeakNextRoom": true,
+        "noErrs": true
+      },
+      "solidCount": 6,
+      "stallTiles": 4,
+      "customerTiles": 2,
+      "counterStandable": 12,
+      "counterPhysOk": 12,
+      "shopBlock": {
+        "x": 230.39999999999998,
+        "y": 454.35,
+        "w": 59.79999999999998,
+        "h": 55.900000000000034
+      },
+      "stallTile": [
+        7,
+        14
+      ],
+      "playerTile": [
+        12,
+        13
+      ],
+      "door": {
+        "dir": "d",
+        "targetIdx": 8
+      },
+      "doorTarget": [
+        12,
+        24
+      ],
+      "pathToDoorLen": 11,
+      "after": {
+        "roomIdx": 8,
+        "roomType": "rest",
+        "solid": [],
+        "shopBlock": false
+      },
+      "errs": []
+    },
+    {
+      "ch": "sunken",
+      "pass": true,
+      "checks": {
+        "solidNonEmpty": true,
+        "stallCenterBlocked": true,
+        "customerInSolid": true,
+        "entryToDoor": true,
+        "noLeakNextRoom": true,
+        "noErrs": true
+      },
+      "solidCount": 8,
+      "stallTiles": 6,
+      "customerTiles": 2,
+      "counterStandable": 11,
+      "counterPhysOk": 11,
+      "shopBlock": {
+        "x": 537.5999999999999,
+        "y": 446.7,
+        "w": 72,
+        "h": 66
+      },
+      "stallTile": [
+        16,
+        13
+      ],
+      "playerTile": [
+        12,
+        13
+      ],
+      "door": {
+        "dir": "r",
+        "targetIdx": 5
+      },
+      "doorTarget": [
+        22,
+        13
+      ],
+      "pathToDoorLen": 12,
+      "after": {
+        "roomIdx": 5,
+        "roomType": "treasure",
+        "solid": [],
+        "shopBlock": false
+      },
+      "errs": []
+    },
+    {
+      "ch": "generic",
+      "pass": true,
+      "checks": {
+        "solidNonEmpty": true,
+        "stallCenterBlocked": true,
+        "customerInSolid": true,
+        "entryToDoor": true,
+        "noLeakNextRoom": true,
+        "noErrs": true
+      },
+      "solidCount": 6,
+      "stallTiles": 4,
+      "customerTiles": 2,
+      "counterStandable": 12,
+      "counterPhysOk": 12,
+      "shopBlock": {
+        "x": 230.39999999999998,
+        "y": 448.95,
+        "w": 54,
+        "h": 52.5
+      },
+      "stallTile": [
+        7,
+        14
+      ],
+      "playerTile": [
+        12,
+        13
+      ],
+      "door": {
+        "dir": "r",
+        "targetIdx": 2
+      },
+      "doorTarget": [
+        22,
+        13
+      ],
+      "pathToDoorLen": 10,
+      "after": {
+        "roomIdx": 2,
+        "roomType": "battle",
+        "solid": [],
+        "shopBlock": false
+      },
+      "errs": []
+    }
+  ],
+  "allPass": true
+}

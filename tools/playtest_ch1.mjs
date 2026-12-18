@@ -19,6 +19,26 @@ const CHAPTER = opt('chapter', 'bamboo');
 const START = Math.max(1, Number(opt('start', 1)) || 1);
 const STAGES = Math.max(1, Math.min(5, Number(opt('stages', 5)) || 5));
 const END = Math.max(START, Math.min(6, Number(opt('end', START + STAGES - 1)) || (START + STAGES - 1)));
+// --selftest：只跑纯函数，不启浏览器。
+if (process.argv.includes('--selftest')) {
+  const cases = [
+    [{ roomType: 'shop', hp: 8, maxHp: 20, coins: 6, labels: ['武器 · 苦无 · 10 金币', '回血 +6 · 4 金币', '钥匙 ×1 · 5 金币', '离开'] }, true, 1],
+    [{ roomType: 'shop', hp: 8, maxHp: 20, coins: 3, labels: ['回血 +6 · 4 金币', '离开'] }, false, 0],
+    [{ roomType: 'shop', hp: 18, maxHp: 20, coins: 9, labels: ['回血 +6 · 4 金币', '离开'] }, false, 0],
+    [{ roomType: 'shop', hp: 4, maxHp: 20, coins: 9, labels: ['武器 · 苦无 · 10 金币', '离开'] }, false, -1],
+    [{ roomType: 'rest', hp: 4, maxHp: 20, coins: 9, labels: ['回血 +6 · 2 金币', '离开'] }, false, -1],
+  ];
+  let bad = 0;
+  cases.forEach(([inp, wantBuy, wantIdx], i) => {
+    const got = shopDecision(inp);
+    const ok = got.buy === wantBuy && got.idx === wantIdx;
+    if (!ok) bad += 1;
+    console.log(`case ${i + 1}: ${ok ? 'PASS' : 'FAIL'} buy=${got.buy} idx=${got.idx} (want ${wantBuy}/${wantIdx})`);
+  });
+  console.log(bad ? `SELFTEST FAIL ${bad}` : 'SELFTEST OK 5/5');
+  process.exit(bad ? 1 : 0);
+}
+
 const STAGE_TIMEOUT = Number(opt('stageTime', 150000));
 const MAX_ATTEMPTS = Math.max(1, Math.min(5, Number(opt('attempts', 3)) || 3));
 const SEED = Math.max(0, Number(opt('seed', 0)) || 0);
@@ -142,6 +162,16 @@ function openRun(s, dir, max = 72) {
   return max;
 }
 
+// 商店购买决策（纯函数，便于自测）：缺血够多、买得起、面板里有「回血」才买。
+function shopDecision({ roomType, hp, maxHp, coins, labels }) {
+  if (roomType !== 'shop') return { buy: false, idx: -1 };
+  const idx = (labels || []).findIndex((l) => String(l).includes('回血'));
+  if (idx < 0) return { buy: false, idx: -1 };
+  if (!(hp <= maxHp - 4)) return { buy: false, idx };
+  if (!(coins >= 4)) return { buy: false, idx };
+  return { buy: true, idx };
+}
+
 async function state(page) {
   return page.evaluate(() => {
     const p = window.__playScene, st = window.__state;
@@ -152,6 +182,8 @@ async function state(page) {
       roomTotal: st.total, cleared: !!p.room.cleared, doors: Object.keys(p.room.doors || {}), walls: Array.from(p.walls || []),
       // G5-77：摊棚 / 站定顾客折算的挡路格（只给机器人寻路用，不在 p.walls 里）
       solid: window.__dbg && window.__dbg.solid ? window.__dbg.solid() : [],
+      // BATCH116 / G5-78：危险区，供躲避分支使用
+      hazards: window.__dbg && window.__dbg.hazards ? window.__dbg.hazards() : [],
       nextDoors: Object.entries(p.room.doors || {}).map(([dir, key]) => { const r = p.dungeon && p.dungeon.rooms && p.dungeon.rooms.get(key); return { dir, targetIdx: r ? r.idx : -1 }; }).filter((x) => x.targetIdx > p.room.idx),
       enemies: foes, dead: !!p.dead, won: !!p.won, panelOpen: !!p.panelOpen, panelType: pnl && pnl.type,
       talking: !!p.talking, facing: p.facing, stageKey: st.stageKey, weapon: st.weapon, weaponKind: p.weapon && p.weapon.kind, kills: st.kills,
@@ -223,6 +255,18 @@ async function runStage(page, stageIndex, attempt) {
   const release = async () => { if (held) { await page.keyboard.up(held); held = null; } };
   while (Date.now() - t0 < STAGE_TIMEOUT) {
     const s = await state(page);
+    // BATCH116 / G5-78：每 250ms 留一个采样环（只在死亡时保留），用来定位「怎么死的」。
+    if (Date.now() - (rec.__t || 0) > 250) {
+      rec.__t = Date.now();
+      (rec.trace = rec.trace || []).push({
+        t: Date.now() - rec.startedAt, hp: s.hp, x: Math.round(s.px), y: Math.round(s.py),
+        r: s.roomIdx, rt: s.roomType,
+        hz: (s.hazards || []).filter((h) => ['burn', 'rain', 'poison'].includes(h.k) && Math.hypot(h.x - s.px, h.y - s.py) < h.r).map((h) => h.k).join('+'),
+        sh: (s.shots || []).filter((x) => Math.hypot(x.x - s.px, x.y - s.py) < 90).length,
+        en: s.enemies.length,
+      });
+      if (rec.trace.length > 60) rec.trace.shift();
+    }
     if (s.hp < lastHp) rec.hitsApprox += 1;
     lastHp = s.hp; rec.minHp = Math.min(rec.minHp, s.hp);
     if (!rooms.has(s.roomKey)) {
@@ -249,6 +293,14 @@ async function runStage(page, stageIndex, attempt) {
       await release();
       // 篝火面板第一项是回血；首领门前的篝火是免费的，不能再要求 2 金币才按 1。
       const freeRest = (s.panelLabels[0] || '').includes('免费');
+      // 商店：缺血时优先买「回血」，买得起才按；买不到就关面板走人。
+      const buy = shopDecision({ roomType: s.roomType, hp: s.hp, maxHp: s.maxHp, coins: s.coins, labels: s.panelLabels });
+      if (buy.buy) {
+        await page.keyboard.press(String(buy.idx + 1));
+        rec.shopBuys = (rec.shopBuys || 0) + 1;
+        await page.waitForTimeout(260);
+        continue;
+      }
       if (s.roomType === 'rest' && s.hp < s.maxHp && (s.coins >= 2 || freeRest) && (s.panelLabels[0] || '').includes('回')) {
         await page.keyboard.press('1');
         rec.rest = (rec.rest || 0) + 1;
@@ -258,6 +310,33 @@ async function runStage(page, stageIndex, attempt) {
       await page.keyboard.press('Escape'); await page.waitForTimeout(160); continue;
     }
     if (s.talking) { await release(); await page.keyboard.press('Space'); await page.waitForTimeout(140); continue; }
+
+    // BATCH116 / G5-78：站在会掉血的危险区（余烬 / 火雨落点 / 毒雾）里就先走出来。
+    // 熔岩 / 沉水首房连死的直接观感就是机器人贴着地面火圈站桩输出。
+    if (s.hazards && s.hazards.length) {
+      const DK = { burn: 1, rain: 1, poison: 1 };
+      const dmg = s.hazards.filter((h) => DK[h.k]);
+      const inside = dmg.filter((h) => Math.hypot(h.x - s.px, h.y - s.py) < h.r - 2);
+      if (inside.length) {
+        const opts = ['a', 'd', 'w', 's'].map((k) => {
+          const [dx, dy] = k === 'a' ? [-1, 0] : k === 'd' ? [1, 0] : k === 'w' ? [0, -1] : [0, 1];
+          const nx = s.px + dx * 34, ny = s.py + dy * 34;
+          const [tx, ty] = tileOf(nx, ny);
+          const blocked = new Set(solidOf(s)).has(tx + ',' + ty);
+          const hit = dmg.filter((h) => Math.hypot(h.x - nx, h.y - ny) < h.r - 2).length;
+          const clear = Math.min(...dmg.map((h) => Math.hypot(h.x - nx, h.y - ny) - h.r));
+          return { k, score: (blocked ? -999 : 0) - hit * 100 + clear };
+        });
+        opts.sort((a, b) => b.score - a.score);
+        const best = opts[0];
+        if (best && best.score > -900) {
+          if (held !== best.k) { await release(); await page.keyboard.down(best.k); held = best.k; }
+          rec.hazardEscapes = (rec.hazardEscapes || 0) + 1;
+          await page.waitForTimeout(170);
+          continue;
+        }
+      }
+    }
 
     // 顶墙脱困：机器人按路径顶住墙时，会一直保持同一方向直到超时。
     // 连续 1.2s 几乎没位移就反方向退一步，下一轮重新算路径。
@@ -509,13 +588,17 @@ async function runStage(page, stageIndex, attempt) {
       // 风筝/远程怪：蜘蛛、骷髅会站在 120+ 距离持续放弹幕，近身后要贴死，不能打一刀就退。
       const KITE = ['spider', 'skull', 'eye', 'octopus', 'flam', 'demon', 'lantern', 'spirit', 'mush'];
       // 按“真实可走路径”选目标，而不是直线距离：隔墙的敌人会让我方穿过整房吃弹幕。
-      let e = null, epath = null, bestLen = 1e9;
+      // BATCH116 / G5-78：集火残血。原来是「路径最短优先」，同等距离下会来回换目标，
+      // 结果三四只怪都掉一半血、没有一只死，机器人一直被围着打（熔岩首房连死的直接原因）。
+      let e = null, epath = null, bestLen = 1e9, bestScore = 1e9;
       for (const foe of s.enemies) {
         const [sx0, sy0] = tileOf(s.px, s.py), [gx0, gy0] = tileOf(foe.x, foe.y);
         const p0 = pathNear(new Set(solidOf(s)), sx0, sy0, gx0, gy0)
           || pathClosest(new Set(solidOf(s)), sx0, sy0, gx0, gy0);
         const len = p0 ? p0.length : 999;
-        if (len < bestLen) { bestLen = len; e = foe; epath = p0; }
+        const hpPen = Math.min(20, foe.hp || 0) * 1.8;
+        const score = len * 10 + hpPen;
+        if (score < bestScore) { bestScore = score; bestLen = len; e = foe; epath = p0; }
       }
       if (!e) e = s.enemies[0];
       const dx = e.x - s.px, dy = e.y - s.py, dist = Math.hypot(dx, dy);
@@ -589,8 +672,10 @@ async function runStage(page, stageIndex, attempt) {
       }
       if (dist > 48) {
         const path = epath;
-        let moveWant;
-        moveWant = stepKey(s, path) || want;
+        const moveWant = stepKey(s, path) || want;
+        // BATCH116 / G5-78：追远程风筝怪（flam / lantern / dragon）时光靠走追不进 58px，
+        // 技能就绪且距离 ≥130 时用突进技拉近，否则熔岩 / 沉水首房会一直在追、一直挨打。
+        if (dist >= 130 && await travelDash(moveWant, dist)) continue;
         if (moveWant !== held) { await release(); await page.keyboard.down(moveWant); held = moveWant; }
       }
     } else {
@@ -606,6 +691,27 @@ async function runStage(page, stageIndex, attempt) {
           if (await travelDash(moveWant, dist)) continue;
           if (moveWant !== held) { await release(); await page.keyboard.down(moveWant); held = moveWant; }
           await page.waitForTimeout(100);
+          continue;
+        }
+      }
+      // 商店：先走到摊主前按 E 打开价目面板（每间只试一次），再由上面的面板分支决定买不买。
+      if (s.roomType === 'shop' && !s.enemies.length) {
+        const vendor = (s.props || []).find((x) => x.k === 'npc' && !/Customer$/i.test(String(x.t || '')));
+        rec.shopTry = rec.shopTry || {};
+        if (vendor && !rec.shopTry[s.roomKey]) {
+          const dist = Math.hypot(vendor.x - s.px, vendor.y - s.py);
+          if (dist <= 42) {
+            rec.shopTry[s.roomKey] = 1;
+            await release();
+            await page.keyboard.press('e');
+            await page.waitForTimeout(260);
+            continue;
+          }
+          const path = pathNear(new Set(solidOf(s)), ...tileOf(s.px, s.py), ...tileOf(vendor.x, vendor.y + 30));
+          const moveWant = stepKey(s, path) || keyFor(vendor.x - s.px, vendor.y + 30 - s.py);
+          if (await travelDash(moveWant, dist)) continue;
+          if (moveWant !== held) { await release(); await page.keyboard.down(moveWant); held = moveWant; }
+          await page.waitForTimeout(120);
           continue;
         }
       }
@@ -687,6 +793,8 @@ async function runStage(page, stageIndex, attempt) {
   rec.endEnemies = end.enemies.map((e) => ({ k: e.k, x: e.x, y: e.y, hp: e.hp }));
   rec.endPx = end.px; rec.endPy = end.py;
   rec.error = endedTimeout(rec) ? 'timeout' : '';
+  delete rec.__t;
+  if (rec.ended !== 'dead' && rec.ended !== '') delete rec.trace;
   return rec;
 }
 function endedTimeout(rec) { return rec.ended === ''; }

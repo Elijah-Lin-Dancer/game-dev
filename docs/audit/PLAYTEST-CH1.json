@@ -15,518 +15,83 @@
           "type": "battle",
           "hpAt": 20,
           "enemiesAt": 3,
-          "startedAt": 1795701187693
+          "startedAt": 1797597789680
         },
         {
           "key": "1,2",
           "idx": 1,
-          "type": "battle",
-          "hpAt": 16,
-          "enemiesAt": 3,
-          "startedAt": 1795701204966
+          "type": "treasure",
+          "hpAt": 20,
+          "enemiesAt": 2,
+          "startedAt": 1797597803976
         },
         {
           "key": "2,2",
           "idx": 2,
-          "type": "shop",
-          "hpAt": 9,
+          "type": "shrine",
+          "hpAt": 20,
           "enemiesAt": 0,
-          "startedAt": 1795701231300
+          "startedAt": 1797597819648
         },
         {
           "key": "2,1",
           "idx": 3,
-          "type": "rest",
-          "hpAt": 9,
+          "type": "shop",
+          "hpAt": 20,
           "enemiesAt": 0,
-          "startedAt": 1795701243519
+          "startedAt": 1797597835543
         },
         {
           "key": "1,1",
           "idx": 4,
-          "type": "boss",
-          "hpAt": 9,
-          "enemiesAt": 1,
-          "startedAt": 1795701253361
-        }
-      ],
-      "startedAt": 1795701187669,
-      "maxRoom": 4,
-      "minHp": 7,
-      "hitsApprox": 6,
-      "talents": [
-        "稳手",
-        "厚皮"
-      ],
-      "rest": 0,
-      "ended": "win",
-      "endHp": 11,
-      "endRoom": 4,
-      "endRoomKey": "1,1",
-      "endedAt": 1795701267360,
-      "durationMs": 79691,
-      "kills": 7,
-      "coins": 1,
-      "gems": 3,
-      "talentsFinal": [
-        "steady",
-        "tough"
-      ],
-      "bossKind": "frog",
-      "bossEnd": null,
-      "endEnemies": [],
-      "endPx": 426,
-      "endPy": 410,
-      "error": "",
-      "screenshot": "docs/revamp/playtest/ch1-1-a1-win.png"
-    },
-    {
-      "stage": "bamboo:2",
-      "stageIndex": 2,
-      "attempt": 1,
-      "startHp": 20,
-      "maxHp": 20,
-      "weapon": "katana",
-      "rooms": [
-        {
-          "key": "0,0",
-          "idx": 0,
-          "type": "battle",
-          "hpAt": 20,
-          "enemiesAt": 3,
-          "startedAt": 1795701269306
-        },
-        {
-          "key": "1,0",
-          "idx": 1,
-          "type": "battle",
-          "hpAt": 20,
-          "enemiesAt": 3,
-          "startedAt": 1795701282685
-        },
-        {
-          "key": "2,0",
-          "idx": 2,
-          "type": "shop",
-          "hpAt": 11,
-          "enemiesAt": 0,
-          "startedAt": 1795701304434
-        },
-        {
-          "key": "2,1",
-          "idx": 3,
           "type": "rest",
-          "hpAt": 11,
+          "hpAt": 21,
           "enemiesAt": 0,
-          "startedAt": 1795701312499
-        },
-        {
-          "key": "1,1",
-          "idx": 4,
-          "type": "boss",
-          "hpAt": 11,
-          "enemiesAt": 1,
-          "startedAt": 1795701323713
-        }
-      ],
-      "startedAt": 1795701269285,
-      "maxRoom": 4,
-      "minHp": 9,
-      "hitsApprox": 4,
-      "talents": [
-        "稳手",
-        "厚皮"
-      ],
-      "rest": 0,
-      "ended": "win",
-      "endHp": 13,
-      "endRoom": 4,
-      "endRoomKey": "1,1",
-      "endedAt": 1795701334604,
-      "durationMs": 65319,
-      "kills": 7,
-      "coins": 2,
-      "gems": 5,
-      "talentsFinal": [
-        "steady",
-        "tough"
-      ],
-      "bossKind": "racoon",
-      "bossEnd": null,
-      "endEnemies": [],
-      "endPx": 681,
-      "endPy": 361,
-      "error": "",
-      "screenshot": "docs/revamp/playtest/ch1-2-a1-win.png"
-    },
-    {
-      "stage": "bamboo:3",
-      "stageIndex": 3,
-      "attempt": 1,
-      "startHp": 20,
-      "maxHp": 20,
-      "weapon": "katana",
-      "rooms": [
-        {
-          "key": "2,0",
-          "idx": 0,
-          "type": "battle",
-          "hpAt": 20,
-          "enemiesAt": 3,
-          "startedAt": 1795701336478
-        },
-        {
-          "key": "1,0",
-          "idx": 1,
-          "type": "battle",
-          "hpAt": 12,
-          "enemiesAt": 3,
-          "startedAt": 1795701349953
-        }
-      ],
-      "startedAt": 1795701336453,
-      "maxRoom": 1,
-      "minHp": 0,
-      "hitsApprox": 9,
-      "talents": [
-        "铁胃"
-      ],
-      "rest": 0,
-      "ended": "dead",
-      "endHp": 0,
-      "endRoom": 1,
-      "endRoomKey": "1,0",
-      "endedAt": 1795701357922,
-      "durationMs": 21469,
-      "kills": 5,
-      "coins": 1,
-      "gems": 0,
-      "talentsFinal": [
-        "ironstomach"
-      ],
-      "bossKind": "",
-      "bossEnd": null,
-      "endEnemies": [
-        {
-          "k": "eye",
-          "x": 661,
-          "y": 303,
-          "hp": 9
-        }
-      ],
-      "endPx": 720,
-      "endPy": 548,
-      "error": "",
-      "screenshot": "docs/revamp/playtest/ch1-3-a1-dead.png"
-    },
-    {
-      "stage": "bamboo:3",
-      "stageIndex": 3,
-      "attempt": 2,
-      "startHp": 20,
-      "maxHp": 20,
-      "weapon": "katana",
-      "rooms": [
-        {
-          "key": "2,0",
-          "idx": 0,
-          "type": "battle",
-          "hpAt": 20,
-          "enemiesAt": 3,
-          "startedAt": 1795701359573
-        },
-        {
-          "key": "1,0",
-          "idx": 1,
-          "type": "battle",
-          "hpAt": 20,
-          "enemiesAt": 3,
-          "startedAt": 1795701371806
-        },
-        {
-          "key": "0,0",
-          "idx": 2,
-          "type": "shop",
-          "hpAt": 18,
-          "enemiesAt": 0,
-          "startedAt": 1795701388176
+          "startedAt": 1797597851400
         },
         {
           "key": "0,1",
-          "idx": 3,
-          "type": "rest",
-          "hpAt": 18,
-          "enemiesAt": 0,
-          "startedAt": 1795701395996
-        },
-        {
-          "key": "1,1",
-          "idx": 4,
+          "idx": 5,
           "type": "boss",
-          "hpAt": 18,
+          "hpAt": 22,
           "enemiesAt": 1,
-          "startedAt": 1795701405535
+          "startedAt": 1797597859573
         }
       ],
-      "startedAt": 1795701359550,
-      "maxRoom": 4,
-      "minHp": 14,
-      "hitsApprox": 3,
-      "talents": [
-        "厚皮",
-        "稳手"
-      ],
-      "rest": 0,
-      "ended": "win",
-      "endHp": 18,
-      "endRoom": 4,
-      "endRoomKey": "1,1",
-      "endedAt": 1795701418505,
-      "durationMs": 58955,
-      "kills": 7,
-      "coins": 2,
-      "gems": 5,
-      "talentsFinal": [
-        "tough",
-        "steady"
-      ],
-      "bossKind": "frog",
-      "bossEnd": null,
-      "endEnemies": [],
-      "endPx": 270,
-      "endPy": 377,
-      "error": "",
-      "screenshot": "docs/revamp/playtest/ch1-3-a2-win.png"
-    },
-    {
-      "stage": "bamboo:4",
-      "stageIndex": 4,
-      "attempt": 1,
-      "startHp": 20,
-      "maxHp": 20,
-      "weapon": "katana",
-      "rooms": [
-        {
-          "key": "2,0",
-          "idx": 0,
-          "type": "battle",
-          "hpAt": 20,
-          "enemiesAt": 3,
-          "startedAt": 1795701420359
-        },
-        {
-          "key": "1,0",
-          "idx": 1,
-          "type": "battle",
-          "hpAt": 18,
-          "enemiesAt": 3,
-          "startedAt": 1795701434899
-        },
-        {
-          "key": "0,0",
-          "idx": 2,
-          "type": "shop",
-          "hpAt": 17,
-          "enemiesAt": 0,
-          "startedAt": 1795701454325
-        },
-        {
-          "key": "0,1",
-          "idx": 3,
-          "type": "rest",
-          "hpAt": 18,
-          "enemiesAt": 0,
-          "startedAt": 1795701464264
-        },
-        {
-          "key": "1,1",
-          "idx": 4,
-          "type": "boss",
-          "hpAt": 17,
-          "enemiesAt": 1,
-          "startedAt": 1795701472794
-        }
-      ],
-      "startedAt": 1795701420336,
-      "maxRoom": 4,
-      "minHp": 16,
-      "hitsApprox": 3,
+      "startedAt": 1797597789648,
+      "maxRoom": 5,
+      "minHp": 20,
+      "hitsApprox": 0,
       "talents": [
         "铁胃",
-        "狂战"
+        "稳手",
+        "厚皮"
       ],
       "rest": 0,
       "ended": "win",
-      "endHp": 17,
-      "endRoom": 4,
-      "endRoomKey": "1,1",
-      "endedAt": 1795701478314,
-      "durationMs": 57978,
-      "kills": 7,
-      "coins": 2,
+      "shopTry": {
+        "2,1": 1
+      },
+      "endHp": 24,
+      "endRoom": 5,
+      "endRoomKey": "0,1",
+      "endedAt": 1797597879161,
+      "durationMs": 89513,
+      "kills": 6,
+      "coins": 1,
       "gems": 5,
       "talentsFinal": [
         "ironstomach",
-        "berserk"
-      ],
-      "bossKind": "racoon",
-      "bossEnd": null,
-      "endEnemies": [],
-      "endPx": 189,
-      "endPy": 416,
-      "error": "",
-      "screenshot": "docs/revamp/playtest/ch1-4-a1-win.png"
-    },
-    {
-      "stage": "bamboo:5",
-      "stageIndex": 5,
-      "attempt": 1,
-      "startHp": 20,
-      "maxHp": 20,
-      "weapon": "katana",
-      "rooms": [
-        {
-          "key": "2,2",
-          "idx": 0,
-          "type": "battle",
-          "hpAt": 20,
-          "enemiesAt": 3,
-          "startedAt": 1795701480173
-        },
-        {
-          "key": "1,2",
-          "idx": 1,
-          "type": "battle",
-          "hpAt": 10,
-          "enemiesAt": 3,
-          "startedAt": 1795701496201
-        }
-      ],
-      "startedAt": 1795701480149,
-      "maxRoom": 1,
-      "minHp": 0,
-      "hitsApprox": 10,
-      "talents": [
-        "狂战"
-      ],
-      "rest": 0,
-      "ended": "dead",
-      "endHp": 0,
-      "endRoom": 1,
-      "endRoomKey": "1,2",
-      "endedAt": 1795701510674,
-      "durationMs": 30525,
-      "kills": 3,
-      "coins": 2,
-      "gems": 0,
-      "talentsFinal": [
-        "berserk"
-      ],
-      "bossKind": "",
-      "bossEnd": null,
-      "endEnemies": [
-        {
-          "k": "eye",
-          "x": 206,
-          "y": 523,
-          "hp": 10
-        },
-        {
-          "k": "eye",
-          "x": 389,
-          "y": 289,
-          "hp": 10
-        },
-        {
-          "k": "eye",
-          "x": 346,
-          "y": 695,
-          "hp": 10
-        }
-      ],
-      "endPx": 312,
-      "endPy": 501,
-      "error": "",
-      "screenshot": "docs/revamp/playtest/ch1-5-a1-dead.png"
-    },
-    {
-      "stage": "bamboo:5",
-      "stageIndex": 5,
-      "attempt": 2,
-      "startHp": 20,
-      "maxHp": 20,
-      "weapon": "katana",
-      "rooms": [
-        {
-          "key": "2,2",
-          "idx": 0,
-          "type": "battle",
-          "hpAt": 20,
-          "enemiesAt": 3,
-          "startedAt": 1795701512318
-        },
-        {
-          "key": "1,2",
-          "idx": 1,
-          "type": "battle",
-          "hpAt": 20,
-          "enemiesAt": 3,
-          "startedAt": 1795701525466
-        },
-        {
-          "key": "0,2",
-          "idx": 2,
-          "type": "shop",
-          "hpAt": 9,
-          "enemiesAt": 0,
-          "startedAt": 1795701558448
-        },
-        {
-          "key": "0,1",
-          "idx": 3,
-          "type": "rest",
-          "hpAt": 9,
-          "enemiesAt": 0,
-          "startedAt": 1795701566917
-        },
-        {
-          "key": "1,1",
-          "idx": 4,
-          "type": "boss",
-          "hpAt": 9,
-          "enemiesAt": 1,
-          "startedAt": 1795701576038
-        }
-      ],
-      "startedAt": 1795701512291,
-      "maxRoom": 4,
-      "minHp": 6,
-      "hitsApprox": 5,
-      "talents": [
-        "狂战",
-        "厚皮"
-      ],
-      "rest": 0,
-      "ended": "win",
-      "endHp": 10,
-      "endRoom": 4,
-      "endRoomKey": "1,1",
-      "endedAt": 1795701587100,
-      "durationMs": 74809,
-      "kills": 7,
-      "coins": 2,
-      "gems": 3,
-      "talentsFinal": [
-        "berserk",
+        "steady",
         "tough"
       ],
       "bossKind": "frog",
       "bossEnd": null,
       "endEnemies": [],
-      "endPx": 313,
-      "endPy": 412,
+      "endPx": 526,
+      "endPy": 181,
       "error": "",
-      "screenshot": "docs/revamp/playtest/ch1-5-a2-win.png"
+      "screenshot": "docs/revamp/playtest/g578r-1-a1-win.png"
     }
   ],
   "errors": [],
