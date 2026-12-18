@@ -111,7 +111,8 @@ BATCH88 / BATCH89 已把地板、Boss 石台 / 符印拆成按章懒加载，首
 
 - 功能 + 构建脚本 + 字体 / SW 修正 + 本地验收 JSON / 截图 + 报告 + BACKLOG：`b34da91`（`perf(g5-73): 精简 Phaser 引擎包（首屏 1998 → 1569 KB）`）。
 - Pages：`https://elijah-lin-dancer.github.io/game-dev/` → 引擎 742,494 B（精简版）、SW `na-b18-1e387a5f`、逻辑 `game.604d0751.js`。
-- 本批 Pages 复核 JSON、线上截图与报告回填随后续文档提交推送。
+- 本批 Pages 复核 JSON、线上截图与报告回填随后续文档提交推送（`490880a`，`docs(g5-73): Pages 复核与报告回填`）。
+- 飞书归档：报告 `https://my.feishu.cn/file/R5O6bQumvok04mxQZ6ScaZe56ib`；线上竹林商店 960 截图 `https://my.feishu.cn/file/XZWlbRcS1oq5WjxpwrTcbaH86Hf`。
 
 ## 7. 建议下一步
 
