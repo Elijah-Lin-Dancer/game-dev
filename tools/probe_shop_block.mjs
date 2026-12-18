@@ -268,7 +268,8 @@ for (const c of CASES) {
       inside: s.hitsShopBlock(px, py, 10),
       stepDownBlocked: s.hitsShopBlock(px, py + 4, 10),
       wall: s.isWall(px, py, 10),
-      stoppedAbove: py <= (b.y - b.h / 2) - 9.6 && py >= (b.y - b.h / 2) - 13.6,
+      // 停点间隙含 10px 半径 + 单帧步长（640 低帧率时实测可到 ~14px）；inside / stepDownBlocked 另行兜底。
+      stoppedAbove: py <= (b.y - b.h / 2) - 9.6 && py >= (b.y - b.h / 2) - 18.0,
     };
   });
   const topOk = placedTop.ok && !top.wall && !top.inside && top.stepDownBlocked === true
@@ -389,7 +390,8 @@ for (const c of CASES) {
     };
   });
   const neverInside = samples.every((p) => !p.inside && !p.cust);
-  const slid = samples.some((p) => p.x > placed2.x + 6 && Math.abs(p.y - (geo.block.bottom + 10)) <= 2.5);
+  // 贴底滑开时 y 停在 block.bottom + 10..+单帧步长（低帧率约 4–6px），仍在底边外侧。
+  const slid = samples.some((p) => p.x > placed2.x + 6 && p.y >= geo.block.bottom + 9.5 && p.y <= geo.block.bottom + 20);
   const orbitOk = !orbitEnd.inside && !orbitEnd.cust && orbitEnd.wall === false
     && (orbitEnd.x > placed2.x + 30 || orbitEnd.y < placed2.y - 30);
 

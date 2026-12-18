@@ -22,11 +22,11 @@ const OUT_JSON = resolve(ROOT, process.env.OUT_JSON || 'docs/audit/G556-MAIN-SHO
 mkdirSync(SHOT_DIR, { recursive: true });
 
 const CASES = [
-  { ch: 'fort', idx: 1, rooms: 7, shopAt: 1, tex: 'fortShop', scale: 1.6, title: '拾荒摊', sign: 'shopSignFort', name: 'shopNameFort', customer: '拾荒客', sold: '灯油卖完了，拾荒客要去别处捡。' },
-  { ch: 'desert', idx: 1, rooms: 8, shopAt: 6, tex: 'desertShop', scale: 1.3, title: '沙海行商', sign: 'shopSignDesert', name: 'shopNameDesert', customer: '歇脚人', sold: '水囊还在，货没了；歇脚人也该走了。' },
-  { ch: 'bamboo', idx: 1, rooms: 6, shopAt: 3, tex: 'bambooShop', scale: 1.5, title: '竹棚茶摊', sign: 'shopSignBamboo', name: 'shopNameBamboo', customer: '挑茶客', sold: '茶摊空了，挑茶客也该回去看灶了。' },
-  { ch: 'lava', idx: 1, rooms: 10, shopAt: 7, tex: 'lavaShop', scale: 1.3, title: '熔渣铺', sign: 'shopSignLava', name: 'shopNameLava', customer: '守炉人', sold: '炉铺空了，守炉人还得回去添煤。' },
-  { ch: 'sunken', idx: 1, rooms: 8, shopAt: 4, tex: 'sunkenShop', scale: 1.5, title: '沉水货摊', sign: 'shopSignSunken', name: 'shopNameSunken', customer: '水客', sold: '摊子空了，水客要下潜了。' },
+  { ch: 'fort', idx: 1, rooms: 7, shopAt: 1, tex: 'fortShop', scale: 1.6, title: '拾荒摊', sign: 'shopSignFort', name: 'shopNameFort', customer: '拾荒客', custSheet: 'fortCustomer', sold: '灯油卖完了，拾荒客要去别处捡。' },
+  { ch: 'desert', idx: 1, rooms: 8, shopAt: 6, tex: 'desertShop', scale: 1.3, title: '沙海行商', sign: 'shopSignDesert', name: 'shopNameDesert', customer: '歇脚人', custSheet: 'desertCustomer', sold: '水囊还在，货没了；歇脚人也该走了。' },
+  { ch: 'bamboo', idx: 1, rooms: 6, shopAt: 3, tex: 'bambooShop', scale: 1.5, title: '竹棚茶摊', sign: 'shopSignBamboo', name: 'shopNameBamboo', customer: '挑茶客', custSheet: 'bambooCustomer', sold: '茶摊空了，挑茶客也该回去看灶了。' },
+  { ch: 'lava', idx: 1, rooms: 10, shopAt: 7, tex: 'lavaShop', scale: 1.3, title: '熔渣铺', sign: 'shopSignLava', name: 'shopNameLava', customer: '守炉人', custSheet: 'lavaCustomer', sold: '炉铺空了，守炉人还得回去添煤。' },
+  { ch: 'sunken', idx: 1, rooms: 8, shopAt: 4, tex: 'sunkenShop', scale: 1.5, title: '沉水货摊', sign: 'shopSignSunken', name: 'shopNameSunken', customer: '水客', custSheet: 'sunkenCustomer', sold: '摊子空了，水客要下潜了。' },
 ];
 
 const browser = await chromium.launch({
@@ -324,7 +324,8 @@ for (const c of CASES) {
   const poorClickOk = poorClick.coins === 0 && poorClick.sold === false && poorClick.panelOpen === false;
   const tagHitOk = got.shelfTags.length === 3 && got.shelfTags.every((t) => t.hit && t.hit.enabled && t.hit.w >= 36 && t.hit.h >= 28 && t.hit.cx === 0);
   const within = got.onScreen === true;
-  const customerOk = got.customerCount === 1 && !!got.customer && got.customer.tex === 'villager'
+  const customerOk = got.customerCount === 1 && !!got.customer && got.customer.tex === c.custSheet
+    && got.customer.flipX === false && got.customer.tint === null
     && got.customer.name === c.customer && got.customer.inView === true
     && got.customer.enterOk === true && Math.abs(got.customer.spawnDx) >= 18
     && got.customer.soldLine === c.sold;
@@ -332,12 +333,13 @@ for (const c of CASES) {
     && Math.abs(got.customer.routeX - got.customer.shopFoot.x) >= got.customer.shopFoot.w / 2 + 12
     && (got.customer.y - got.customer.shopFoot.y) > got.customer.shopFoot.h / 2;
   const walkOk = enter.found && enter.walkKey === got.customer.walkKey
-    && enter.anim === 'villager-walk-down' && enter.playing === true
+    && got.customer.walkKey === c.custSheet + '-walk-' + (enter.routeX > enter.target ? 'right' : 'left')
+    && enter.anim === c.custSheet + '-walk-down' && enter.playing === true
     && enter.entryLeg === 'side'
     && Math.abs(enter.x - enter.routeX) <= 2
     && enter.y > enter.routeY + 4 && enter.y < enter.targetY - 4
     && Math.abs(enter.x - enter.target) >= 18
-    && got.customer.playing === false && got.customer.idleFrame === (got.customer.exitDir > 0 ? 3 : 2);
+    && got.customer.playing === false && got.customer.idleFrame === (got.customer.exitDir > 0 ? 1 : 3);
   const customerTalkOk = customerTalk.found && customerTalk.panelOpen === false
     && customerTalk.talking === true && customerTalk.hasDlg === true
     && !!customerDlg && customerDlg.name === c.customer

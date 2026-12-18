@@ -1,0 +1,156 @@
+{
+  "chapter": "bamboo",
+  "stages": [
+    {
+      "stage": "bamboo:1",
+      "stageIndex": 1,
+      "attempt": 1,
+      "startHp": 20,
+      "maxHp": 20,
+      "weapon": "katana",
+      "rooms": [
+        {
+          "key": "2,2",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 20,
+          "enemiesAt": 3,
+          "startedAt": 1797587190493
+        },
+        {
+          "key": "1,2",
+          "idx": 1,
+          "type": "treasure",
+          "hpAt": 20,
+          "enemiesAt": 2,
+          "startedAt": 1797587204925
+        }
+      ],
+      "startedAt": 1797587190463,
+      "maxRoom": 1,
+      "minHp": 0,
+      "hitsApprox": 10,
+      "talents": [
+        "厚皮"
+      ],
+      "rest": 0,
+      "ended": "dead",
+      "endHp": 0,
+      "endRoom": 1,
+      "endRoomKey": "1,2",
+      "endedAt": 1797587225340,
+      "durationMs": 34877,
+      "kills": 4,
+      "coins": 2,
+      "gems": 0,
+      "talentsFinal": [
+        "tough"
+      ],
+      "bossKind": "",
+      "bossEnd": null,
+      "endEnemies": [
+        {
+          "k": "eye",
+          "x": 202,
+          "y": 788,
+          "hp": 8
+        }
+      ],
+      "endPx": 278,
+      "endPy": 749,
+      "error": "",
+      "screenshot": "docs/revamp/playtest/ch1-1-a1-dead.png"
+    },
+    {
+      "stage": "bamboo:1",
+      "stageIndex": 1,
+      "attempt": 2,
+      "startHp": 20,
+      "maxHp": 20,
+      "weapon": "katana",
+      "rooms": [
+        {
+          "key": "0,0",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 20,
+          "enemiesAt": 3,
+          "startedAt": 1797587227245
+        },
+        {
+          "key": "1,0",
+          "idx": 1,
+          "type": "treasure",
+          "hpAt": 17,
+          "enemiesAt": 2,
+          "startedAt": 1797587251017
+        },
+        {
+          "key": "2,0",
+          "idx": 2,
+          "type": "shrine",
+          "hpAt": 5,
+          "enemiesAt": 0,
+          "startedAt": 1797587277728
+        },
+        {
+          "key": "2,1",
+          "idx": 3,
+          "type": "shop",
+          "hpAt": 5,
+          "enemiesAt": 0,
+          "startedAt": 1797587284783
+        },
+        {
+          "key": "1,1",
+          "idx": 4,
+          "type": "rest",
+          "hpAt": 6,
+          "enemiesAt": 0,
+          "startedAt": 1797587292078
+        },
+        {
+          "key": "0,1",
+          "idx": 5,
+          "type": "boss",
+          "hpAt": 7,
+          "enemiesAt": 1,
+          "startedAt": 1797587299261
+        }
+      ],
+      "startedAt": 1797587227217,
+      "maxRoom": 5,
+      "minHp": 4,
+      "hitsApprox": 7,
+      "talents": [
+        "吸血",
+        "铁胃"
+      ],
+      "rest": 0,
+      "ended": "win",
+      "endHp": 12,
+      "endRoom": 5,
+      "endRoomKey": "0,1",
+      "endedAt": 1797587323102,
+      "durationMs": 95885,
+      "kills": 6,
+      "coins": 1,
+      "gems": 3,
+      "talentsFinal": [
+        "vampire",
+        "ironstomach"
+      ],
+      "bossKind": "frog",
+      "bossEnd": null,
+      "endEnemies": [],
+      "endPx": 722,
+      "endPy": 155,
+      "error": "",
+      "screenshot": "docs/revamp/playtest/ch1-1-a2-win.png"
+    }
+  ],
+  "errors": [],
+  "mode": "real-keyboard-input",
+  "notes": "Real movement / attack / doors / talent panel; no __dbg.next or __dbg.win.",
+  "passed": true
+}

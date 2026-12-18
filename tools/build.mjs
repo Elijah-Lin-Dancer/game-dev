@@ -267,6 +267,13 @@ const img = {
   lavaShop: join(ROOT, 'assets/01-primary/world/lava-shop.png'),
   /* G5-70 通用杂货摊：64×64 单帧 */
   genericShop: join(ROOT, 'assets/01-primary/world/generic-shop.png'),
+  /* G5-75 六套摊前顾客：64×64×8 帧（四向 idle + 四向 walk） */
+  bambooCustomer: join(ROOT, 'assets/01-primary/world/bamboo-customer.png'),
+  desertCustomer: join(ROOT, 'assets/01-primary/world/desert-customer.png'),
+  fortCustomer: join(ROOT, 'assets/01-primary/world/fort-customer.png'),
+  lavaCustomer: join(ROOT, 'assets/01-primary/world/lava-customer.png'),
+  sunkenCustomer: join(ROOT, 'assets/01-primary/world/sunken-customer.png'),
+  genericCustomer: join(ROOT, 'assets/01-primary/world/generic-customer.png'),
   /* G5-16 沙海行商：64×64 单帧 */
   desertShop: join(ROOT, 'assets/01-primary/world/desert-shop.png'),
   /* G5-17 竹林茶摊：64×64 单帧 */
@@ -362,7 +369,7 @@ const FRAME = {
   fortTorch: [64, 64], fortBedroll: [64, 64], fortCampPot: [64, 64],
   forgeBrazier: [48, 64], forgeBrazierLit: [48, 64],
   desertShrine: [48, 64], sunkenShrine: [48, 64], bambooShrine: [48, 64], lavaShrine: [48, 64],
-  lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], shopSignBamboo: [48, 48], shopSignDesert: [48, 48], shopSignLava: [48, 48], shopSignFort: [48, 48], shopSignSunken: [48, 48], shopSignGeneric: [48, 48], genericShop: [64, 64], shopNameBamboo: [24, 40], shopNameDesert: [24, 40], shopNameLava: [24, 40], shopNameFort: [24, 40], shopNameSunken: [24, 40], shopNameGeneric: [24, 40], priceTag4: [34, 18], priceTag5: [34, 18], priceTag10: [34, 18], priceTagSold: [34, 18], desertShop: [64, 64], bambooShop: [64, 64], fortShop: [64, 64], fortGuide: [64, 64], sunkenShop: [64, 64], bambooRest: [48, 64], desertRest: [48, 64], sunkenRest: [48, 64], skyRest: [48, 64], sunkenChest: [48, 48],
+  lavaRest: [48, 64], lavaChest: [48, 48], lavaShop: [64, 64], shopSignBamboo: [48, 48], shopSignDesert: [48, 48], shopSignLava: [48, 48], shopSignFort: [48, 48], shopSignSunken: [48, 48], shopSignGeneric: [48, 48], genericShop: [64, 64], bambooCustomer: [64, 64], desertCustomer: [64, 64], fortCustomer: [64, 64], lavaCustomer: [64, 64], sunkenCustomer: [64, 64], genericCustomer: [64, 64], shopNameBamboo: [24, 40], shopNameDesert: [24, 40], shopNameLava: [24, 40], shopNameFort: [24, 40], shopNameSunken: [24, 40], shopNameGeneric: [24, 40], priceTag4: [34, 18], priceTag5: [34, 18], priceTag10: [34, 18], priceTagSold: [34, 18], desertShop: [64, 64], bambooShop: [64, 64], fortShop: [64, 64], fortGuide: [64, 64], sunkenShop: [64, 64], bambooRest: [48, 64], desertRest: [48, 64], sunkenRest: [48, 64], skyRest: [48, 64], sunkenChest: [48, 48],
   bambooChest: [48, 48], desertChest: [48, 48], fortChest: [48, 48],
   samRedIdle: [96, 96], samRedWalk: [96, 96], samRedSlash: [96, 96],
   samRedCharge: [96, 96], samRedRoar: [96, 96],

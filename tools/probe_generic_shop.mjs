@@ -269,12 +269,12 @@ const checks = {
     && Math.abs(got.customer.routeX - got.customer.shopFoot.x) >= got.customer.shopFoot.w / 2 + 12
     && (got.customer.y - got.customer.shopFoot.y) > got.customer.shopFoot.h / 2,
   walkOk: enter.found && got.customer && enter.walkKey === got.customer.walkKey
-    && enter.anim === 'villager-walk-down' && enter.playing === true
+    && enter.anim === 'genericCustomer-walk-down' && enter.playing === true
     && enter.entryLeg === 'side'
     && Math.abs(enter.x - enter.routeX) <= 2
     && enter.y > enter.routeY + 4 && enter.y < enter.targetY - 4
     && Math.abs(enter.x - enter.target) >= 18
-    && got.customer.playing === false && got.customer.idleFrame === (got.customer.exitDir > 0 ? 3 : 2),
+    && got.customer.playing === false && got.customer.idleFrame === (got.customer.exitDir > 0 ? 1 : 3),
   soldOk: sold.allSold && sold.vendorAlpha === 0.72 && sold.signAlpha === 0.55,
   restockOk: restock.found && restock.panelOpen === false && restock.talking === true
     && restockDlg && restockDlg.name === '杂货摊主' && /明早去镇上补一批/.test(restockDlg.line || ''),

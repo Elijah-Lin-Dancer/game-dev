@@ -61,13 +61,16 @@ const SHRINE_PROFILE = {
 /* G5-66：商店摊前的一位路人。复用既有 villager2 立绘，只换章节色、朝向和一句短台词；
  * 不新增图集切片，目的是让「摊主 + 三件货」不再像一座孤零零的功能台。
  * dx 是相对摊主中心点的横移；顾客站在货架外侧，避免压住价签。 */
+/* G5-75：六套摊前顾客改用专属 3D 像素立绘（64×64×8 帧：四向站立 + 四向迈步）。
+ * 竹林挑茶客 / 沙海歇脚人 / 旧堡拾荒客 / 熔岩守炉人 / 沉水水客 / 通用路人；
+ * 不再共用 tinted villager 底图。dx/dy 站位、名字、台词语气与碰撞盒全部沿用。 */
 const SHOP_CUSTOMER = {
-  bamboo: { tint: 0xd8e8a0, dx: 84, dy: 46, scale: 2.05, flip: true, name: '挑茶客', line: '这茶摊的钥匙比村口便宜五枚，我每回都捎一把。', sold: '茶摊空了，挑茶客也该回去看灶了。' },
-  desert: { tint: 0xffd6a0, dx: -84, dy: 46, scale: 2.05, flip: false, name: '歇脚人', line: '行商的水囊不卖，只卖货；别问他水在哪。', sold: '水囊还在，货没了；歇脚人也该走了。' },
-  fort: { tint: 0xd8c2a8, dx: 84, dy: 46, scale: 2.0, flip: true, name: '拾荒客', line: '拾荒摊的灯油味重，东西倒是真。', sold: '灯油卖完了，拾荒客要去别处捡。' },
-  lava: { tint: 0xffb08a, dx: -84, dy: 46, scale: 2.0, flip: false, name: '守炉人', line: '炉铺的价签一热就发红，别看花了眼。', sold: '炉铺空了，守炉人还得回去添煤。' },
-  sunken: { tint: 0xb8e4dc, dx: 84, dy: 46, scale: 2.05, flip: true, name: '水客', line: '货摊的老板耳朵背，价签写多少就是多少。', sold: '摊子空了，水客要下潜了。' },
-  generic: { tint: 0xf0d8b0, dx: 84, dy: 46, scale: 2.0, flip: true, name: '路人', line: '路边摊，三件货，银货两讫。', sold: '货卖完了，路人也该赶路了。' },
+  bamboo: { sheet: 'bambooCustomer', dx: 84, dy: 46, scale: 0.84, name: '挑茶客', line: '这茶摊的钥匙比村口便宜五枚，我每回都捎一把。', sold: '茶摊空了，挑茶客也该回去看灶了。' },
+  desert: { sheet: 'desertCustomer', dx: -84, dy: 46, scale: 0.84, name: '歇脚人', line: '行商的水囊不卖，只卖货；别问他水在哪。', sold: '水囊还在，货没了；歇脚人也该走了。' },
+  fort: { sheet: 'fortCustomer', dx: 84, dy: 46, scale: 0.80, name: '拾荒客', line: '拾荒摊的灯油味重，东西倒是真。', sold: '灯油卖完了，拾荒客要去别处捡。' },
+  lava: { sheet: 'lavaCustomer', dx: -84, dy: 46, scale: 0.82, name: '守炉人', line: '炉铺的价签一热就发红，别看花了眼。', sold: '炉铺空了，守炉人还得回去添煤。' },
+  sunken: { sheet: 'sunkenCustomer', dx: 84, dy: 46, scale: 0.84, name: '水客', line: '货摊的老板耳朵背，价签写多少就是多少。', sold: '摊子空了，水客要下潜了。' },
+  generic: { sheet: 'genericCustomer', dx: 84, dy: 46, scale: 0.84, name: '路人', line: '路边摊，三件货，银货两讫。', sold: '货卖完了，路人也该赶路了。' },
 };
 
 /* G5-68：没有章色套件的通用小摊（隐藏 / 条件关的 villager2 摊）也要有摊名与补货口吻。
@@ -1758,7 +1761,7 @@ export class Play extends Phaser.Scene {
       prop.entryPending = false;
       prop.entryLeg = 'side';
       const spr = prop.spr;
-      spr.play('villager-walk-down');
+      spr.play(prop.entryDownKey || 'villager-walk-down');
       this.tweens.add({
         targets: spr,
         x: prop.routeX, y: prop.y, alpha: 0.78,
@@ -1767,7 +1770,7 @@ export class Play extends Phaser.Scene {
           // 审计 / 换房会 stop(play)；延迟回调不能在已销毁的 Sprite 上再停动画。
           if (!alive() || !spr.anims) return;
           prop.entryLeg = 'front';
-          spr.play(prop.walkKey);
+          spr.play(prop.entrySideKey || prop.walkKey);
           this.tweens.add({
             targets: spr,
             x: prop.x, y: prop.y, alpha: 1,
@@ -1920,6 +1923,8 @@ export class Play extends Phaser.Scene {
         needReach: true,
         padTop: 8,
         padBottom: shelfShopSize ? 12 : 58,
+        // G5-74 整棚碰撞盒顶到棚顶（比旧柜台高约 30–40px），落点也要避开棚顶高度的墙格。
+        clearTop: 48,
         anchors: bambooRoom
           ? [[RW * 0.30, RH * 0.60], [RW * 0.70, RH * 0.60], [RW * 0.50, RH * 0.56]]
           : undefined,
@@ -2063,9 +2068,10 @@ export class Play extends Phaser.Scene {
       const customerX = Phaser.Math.Clamp(spot.x + customerDir * Math.abs(customerProfile.dx), 46, RW - 46);
       const routeX = Phaser.Math.Clamp(customerX + customerDir * 36, 32, RW - 32);
       const routeY = customerY - 68;
-      const customer = put('npc', 'shopCustomer', customerX, customerY, 'villager', true);
-      customer.spr.setScale(customerProfile.scale).setFlipX(customerDir > 0).setDepth(3.05);
-      if (customerProfile.tint) customer.spr.setTint(customerProfile.tint);
+      const customer = put('npc', 'shopCustomer', customerX, customerY, customerProfile.sheet, true);
+      // G5-75：64×64 角色帧的脚底在 y=54/64；把原点放在脚底线上，站位 y 与碰撞盒不变。
+      customer.spr.setScale(customerProfile.scale).setOrigin(0.5, 0.84375).setDepth(3.05);
+      customer.baseScale = customerProfile.scale;
       customer.line = customerProfile.line;
       customer.soldLine = customerProfile.sold || '货都卖完了，摊主在数钱。';
       customer.lineName = customerProfile.name;
@@ -2075,13 +2081,15 @@ export class Play extends Phaser.Scene {
       customer.shopFoot = { x: spot.x, y: spot.y - 32, w: 176, h: 64 };
       // G5-69：四帧走路；G5-71 入场先播 down，再横步切回左右。
       // prop 坐标先落在终点，交互判定不等动画。
-      customer.walkKey = customerDir > 0 ? 'villager-walk-right' : 'villager-walk-left';
-      customer.idleFrame = customerDir > 0 ? 3 : 2;
+      customer.entryDownKey = customerProfile.sheet + '-walk-down';
+      customer.entrySideKey = customerProfile.sheet + '-walk-' + (customerDir > 0 ? 'left' : 'right');
+      customer.walkKey = customerProfile.sheet + '-walk-' + (customerDir > 0 ? 'right' : 'left');
+      customer.idleFrame = customerDir > 0 ? 1 : 3;
       customer.routeX = routeX;
       customer.routeY = routeY;
       customer.spawnDx = Math.round(routeX - customerX);
       customer.spr.setPosition(routeX, routeY).setAlpha(0.55);
-      customer.spr.play('villager-walk-down');
+      customer.spr.play(customer.entryDownKey);
       customer.entryPending = true;
       // G5-69：进房时可能刚好弹出天赋面板。先别让路人走完，等面板关掉再起步，
       // 否则整段走路都藏在弹窗后面，玩家只看到一个已经站好的路人。
@@ -2247,6 +2255,8 @@ export class Play extends Phaser.Scene {
     const margin = opts.margin || 34;
     const gap = opts.entryGap || 96;
     const reach = opts.needReach ? this.reachableTiles() : null;
+    const clearTop = opts.clearTop || 0;
+    const halfClear = Math.max(28, Math.round(Math.min(w, h) / 2));
     const ok = (x, y) => {
       const sx = x - scroll.x;
       const sy = y - scroll.y;
@@ -2255,7 +2265,15 @@ export class Play extends Phaser.Scene {
       // 引路人还要避开左上武器栏（x<120）与顶部 HUD 下的文字行（y<145）。
       if (opts.hudLeft && (sx < 120 || sy < 145)) return false;
       if (sy + padBottom > cam.height - 54) return false;
-      if (this.isWallArea(x, y, Math.max(28, Math.round(Math.min(w, h) / 2)))) return false;
+      if (this.isWallArea(x, y, halfClear)) return false;
+      // G5-75 回归顺带补 G5-74 棚顶漏项：商店整棚盒比旧柜台高，上半截也按 16px 网格补扫墙。
+      if (clearTop) {
+        for (let ox = -halfClear; ox <= halfClear; ox += 16) {
+          for (let oy = -halfClear - 16; oy >= -halfClear - clearTop; oy -= 16) {
+            if (this.isWall(x + ox, y + oy, 8)) return false;
+          }
+        }
+      }
       if (Math.abs(x - entry.x) < gap && Math.abs(y - entry.y) < gap) return false;
       if (!this.bboxClearOfProps(x, y, w, h, true)) return false;
       if (!this.bboxClearOfDecor(x, y, w, h)) return false;
@@ -2795,7 +2813,8 @@ export class Play extends Phaser.Scene {
     const dir = p.exitDir || 1;
     const routeX = p.routeX != null ? p.routeX : spr.x + dir * 36;
     this.tweens.killTweensOf(spr);
-    spr.setFlipX(dir > 0);
+    spr.setFlipX(false).setAngle(0);
+    if (p.baseScale) spr.setScale(p.baseScale);
     spr.play(p.walkKey || (dir > 0 ? 'villager-walk-right' : 'villager-walk-left'));
     p.leaveLeg = 'side';
     this.tweens.add({

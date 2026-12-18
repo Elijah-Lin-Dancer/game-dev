@@ -66,6 +66,18 @@ export class Boot extends Phaser.Scene {
         frameRate: 9, repeat: -1,
       });
     });
+    // G5-75：六套摊前顾客的专属 3D 立绘。8 帧横条：0-3 站立四向 / 4-7 迈步四向，
+    // 行走动画在“站立帧 ↔ 迈步帧”间交替，保留原 G5-69 的两段入场 / 离场节奏。
+    ['bamboo', 'desert', 'fort', 'lava', 'sunken', 'generic'].forEach((ch) => {
+      const key = ch + 'Customer';
+      Object.entries(DIRS).forEach(([dir, col]) => {
+        this.anims.create({
+          key: key + '-walk-' + dir,
+          frames: [{ key, frame: col }, { key, frame: 4 + col }],
+          frameRate: 6, repeat: -1,
+        });
+      });
+    });
     // 批 5：三套角色皮肤（忍者沿用 walk/idle，法师与骑士各自一套）
     const SKIN = { ninja: ['walk', 'idle'], mage: ['walkMage', 'idleMage'], knight: ['walkKnight', 'idleKnight'] };
     Object.entries(SKIN).forEach(([skin, [wk, ik]]) => {
