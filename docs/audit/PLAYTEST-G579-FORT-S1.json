@@ -1,0 +1,116 @@
+{
+  "chapter": "fort",
+  "stages": [
+    {
+      "stage": "fort:1",
+      "stageIndex": 1,
+      "attempt": 1,
+      "startHp": 20,
+      "maxHp": 20,
+      "weapon": "katana",
+      "rooms": [
+        {
+          "key": "0,0",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 20,
+          "enemiesAt": 2,
+          "startedAt": 1797608327365
+        },
+        {
+          "key": "1,0",
+          "idx": 1,
+          "type": "shop",
+          "hpAt": 20,
+          "enemiesAt": 0,
+          "startedAt": 1797608349579
+        },
+        {
+          "key": "2,0",
+          "idx": 2,
+          "type": "rest",
+          "hpAt": 18,
+          "enemiesAt": 0,
+          "startedAt": 1797608359667
+        },
+        {
+          "key": "2,1",
+          "idx": 3,
+          "type": "treasure",
+          "hpAt": 18,
+          "enemiesAt": 2,
+          "startedAt": 1797608367519
+        },
+        {
+          "key": "1,1",
+          "idx": 4,
+          "type": "gate",
+          "hpAt": 18,
+          "enemiesAt": 1,
+          "startedAt": 1797608383165
+        },
+        {
+          "key": "0,1",
+          "idx": 5,
+          "type": "rest",
+          "hpAt": 18,
+          "enemiesAt": 0,
+          "startedAt": 1797608400607
+        },
+        {
+          "key": "0,2",
+          "idx": 6,
+          "type": "boss",
+          "hpAt": 15,
+          "enemiesAt": 1,
+          "startedAt": 1797608409543
+        }
+      ],
+      "startedAt": 1797608327332,
+      "maxRoom": 6,
+      "minHp": 15,
+      "hitsApprox": 3,
+      "talents": [
+        "吸血",
+        "快手",
+        "狂战"
+      ],
+      "rest": 0,
+      "ended": "win",
+      "shopTry": {
+        "1,0": 1
+      },
+      "endHp": 15,
+      "endRoom": 6,
+      "endRoomKey": "0,2",
+      "endedAt": 1797608421902,
+      "durationMs": 94570,
+      "kills": 16,
+      "coins": 2,
+      "gems": 3,
+      "talentsFinal": [
+        "vampire",
+        "quick",
+        "berserk"
+      ],
+      "bossKind": "sam",
+      "bossEnd": null,
+      "endEnemies": [
+        {
+          "k": "beast",
+          "x": 352,
+          "y": 487,
+          "hp": 2
+        }
+      ],
+      "endPx": 369,
+      "endPy": 408,
+      "error": "",
+      "screenshot": "docs/revamp/playtest/g579ffort-1-a1-win.png"
+    }
+  ],
+  "errors": [],
+  "mode": "real-keyboard-input",
+  "notes": "Real movement / attack / doors / talent panel; no __dbg.next or __dbg.win.",
+  "passed": true
+}

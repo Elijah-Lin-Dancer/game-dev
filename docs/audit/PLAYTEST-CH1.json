@@ -10,88 +10,86 @@
       "weapon": "katana",
       "rooms": [
         {
-          "key": "0,2",
+          "key": "2,0",
           "idx": 0,
           "type": "battle",
           "hpAt": 20,
           "enemiesAt": 3,
-          "startedAt": 1797597789680
+          "startedAt": 1797608256679
         },
         {
-          "key": "1,2",
+          "key": "1,0",
           "idx": 1,
           "type": "treasure",
-          "hpAt": 20,
+          "hpAt": 18,
           "enemiesAt": 2,
-          "startedAt": 1797597803976
+          "startedAt": 1797608269342
         },
         {
-          "key": "2,2",
+          "key": "0,0",
           "idx": 2,
           "type": "shrine",
-          "hpAt": 20,
+          "hpAt": 18,
           "enemiesAt": 0,
-          "startedAt": 1797597819648
+          "startedAt": 1797608279941
         },
         {
-          "key": "2,1",
+          "key": "0,1",
           "idx": 3,
           "type": "shop",
-          "hpAt": 20,
+          "hpAt": 18,
           "enemiesAt": 0,
-          "startedAt": 1797597835543
+          "startedAt": 1797608287516
         },
         {
           "key": "1,1",
           "idx": 4,
           "type": "rest",
-          "hpAt": 21,
+          "hpAt": 18,
           "enemiesAt": 0,
-          "startedAt": 1797597851400
+          "startedAt": 1797608297206
         },
         {
-          "key": "0,1",
+          "key": "2,1",
           "idx": 5,
           "type": "boss",
-          "hpAt": 22,
+          "hpAt": 18,
           "enemiesAt": 1,
-          "startedAt": 1797597859573
+          "startedAt": 1797608304253
         }
       ],
-      "startedAt": 1797597789648,
+      "startedAt": 1797608256656,
       "maxRoom": 5,
-      "minHp": 20,
-      "hitsApprox": 0,
+      "minHp": 18,
+      "hitsApprox": 1,
       "talents": [
-        "铁胃",
-        "稳手",
-        "厚皮"
+        "厚皮",
+        "快手"
       ],
       "rest": 0,
       "ended": "win",
       "shopTry": {
-        "2,1": 1
+        "0,1": 1
       },
-      "endHp": 24,
+      "endHp": 22,
       "endRoom": 5,
-      "endRoomKey": "0,1",
-      "endedAt": 1797597879161,
-      "durationMs": 89513,
+      "endRoomKey": "2,1",
+      "endedAt": 1797608318446,
+      "durationMs": 61790,
       "kills": 6,
       "coins": 1,
       "gems": 5,
       "talentsFinal": [
-        "ironstomach",
-        "steady",
-        "tough"
+        "tough",
+        "quick"
       ],
       "bossKind": "frog",
       "bossEnd": null,
       "endEnemies": [],
-      "endPx": 526,
-      "endPy": 181,
+      "endPx": 162,
+      "endPy": 429,
       "error": "",
-      "screenshot": "docs/revamp/playtest/g578r-1-a1-win.png"
+      "screenshot": "docs/revamp/playtest/g579fbamboo-1-a1-win.png"
     }
   ],
   "errors": [],
