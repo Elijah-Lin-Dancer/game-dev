@@ -1,0 +1,506 @@
+{
+  "vp": 640,
+  "base": "http://127.0.0.1:8123",
+  "page": "/index.html",
+  "single": false,
+  "cases": [
+    {
+      "ch": "fort",
+      "pass": true,
+      "checks": {
+        "geoOk": true,
+        "frontOk": true,
+        "interactOk": true,
+        "aroundOk": true,
+        "neverInside": true,
+        "slid": true,
+        "noErrs": true
+      },
+      "geo": {
+        "block": {
+          "x": 230.4,
+          "y": 468,
+          "w": 70.4,
+          "h": 20.8,
+          "left": 195.2,
+          "right": 265.59999999999997,
+          "top": 457.6,
+          "bottom": 478.4
+        },
+        "foot": {
+          "left": 142.39999999999998,
+          "right": 318.4,
+          "top": 435.2,
+          "bottom": 499.2
+        },
+        "vendor": {
+          "tex": "fortShop",
+          "scale": 1.61,
+          "x": 230.39999999999998,
+          "y": 499.2
+        },
+        "customer": {
+          "x": 314.4,
+          "y": 545.2,
+          "r": 350.4,
+          "ry": 477.20000000000005
+        },
+        "customerOut": true,
+        "wallInBlock": false
+      },
+      "placed": {
+        "x": 230.4,
+        "y": 512.4,
+        "ok": true
+      },
+      "front": {
+        "x": 230.4,
+        "y": 490,
+        "bottom": 478.4,
+        "inside": false,
+        "stepUpBlocked": true,
+        "wall": false,
+        "stoppedBelow": true
+      },
+      "talk": {
+        "talking": true,
+        "panelOpen": false,
+        "mode": "dialog",
+        "dlg": {
+          "name": "行脚商",
+          "line": "金币是好东西，但带不出去，花掉才值钱。",
+          "body": "金币是好东"
+        },
+        "panelTitle": null,
+        "prompt": null
+      },
+      "placed2": {
+        "x": 230.4,
+        "y": 512.4
+      },
+      "around": {
+        "x": 322.5,
+        "y": 444.1,
+        "right": 265.6,
+        "top": 457.6,
+        "inside": false,
+        "wall": false
+      },
+      "slid": true,
+      "samples": 17,
+      "errs": []
+    },
+    {
+      "ch": "desert",
+      "pass": true,
+      "checks": {
+        "geoOk": true,
+        "frontOk": true,
+        "interactOk": true,
+        "aroundOk": true,
+        "neverInside": true,
+        "slid": true,
+        "noErrs": true
+      },
+      "geo": {
+        "block": {
+          "x": 230.4,
+          "y": 473.85,
+          "w": 57.2,
+          "h": 16.9,
+          "left": 201.79999999999995,
+          "right": 259,
+          "top": 465.4,
+          "bottom": 482.30000000000007
+        },
+        "foot": {
+          "left": 142.39999999999998,
+          "right": 318.4,
+          "top": 435.2,
+          "bottom": 499.2
+        },
+        "vendor": {
+          "tex": "desertShop",
+          "scale": 1.31,
+          "x": 230.39999999999998,
+          "y": 499.2
+        },
+        "customer": {
+          "x": 314.4,
+          "y": 545.2,
+          "r": 350.4,
+          "ry": 477.20000000000005
+        },
+        "customerOut": true,
+        "wallInBlock": false
+      },
+      "placed": {
+        "x": 230.4,
+        "y": 516.3,
+        "ok": true
+      },
+      "front": {
+        "x": 230.4,
+        "y": 492.3,
+        "bottom": 482.3,
+        "inside": false,
+        "stepUpBlocked": true,
+        "wall": false,
+        "stoppedBelow": true
+      },
+      "talk": {
+        "talking": false,
+        "panelOpen": true,
+        "mode": "panel",
+        "dlg": null,
+        "panelTitle": "沙海行商",
+        "prompt": "E 看货"
+      },
+      "placed2": {
+        "x": 230.4,
+        "y": 516.3
+      },
+      "around": {
+        "x": 312.8,
+        "y": 451.1,
+        "right": 259,
+        "top": 465.4,
+        "inside": false,
+        "wall": false
+      },
+      "slid": true,
+      "samples": 17,
+      "errs": []
+    },
+    {
+      "ch": "bamboo",
+      "pass": true,
+      "checks": {
+        "geoOk": true,
+        "frontOk": true,
+        "interactOk": true,
+        "aroundOk": true,
+        "neverInside": true,
+        "slid": true,
+        "noErrs": true
+      },
+      "geo": {
+        "block": {
+          "x": 537.6,
+          "y": 474.45,
+          "w": 69,
+          "h": 22.5,
+          "left": 503.0999999999999,
+          "right": 572.0999999999999,
+          "top": 463.2,
+          "bottom": 485.7
+        },
+        "foot": {
+          "left": 449.5999999999999,
+          "right": 625.5999999999999,
+          "top": 435.2,
+          "bottom": 499.2
+        },
+        "vendor": {
+          "tex": "bambooShop",
+          "scale": 1.51,
+          "x": 537.5999999999999,
+          "y": 499.2
+        },
+        "customer": {
+          "x": 453.5999999999999,
+          "y": 545.2,
+          "r": 417.5999999999999,
+          "ry": 477.20000000000005
+        },
+        "customerOut": true,
+        "wallInBlock": false
+      },
+      "placed": {
+        "x": 537.6,
+        "y": 519.7,
+        "ok": true
+      },
+      "front": {
+        "x": 537.6,
+        "y": 495.7,
+        "bottom": 485.7,
+        "inside": false,
+        "stepUpBlocked": true,
+        "wall": false,
+        "stoppedBelow": true
+      },
+      "talk": {
+        "talking": false,
+        "panelOpen": true,
+        "mode": "panel",
+        "dlg": null,
+        "panelTitle": "竹棚茶摊",
+        "prompt": "E 看货"
+      },
+      "placed2": {
+        "x": 537.6,
+        "y": 519.7
+      },
+      "around": {
+        "x": 630.1,
+        "y": 450.4,
+        "right": 572.1,
+        "top": 463.2,
+        "inside": false,
+        "wall": false
+      },
+      "slid": true,
+      "samples": 21,
+      "errs": []
+    },
+    {
+      "ch": "lava",
+      "pass": true,
+      "checks": {
+        "geoOk": true,
+        "frontOk": true,
+        "interactOk": true,
+        "aroundOk": true,
+        "neverInside": true,
+        "slid": true,
+        "noErrs": true
+      },
+      "geo": {
+        "block": {
+          "x": 230.4,
+          "y": 473.85,
+          "w": 54.6,
+          "h": 16.9,
+          "left": 203.09999999999997,
+          "right": 257.7,
+          "top": 465.4,
+          "bottom": 482.30000000000007
+        },
+        "foot": {
+          "left": 142.39999999999998,
+          "right": 318.4,
+          "top": 435.2,
+          "bottom": 499.2
+        },
+        "vendor": {
+          "tex": "lavaShop",
+          "scale": 1.31,
+          "x": 230.39999999999998,
+          "y": 499.2
+        },
+        "customer": {
+          "x": 314.4,
+          "y": 545.2,
+          "r": 350.4,
+          "ry": 477.20000000000005
+        },
+        "customerOut": true,
+        "wallInBlock": false
+      },
+      "placed": {
+        "x": 230.4,
+        "y": 516.3,
+        "ok": true
+      },
+      "front": {
+        "x": 230.4,
+        "y": 492.3,
+        "bottom": 482.3,
+        "inside": false,
+        "stepUpBlocked": true,
+        "wall": false,
+        "stoppedBelow": true
+      },
+      "talk": {
+        "talking": false,
+        "panelOpen": true,
+        "mode": "panel",
+        "dlg": null,
+        "panelTitle": "熔渣铺",
+        "prompt": "E 看货"
+      },
+      "placed2": {
+        "x": 230.4,
+        "y": 516.3
+      },
+      "around": {
+        "x": 312.1,
+        "y": 449.4,
+        "right": 257.7,
+        "top": 465.4,
+        "inside": false,
+        "wall": false
+      },
+      "slid": true,
+      "samples": 17,
+      "errs": []
+    },
+    {
+      "ch": "sunken",
+      "pass": true,
+      "checks": {
+        "geoOk": true,
+        "frontOk": true,
+        "interactOk": true,
+        "aroundOk": true,
+        "neverInside": true,
+        "slid": true,
+        "noErrs": true
+      },
+      "geo": {
+        "block": {
+          "x": 537.6,
+          "y": 469.95,
+          "w": 66,
+          "h": 19.5,
+          "left": 504.5999999999999,
+          "right": 570.5999999999999,
+          "top": 460.2,
+          "bottom": 479.7
+        },
+        "foot": {
+          "left": 449.5999999999999,
+          "right": 625.5999999999999,
+          "top": 435.2,
+          "bottom": 499.2
+        },
+        "vendor": {
+          "tex": "sunkenShop",
+          "scale": 1.51,
+          "x": 537.5999999999999,
+          "y": 499.2
+        },
+        "customer": {
+          "x": 453.5999999999999,
+          "y": 545.2,
+          "r": 417.5999999999999,
+          "ry": 477.20000000000005
+        },
+        "customerOut": true,
+        "wallInBlock": false
+      },
+      "placed": {
+        "x": 537.6,
+        "y": 513.7,
+        "ok": true
+      },
+      "front": {
+        "x": 537.6,
+        "y": 489.7,
+        "bottom": 479.7,
+        "inside": false,
+        "stepUpBlocked": true,
+        "wall": false,
+        "stoppedBelow": true
+      },
+      "talk": {
+        "talking": false,
+        "panelOpen": true,
+        "mode": "panel",
+        "dlg": null,
+        "panelTitle": "沉水货摊",
+        "prompt": "E 看货"
+      },
+      "placed2": {
+        "x": 537.6,
+        "y": 513.7
+      },
+      "around": {
+        "x": 627.1,
+        "y": 447.1,
+        "right": 570.6,
+        "top": 460.2,
+        "inside": false,
+        "wall": false
+      },
+      "slid": true,
+      "samples": 19,
+      "errs": []
+    },
+    {
+      "ch": "generic",
+      "pass": true,
+      "checks": {
+        "geoOk": true,
+        "frontOk": true,
+        "interactOk": true,
+        "aroundOk": true,
+        "neverInside": true,
+        "slid": true,
+        "noErrs": true
+      },
+      "geo": {
+        "block": {
+          "x": 537.6,
+          "y": 463.95,
+          "w": 51,
+          "h": 22.5,
+          "left": 512.0999999999999,
+          "right": 563.0999999999999,
+          "top": 452.7,
+          "bottom": 475.2
+        },
+        "foot": {
+          "left": 449.5999999999999,
+          "right": 625.5999999999999,
+          "top": 435.2,
+          "bottom": 499.2
+        },
+        "vendor": {
+          "tex": "genericShop",
+          "scale": 1.51,
+          "x": 537.5999999999999,
+          "y": 499.2
+        },
+        "customer": {
+          "x": 453.5999999999999,
+          "y": 545.2,
+          "r": 417.5999999999999,
+          "ry": 477.20000000000005
+        },
+        "customerOut": true,
+        "wallInBlock": false
+      },
+      "placed": {
+        "x": 537.6,
+        "y": 509.2,
+        "ok": true
+      },
+      "front": {
+        "x": 537.6,
+        "y": 486.8,
+        "bottom": 475.2,
+        "inside": false,
+        "stepUpBlocked": true,
+        "wall": false,
+        "stoppedBelow": true
+      },
+      "talk": {
+        "talking": false,
+        "panelOpen": true,
+        "mode": "panel",
+        "dlg": null,
+        "panelTitle": "杂货摊",
+        "prompt": "E 看货"
+      },
+      "placed2": {
+        "x": 537.6,
+        "y": 509.2
+      },
+      "around": {
+        "x": 626.6,
+        "y": 436.3,
+        "right": 563.1,
+        "top": 452.7,
+        "inside": false,
+        "wall": false
+      },
+      "slid": true,
+      "samples": 17,
+      "errs": []
+    }
+  ],
+  "allPass": true,
+  "bad": []
+}

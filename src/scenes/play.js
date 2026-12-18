@@ -81,6 +81,18 @@ const SHOP_GENERIC = {
   restock: '货架空了，明早去镇上补一批。',
 };
 
+/* G5-72：摊位边界实体化——只挡柜台正面的小碰撞盒（玩家专用；顾客路线仍走 shopFoot）。
+ * 坐标是 64×64 摊位贴图里的像素框，运行时乘摊主缩放落到世界坐标；
+ * 只取柜台下半部（柜台正面 + 底座），不挡遮阳棚上方，玩家可以从左右摊侧绕过去。 */
+const SHOP_COUNTER = {
+  fortShop: { x0: 10, x1: 54, y0: 38, y1: 51 },
+  desertShop: { x0: 10, x1: 54, y0: 38, y1: 51 },
+  bambooShop: { x0: 9, x1: 55, y0: 40, y1: 55 },
+  lavaShop: { x0: 11, x1: 53, y0: 38, y1: 51 },
+  sunkenShop: { x0: 10, x1: 54, y0: 38, y1: 51 },
+  genericShop: { x0: 15, x1: 49, y0: 33, y1: 48 },
+};
+
 /* G5-20：各章首房引路人的既有立绘 / 名字 / 首句；立绘全部来自世界 NPC，不新增图集切片。 */
 const GUIDE_PROFILE = {
   bamboo: { asset: 'bambooHermit', scale: 1.8, name: '竹隐', intro: '雾里有脚步声，跟紧竹节。' },
@@ -270,6 +282,7 @@ export class Play extends Phaser.Scene {
     this.talking = false;
     this.panelOpen = false;
     this.props = [];
+    this.shopBlock = null;    // G5-72：商店房柜台正面碰撞盒，离开本房即清空
     this.decor = [];
     this.zones = [];          // 毒雾等地面持续区域
     this.fireRain = [];       // 熔岩火雨预警圈
@@ -430,6 +443,7 @@ export class Play extends Phaser.Scene {
         forceEvent: (k) => {
           this.room.eventKind = k; this.room.cleared = false;
           this.props.forEach((p) => { p.spr && p.spr.destroy(); p.tag && p.tag.destroy(); }); this.props = [];
+          this.shopBlock = null;
           this.spawnRoomProps(this.room);
         },
         slowmo: (k) => { this.tweens.timeScale = k || 1; },
@@ -623,6 +637,7 @@ export class Play extends Phaser.Scene {
     setMood(room.isBoss ? 'fight' : (t === 'shop' ? 'shop' : (t === 'rest' ? 'cave' : 'dungeon')));
     this.props.forEach((p) => { p.spr && p.spr.destroy(); p.tag && p.tag.destroy(); });
     this.props = [];
+    this.shopBlock = null;
     this.decor = [];
     this.closePanel();
 
@@ -1675,9 +1690,21 @@ export class Play extends Phaser.Scene {
     return true;
   }
 
+  /* G5-72：柜台正面碰撞盒，只给玩家走位用；墙仍是 32px 格子，不写进 walls / 寻路。 */
+  hitsShopBlock(px, py, r) {
+    const b = this.shopBlock;
+    if (!b) return false;
+    return px + r > b.x - b.w / 2 && px - r < b.x + b.w / 2
+      && py + r > b.y - b.h / 2 && py - r < b.y + b.h / 2;
+  }
+
   moveActor(spr, dx, dy, r) {
-    if (dx && !this.isWall(spr.x + dx, spr.y, r)) spr.x += dx;
-    if (dy && !this.isWall(spr.x, spr.y + dy, r)) spr.y += dy;
+    // G5-72：玩家正面撞柜台会停住，斜走时沿柜台边滑开；已与柜台重叠时放行，避免传送 / 换房后卡死。
+    const inShop = spr === this.player && this.hitsShopBlock(spr.x, spr.y, r);
+    if (dx && !this.isWall(spr.x + dx, spr.y, r)
+      && (inShop || !this.hitsShopBlock(spr.x + dx, spr.y, r))) spr.x += dx;
+    if (dy && !this.isWall(spr.x, spr.y + dy, r)
+      && (inShop || !this.hitsShopBlock(spr.x, spr.y + dy, r))) spr.y += dy;
     spr.x = Phaser.Math.Clamp(spr.x, 8, RW - 8);
     spr.y = Phaser.Math.Clamp(spr.y, 8, RH - 8);
   }
@@ -1895,6 +1922,19 @@ export class Play extends Phaser.Scene {
       }
       // G5-59：商贩待机时轻微呼吸 + 左右摆 0.9°，货品原有浮动不变。
       if (room.vendorProp) this.idleNpc(room.vendorProp, room.vendorProp.spr.scaleX, true);
+      // G5-72：柜台正面实体化。只挡玩家走位，不写进 walls / 寻路，也不改顾客的 shopFoot。
+      if (room.vendorProp) {
+        const vSpr = room.vendorProp.spr;
+        const ctr = SHOP_COUNTER[vSpr.texture.key];
+        if (ctr) {
+          const sc = vSpr.scaleX;
+          const left = spot.x - (32 - ctr.x0) * sc;
+          const right = spot.x + (ctr.x1 - 32) * sc;
+          const top = spot.y - (64 - ctr.y0) * sc;
+          const bottom = spot.y - (64 - ctr.y1) * sc;
+          this.shopBlock = { x: (left + right) / 2, y: (top + bottom) / 2, w: right - left, h: bottom - top };
+        }
+      }
       // G5-60：五章摊位在摊主头顶挂一块章色吊牌；只做装饰，不进交互 / 碰撞。
       // 吊牌用容器把转轴放在上沿，轻摆时是「挂着的牌」而不是「脚底摇晃的牌」。
       const shopSignTex = fortRoom ? 'shopSignFort' : (sunkenRoom ? 'shopSignSunken'
