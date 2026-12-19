@@ -172,7 +172,8 @@
 ## B6 · 支线美术身份继承
 
 - **状态**：**已完成（2026-12-07，BATCH90 / G5-52）**。六条有母章的支线沿用母章地形套件、引路人、石龛、宝箱、商店、篝火与 Boss 石台；隐藏关/条件关保持通用件与试炼印。数值仍按真实 chapterId。证据见 `docs/BATCH90-G5-52-SIDE-ART.md`。
-- **遗留**：Boss 石台 500px 直径占屏一半（老问题，已在 BATCH91 收口）；休息点已在 BATCH92 补齐六套（B8）。
+- **状态补充（2026-12-19，BATCH118 / G5-80）**：G5-52 之后新增的母章专属件已纳入复核并通过。`tools/probe_side_art.mjs` 全量重写，覆盖 G5-54 休息点六套（`REST_PROFILE` 面板标题 / 专属贴图 / 动画）、G5-55 desk `restAt` 生成的支线休息房、G5-58 旧堡引路人 `fortGuide 守堡人老栓`、G5-60/63 吊牌与店名、G5-66/75 摊前顾客专属立绘与名字、G5-74 摊棚碰撞盒、G5-9 `forge` 火盆；960 本地、单文件、Pages 线上均为 **6/6 + 隐藏关对照 PASS**。旧探针里 `cellar` 仍期望通用 `villager` 的失修判据（G5-58 之后实际为 `fortGuide`）已修正。证据见 `docs/BATCH118-G5-80-SIDE-ART-AUDIT.md`。
+- **遗留**：Boss 石台 500px 直径占屏一半（老问题，已在 BATCH91 收口）；休息点已在 BATCH92 补齐六套（B8）；终章 `epilogue` 的引路人仍走通用 `villager`（`GUIDE_PROFILE` 无 `final` 项，沿用 G5-52 决定）。
 
 ## B5 · 首屏预算（2.00 MB 目标线）
 
@@ -188,4 +189,4 @@
 - **房型**：竹林 5→6（`battle, treasure, shrine, shop, rest, boss`，加房）、沙海 7→8（`battle, battle, treasure, battle, elite, shrine, shop, boss`，加房）、旧堡等长 7（第 3 个 `battle`→`treasure`）。
 - **钥匙闭环**：宝箱房的 2 个守卫里 1 个 `forceKey` 必掉钥匙（`killEnemy` 里只掉一次），解决「旧堡没精英没商店、箱子永远打不开」。
 - **验收**：`npm run audit` 49 关 / 108 屏 / 6 Boss / 35 过渡全过；`tools/probe_chapter_chest.mjs` 960、640 各 3/3；支线 `sp_firefly` 按母章 theme 兜底 `bambooChest`（`tools/probe_side_chest.mjs`）。
-- **遗留**：支线只做了宝箱贴图兜底，石龛 / 商店 / 休息 / 引路人仍回退通用件；完整继承要补 `themeChapter` 并改 play.js 取键逻辑（单独一批）。
+- **遗留（已收口）**：支线美术身份继承已在 BATCH90 / G5-52 补齐，BATCH118 / G5-80 探针复核通过（见 B6）。
