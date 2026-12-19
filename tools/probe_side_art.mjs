@@ -301,8 +301,8 @@ for (const c of CASES) {
 
   const pass = Object.values(checks).every(Boolean);
   if (!pass) bad.push(c.id);
-  console.log(`${c.id}(${c.parent}): ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ plan: first.plan, checks, guide, failDetail: detail.filter((d) => !d.pass) })}`);
-  report.cases.push({ id: c.id, parent: c.parent, pass, plan: first.plan, checks, guide, rooms, detail });
+  console.log(`${c.id}(${c.parent}): ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ plan: first.plan, checks, guide, errors: errs, failDetail: detail.filter((d) => !d.pass) })}`);
+  report.cases.push({ id: c.id, parent: c.parent, pass, plan: first.plan, checks, guide, rooms, detail, errors: errs });
   await ctx.close();
 }
 
