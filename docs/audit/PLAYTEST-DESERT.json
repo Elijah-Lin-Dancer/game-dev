@@ -15,23 +15,23 @@
           "type": "battle",
           "hpAt": 20,
           "enemiesAt": 4,
-          "startedAt": 1797680983385
+          "startedAt": 1797685855585
         },
         {
           "key": "1,2",
           "idx": 1,
           "type": "battle",
-          "hpAt": 12,
-          "enemiesAt": 6,
-          "startedAt": 1797681003313
+          "hpAt": 17,
+          "enemiesAt": 4,
+          "startedAt": 1797685876572
         },
         {
           "key": "0,2",
           "idx": 2,
           "type": "treasure",
-          "hpAt": 14,
+          "hpAt": 18,
           "enemiesAt": 2,
-          "startedAt": 1797681028560
+          "startedAt": 1797685896065
         },
         {
           "key": "0,1",
@@ -39,7 +39,7 @@
           "type": "rest",
           "hpAt": 18,
           "enemiesAt": 0,
-          "startedAt": 1797681039868
+          "startedAt": 1797685914222
         },
         {
           "key": "1,1",
@@ -47,23 +47,23 @@
           "type": "elite",
           "hpAt": 18,
           "enemiesAt": 3,
-          "startedAt": 1797681047184
+          "startedAt": 1797685921268
         },
         {
           "key": "2,1",
           "idx": 5,
           "type": "shrine",
-          "hpAt": 18,
+          "hpAt": 9,
           "enemiesAt": 0,
-          "startedAt": 1797681074695
+          "startedAt": 1797685951819
         },
         {
           "key": "2,0",
           "idx": 6,
           "type": "shop",
-          "hpAt": 15,
+          "hpAt": 9,
           "enemiesAt": 0,
-          "startedAt": 1797681082885
+          "startedAt": 1797685959752
         },
         {
           "key": "1,0",
@@ -71,41 +71,45 @@
           "type": "boss",
           "hpAt": 15,
           "enemiesAt": 1,
-          "startedAt": 1797681089250
+          "startedAt": 1797685969592
         }
       ],
-      "startedAt": 1797680983339,
+      "startedAt": 1797685855547,
       "maxRoom": 7,
-      "minHp": 9,
-      "hitsApprox": 9,
+      "minHp": 8,
+      "hitsApprox": 4,
       "talents": [
         "吸血",
-        "铁胃",
-        "狂战"
+        "快手",
+        "厚皮"
       ],
       "rest": 0,
       "ended": "win",
       "timeLimitMs": 240000,
-      "endHp": 15,
+      "shopTry": {
+        "2,0": 1
+      },
+      "shopBuys": 1,
+      "endHp": 20,
       "endRoom": 7,
       "endRoomKey": "1,0",
-      "endedAt": 1797681100040,
-      "durationMs": 116701,
-      "kills": 18,
-      "coins": 1,
+      "endedAt": 1797685980697,
+      "durationMs": 125150,
+      "kills": 14,
+      "coins": 3,
       "gems": 3,
       "talentsFinal": [
         "vampire",
-        "ironstomach",
-        "berserk"
+        "quick",
+        "tough"
       ],
       "bossKind": "tengu",
       "bossEnd": null,
       "endEnemies": [],
-      "endPx": 487,
-      "endPy": 649,
+      "endPx": 654,
+      "endPy": 462,
       "error": "",
-      "screenshot": "docs/revamp/playtest/g583-desert-1-a1-win.png"
+      "screenshot": "docs/revamp/playtest/g584-desert-1-a1-win.png"
     }
   ],
   "errors": [],

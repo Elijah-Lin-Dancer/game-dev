@@ -10,102 +10,861 @@
       "weapon": "katana",
       "rooms": [
         {
-          "key": "0,0",
+          "key": "0,2",
           "idx": 0,
           "type": "battle",
           "hpAt": 20,
-          "enemiesAt": 3,
-          "startedAt": 1797681115556
+          "enemiesAt": 4,
+          "startedAt": 1797685993236
         },
         {
-          "key": "1,0",
+          "key": "1,2",
           "idx": 1,
           "type": "battle",
-          "hpAt": 16,
+          "hpAt": 18,
           "enemiesAt": 6,
-          "startedAt": 1797681142026
+          "startedAt": 1797686029257
         },
         {
-          "key": "2,0",
+          "key": "2,2",
           "idx": 2,
           "type": "rest",
-          "hpAt": 10,
+          "hpAt": 14,
           "enemiesAt": 0,
-          "startedAt": 1797681218197
+          "startedAt": 1797686069823
         },
         {
           "key": "2,1",
           "idx": 3,
           "type": "elite",
-          "hpAt": 10,
+          "hpAt": 14,
           "enemiesAt": 3,
-          "startedAt": 1797681226203
+          "startedAt": 1797686077071
         },
         {
           "key": "1,1",
           "idx": 4,
           "type": "shop",
-          "hpAt": 11,
+          "hpAt": 14,
           "enemiesAt": 0,
-          "startedAt": 1797681262555
+          "startedAt": 1797686094794
         },
         {
           "key": "0,1",
           "idx": 5,
           "type": "treasure",
-          "hpAt": 12,
+          "hpAt": 14,
           "enemiesAt": 2,
-          "startedAt": 1797681269708
+          "startedAt": 1797686101118
+        }
+      ],
+      "startedAt": 1797685993202,
+      "maxRoom": 5,
+      "minHp": 14,
+      "hitsApprox": 3,
+      "talents": [
+        "疾风",
+        "厚皮",
+        "狂战"
+      ],
+      "rest": 0,
+      "ended": "",
+      "timeLimitMs": 240000,
+      "trace": [
+        {
+          "t": 209200,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
         },
         {
+          "t": 209744,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 210281,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 210809,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 211337,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 211602,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 211899,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 212459,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 213004,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 213546,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 214090,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 214640,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 215186,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 215729,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 216285,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 216825,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 217366,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 217905,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 218444,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 218979,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 219511,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 220049,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 220596,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 221129,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 221675,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 222199,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 222730,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 223233,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 223768,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 224301,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 224847,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 225099,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 225391,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 225919,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 226441,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 226970,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 227512,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 228045,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 228578,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 229100,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 229631,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 230155,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 230686,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 231220,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 231776,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 232300,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 232824,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 233357,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 233884,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 234408,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 234934,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 235462,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 235985,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 236510,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 237035,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 237601,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 238135,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 238666,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 239201,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        },
+        {
+          "t": 239738,
+          "hp": 14,
+          "x": 347,
+          "y": 503,
+          "r": 5,
+          "rt": "treasure",
+          "hz": "",
+          "sh": 0,
+          "en": 1
+        }
+      ],
+      "endHp": 14,
+      "endRoom": 5,
+      "endRoomKey": "0,1",
+      "endedAt": 1797686233461,
+      "durationMs": 240259,
+      "kills": 14,
+      "coins": 1,
+      "gems": 0,
+      "talentsFinal": [
+        "swift",
+        "tough",
+        "berserk"
+      ],
+      "bossKind": "",
+      "bossEnd": null,
+      "endEnemies": [
+        {
+          "k": "axolot",
+          "x": 252,
+          "y": 661,
+          "hp": 15
+        }
+      ],
+      "endPx": 347,
+      "endPy": 503,
+      "error": "timeout",
+      "screenshot": "docs/revamp/playtest/g584-sunken-1-a1-timeout.png"
+    },
+    {
+      "stage": "sunken:1",
+      "stageIndex": 1,
+      "attempt": 2,
+      "startHp": 20,
+      "maxHp": 20,
+      "weapon": "katana",
+      "rooms": [
+        {
           "key": "0,2",
-          "idx": 6,
-          "type": "shrine",
-          "hpAt": 13,
-          "enemiesAt": 0,
-          "startedAt": 1797681294699
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 20,
+          "enemiesAt": 5,
+          "startedAt": 1797686240796
         },
         {
           "key": "1,2",
+          "idx": 1,
+          "type": "battle",
+          "hpAt": 14,
+          "enemiesAt": 4,
+          "startedAt": 1797686278116
+        },
+        {
+          "key": "2,2",
+          "idx": 2,
+          "type": "rest",
+          "hpAt": 18,
+          "enemiesAt": 0,
+          "startedAt": 1797686306387
+        },
+        {
+          "key": "2,1",
+          "idx": 3,
+          "type": "elite",
+          "hpAt": 18,
+          "enemiesAt": 3,
+          "startedAt": 1797686313104
+        },
+        {
+          "key": "1,1",
+          "idx": 4,
+          "type": "shop",
+          "hpAt": 18,
+          "enemiesAt": 0,
+          "startedAt": 1797686380945
+        },
+        {
+          "key": "0,1",
+          "idx": 5,
+          "type": "treasure",
+          "hpAt": 18,
+          "enemiesAt": 2,
+          "startedAt": 1797686388393
+        },
+        {
+          "key": "0,0",
+          "idx": 6,
+          "type": "shrine",
+          "hpAt": 15,
+          "enemiesAt": 0,
+          "startedAt": 1797686415626
+        },
+        {
+          "key": "1,0",
           "idx": 7,
           "type": "boss",
-          "hpAt": 14,
+          "hpAt": 16,
           "enemiesAt": 1,
-          "startedAt": 1797681301069
+          "startedAt": 1797686422433
         }
       ],
-      "startedAt": 1797681115529,
+      "startedAt": 1797686240764,
       "maxRoom": 7,
-      "minHp": 6,
-      "hitsApprox": 7,
+      "minHp": 14,
+      "hitsApprox": 9,
       "talents": [
+        "重击",
         "厚皮",
-        "铁胃",
-        "重击"
+        "铁胃"
       ],
       "rest": 0,
       "ended": "win",
       "timeLimitMs": 240000,
       "endHp": 18,
       "endRoom": 7,
-      "endRoomKey": "1,2",
-      "endedAt": 1797681314175,
-      "durationMs": 198646,
-      "kills": 15,
+      "endRoomKey": "1,0",
+      "endedAt": 1797686443761,
+      "durationMs": 202997,
+      "kills": 17,
       "coins": 2,
       "gems": 4,
       "talentsFinal": [
+        "heavy",
         "tough",
-        "ironstomach",
-        "heavy"
+        "ironstomach"
       ],
       "bossKind": "spirit",
       "bossEnd": null,
       "endEnemies": [],
-      "endPx": 86,
-      "endPy": 711,
+      "endPx": 81,
+      "endPy": 744,
       "error": "",
-      "screenshot": "docs/revamp/playtest/g583-sunken-1-a1-win.png"
+      "screenshot": "docs/revamp/playtest/g584-sunken-1-a2-win.png"
     }
   ],
   "errors": [],

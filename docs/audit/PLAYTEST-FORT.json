@@ -10,94 +10,94 @@
       "weapon": "katana",
       "rooms": [
         {
-          "key": "2,2",
+          "key": "0,0",
           "idx": 0,
           "type": "battle",
           "hpAt": 20,
           "enemiesAt": 2,
-          "startedAt": 1797680884593
+          "startedAt": 1797685745740
         },
         {
-          "key": "1,2",
+          "key": "1,0",
           "idx": 1,
           "type": "shop",
-          "hpAt": 18,
+          "hpAt": 20,
           "enemiesAt": 0,
-          "startedAt": 1797680897965
+          "startedAt": 1797685758790
         },
         {
-          "key": "0,2",
+          "key": "2,0",
           "idx": 2,
           "type": "rest",
           "hpAt": 18,
           "enemiesAt": 0,
-          "startedAt": 1797680907284
+          "startedAt": 1797685766446
         },
         {
-          "key": "0,1",
+          "key": "2,1",
           "idx": 3,
           "type": "treasure",
           "hpAt": 18,
           "enemiesAt": 2,
-          "startedAt": 1797680914142
+          "startedAt": 1797685772989
         },
         {
           "key": "1,1",
           "idx": 4,
           "type": "gate",
-          "hpAt": 16,
+          "hpAt": 12,
           "enemiesAt": 1,
-          "startedAt": 1797680927602
+          "startedAt": 1797685786671
         },
         {
-          "key": "2,1",
+          "key": "0,1",
           "idx": 5,
           "type": "rest",
-          "hpAt": 14,
+          "hpAt": 15,
           "enemiesAt": 0,
-          "startedAt": 1797680944049
+          "startedAt": 1797685797654
         },
         {
-          "key": "2,0",
+          "key": "0,2",
           "idx": 6,
           "type": "boss",
-          "hpAt": 21,
+          "hpAt": 19,
           "enemiesAt": 1,
-          "startedAt": 1797680953071
+          "startedAt": 1797685807663
         }
       ],
-      "startedAt": 1797680884548,
+      "startedAt": 1797685745704,
       "maxRoom": 6,
-      "minHp": 14,
-      "hitsApprox": 4,
+      "minHp": 1,
+      "hitsApprox": 11,
       "talents": [
-        "厚皮",
+        "吸血",
         "狂战",
-        "铁胃"
+        "厚皮"
       ],
       "rest": 1,
       "ended": "win",
       "timeLimitMs": 210000,
-      "endHp": 21,
+      "endHp": 8,
       "endRoom": 6,
-      "endRoomKey": "2,0",
-      "endedAt": 1797680967804,
-      "durationMs": 83256,
-      "kills": 18,
-      "coins": 0,
-      "gems": 3,
+      "endRoomKey": "0,2",
+      "endedAt": 1797685842990,
+      "durationMs": 97286,
+      "kills": 20,
+      "coins": 3,
+      "gems": 4,
       "talentsFinal": [
-        "tough",
+        "vampire",
         "berserk",
-        "ironstomach"
+        "tough"
       ],
       "bossKind": "sam",
       "bossEnd": null,
       "endEnemies": [],
-      "endPx": 371,
-      "endPy": 220,
+      "endPx": 366,
+      "endPy": 690,
       "error": "",
-      "screenshot": "docs/revamp/playtest/g583-fort-1-a1-win.png"
+      "screenshot": "docs/revamp/playtest/g584-fort-1-a1-win.png"
     }
   ],
   "errors": [],

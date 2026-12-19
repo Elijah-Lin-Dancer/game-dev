@@ -895,7 +895,14 @@ async function runStage(page, stageIndex, attempt) {
         // BATCH119 / G5-81：缩壳的河童（shieldCd 3000 → 盾 1500ms，破盾前 0 伤害）先晾着，别把刀砍在盾上。
         // 沉水 1 房实测 20 HP 河童磨了 12.5s，回放里一半的出手打在盾上。
         const shPen = (foe.k === 'kappa' && foe.sh > 0) ? 45 : 0;
-        const score = len * 10 + hpPen + shPen;
+        // BATCH122 / G5-84：贴身冲脸怪（炎魔 / 鱼人 / 蜥蜴 / 独眼）优先处理（近威胁加权）。熔岩实测：炎魔已贴到 19px、
+        // 火灵在 71px，旧打分仍按「路径短」选 71px 的火灵 → 砍完火灵按「刀口退半步」往左退 22px，正好送进炎魔怀里 −5。
+        // 64px 内按距离线性加权（每 px 18 分）。只对「冲脸怪」生效：G5-84 首版对所有怪加权，
+        // 沉水 a1 第 2 间（多只章鱼 / 蝾螈同屏）被打成「谁近打谁」的轮流掉血（3 只全残血、一只没死，78.5s 阵亡），
+        // 竹林宝箱房也从 10.7s 拖到 106.7s —— 集火逻辑（hpPen）不能再被近威胁加权盖掉。
+        const RUSHERS = ['demon', 'fish', 'lizard', 'cyclope'];
+        const nearPen = RUSHERS.includes(foe.k) ? Math.max(0, 64 - Math.hypot(foe.x - s.px, foe.y - s.py)) * 18 : 0;
+        const score = len * 10 + hpPen + shPen - nearPen;
         if (score < bestScore) { bestScore = score; bestLen = len; e = foe; epath = p0; }
       }
       if (!e) e = s.enemies[0];
@@ -933,7 +940,9 @@ async function runStage(page, stageIndex, attempt) {
       }
       // 远程/风筝怪（蜘蛛、骷髅、眼怪等）站在 120+ 距离放弹幕，慢慢追只会被磨死。
       // 距离 70–170 且 Q 就绪时向前疾影冲刺 100px，落地无敌帧正好贴脸，再进入近战循环。
-      if (KITE.includes(e.k) && dist >= 65 && dist <= 220 && s.qready && now - lastQ > 1400) {
+      // BATCH122 / G5-84：炎魔（demon）不在「Q 冲刺贴脸」名单里 —— 它是近身蓄力冲撞怪（380ms 前摇 + 220px/s×240ms，
+      // 熔岩伤害 5），冲进 6–20px 等于把脸送到冲撞线上。熔岩实测两次 −5 都是 Q 冲进炎魔怀里 0.2s 后挨的。
+      if (KITE.includes(e.k) && e.k !== 'demon' && dist >= 65 && dist <= 220 && s.qready && now - lastQ > 1400) {
         await release();
         if (s.facing !== { d: 'right', a: 'left', s: 'down', w: 'up' }[want]) {
           await page.keyboard.down(want); await page.waitForTimeout(30); await page.keyboard.up(want);
@@ -975,7 +984,10 @@ async function runStage(page, stageIndex, attempt) {
         const PRESS = ['octopus', 'flam', 'lantern', 'spirit', 'axolot', 'dragon'];
         // BATCH120 / G5-82：近战怪挨刀后被击退 ~19px，砍完原地等冷却即可（旧写法此时还按 away 再退 0.2s，
         // 下一刀要重走 30–40px 才回刀口；冷却 295ms 的刀被拖成 0.8s/刀）。
+        // BATCH122 / G5-84：炎魔挨刀后立刻退半步（和近战怪一样）：它走 46px/s，砍完站桩等 235ms 冷却会被它
+        // 走到 24px 接触圈里（熔岩实测 −5：DEMON 还在 walk 状态就撞上了，不是冲撞）。
         const hold = PRESS.includes(e.k) ? (dist >= 54 ? want : (canBack ? away : null))
+          : e.k === 'demon' ? (canBack ? away : null)
           : KITE.includes(e.k) ? (dist < 46 && canBack ? away : null) : null;
         if (held !== hold) { await release(); if (hold) await page.keyboard.down(hold); held = hold; }
         // 睡到刀冷却到点前 ~60ms 醒来：醒来后循环顶 state() 的往返正好补上余量，下一刀卡着冷却打。
@@ -984,7 +996,7 @@ async function runStage(page, stageIndex, attempt) {
       // 攻击冷却中且贴脸：近战小怪退半步避免站桩吃碰撞；风筝怪停在 44–58 的刀口环带里，
       // 太近退半步、太远（怪在后退）贴回去，正好卡在攻击距离内。
       if (dist < 46) {
-        const hold = KITE.includes(e.k) ? (dist < 44 && canBack ? away : dist > 52 ? want : null) : (canBack ? away : null);
+        const hold = e.k === 'demon' ? (canBack ? away : null) : KITE.includes(e.k) ? (dist < 44 && canBack ? away : dist > 52 ? want : null) : (canBack ? away : null);
         if (held !== hold) { await release(); if (hold) await page.keyboard.down(hold); held = hold; }
         await sleepWatch(120); continue;
       }
