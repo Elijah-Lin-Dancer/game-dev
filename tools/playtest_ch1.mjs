@@ -740,8 +740,11 @@ async function runStage(page, stageIndex, attempt) {
       // BATCH119 / G5-81：先判断「是否真在这条冲刺线的走廊里」。鱼人只飞 208×0.26≈54px，
       // 原来 190px 内有鱼人前摇就立刻停手横跳 —— 前摇 320ms、冷却 1350ms，等于每 1.6s 被白骗一次走位。
       // 走廊：垂直偏离 < 30px（命中半径 24 + 余量）、在前方（沿轴投影 > −12）、且在射程内。
+      // 注意 ux/uy 是「玩家→怪」的单位向量（ddx = 怪 − 玩家），沿冲刺方向（怪→玩家）的投影必须取反号；
+      // 初版写成 (玩家−怪)·u 恒为 −dist，走廊条件 alongP > −12 只在 12px 内成立 —— 等于把 12px 外的前摇全过滤掉，
+      // 实测熔岩炎魔 73px 前摇时机器人纹丝不动，被 220px/s 的冲撞连撞三次（−5×3）。
       const rdx = s.px - dashThreat.x, rdy = s.py - dashThreat.y;
-      const alongP = rdx * ux + rdy * uy, perpP = Math.abs(ux * rdy - uy * rdx);
+      const alongP = -(rdx * ux + rdy * uy), perpP = Math.abs(ux * rdy - uy * rdx);
       const DASH_REACH = { fish: 56, lizard: 58, cyclope: 70, demon: 56 }[dashThreat.k] || 60;
       const inLane = perpP < 30 && alongP > -12 && alongP < DASH_REACH + 30;
       if (inLane) {

@@ -1,0 +1,99 @@
+{
+  "chapter": "bamboo",
+  "stages": [
+    {
+      "stage": "bamboo:1",
+      "stageIndex": 1,
+      "attempt": 1,
+      "startHp": 20,
+      "maxHp": 20,
+      "weapon": "katana",
+      "rooms": [
+        {
+          "key": "0,0",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 20,
+          "enemiesAt": 3,
+          "startedAt": 1797675321245
+        },
+        {
+          "key": "1,0",
+          "idx": 1,
+          "type": "treasure",
+          "hpAt": 20,
+          "enemiesAt": 2,
+          "startedAt": 1797675333828
+        },
+        {
+          "key": "2,0",
+          "idx": 2,
+          "type": "shrine",
+          "hpAt": 20,
+          "enemiesAt": 0,
+          "startedAt": 1797675346321
+        },
+        {
+          "key": "2,1",
+          "idx": 3,
+          "type": "shop",
+          "hpAt": 20,
+          "enemiesAt": 0,
+          "startedAt": 1797675352301
+        },
+        {
+          "key": "1,1",
+          "idx": 4,
+          "type": "rest",
+          "hpAt": 17,
+          "enemiesAt": 0,
+          "startedAt": 1797675360852
+        },
+        {
+          "key": "0,1",
+          "idx": 5,
+          "type": "boss",
+          "hpAt": 17,
+          "enemiesAt": 1,
+          "startedAt": 1797675366338
+        }
+      ],
+      "startedAt": 1797675321198,
+      "maxRoom": 5,
+      "minHp": 17,
+      "hitsApprox": 1,
+      "talents": [
+        "铁胃",
+        "狂战"
+      ],
+      "rest": 0,
+      "ended": "win",
+      "shopTry": {
+        "2,1": 1
+      },
+      "endHp": 17,
+      "endRoom": 5,
+      "endRoomKey": "0,1",
+      "endedAt": 1797675378430,
+      "durationMs": 57232,
+      "kills": 6,
+      "coins": 0,
+      "gems": 4,
+      "talentsFinal": [
+        "ironstomach",
+        "berserk"
+      ],
+      "bossKind": "frog",
+      "bossEnd": null,
+      "endEnemies": [],
+      "endPx": 699,
+      "endPy": 529,
+      "error": "",
+      "screenshot": "docs/revamp/playtest/g581fbamboo-1-a1-win.png"
+    }
+  ],
+  "errors": [],
+  "mode": "real-keyboard-input",
+  "notes": "Real movement / attack / doors / talent panel; no __dbg.next or __dbg.win.",
+  "passed": true
+}
