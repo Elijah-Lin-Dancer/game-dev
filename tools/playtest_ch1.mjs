@@ -305,6 +305,10 @@ async function runStage(page, stageIndex, attempt) {
   let lastPosAt = Date.now(), lastPosX = start.px, lastPosY = start.py;
   let dashMemo = null;
   let restBlocked = '';
+  // BATCH120 / G5-82：拾取卡死保护。落点踩在墙里 / 棚子里的掉落（baseX/baseY 落在挡路格）会让机器人
+  // 一直朝它走、原地磨 5–13s（沉水精英房清完 120.0s → 出房 133.7s，其中 7s 钉在 (700,550) 附近）。
+  // 同一个落点连续追 > 2.2s 就记进 dropSkip，本房不再理它（换房清空）。
+  let dropSkip = new Set(), dropTry = { key: '', t: 0 }, dropRoom = '';
   const t0 = Date.now();
   // BATCH119 / G5-81：held 由单键改为「当前按下的键串」（'a' / 'as' / 'dw'…），用来走斜线。
   // 单键时键串就是那个字母，旧分支里的 `held !== 'a'` 一类比较仍然成立。
@@ -423,23 +427,32 @@ async function runStage(page, stageIndex, attempt) {
     // 原来砍完一刀 waitForTimeout(230) 把整个前摇睡过去，醒来只剩 ~90ms，横向只挪 8px 必被撞中
     // （沉水 a1/a2/a3 的 HIT 里鱼人冲刺占一半以上：4 点×3 次）。
     // 现在按 70ms 切片，中途发现谁开始前摇/冲撞就提前返回，立刻回到主循环进 dashThreat 分支。
+    // BATCH120 / G5-82：切片读状态改用轻量 evaluate（只读 foes / shots / dead / won / 坐标），
+    // 不再每片都调完整 state()（那个每拍还要把整张墙格表 walls 序列化过来，单次 ~90–140ms）。
+    // 旧写法一次 sleepWatch(230) 实耗 ~390ms，加上循环顶 state()，一刀到下一刀要 ~0.8s（忍者刀冷却 280ms 的 35% 利用率）。
     const sleepWatch = async (ms) => {
       const end = Date.now() + ms;
       do {
         await page.waitForTimeout(Math.min(70, Math.max(1, end - Date.now())));
         if (Date.now() >= end) break;
-        const m = await state(page);
-        if (m.dead || m.won) break;
-        if (m.enemies.some((e) => (e.k === 'cyclope' || e.k === 'lizard' || e.k === 'demon' || e.k === 'fish')
-          && (e.ph === 'windup' || e.ph === 'dash' || e.ph === 'charge'))) break;
-        // 弹体也盯：等 230ms 的跟随里若有一颗弹将在 0.45s 内擦中（最近接近 < 34px），提前醒来去躲。
-        const shotSoon = (m.shots || []).some((sh) => {
-          const rx = m.px - sh.x, ry = m.py - sh.y, vv = sh.vx * sh.vx + sh.vy * sh.vy || 1;
-          const tt = (rx * sh.vx + ry * sh.vy) / vv;
-          if (tt < 0 || tt > 0.45) return false;
-          return Math.hypot(rx - sh.vx * tt, ry - sh.vy * tt) < 34;
+        const w = await page.evaluate(() => {
+          const p = window.__playScene, st = window.__state, d = window.__dbg;
+          if (p.dead || p.won) return 1;
+          const foes = d && d.foes ? d.foes() : [];
+          for (const e of foes) {
+            if (e.hp > 0 && (e.k === 'cyclope' || e.k === 'lizard' || e.k === 'demon' || e.k === 'fish')
+              && (e.ph === 'windup' || e.ph === 'dash' || e.ph === 'charge')) return 1;
+          }
+          const rx0 = st.px, ry0 = st.py;
+          for (const sh of p.shots || []) {
+            const rx = rx0 - sh.spr.x, ry = ry0 - sh.spr.y, vv = sh.vx * sh.vx + sh.vy * sh.vy || 1;
+            const tt = (rx * sh.vx + ry * sh.vy) / vv;
+            if (tt < 0 || tt > 0.45) continue;
+            if (Math.hypot(rx - sh.vx * tt, ry - sh.vy * tt) < 34) return 1;
+          }
+          return 0;
         });
-        if (shotSoon) break;
+        if (w) break;
       } while (Date.now() < end);
     };
     // 先看迎面弹体：骷髅弹会转向，不能只在 36px 处做一次垂直位移；
@@ -948,10 +961,13 @@ async function runStage(page, stageIndex, attempt) {
         // 沉水 141s 打一只 15HP 蝾螈要 5.6s）。对这些怪改成「砍完顺着刀势跟半步」：等待期间按住 want 追回击退距离，
         // 下一刀能卡着冷却到点就打。近战怪仍退半步防接触；炎魔不进名单（会蓄力冲撞，不主动贴近）。
         const PRESS = ['octopus', 'flam', 'lantern', 'spirit', 'axolot', 'dragon'];
+        // BATCH120 / G5-82：近战怪挨刀后被击退 ~19px，砍完原地等冷却即可（旧写法此时还按 away 再退 0.2s，
+        // 下一刀要重走 30–40px 才回刀口；冷却 295ms 的刀被拖成 0.8s/刀）。
         const hold = PRESS.includes(e.k) ? (dist >= 54 ? want : (canBack ? away : null))
-          : KITE.includes(e.k) ? (dist < 46 && canBack ? away : null) : (canBack ? away : null);
+          : KITE.includes(e.k) ? (dist < 46 && canBack ? away : null) : null;
         if (held !== hold) { await release(); if (hold) await page.keyboard.down(hold); held = hold; }
-        await sleepWatch(230); continue;
+        // 睡到刀冷却到点前 ~60ms 醒来：醒来后循环顶 state() 的往返正好补上余量，下一刀卡着冷却打。
+        await sleepWatch(Math.max(120, atkGate - 60)); continue;
       }
       // 攻击冷却中且贴脸：近战小怪退半步避免站桩吃碰撞；风筝怪停在 44–58 的刀口环带里，
       // 太近退半步、太远（怪在后退）贴回去，正好卡在攻击距离内。
@@ -978,11 +994,15 @@ async function runStage(page, stageIndex, attempt) {
     } else {
       // 清房后先捡掉落（金币/心/宝石/强化），再考虑篝火和门。只靠走近拾取，不按任何作弊键。
       // 武器掉落会原地互换，先跳过；本轮只收金币 / 心 / 强化 / 钥匙。
-      const drop = (s.drops || []).find((x) => x.k !== 'weapon');
+      if (dropRoom !== s.roomKey) { dropRoom = s.roomKey; dropSkip = new Set(); dropTry = { key: '', t: 0 }; }
+      const drop = (s.drops || []).find((x) => x.k !== 'weapon' && !dropSkip.has(x.k + '@' + Math.round(x.x / 8) + ',' + Math.round(x.y / 8)));
       if (drop) {
-        const [sx, sy] = tileOf(s.px, s.py), [gx, gy] = tileOf(drop.x, drop.y);
+        const dkey = drop.k + '@' + Math.round(drop.x / 8) + ',' + Math.round(drop.y / 8);
         const dist = Math.hypot(drop.x - s.px, drop.y - s.py);
         if (dist > 18) {
+          if (dropTry.key !== dkey) dropTry = { key: dkey, t: now };
+          else if (now - dropTry.t > 2200) { dropSkip.add(dkey); dropTry = { key: '', t: 0 }; continue; }
+          const [sx, sy] = tileOf(s.px, s.py), [gx, gy] = tileOf(drop.x, drop.y);
           const path = pathNear(new Set(solidOf(s)), sx, sy, gx, gy);
           // BATCH119 / G5-81：捡掉落也改直走（八方向 96px/s）；清房后 4–6 枚掉落 + 走到门，
           // 旧 stepKey 的格子对齐让每次换房要多花 3–6s。
@@ -994,7 +1014,8 @@ async function runStage(page, stageIndex, attempt) {
         }
       }
       // 商店：先走到摊主前按 E 打开价目面板（每间只试一次），再由上面的面板分支决定买不买。
-      if (s.roomType === 'shop' && !s.enemies.length) {
+      // BATCH120 / G5-82：金币 < 4（回血价）时不去摊主面前按 E —— 打开了也买不起，白跑一个来回。
+      if (s.roomType === 'shop' && !s.enemies.length && s.coins >= 4) {
         const vendor = (s.props || []).find((x) => x.k === 'npc' && !/Customer$/i.test(String(x.t || '')));
         rec.shopTry = rec.shopTry || {};
         if (vendor && !rec.shopTry[s.roomKey]) {
@@ -1007,10 +1028,10 @@ async function runStage(page, stageIndex, attempt) {
             continue;
           }
           const path = pathNear(new Set(solidOf(s)), ...tileOf(s.px, s.py), ...tileOf(vendor.x, vendor.y + 30));
-          const moveWant = stepKey(s, path) || keyFor(vendor.x - s.px, vendor.y + 30 - s.py);
+          const moveWant = steerKeys(s, vendor.x - s.px, vendor.y + 30 - s.py, new Set(solidOf(s))) || stepKey(s, path) || keyFor(vendor.x - s.px, vendor.y + 30 - s.py);
           if (await travelDash(moveWant, dist)) continue;
-          if (moveWant !== held) { await release(); await page.keyboard.down(moveWant); held = moveWant; }
-          await page.waitForTimeout(120);
+          await holdKeys(moveWant);
+          await page.waitForTimeout(100);
           continue;
         }
       }
@@ -1032,10 +1053,10 @@ async function runStage(page, stageIndex, attempt) {
           continue;
         }
         const path = pathNear(new Set(solidOf(s)), sx, sy, gx, gy);
-        const moveWant = stepKey(s, path) || keyFor(rest.x - s.px, rest.y - s.py);
+        const moveWant = steerKeys(s, rest.x - s.px, rest.y - s.py, new Set(solidOf(s))) || stepKey(s, path) || keyFor(rest.x - s.px, rest.y - s.py);
         if (await travelDash(moveWant, dist)) continue;
-        if (moveWant !== held) { await release(); await page.keyboard.down(moveWant); held = moveWant; }
-        await page.waitForTimeout(120);
+        await holdKeys(moveWant);
+        await page.waitForTimeout(100);
         continue;
       }
       // 机关房：清完守卫后必须走到石像按 E 拉机关，否则门不开、机器人会在原地耗到超时。
@@ -1050,10 +1071,10 @@ async function runStage(page, stageIndex, attempt) {
           continue;
         }
         const path = pathNear(new Set(solidOf(s)), sx, sy, gx, gy);
-        const moveWant = stepKey(s, path) || keyFor(gate.x - s.px, gate.y - s.py);
+        const moveWant = steerKeys(s, gate.x - s.px, gate.y - s.py, new Set(solidOf(s))) || stepKey(s, path) || keyFor(gate.x - s.px, gate.y - s.py);
         if (await travelDash(moveWant, dist)) continue;
-        if (moveWant !== held) { await release(); await page.keyboard.down(moveWant); held = moveWant; }
-        await page.waitForTimeout(120);
+        await holdKeys(moveWant);
+        await page.waitForTimeout(100);
         continue;
       }
       // 清房后只走能通向更高 idx 的门；避免在两间房之间来回触发天赋。只走门中心，不调用 tryExit。

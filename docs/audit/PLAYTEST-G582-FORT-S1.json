@@ -1,0 +1,106 @@
+{
+  "chapter": "fort",
+  "stages": [
+    {
+      "stage": "fort:1",
+      "stageIndex": 1,
+      "attempt": 1,
+      "startHp": 20,
+      "maxHp": 20,
+      "weapon": "katana",
+      "rooms": [
+        {
+          "key": "0,2",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 20,
+          "enemiesAt": 2,
+          "startedAt": 1797677106252
+        },
+        {
+          "key": "1,2",
+          "idx": 1,
+          "type": "shop",
+          "hpAt": 18,
+          "enemiesAt": 0,
+          "startedAt": 1797677120192
+        },
+        {
+          "key": "2,2",
+          "idx": 2,
+          "type": "rest",
+          "hpAt": 18,
+          "enemiesAt": 0,
+          "startedAt": 1797677129198
+        },
+        {
+          "key": "2,1",
+          "idx": 3,
+          "type": "treasure",
+          "hpAt": 18,
+          "enemiesAt": 2,
+          "startedAt": 1797677136426
+        },
+        {
+          "key": "1,1",
+          "idx": 4,
+          "type": "gate",
+          "hpAt": 13,
+          "enemiesAt": 1,
+          "startedAt": 1797677163619
+        },
+        {
+          "key": "0,1",
+          "idx": 5,
+          "type": "rest",
+          "hpAt": 8,
+          "enemiesAt": 0,
+          "startedAt": 1797677177931
+        },
+        {
+          "key": "0,0",
+          "idx": 6,
+          "type": "boss",
+          "hpAt": 17,
+          "enemiesAt": 1,
+          "startedAt": 1797677187165
+        }
+      ],
+      "startedAt": 1797677106208,
+      "maxRoom": 6,
+      "minHp": 6,
+      "hitsApprox": 10,
+      "talents": [
+        "厚皮",
+        "铁胃",
+        "吸血"
+      ],
+      "rest": 1,
+      "ended": "win",
+      "endHp": 11,
+      "endRoom": 6,
+      "endRoomKey": "0,0",
+      "endedAt": 1797677207230,
+      "durationMs": 101022,
+      "kills": 17,
+      "coins": 2,
+      "gems": 3,
+      "talentsFinal": [
+        "tough",
+        "ironstomach",
+        "vampire"
+      ],
+      "bossKind": "sam",
+      "bossEnd": null,
+      "endEnemies": [],
+      "endPx": 365,
+      "endPy": 186,
+      "error": "",
+      "screenshot": "docs/revamp/playtest/g582f-fort-1-a1-win.png"
+    }
+  ],
+  "errors": [],
+  "mode": "real-keyboard-input",
+  "notes": "Real movement / attack / doors / talent panel; no __dbg.next or __dbg.win.",
+  "passed": true
+}

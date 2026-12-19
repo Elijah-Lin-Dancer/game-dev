@@ -15,31 +15,31 @@
           "type": "battle",
           "hpAt": 20,
           "enemiesAt": 3,
-          "startedAt": 1797675321245
+          "startedAt": 1797677038514
         },
         {
           "key": "1,0",
           "idx": 1,
           "type": "treasure",
-          "hpAt": 20,
+          "hpAt": 18,
           "enemiesAt": 2,
-          "startedAt": 1797675333828
+          "startedAt": 1797677053052
         },
         {
           "key": "2,0",
           "idx": 2,
           "type": "shrine",
-          "hpAt": 20,
+          "hpAt": 17,
           "enemiesAt": 0,
-          "startedAt": 1797675346321
+          "startedAt": 1797677064417
         },
         {
           "key": "2,1",
           "idx": 3,
           "type": "shop",
-          "hpAt": 20,
+          "hpAt": 17,
           "enemiesAt": 0,
-          "startedAt": 1797675352301
+          "startedAt": 1797677070241
         },
         {
           "key": "1,1",
@@ -47,7 +47,7 @@
           "type": "rest",
           "hpAt": 17,
           "enemiesAt": 0,
-          "startedAt": 1797675360852
+          "startedAt": 1797677077131
         },
         {
           "key": "0,1",
@@ -55,41 +55,38 @@
           "type": "boss",
           "hpAt": 17,
           "enemiesAt": 1,
-          "startedAt": 1797675366338
+          "startedAt": 1797677083162
         }
       ],
-      "startedAt": 1797675321198,
+      "startedAt": 1797677038485,
       "maxRoom": 5,
       "minHp": 17,
-      "hitsApprox": 1,
+      "hitsApprox": 2,
       "talents": [
-        "铁胃",
-        "狂战"
+        "狂战",
+        "厚皮"
       ],
       "rest": 0,
       "ended": "win",
-      "shopTry": {
-        "2,1": 1
-      },
-      "endHp": 17,
+      "endHp": 21,
       "endRoom": 5,
       "endRoomKey": "0,1",
-      "endedAt": 1797675378430,
-      "durationMs": 57232,
+      "endedAt": 1797677093538,
+      "durationMs": 55053,
       "kills": 6,
-      "coins": 0,
-      "gems": 4,
+      "coins": 1,
+      "gems": 3,
       "talentsFinal": [
-        "ironstomach",
-        "berserk"
+        "berserk",
+        "tough"
       ],
       "bossKind": "frog",
       "bossEnd": null,
       "endEnemies": [],
-      "endPx": 699,
-      "endPy": 529,
+      "endPx": 566,
+      "endPy": 505,
       "error": "",
-      "screenshot": "docs/revamp/playtest/g581fbamboo-1-a1-win.png"
+      "screenshot": "docs/revamp/playtest/g582f-bamboo-1-a1-win.png"
     }
   ],
   "errors": [],
