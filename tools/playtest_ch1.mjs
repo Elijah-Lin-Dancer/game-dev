@@ -39,17 +39,28 @@ if (process.argv.includes('--selftest')) {
   process.exit(bad ? 1 : 0);
 }
 
-const STAGE_TIMEOUT = Number(opt('stageTime', 150000));
+// BATCH121 / G5-83：单次尝试的时限改为「按该关房间数给预算」——每间房 30s（房间数读 web/data/chapters.json 的 rooms[stage-1]），
+// 最低 120s；仍可用 --stageTime=<ms> 显式覆盖（固定值）。旧口径「150s 一刀切」是防挂死护栏被当成了难度判据：
+// 章节越靠后房间越多（竹林 6 / 旧堡 7 / 沙海 8 / 沉水 8 / 熔岩 10），固定 150s 会把「房间多」误判成「卡住」。
+const STAGE_TIME_OPT = opt('stageTime', '');
+const ROOM_BUDGET_MS = Number(opt('roomBudget', 30000)) || 30000;
+let CHAPTER_ROOMS = [];
+function stageBudgetMs(stageIndex) {
+  if (STAGE_TIME_OPT !== '') return Number(STAGE_TIME_OPT);
+  const n = CHAPTER_ROOMS[Math.min(Math.max(stageIndex, 1), CHAPTER_ROOMS.length) - 1] || 5;
+  return Math.max(120000, n * ROOM_BUDGET_MS);
+}
 const MAX_ATTEMPTS = Math.max(1, Math.min(5, Number(opt('attempts', 3)) || 3));
 const SEED = Math.max(0, Number(opt('seed', 0)) || 0);
 const TAG = opt('tag', CHAPTER === 'bamboo' ? 'ch1' : CHAPTER);
 const OUT_NAME = CHAPTER === 'bamboo' ? 'PLAYTEST-CH1' : `PLAYTEST-${CHAPTER.toUpperCase()}`;
-const out = { chapter: CHAPTER, stages: [], errors: [], mode: 'real-keyboard-input', notes: 'Real movement / attack / doors / talent panel; no __dbg.next or __dbg.win.' };
+const out = { chapter: CHAPTER, stages: [], errors: [], mode: 'real-keyboard-input', notes: 'Real movement / attack / doors / talent panel; no __dbg.next or __dbg.win.', timeoutRule: 'rooms×roomBudget (default 30000ms, min 120000ms); --stageTime overrides' };
 if (SEED) out.seed = SEED;
 
 // 测第二章起：预置前序章节通关星级，模拟玩家已完成第一章；不跳过目标章节自身解锁。
 const CHAPTERS = JSON.parse(readFileSync(join(ROOT, 'web/data/chapters.json'), 'utf8')).chapters || [];
 const CI = CHAPTERS.findIndex((c) => c.id === CHAPTER);
+if (CI >= 0 && Array.isArray(CHAPTERS[CI].rooms)) CHAPTER_ROOMS = CHAPTERS[CI].rooms;
 const seedStars = {};
 if (CI >= 0) {
   // 前序章节全通；目标章节只补 START 之前的关卡，当前关仍要真实打。
@@ -299,7 +310,8 @@ async function runStage(page, stageIndex, attempt) {
     await page.waitForTimeout(180);
   }
   const start = await state(page);
-  const rec = { stage: start.stageKey, stageIndex, attempt, startHp: start.hp, maxHp: start.maxHp, weapon: start.weapon, rooms: [], startedAt: Date.now(), maxRoom: 0, minHp: start.hp, hitsApprox: 0, talents: [], rest: 0, ended: '' };
+  const budgetMs = stageBudgetMs(stageIndex);
+  const rec = { stage: start.stageKey, stageIndex, attempt, startHp: start.hp, maxHp: start.maxHp, weapon: start.weapon, rooms: [], startedAt: Date.now(), maxRoom: 0, minHp: start.hp, hitsApprox: 0, talents: [], rest: 0, ended: '', timeLimitMs: budgetMs };
   const rooms = new Map();
   let lastRoom = null, held = null, lastAtk = 0, lastQ = 0, lastSnapAt = 0, lastHp = start.hp, lastTraceAt = 0;
   let lastPosAt = Date.now(), lastPosX = start.px, lastPosY = start.py;
@@ -320,7 +332,7 @@ async function runStage(page, stageIndex, attempt) {
     for (const k of w) if (!(held || '').includes(k)) await page.keyboard.down(k);
     held = w || null;
   };
-  while (Date.now() - t0 < STAGE_TIMEOUT) {
+  while (Date.now() - t0 < budgetMs) {
     const s = await state(page);
     // BATCH116 / G5-78：每 250ms 留一个采样环（只在死亡时保留），用来定位「怎么死的」。
     if (Date.now() - (rec.__t || 0) > 250) {

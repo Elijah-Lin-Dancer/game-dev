@@ -10,848 +10,107 @@
       "weapon": "katana",
       "rooms": [
         {
-          "key": "0,2",
+          "key": "2,2",
           "idx": 0,
           "type": "battle",
           "hpAt": 20,
           "enemiesAt": 4,
-          "startedAt": 1797673118417
+          "startedAt": 1797680983385
         },
         {
           "key": "1,2",
           "idx": 1,
           "type": "battle",
-          "hpAt": 18,
-          "enemiesAt": 5,
-          "startedAt": 1797673145792
-        }
-      ],
-      "startedAt": 1797673118373,
-      "maxRoom": 1,
-      "minHp": 0,
-      "hitsApprox": 8,
-      "talents": [
-        "狂战"
-      ],
-      "rest": 0,
-      "ended": "dead",
-      "trace": [
-        {
-          "t": 16318,
-          "hp": 18,
-          "x": 376,
-          "y": 282,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 16592,
-          "hp": 18,
-          "x": 376,
-          "y": 283,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 16865,
-          "hp": 18,
-          "x": 379,
-          "y": 281,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 17411,
-          "hp": 18,
-          "x": 474,
-          "y": 280,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 17723,
-          "hp": 18,
-          "x": 495,
-          "y": 297,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 18051,
-          "hp": 18,
-          "x": 517,
-          "y": 319,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 18454,
-          "hp": 18,
-          "x": 528,
-          "y": 346,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 19014,
-          "hp": 18,
-          "x": 522,
-          "y": 351,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 19731,
-          "hp": 18,
-          "x": 527,
-          "y": 351,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 20035,
-          "hp": 18,
-          "x": 551,
-          "y": 351,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 20621,
-          "hp": 18,
-          "x": 549,
-          "y": 351,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 20912,
-          "hp": 18,
-          "x": 565,
-          "y": 351,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 21436,
-          "hp": 18,
-          "x": 569,
-          "y": 351,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 21766,
-          "hp": 18,
-          "x": 588,
-          "y": 351,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 22329,
-          "hp": 18,
-          "x": 588,
-          "y": 351,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 22622,
-          "hp": 18,
-          "x": 606,
-          "y": 351,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 22892,
-          "hp": 18,
-          "x": 625,
-          "y": 351,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 23496,
-          "hp": 18,
-          "x": 624,
-          "y": 351,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 23792,
-          "hp": 18,
-          "x": 629,
-          "y": 351,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 1
-        },
-        {
-          "t": 24338,
-          "hp": 18,
-          "x": 632,
-          "y": 351,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 0
-        },
-        {
-          "t": 24726,
-          "hp": 18,
-          "x": 655,
-          "y": 340,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 0
-        },
-        {
-          "t": 25517,
-          "hp": 18,
-          "x": 658,
-          "y": 340,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 0
-        },
-        {
-          "t": 25792,
-          "hp": 18,
-          "x": 681,
-          "y": 340,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 0
-        },
-        {
-          "t": 26050,
-          "hp": 18,
-          "x": 706,
-          "y": 340,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 0
-        },
-        {
-          "t": 26363,
-          "hp": 18,
-          "x": 710,
-          "y": 364,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 0
-        },
-        {
-          "t": 26713,
-          "hp": 18,
-          "x": 710,
-          "y": 397,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 0
-        },
-        {
-          "t": 26973,
-          "hp": 18,
-          "x": 718,
-          "y": 420,
-          "r": 0,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 0
-        },
-        {
-          "t": 27416,
-          "hp": 18,
-          "x": 80,
-          "y": 416,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 27700,
-          "hp": 18,
-          "x": 185,
-          "y": 416,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 28290,
-          "hp": 17,
-          "x": 185,
-          "y": 416,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 28567,
-          "hp": 17,
-          "x": 185,
-          "y": 435,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 28916,
-          "hp": 17,
-          "x": 185,
-          "y": 469,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 29463,
-          "hp": 17,
-          "x": 185,
-          "y": 473,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 29794,
-          "hp": 17,
-          "x": 185,
-          "y": 496,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 30212,
-          "hp": 17,
-          "x": 185,
-          "y": 485,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 31062,
-          "hp": 17,
-          "x": 185,
-          "y": 493,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 31375,
-          "hp": 17,
-          "x": 185,
-          "y": 509,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 31688,
-          "hp": 17,
-          "x": 185,
-          "y": 518,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 32399,
-          "hp": 17,
-          "x": 165,
-          "y": 519,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 32767,
-          "hp": 17,
-          "x": 151,
-          "y": 526,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 33080,
-          "hp": 17,
-          "x": 151,
-          "y": 527,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 33518,
-          "hp": 17,
-          "x": 134,
-          "y": 510,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 33965,
-          "hp": 14,
-          "x": 131,
-          "y": 513,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 34297,
-          "hp": 14,
-          "x": 140,
-          "y": 507,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 34813,
-          "hp": 11,
-          "x": 145,
-          "y": 488,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 35123,
-          "hp": 11,
-          "x": 147,
-          "y": 500,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 35390,
-          "hp": 8,
-          "x": 147,
-          "y": 518,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 36098,
-          "hp": 8,
-          "x": 140,
-          "y": 488,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 36478,
-          "hp": 8,
-          "x": 54,
-          "y": 480,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 36783,
-          "hp": 8,
-          "x": 75,
-          "y": 497,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 37122,
-          "hp": 8,
-          "x": 98,
-          "y": 520,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 37472,
-          "hp": 5,
-          "x": 109,
-          "y": 541,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 38097,
-          "hp": 5,
-          "x": 97,
-          "y": 528,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 38387,
-          "hp": 2,
-          "x": 106,
-          "y": 536,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 39139,
-          "hp": 2,
-          "x": 81,
-          "y": 521,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 39739,
-          "hp": 2,
-          "x": 71,
-          "y": 520,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 40271,
-          "hp": 2,
-          "x": 64,
-          "y": 520,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 40627,
-          "hp": 2,
-          "x": 84,
-          "y": 528,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 5
-        },
-        {
-          "t": 41187,
-          "hp": 2,
-          "x": 95,
-          "y": 536,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 4
-        },
-        {
-          "t": 41797,
-          "hp": 0,
-          "x": 72,
-          "y": 553,
-          "r": 1,
-          "rt": "battle",
-          "hz": "",
-          "sh": 0,
-          "en": 4
-        }
-      ],
-      "endHp": 0,
-      "endRoom": 1,
-      "endRoomKey": "1,2",
-      "endedAt": 1797673160262,
-      "durationMs": 41889,
-      "kills": 5,
-      "coins": 0,
-      "gems": 0,
-      "talentsFinal": [
-        "berserk"
-      ],
-      "bossKind": "",
-      "bossEnd": null,
-      "endEnemies": [
-        {
-          "k": "reptile",
-          "x": 139,
-          "y": 552,
-          "hp": 2
-        },
-        {
-          "k": "mouse",
-          "x": 598,
-          "y": 159,
-          "hp": 7
-        },
-        {
-          "k": "lizard",
-          "x": 89,
-          "y": 526,
-          "hp": 4
-        },
-        {
-          "k": "reptile",
-          "x": 179,
-          "y": 533,
-          "hp": 2
-        }
-      ],
-      "endPx": 70,
-      "endPy": 556,
-      "error": "",
-      "screenshot": "docs/revamp/playtest/g581fdesert-1-a1-dead.png"
-    },
-    {
-      "stage": "desert:1",
-      "stageIndex": 1,
-      "attempt": 2,
-      "startHp": 20,
-      "maxHp": 20,
-      "weapon": "katana",
-      "rooms": [
-        {
-          "key": "0,0",
-          "idx": 0,
-          "type": "battle",
-          "hpAt": 20,
-          "enemiesAt": 5,
-          "startedAt": 1797673162284
-        },
-        {
-          "key": "1,0",
-          "idx": 1,
-          "type": "battle",
-          "hpAt": 18,
+          "hpAt": 12,
           "enemiesAt": 6,
-          "startedAt": 1797673201303
+          "startedAt": 1797681003313
         },
         {
-          "key": "2,0",
+          "key": "0,2",
           "idx": 2,
           "type": "treasure",
-          "hpAt": 15,
+          "hpAt": 14,
           "enemiesAt": 2,
-          "startedAt": 1797673230569
+          "startedAt": 1797681028560
         },
         {
-          "key": "2,1",
+          "key": "0,1",
           "idx": 3,
           "type": "rest",
-          "hpAt": 15,
+          "hpAt": 18,
           "enemiesAt": 0,
-          "startedAt": 1797673252625
+          "startedAt": 1797681039868
         },
         {
           "key": "1,1",
           "idx": 4,
           "type": "elite",
-          "hpAt": 15,
+          "hpAt": 18,
           "enemiesAt": 3,
-          "startedAt": 1797673260439
+          "startedAt": 1797681047184
         },
         {
-          "key": "0,1",
+          "key": "2,1",
           "idx": 5,
           "type": "shrine",
-          "hpAt": 19,
+          "hpAt": 18,
           "enemiesAt": 0,
-          "startedAt": 1797673282049
+          "startedAt": 1797681074695
         },
         {
-          "key": "0,2",
+          "key": "2,0",
           "idx": 6,
           "type": "shop",
-          "hpAt": 19,
+          "hpAt": 15,
           "enemiesAt": 0,
-          "startedAt": 1797673290346
+          "startedAt": 1797681082885
         },
         {
-          "key": "1,2",
+          "key": "1,0",
           "idx": 7,
           "type": "boss",
-          "hpAt": 19,
+          "hpAt": 15,
           "enemiesAt": 1,
-          "startedAt": 1797673301725
+          "startedAt": 1797681089250
         }
       ],
-      "startedAt": 1797673162245,
+      "startedAt": 1797680983339,
       "maxRoom": 7,
-      "minHp": 15,
-      "hitsApprox": 3,
+      "minHp": 9,
+      "hitsApprox": 9,
       "talents": [
-        "狂战",
-        "厚皮",
-        "稳手"
+        "吸血",
+        "铁胃",
+        "狂战"
       ],
       "rest": 0,
       "ended": "win",
-      "shopTry": {
-        "0,2": 1
-      },
-      "endHp": 21,
+      "timeLimitMs": 240000,
+      "endHp": 15,
       "endRoom": 7,
-      "endRoomKey": "1,2",
-      "endedAt": 1797673311567,
-      "durationMs": 149322,
-      "kills": 17,
-      "coins": 2,
+      "endRoomKey": "1,0",
+      "endedAt": 1797681100040,
+      "durationMs": 116701,
+      "kills": 18,
+      "coins": 1,
       "gems": 3,
       "talentsFinal": [
-        "berserk",
-        "tough",
-        "steady"
+        "vampire",
+        "ironstomach",
+        "berserk"
       ],
       "bossKind": "tengu",
       "bossEnd": null,
       "endEnemies": [],
-      "endPx": 312,
-      "endPy": 471,
+      "endPx": 487,
+      "endPy": 649,
       "error": "",
-      "screenshot": "docs/revamp/playtest/g581fdesert-1-a2-win.png"
+      "screenshot": "docs/revamp/playtest/g583-desert-1-a1-win.png"
     }
   ],
   "errors": [],
   "mode": "real-keyboard-input",
   "notes": "Real movement / attack / doors / talent panel; no __dbg.next or __dbg.win.",
+  "timeoutRule": "rooms×roomBudget (default 30000ms, min 120000ms); --stageTime overrides",
   "passed": true
 }

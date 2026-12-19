@@ -1,0 +1,116 @@
+{
+  "chapter": "sunken",
+  "stages": [
+    {
+      "stage": "sunken:1",
+      "stageIndex": 1,
+      "attempt": 1,
+      "startHp": 20,
+      "maxHp": 20,
+      "weapon": "katana",
+      "rooms": [
+        {
+          "key": "0,0",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 20,
+          "enemiesAt": 3,
+          "startedAt": 1797681115556
+        },
+        {
+          "key": "1,0",
+          "idx": 1,
+          "type": "battle",
+          "hpAt": 16,
+          "enemiesAt": 6,
+          "startedAt": 1797681142026
+        },
+        {
+          "key": "2,0",
+          "idx": 2,
+          "type": "rest",
+          "hpAt": 10,
+          "enemiesAt": 0,
+          "startedAt": 1797681218197
+        },
+        {
+          "key": "2,1",
+          "idx": 3,
+          "type": "elite",
+          "hpAt": 10,
+          "enemiesAt": 3,
+          "startedAt": 1797681226203
+        },
+        {
+          "key": "1,1",
+          "idx": 4,
+          "type": "shop",
+          "hpAt": 11,
+          "enemiesAt": 0,
+          "startedAt": 1797681262555
+        },
+        {
+          "key": "0,1",
+          "idx": 5,
+          "type": "treasure",
+          "hpAt": 12,
+          "enemiesAt": 2,
+          "startedAt": 1797681269708
+        },
+        {
+          "key": "0,2",
+          "idx": 6,
+          "type": "shrine",
+          "hpAt": 13,
+          "enemiesAt": 0,
+          "startedAt": 1797681294699
+        },
+        {
+          "key": "1,2",
+          "idx": 7,
+          "type": "boss",
+          "hpAt": 14,
+          "enemiesAt": 1,
+          "startedAt": 1797681301069
+        }
+      ],
+      "startedAt": 1797681115529,
+      "maxRoom": 7,
+      "minHp": 6,
+      "hitsApprox": 7,
+      "talents": [
+        "厚皮",
+        "铁胃",
+        "重击"
+      ],
+      "rest": 0,
+      "ended": "win",
+      "timeLimitMs": 240000,
+      "endHp": 18,
+      "endRoom": 7,
+      "endRoomKey": "1,2",
+      "endedAt": 1797681314175,
+      "durationMs": 198646,
+      "kills": 15,
+      "coins": 2,
+      "gems": 4,
+      "talentsFinal": [
+        "tough",
+        "ironstomach",
+        "heavy"
+      ],
+      "bossKind": "spirit",
+      "bossEnd": null,
+      "endEnemies": [],
+      "endPx": 86,
+      "endPy": 711,
+      "error": "",
+      "screenshot": "docs/revamp/playtest/g583-sunken-1-a1-win.png"
+    }
+  ],
+  "errors": [],
+  "mode": "real-keyboard-input",
+  "notes": "Real movement / attack / doors / talent panel; no __dbg.next or __dbg.win.",
+  "timeoutRule": "rooms×roomBudget (default 30000ms, min 120000ms); --stageTime overrides",
+  "passed": true
+}

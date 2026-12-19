@@ -1,0 +1,116 @@
+{
+  "chapter": "desert",
+  "stages": [
+    {
+      "stage": "desert:1",
+      "stageIndex": 1,
+      "attempt": 1,
+      "startHp": 20,
+      "maxHp": 20,
+      "weapon": "katana",
+      "rooms": [
+        {
+          "key": "2,2",
+          "idx": 0,
+          "type": "battle",
+          "hpAt": 20,
+          "enemiesAt": 4,
+          "startedAt": 1797680983385
+        },
+        {
+          "key": "1,2",
+          "idx": 1,
+          "type": "battle",
+          "hpAt": 12,
+          "enemiesAt": 6,
+          "startedAt": 1797681003313
+        },
+        {
+          "key": "0,2",
+          "idx": 2,
+          "type": "treasure",
+          "hpAt": 14,
+          "enemiesAt": 2,
+          "startedAt": 1797681028560
+        },
+        {
+          "key": "0,1",
+          "idx": 3,
+          "type": "rest",
+          "hpAt": 18,
+          "enemiesAt": 0,
+          "startedAt": 1797681039868
+        },
+        {
+          "key": "1,1",
+          "idx": 4,
+          "type": "elite",
+          "hpAt": 18,
+          "enemiesAt": 3,
+          "startedAt": 1797681047184
+        },
+        {
+          "key": "2,1",
+          "idx": 5,
+          "type": "shrine",
+          "hpAt": 18,
+          "enemiesAt": 0,
+          "startedAt": 1797681074695
+        },
+        {
+          "key": "2,0",
+          "idx": 6,
+          "type": "shop",
+          "hpAt": 15,
+          "enemiesAt": 0,
+          "startedAt": 1797681082885
+        },
+        {
+          "key": "1,0",
+          "idx": 7,
+          "type": "boss",
+          "hpAt": 15,
+          "enemiesAt": 1,
+          "startedAt": 1797681089250
+        }
+      ],
+      "startedAt": 1797680983339,
+      "maxRoom": 7,
+      "minHp": 9,
+      "hitsApprox": 9,
+      "talents": [
+        "吸血",
+        "铁胃",
+        "狂战"
+      ],
+      "rest": 0,
+      "ended": "win",
+      "timeLimitMs": 240000,
+      "endHp": 15,
+      "endRoom": 7,
+      "endRoomKey": "1,0",
+      "endedAt": 1797681100040,
+      "durationMs": 116701,
+      "kills": 18,
+      "coins": 1,
+      "gems": 3,
+      "talentsFinal": [
+        "vampire",
+        "ironstomach",
+        "berserk"
+      ],
+      "bossKind": "tengu",
+      "bossEnd": null,
+      "endEnemies": [],
+      "endPx": 487,
+      "endPy": 649,
+      "error": "",
+      "screenshot": "docs/revamp/playtest/g583-desert-1-a1-win.png"
+    }
+  ],
+  "errors": [],
+  "mode": "real-keyboard-input",
+  "notes": "Real movement / attack / doors / talent panel; no __dbg.next or __dbg.win.",
+  "timeoutRule": "rooms×roomBudget (default 30000ms, min 120000ms); --stageTime overrides",
+  "passed": true
+}
