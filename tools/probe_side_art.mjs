@@ -95,11 +95,20 @@ const report = { at: new Date().toISOString(), base: BASE, page: PAGE_PATH, sing
 const bad = [];
 
 async function boot(page) {
-  await page.goto(`${BASE}${PAGE_PATH}?debug=1`, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__game && window.__chaptersData);
-  await page.evaluate(() => localStorage.clear());
-  await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.__game && window.__chaptersData);
+  // Pages 冷启动 / 部署窗口偶尔 >30s，最多试 3 次
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      await page.goto(`${BASE}${PAGE_PATH}?debug=1`, { waitUntil: 'domcontentloaded', timeout: 45000 });
+      await page.waitForFunction(() => window.__game && window.__chaptersData, null, { timeout: 60000 });
+      await page.evaluate(() => localStorage.clear());
+      await page.reload({ waitUntil: 'domcontentloaded', timeout: 45000 });
+      await page.waitForFunction(() => window.__game && window.__chaptersData, null, { timeout: 60000 });
+      return;
+    } catch (e) {
+      console.error(`boot attempt ${attempt + 1} failed: ${String(e).split('\n')[0]}`);
+    }
+  }
+  throw new Error(`boot failed: ${BASE}${PAGE_PATH}`);
 }
 async function enterSpecial(page, id) {
   await page.evaluate((sid) => {
