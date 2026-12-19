@@ -1,0 +1,1145 @@
+{
+  "at": "2026-12-19T02:11:40.240Z",
+  "base": "http://127.0.0.1:8123",
+  "page": "/index.html",
+  "single": false,
+  "vp": 960,
+  "cases": [
+    {
+      "id": "firefly",
+      "parent": "bamboo",
+      "pass": true,
+      "plan": [
+        "0:battle",
+        "1:treasure",
+        "2:shrine",
+        "3:shop",
+        "4:boss"
+      ],
+      "checks": {
+        "art": true,
+        "guide": true,
+        "floor": true,
+        "floorExists": true,
+        "wall": true,
+        "shadow": true,
+        "wallsAllRooms": true,
+        "treasure": true,
+        "shrine": true,
+        "shopVendor": true,
+        "shopSign": true,
+        "shopName": true,
+        "shopCustomer": true,
+        "shopCustomerName": true,
+        "shopBlock": true,
+        "shopTitle": true,
+        "bossDais": true,
+        "bossSeal": true,
+        "errs": true
+      },
+      "guide": {
+        "tex": "bambooHermit",
+        "name": "竹隐",
+        "line0": "雾里有脚步声，跟紧竹节。"
+      },
+      "rooms": [
+        {
+          "idx": 0,
+          "type": "battle",
+          "floorKey": "floor-bamboo",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "bambooWall"
+          ],
+          "shadows": [
+            "bambooShadow"
+          ],
+          "guide": {
+            "tex": "bambooHermit"
+          },
+          "chest": null,
+          "shrine": null,
+          "rest": null,
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": null,
+          "seal": null
+        },
+        {
+          "idx": 1,
+          "type": "treasure",
+          "floorKey": "floor-bamboo",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "bambooWall"
+          ],
+          "shadows": [
+            "bambooShadow"
+          ],
+          "guide": null,
+          "chest": "bambooChest",
+          "shrine": null,
+          "rest": null,
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": null,
+          "seal": null
+        },
+        {
+          "idx": 2,
+          "type": "shrine",
+          "floorKey": "floor-bamboo",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "bambooWall"
+          ],
+          "shadows": [
+            "bambooShadow"
+          ],
+          "guide": null,
+          "chest": null,
+          "shrine": "bambooShrine",
+          "rest": null,
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": null,
+          "seal": null
+        },
+        {
+          "idx": 3,
+          "type": "shop",
+          "floorKey": "floor-bamboo",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "bambooWall"
+          ],
+          "shadows": [
+            "bambooShadow"
+          ],
+          "guide": null,
+          "chest": null,
+          "shrine": null,
+          "rest": null,
+          "braziers": [],
+          "vendor": "bambooShop",
+          "sign": {
+            "tex": "shopSignBamboo",
+            "name": "shopNameBamboo"
+          },
+          "customer": {
+            "tex": "bambooCustomer",
+            "name": "挑茶客"
+          },
+          "shopBlock": {
+            "w": 76.5,
+            "h": 67.5
+          },
+          "dais": null,
+          "seal": null
+        },
+        {
+          "idx": 4,
+          "type": "boss",
+          "floorKey": "floor-bamboo",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "bambooWall"
+          ],
+          "shadows": [
+            "bambooShadow"
+          ],
+          "guide": null,
+          "chest": null,
+          "shrine": null,
+          "rest": null,
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": "bossDaisBamboo",
+          "seal": "bossSealTrial"
+        }
+      ],
+      "detail": [
+        {
+          "name": "treasure",
+          "pass": true,
+          "got": "bambooChest",
+          "want": "bambooChest"
+        },
+        {
+          "name": "shrine",
+          "pass": true,
+          "got": "bambooShrine",
+          "want": "bambooShrine"
+        },
+        {
+          "name": "shopVendor",
+          "pass": true,
+          "got": "bambooShop",
+          "want": "bambooShop"
+        },
+        {
+          "name": "shopSign",
+          "pass": true,
+          "got": "shopSignBamboo",
+          "want": "shopSignBamboo"
+        },
+        {
+          "name": "shopName",
+          "pass": true,
+          "got": "shopNameBamboo",
+          "want": "shopNameBamboo"
+        },
+        {
+          "name": "shopCustomer",
+          "pass": true,
+          "got": "bambooCustomer",
+          "want": "bambooCustomer"
+        },
+        {
+          "name": "shopCustomerName",
+          "pass": true,
+          "got": "挑茶客",
+          "want": "挑茶客"
+        },
+        {
+          "name": "shopBlock",
+          "pass": true,
+          "got": {
+            "w": 76.5,
+            "h": 67.5
+          },
+          "want": ">=50x48"
+        },
+        {
+          "name": "shopTitle",
+          "pass": true,
+          "got": "竹棚茶摊",
+          "want": "竹棚茶摊"
+        },
+        {
+          "name": "bossDais",
+          "pass": true,
+          "got": "bossDaisBamboo",
+          "want": "bossDaisBamboo"
+        },
+        {
+          "name": "bossSeal",
+          "pass": true,
+          "got": "bossSealTrial",
+          "want": "bossSealTrial"
+        }
+      ]
+    },
+    {
+      "id": "cellar",
+      "parent": "fort",
+      "pass": true,
+      "plan": [
+        "0:battle",
+        "1:shop",
+        "2:boss"
+      ],
+      "checks": {
+        "art": true,
+        "guide": true,
+        "floor": true,
+        "floorExists": true,
+        "wall": true,
+        "shadow": true,
+        "wallsAllRooms": true,
+        "shopVendor": true,
+        "shopSign": true,
+        "shopName": true,
+        "shopCustomer": true,
+        "shopCustomerName": true,
+        "shopBlock": true,
+        "shopTitle": true,
+        "bossDais": true,
+        "bossSeal": true,
+        "errs": true
+      },
+      "guide": {
+        "tex": "fortGuide",
+        "name": "守堡人老栓",
+        "line0": "墙根的风会割人，跟紧我的灯。"
+      },
+      "rooms": [
+        {
+          "idx": 0,
+          "type": "battle",
+          "floorKey": "floor-fort",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "fortWall"
+          ],
+          "shadows": [
+            "fortShadow"
+          ],
+          "guide": {
+            "tex": "fortGuide"
+          },
+          "chest": null,
+          "shrine": null,
+          "rest": null,
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": null,
+          "seal": null
+        },
+        {
+          "idx": 1,
+          "type": "shop",
+          "floorKey": "floor-fort",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "fortWall"
+          ],
+          "shadows": [
+            "fortShadow"
+          ],
+          "guide": null,
+          "chest": null,
+          "shrine": null,
+          "rest": null,
+          "braziers": [],
+          "vendor": "fortShop",
+          "sign": {
+            "tex": "shopSignFort",
+            "name": "shopNameFort"
+          },
+          "customer": {
+            "tex": "fortCustomer",
+            "name": "拾荒客"
+          },
+          "shopBlock": {
+            "w": 76.8,
+            "h": 70.4
+          },
+          "dais": null,
+          "seal": null
+        },
+        {
+          "idx": 2,
+          "type": "boss",
+          "floorKey": "floor-fort",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "fortWall"
+          ],
+          "shadows": [
+            "fortShadow"
+          ],
+          "guide": null,
+          "chest": null,
+          "shrine": null,
+          "rest": null,
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": "bossDaisFort",
+          "seal": "bossSealTrial"
+        }
+      ],
+      "detail": [
+        {
+          "name": "shopVendor",
+          "pass": true,
+          "got": "fortShop",
+          "want": "fortShop"
+        },
+        {
+          "name": "shopSign",
+          "pass": true,
+          "got": "shopSignFort",
+          "want": "shopSignFort"
+        },
+        {
+          "name": "shopName",
+          "pass": true,
+          "got": "shopNameFort",
+          "want": "shopNameFort"
+        },
+        {
+          "name": "shopCustomer",
+          "pass": true,
+          "got": "fortCustomer",
+          "want": "fortCustomer"
+        },
+        {
+          "name": "shopCustomerName",
+          "pass": true,
+          "got": "拾荒客",
+          "want": "拾荒客"
+        },
+        {
+          "name": "shopBlock",
+          "pass": true,
+          "got": {
+            "w": 76.8,
+            "h": 70.4
+          },
+          "want": ">=50x48"
+        },
+        {
+          "name": "shopTitle",
+          "pass": true,
+          "got": "拾荒摊",
+          "want": "拾荒摊"
+        },
+        {
+          "name": "bossDais",
+          "pass": true,
+          "got": "bossDaisFort",
+          "want": "bossDaisFort"
+        },
+        {
+          "name": "bossSeal",
+          "pass": true,
+          "got": "bossSealTrial",
+          "want": "bossSealTrial"
+        }
+      ]
+    },
+    {
+      "id": "caravan",
+      "parent": "desert",
+      "pass": true,
+      "plan": [
+        "0:battle",
+        "1:battle",
+        "2:treasure",
+        "3:rest",
+        "4:boss"
+      ],
+      "checks": {
+        "art": true,
+        "guide": true,
+        "floor": true,
+        "floorExists": true,
+        "wall": true,
+        "shadow": true,
+        "wallsAllRooms": true,
+        "treasure": true,
+        "restTex": true,
+        "restAnim": true,
+        "restTitle": true,
+        "bossDais": true,
+        "bossSeal": true,
+        "errs": true
+      },
+      "guide": {
+        "tex": "desertNomad",
+        "name": "沙婆阿砾",
+        "line0": "沙海的风会抹平脚印。"
+      },
+      "rooms": [
+        {
+          "idx": 0,
+          "type": "battle",
+          "floorKey": "floor-desert",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "desertWall"
+          ],
+          "shadows": [
+            "desertShadow"
+          ],
+          "guide": {
+            "tex": "desertNomad"
+          },
+          "chest": null,
+          "shrine": null,
+          "rest": null,
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": null,
+          "seal": null
+        },
+        {
+          "idx": 1,
+          "type": "battle",
+          "floorKey": "floor-desert",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "desertWall"
+          ],
+          "shadows": [
+            "desertShadow"
+          ],
+          "guide": null,
+          "chest": null,
+          "shrine": null,
+          "rest": null,
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": null,
+          "seal": null
+        },
+        {
+          "idx": 2,
+          "type": "treasure",
+          "floorKey": "floor-desert",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "desertWall"
+          ],
+          "shadows": [
+            "desertShadow"
+          ],
+          "guide": null,
+          "chest": "desertChest",
+          "shrine": null,
+          "rest": null,
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": null,
+          "seal": null
+        },
+        {
+          "idx": 3,
+          "type": "rest",
+          "floorKey": "floor-desert",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "desertWall"
+          ],
+          "shadows": [
+            "desertShadow"
+          ],
+          "guide": null,
+          "chest": null,
+          "shrine": null,
+          "rest": {
+            "tex": "desertRest",
+            "anim": "desert-rest-burn"
+          },
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": null,
+          "seal": null
+        },
+        {
+          "idx": 4,
+          "type": "boss",
+          "floorKey": "floor-desert",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "desertWall"
+          ],
+          "shadows": [
+            "desertShadow"
+          ],
+          "guide": null,
+          "chest": null,
+          "shrine": null,
+          "rest": null,
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": "bossDaisDesert",
+          "seal": "bossSealTrial"
+        }
+      ],
+      "detail": [
+        {
+          "name": "treasure",
+          "pass": true,
+          "got": "desertChest",
+          "want": "desertChest"
+        },
+        {
+          "name": "restTex",
+          "pass": true,
+          "got": {
+            "tex": "desertRest",
+            "anim": "desert-rest-burn"
+          },
+          "want": "desertRest"
+        },
+        {
+          "name": "restAnim",
+          "pass": true,
+          "got": "desert-rest-burn",
+          "want": "desert-rest-burn"
+        },
+        {
+          "name": "restTitle",
+          "pass": true,
+          "got": "沙炕暖灶",
+          "want": "沙炕暖灶"
+        },
+        {
+          "name": "bossDais",
+          "pass": true,
+          "got": "bossDaisDesert",
+          "want": "bossDaisDesert"
+        },
+        {
+          "name": "bossSeal",
+          "pass": true,
+          "got": "bossSealTrial",
+          "want": "bossSealTrial"
+        }
+      ]
+    },
+    {
+      "id": "ship",
+      "parent": "sunken",
+      "pass": true,
+      "plan": [
+        "0:battle",
+        "1:battle",
+        "2:rest",
+        "3:boss"
+      ],
+      "checks": {
+        "art": true,
+        "guide": true,
+        "floor": true,
+        "floorExists": true,
+        "wall": true,
+        "shadow": true,
+        "wallsAllRooms": true,
+        "restTex": true,
+        "restAnim": true,
+        "restTitle": true,
+        "bossDais": true,
+        "bossSeal": true,
+        "errs": true
+      },
+      "guide": {
+        "tex": "mireKeeper",
+        "name": "守泽人阿芦",
+        "line0": "水底的声音慢半拍。"
+      },
+      "rooms": [
+        {
+          "idx": 0,
+          "type": "battle",
+          "floorKey": "floor-sunken",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "sunkenWall"
+          ],
+          "shadows": [
+            "sunkenShadow"
+          ],
+          "guide": {
+            "tex": "mireKeeper"
+          },
+          "chest": null,
+          "shrine": null,
+          "rest": null,
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": null,
+          "seal": null
+        },
+        {
+          "idx": 1,
+          "type": "battle",
+          "floorKey": "floor-sunken",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "sunkenWall"
+          ],
+          "shadows": [
+            "sunkenShadow"
+          ],
+          "guide": null,
+          "chest": null,
+          "shrine": null,
+          "rest": null,
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": null,
+          "seal": null
+        },
+        {
+          "idx": 2,
+          "type": "rest",
+          "floorKey": "floor-sunken",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "sunkenWall"
+          ],
+          "shadows": [
+            "sunkenShadow"
+          ],
+          "guide": null,
+          "chest": null,
+          "shrine": null,
+          "rest": {
+            "tex": "sunkenRest",
+            "anim": "sunken-rest-burn"
+          },
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": null,
+          "seal": null
+        },
+        {
+          "idx": 3,
+          "type": "boss",
+          "floorKey": "floor-sunken",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "sunkenWall"
+          ],
+          "shadows": [
+            "sunkenShadow"
+          ],
+          "guide": null,
+          "chest": null,
+          "shrine": null,
+          "rest": null,
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": "bossDaisSunken",
+          "seal": "bossSealTrial"
+        }
+      ],
+      "detail": [
+        {
+          "name": "restTex",
+          "pass": true,
+          "got": {
+            "tex": "sunkenRest",
+            "anim": "sunken-rest-burn"
+          },
+          "want": "sunkenRest"
+        },
+        {
+          "name": "restAnim",
+          "pass": true,
+          "got": "sunken-rest-burn",
+          "want": "sunken-rest-burn"
+        },
+        {
+          "name": "restTitle",
+          "pass": true,
+          "got": "暖泉石池",
+          "want": "暖泉石池"
+        },
+        {
+          "name": "bossDais",
+          "pass": true,
+          "got": "bossDaisSunken",
+          "want": "bossDaisSunken"
+        },
+        {
+          "name": "bossSeal",
+          "pass": true,
+          "got": "bossSealTrial",
+          "want": "bossSealTrial"
+        }
+      ]
+    },
+    {
+      "id": "forge",
+      "parent": "lava",
+      "pass": true,
+      "plan": [
+        "0:battle",
+        "1:battle",
+        "2:battle",
+        "3:boss"
+      ],
+      "checks": {
+        "art": true,
+        "guide": true,
+        "floor": true,
+        "floorExists": true,
+        "wall": true,
+        "shadow": true,
+        "wallsAllRooms": true,
+        "brazierCount": true,
+        "brazierTex": true,
+        "bossDais": true,
+        "bossSeal": true,
+        "errs": true
+      },
+      "guide": {
+        "tex": "volcanoSmith",
+        "name": "熔匠赤砧",
+        "line0": "炉火只认铁，不认路。"
+      },
+      "rooms": [
+        {
+          "idx": 0,
+          "type": "battle",
+          "floorKey": "floor-lava",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "lavaWall"
+          ],
+          "shadows": [
+            "lavaShadow"
+          ],
+          "guide": {
+            "tex": "volcanoSmith"
+          },
+          "chest": null,
+          "shrine": null,
+          "rest": null,
+          "braziers": [
+            "forgeBrazier"
+          ],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": null,
+          "seal": null
+        },
+        {
+          "idx": 1,
+          "type": "battle",
+          "floorKey": "floor-lava",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "lavaWall"
+          ],
+          "shadows": [
+            "lavaShadow"
+          ],
+          "guide": null,
+          "chest": null,
+          "shrine": null,
+          "rest": null,
+          "braziers": [
+            "forgeBrazier"
+          ],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": null,
+          "seal": null
+        },
+        {
+          "idx": 2,
+          "type": "battle",
+          "floorKey": "floor-lava",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "lavaWall"
+          ],
+          "shadows": [
+            "lavaShadow"
+          ],
+          "guide": null,
+          "chest": null,
+          "shrine": null,
+          "rest": null,
+          "braziers": [
+            "forgeBrazier"
+          ],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": null,
+          "seal": null
+        },
+        {
+          "idx": 3,
+          "type": "boss",
+          "floorKey": "floor-lava",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "lavaWall"
+          ],
+          "shadows": [
+            "lavaShadow"
+          ],
+          "guide": null,
+          "chest": null,
+          "shrine": null,
+          "rest": null,
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": "bossDaisLava",
+          "seal": "bossSealTrial"
+        }
+      ],
+      "detail": [
+        {
+          "name": "brazierCount",
+          "pass": true,
+          "got": 3,
+          "want": 3
+        },
+        {
+          "name": "brazierTex",
+          "pass": true,
+          "got": [
+            "forgeBrazier"
+          ],
+          "want": "forgeBrazier"
+        },
+        {
+          "name": "bossDais",
+          "pass": true,
+          "got": "bossDaisLava",
+          "want": "bossDaisLava"
+        },
+        {
+          "name": "bossSeal",
+          "pass": true,
+          "got": "bossSealTrial",
+          "want": "bossSealTrial"
+        }
+      ]
+    },
+    {
+      "id": "epilogue",
+      "parent": "final",
+      "pass": true,
+      "plan": [
+        "0:battle",
+        "1:rest",
+        "2:boss"
+      ],
+      "checks": {
+        "art": true,
+        "guide": true,
+        "floor": true,
+        "floorExists": true,
+        "wall": true,
+        "shadow": true,
+        "wallsAllRooms": true,
+        "restTex": true,
+        "restAnim": true,
+        "restTitle": true,
+        "bossDais": true,
+        "bossSeal": true,
+        "errs": true
+      },
+      "guide": {
+        "tex": "villager",
+        "name": "引路人",
+        "line0": "你来得正好。这座地牢每天都会重新长出来一次。"
+      },
+      "rooms": [
+        {
+          "idx": 0,
+          "type": "battle",
+          "floorKey": "floor-final",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "skyWall"
+          ],
+          "shadows": [
+            "skyShadow"
+          ],
+          "guide": {
+            "tex": "villager"
+          },
+          "chest": null,
+          "shrine": null,
+          "rest": null,
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": null,
+          "seal": null
+        },
+        {
+          "idx": 1,
+          "type": "rest",
+          "floorKey": "floor-final",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "skyWall"
+          ],
+          "shadows": [
+            "skyShadow"
+          ],
+          "guide": null,
+          "chest": null,
+          "shrine": null,
+          "rest": {
+            "tex": "skyRest",
+            "anim": "sky-rest-burn"
+          },
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": null,
+          "seal": null
+        },
+        {
+          "idx": 2,
+          "type": "boss",
+          "floorKey": "floor-final",
+          "floorFrame": "__BASE",
+          "floorGeneric": false,
+          "walls": [
+            "skyWall"
+          ],
+          "shadows": [
+            "skyShadow"
+          ],
+          "guide": null,
+          "chest": null,
+          "shrine": null,
+          "rest": null,
+          "braziers": [],
+          "vendor": null,
+          "sign": null,
+          "customer": null,
+          "shopBlock": null,
+          "dais": "bossDaisSky",
+          "seal": "bossSealTrial"
+        }
+      ],
+      "detail": [
+        {
+          "name": "restTex",
+          "pass": true,
+          "got": {
+            "tex": "skyRest",
+            "anim": "sky-rest-burn"
+          },
+          "want": "skyRest"
+        },
+        {
+          "name": "restAnim",
+          "pass": true,
+          "got": "sky-rest-burn",
+          "want": "sky-rest-burn"
+        },
+        {
+          "name": "restTitle",
+          "pass": true,
+          "got": "星火堆",
+          "want": "星火堆"
+        },
+        {
+          "name": "bossDais",
+          "pass": true,
+          "got": "bossDaisSky",
+          "want": "bossDaisSky"
+        },
+        {
+          "name": "bossSeal",
+          "pass": true,
+          "got": "bossSealTrial",
+          "want": "bossSealTrial"
+        }
+      ]
+    }
+  ],
+  "hidden": {
+    "pass": true,
+    "first": {
+      "artChapter": null,
+      "floorKey": "floorDungeon",
+      "floorFrame": "322",
+      "wallKeys": [],
+      "guide": "villager"
+    },
+    "shop": {
+      "type": "shop",
+      "vendor": "genericShop",
+      "sign": "shopSignGeneric",
+      "name": "shopNameGeneric",
+      "customer": "genericCustomer",
+      "shopBlock": true,
+      "title": "杂货摊"
+    },
+    "boss": {
+      "dais": "bossDaisSky",
+      "seal": "bossSealTrial"
+    },
+    "checks": {
+      "artNone": true,
+      "floorGeneric": true,
+      "wallGeneric": true,
+      "guideGeneric": true,
+      "shopVendor": true,
+      "shopSign": true,
+      "shopCustomer": true,
+      "shopBlock": true,
+      "shopTitle": true,
+      "dais": true,
+      "seal": true,
+      "errs": true
+    }
+  },
+  "allPass": true
+}
