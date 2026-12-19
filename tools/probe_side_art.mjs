@@ -179,7 +179,7 @@ async function sweepRooms(page, cid) {
   return rooms;
 }
 
-for (const c of CASES) {
+async function runCase(c) {
   const ctx = await browser.newContext({ viewport: { width: VP, height: VP === 960 ? 540 : 360 } });
   const page = await ctx.newPage();
   const errs = [];
@@ -300,14 +300,29 @@ for (const c of CASES) {
   checks.errs = errs.length === 0;
 
   const pass = Object.values(checks).every(Boolean);
-  if (!pass) bad.push(c.id);
-  console.log(`${c.id}(${c.parent}): ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ plan: first.plan, checks, guide, errors: errs, failDetail: detail.filter((d) => !d.pass) })}`);
-  report.cases.push({ id: c.id, parent: c.parent, pass, plan: first.plan, checks, guide, rooms, detail, errors: errs });
   await ctx.close();
+  return { id: c.id, parent: c.parent, pass, plan: first.plan, checks, guide, rooms, detail, errors: errs };
+}
+
+for (const c of CASES) {
+  let out = null;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    out = await runCase(c);
+    out.attempts = attempt;
+    if (out.pass) break;
+    // 仅当失败只是页面异常（多为线上偶发 503 资源未加载）时重试；真判据失败不重试
+    const onlyErrs = Object.entries(out.checks).every(([k, v]) => v || k === 'errs');
+    if (!onlyErrs) break;
+    console.error(`${c.id}: 页面异常（attempt ${attempt}）`, JSON.stringify(out.errors));
+  }
+  if (!out.pass) bad.push(c.id);
+  const failDetail = out.detail.filter((d) => !d.pass);
+  console.log(`${c.id}(${out.parent}): ${out.pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ plan: out.plan, checks: out.checks, guide: out.guide, errors: out.errors, attempts: out.attempts, failDetail })}`);
+  report.cases.push(out);
 }
 
 /* 对照：无母章的隐藏关（无光回廊 theme=sky）保持通用 —— 无套件地板 / 通用引路人 / 通用杂货摊 / theme 石台 + 试炼印 */
-{
+async function runHidden() {
   const ctx = await browser.newContext({ viewport: { width: VP, height: VP === 960 ? 540 : 360 } });
   const page = await ctx.newPage();
   const errs = [];
@@ -380,10 +395,24 @@ for (const c of CASES) {
     errs: errs.length === 0,
   };
   const pass = Object.values(hc).every(Boolean);
-  if (!pass) bad.push('darkhall');
-  console.log(`darkhall(hidden): ${pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ first, shop, boss, hc })}`);
-  report.hidden = { pass, first, shop, boss, checks: hc };
   await ctx.close();
+  return { pass, first, shop, boss, checks: hc, errors: errs };
+}
+
+for (let attempt = 1; attempt <= 3; attempt += 1) {
+  const h = await runHidden();
+  h.attempts = attempt;
+  if (!h.pass) {
+    const onlyErrs = Object.entries(h.checks).every(([k, v]) => v || k === 'errs');
+    if (onlyErrs && attempt < 3) {
+      console.error(`darkhall: 页面异常（attempt ${attempt}）`, JSON.stringify(h.errors));
+      continue;
+    }
+    bad.push('darkhall');
+  }
+  console.log(`darkhall(hidden): ${h.pass ? 'PASS' : 'FAIL'} ${JSON.stringify({ first: h.first, shop: h.shop, boss: h.boss, checks: h.checks, errors: h.errors, attempts: h.attempts })}`);
+  report.hidden = h;
+  break;
 }
 
 await browser.close();

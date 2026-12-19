@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-19T02:11:40.240Z",
+  "at": "2026-12-19T02:34:57.725Z",
   "base": "http://127.0.0.1:8123",
   "page": "/index.html",
   "single": false,
@@ -245,7 +245,9 @@
           "got": "bossSealTrial",
           "want": "bossSealTrial"
         }
-      ]
+      ],
+      "errors": [],
+      "attempts": 1
     },
     {
       "id": "cellar",
@@ -423,7 +425,9 @@
           "got": "bossSealTrial",
           "want": "bossSealTrial"
         }
-      ]
+      ],
+      "errors": [],
+      "attempts": 1
     },
     {
       "id": "caravan",
@@ -624,7 +628,9 @@
           "got": "bossSealTrial",
           "want": "bossSealTrial"
         }
-      ]
+      ],
+      "errors": [],
+      "attempts": 1
     },
     {
       "id": "ship",
@@ -793,7 +799,9 @@
           "got": "bossSealTrial",
           "want": "bossSealTrial"
         }
-      ]
+      ],
+      "errors": [],
+      "attempts": 1
     },
     {
       "id": "forge",
@@ -957,7 +965,9 @@
           "got": "bossSealTrial",
           "want": "bossSealTrial"
         }
-      ]
+      ],
+      "errors": [],
+      "attempts": 1
     },
     {
       "id": "epilogue",
@@ -1101,7 +1111,9 @@
           "got": "bossSealTrial",
           "want": "bossSealTrial"
         }
-      ]
+      ],
+      "errors": [],
+      "attempts": 1
     }
   ],
   "hidden": {
@@ -1139,7 +1151,9 @@
       "dais": true,
       "seal": true,
       "errs": true
-    }
+    },
+    "errors": [],
+    "attempts": 1
   },
   "allPass": true
 }
