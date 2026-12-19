@@ -171,11 +171,47 @@ function pathClosest(walls, sx, sy, gx, gy) {
 function openRun(s, dir, max = 72) {
   const walls = new Set(solidOf(s));
   const [dx, dy] = dir === 'a' ? [-1, 0] : dir === 'd' ? [1, 0] : dir === 'w' ? [0, -1] : [0, 1];
+  // BATCH119 / G5-81：按玩家身体横向半宽 10px 扫三个点，不再只测中心一点 ——
+  // 只测中心会把「身体侧沿已经贴墙」判成还能走（同 isWall(px,py,10) 的四角判法）。
+  const lat = dx !== 0 ? [[0, -10], [0, 0], [0, 10]] : [[-10, 0], [0, 0], [10, 0]];
   for (let d = 16; d <= max; d += 16) {
-    const [tx, ty] = tileOf(s.px + dx * d, s.py + dy * d);
-    if (walls.has(tx + ',' + ty)) return d - 16;
+    for (const [ox, oy] of lat) {
+      const [tx, ty] = tileOf(s.px + dx * d + ox, s.py + dy * d + oy);
+      if (walls.has(tx + ',' + ty)) return d - 16;
+    }
   }
   return max;
+}
+
+// BATCH119 / G5-81：战斗走位改「八方向直走」，不再每一步都套 BFS 的 stepKey。
+// stepKey 为了不蹭墙角，要求先对齐到格子中心再拐弯，单步只沿一条轴走；
+// 追会退距的风筝怪（章鱼 105 / 蝾螈 90 / 火灵 95 / 火魂 100 / 鬼灯 110 / 龙 150）时，
+// 怪每拍只退 24–40px/s，人却被格子对齐吃掉近半有效速度（沉水实测 150s 只杀 3–6 只，48s 追不上章鱼）。
+// 直走只在「斜向落点与两条正交侧线都无墙」时给斜键（两键同按，各 0.707 速）；被墙挡就退主轴单键，返回 null 时由调用方回退 stepKey。
+function steerKeys(s, dx, dy, walls) {
+  const L = Math.hypot(dx, dy) || 1;
+  const ux = dx / L, uy = dy / L;
+  // 探点必须按「玩家身体半宽 10px」的四角查（同 isWall(px,py,10) 的判法）：
+  // 只看中心点会漏掉贴着身体下沿的墙——实测沉水首房机器人卡在 (405,631) 一直按 d：
+  // 中心探点 (427,631) 在 19 行是空地，可它的右下角 (437,641) 已经踩进 20 行的墙格，人被挡住却以为能直走。
+  const free = (x, y) => {
+    for (const [ox, oy] of [[-10, -10], [10, -10], [-10, 10], [10, 10]]) {
+      if (walls.has(tileOf(x + ox, y + oy).join(','))) return false;
+    }
+    return true;
+  };
+  const probe = 22;
+  let sx = Math.abs(ux) > 0.38 ? Math.sign(ux) : 0;
+  let sy = Math.abs(uy) > 0.38 ? Math.sign(uy) : 0;
+  if (sx && sy) {
+    if (free(s.px + sx * probe * 0.8, s.py + sy * probe * 0.8) && free(s.px + sx * probe, s.py) && free(s.px, s.py + sy * probe)) {
+      return (sx < 0 ? 'a' : 'd') + (sy < 0 ? 'w' : 's');
+    }
+    if (Math.abs(ux) >= Math.abs(uy)) sy = 0; else sx = 0;   // 斜线被挡：退回更接近目标的主轴
+  }
+  if (sx && free(s.px + sx * probe, s.py)) return sx < 0 ? 'a' : 'd';
+  if (sy && free(s.px, s.py + sy * probe)) return sy < 0 ? 'w' : 's';
+  return null;
 }
 
 // 商店购买决策（纯函数，便于自测）：缺血够多、买得起、面板里有「回血」才买。
@@ -268,8 +304,18 @@ async function runStage(page, stageIndex, attempt) {
   let lastRoom = null, held = null, lastAtk = 0, lastQ = 0, lastSnapAt = 0, lastHp = start.hp, lastTraceAt = 0;
   let lastPosAt = Date.now(), lastPosX = start.px, lastPosY = start.py;
   let dashMemo = null;
+  let restBlocked = '';
   const t0 = Date.now();
-  const release = async () => { if (held) { await page.keyboard.up(held); held = null; } };
+  // BATCH119 / G5-81：held 由单键改为「当前按下的键串」（'a' / 'as' / 'dw'…），用来走斜线。
+  // 单键时键串就是那个字母，旧分支里的 `held !== 'a'` 一类比较仍然成立。
+  const release = async () => { if (held) { for (const k of held) await page.keyboard.up(k); held = null; } };
+  const holdKeys = async (want) => {
+    const w = want ? [...new Set(want)].sort().join('') : '';
+    if ((held || '') === w) return;
+    for (const k of held || '') if (!w.includes(k)) await page.keyboard.up(k);
+    for (const k of w) if (!(held || '').includes(k)) await page.keyboard.down(k);
+    held = w || null;
+  };
   while (Date.now() - t0 < STAGE_TIMEOUT) {
     const s = await state(page);
     // BATCH116 / G5-78：每 250ms 留一个采样环（只在死亡时保留），用来定位「怎么死的」。
@@ -325,12 +371,16 @@ async function runStage(page, stageIndex, attempt) {
         await page.waitForTimeout(260);
         continue;
       }
-      if (s.roomType === 'rest' && s.hp < s.maxHp && (s.coins >= 2 || freeRest) && (s.panelLabels[0] || '').includes('回')) {
+      const restLabel0 = s.panelLabels[0] || '';
+      if (s.roomType === 'rest' && s.hp < s.maxHp && (s.coins >= 2 || freeRest) && restLabel0.includes('回')) {
         await page.keyboard.press('1');
         rec.rest = (rec.rest || 0) + 1;
         await page.waitForTimeout(240);
         continue;
       }
+      // BATCH119 / G5-81：付不起 2 金币的篝火（旧堡 1 关的普通篝火）记下来，本房不再去按 E ——
+      // 否则面板关了又走回火堆按 E 开面板，来回死循环到超时（旧堡 1 关 a1/a2 在休息房原地耗了 126s）。
+      if (s.roomType === 'rest' && !restLabel0.includes('免费')) restBlocked = s.roomKey;
       await page.keyboard.press('Escape'); await page.waitForTimeout(160); continue;
     }
     if (s.talking) { await release(); await page.keyboard.press('Space'); await page.waitForTimeout(140); continue; }
@@ -340,9 +390,9 @@ async function runStage(page, stageIndex, attempt) {
     if (Date.now() - lastPosAt > 1200) {
       const moved = Math.hypot(s.px - lastPosX, s.py - lastPosY);
       if (held && moved < 5 && (s.enemies.length === 0 || s.bossInfo || s.enemies.length <= 2)) {
-        const back = { a: 'd', d: 'a', w: 's', s: 'w' }[held];
+        const back = [...held].map((k) => ({ a: 'd', d: 'a', w: 's', s: 'w' }[k] || '')).join('');
         await release();
-        if (back) { await page.keyboard.down(back); await page.waitForTimeout(320); await page.keyboard.up(back); }
+        if (back) { for (const k of back) await page.keyboard.down(k); await page.waitForTimeout(320); for (const k of back) await page.keyboard.up(k); }
         lastPosAt = Date.now(); lastPosX = s.px; lastPosY = s.py;
         continue;
       }
@@ -350,17 +400,47 @@ async function runStage(page, stageIndex, attempt) {
     }
 
     const now = Date.now();
+    // BATCH119 / G5-81：出手节拍按武器真实冷却算（忍者刀 280ms）。旧的固定 340ms 门槛 + 状态读取往返
+    // 让实际出手间隔落在 360–420ms（面板 DPS 的 70%）；按冷却 +15ms 触发后，连砍能落在 290–320ms。
+    const WEAPON_CD = { katana: 280, bigsword: 480, hammer: 720, bow: 460, wand: 600, kunai: 400 };
+    const atkGate = (WEAPON_CD[s.weapon] || 280) + 15;
     // 清场后的长距离移动用疾影冲刺赶路：旧堡 7 房关卡 180s 里，
     // 机关房到石像 / 篝火到门 / 清房到门经常要走 20–30s，Q 可以省下 8–15s。
     const travelDash = async (dir, dist) => {
-      if (!s.qready || now - lastQ < 1400 || dist < 130 || openRun(s, dir, 96) < 40) return false;
+      if (!dir) return false;
+      // BATCH119 / G5-81：斜向（两键键串）时取第一个字母当冲刺朝向 —— 疾影冲刺只能朝四向。
+      const d0 = dir[0];
+      if (!s.qready || now - lastQ < 1400 || dist < 130 || openRun(s, d0, 96) < 40) return false;
       await release();
-      if (s.facing !== { d: 'right', a: 'left', s: 'down', w: 'up' }[dir]) {
-        await page.keyboard.down(dir); await page.waitForTimeout(30); await page.keyboard.up(dir);
+      if (s.facing !== { d: 'right', a: 'left', s: 'down', w: 'up' }[d0]) {
+        await page.keyboard.down(d0); await page.waitForTimeout(30); await page.keyboard.up(d0);
       }
       await page.keyboard.press('q'); lastQ = now;
       await page.waitForTimeout(120);
       return true;
+    };
+    // BATCH119 / G5-81：长等待期间盯一眼冲刺前摇。鱼人 / 蜥蜴 / 独眼 / 炎魔的前摇只有 320–380ms，
+    // 原来砍完一刀 waitForTimeout(230) 把整个前摇睡过去，醒来只剩 ~90ms，横向只挪 8px 必被撞中
+    // （沉水 a1/a2/a3 的 HIT 里鱼人冲刺占一半以上：4 点×3 次）。
+    // 现在按 70ms 切片，中途发现谁开始前摇/冲撞就提前返回，立刻回到主循环进 dashThreat 分支。
+    const sleepWatch = async (ms) => {
+      const end = Date.now() + ms;
+      do {
+        await page.waitForTimeout(Math.min(70, Math.max(1, end - Date.now())));
+        if (Date.now() >= end) break;
+        const m = await state(page);
+        if (m.dead || m.won) break;
+        if (m.enemies.some((e) => (e.k === 'cyclope' || e.k === 'lizard' || e.k === 'demon' || e.k === 'fish')
+          && (e.ph === 'windup' || e.ph === 'dash' || e.ph === 'charge'))) break;
+        // 弹体也盯：等 230ms 的跟随里若有一颗弹将在 0.45s 内擦中（最近接近 < 34px），提前醒来去躲。
+        const shotSoon = (m.shots || []).some((sh) => {
+          const rx = m.px - sh.x, ry = m.py - sh.y, vv = sh.vx * sh.vx + sh.vy * sh.vy || 1;
+          const tt = (rx * sh.vx + ry * sh.vy) / vv;
+          if (tt < 0 || tt > 0.45) return false;
+          return Math.hypot(rx - sh.vx * tt, ry - sh.vy * tt) < 34;
+        });
+        if (shotSoon) break;
+      } while (Date.now() < end);
     };
     // 先看迎面弹体：骷髅弹会转向，不能只在 36px 处做一次垂直位移；
     // 提前 0.85s 预判，并按“房间哪边空间大”选侧移方向，避免贴墙时原地吃弹。
@@ -394,44 +474,77 @@ async function runStage(page, stageIndex, attempt) {
       console.error('TICK ' + JSON.stringify({ t: Date.now() - t0, hp: s.hp, px: Math.round(s.px), py: Math.round(s.py), held, ifr: s.iframe, q: s.qready, danger: danger ? +dangerT.toFixed(2) : 0, nsh: (s.shots || []).length, near, fz, hzin, hz: dz.map((h) => h.k + '@' + h.x + ',' + h.y).join(' ') }));
     }
     if (danger) {
-      let side;
-      if (Math.abs(danger.sh.vx) > Math.abs(danger.sh.vy)) {
-        // 横向弹：上下躲，优先往房间中间/空间大的一侧。
-        side = s.py < 540 ? 's' : 'w';
-      } else {
-        // 纵向弹：左右躲。
-        side = s.px < 384 ? 'd' : 'a';
+      // BATCH119 / G5-81：躲弹时可以「带着方向躲」。
+      // G5-79 的候选只有垂直弹道的两条纯侧移（横向弹只 s/w，纵向弹只 d/a）：章鱼 / 火灵 / 火魂 / 鬼灯
+      // 每 1–1.5s 一发，机器人每一发都停步横跳 200–400ms，有效追击速度被砍半 —— 沉水实测 48 秒
+      // 追不进一只 24px/s 的章鱼（面板速度 96、刀口 58）。现在在纯侧移之外再加两个「侧移 + 朝最近敌人
+      // 压半步」的斜向候选（两键同按，各 0.707 速），只有 0.5s 前向推演的最小间距 ≥ 24px（弹体命中半径
+      // 16px，留 8px 余量）才允许斜走；不安全就退回纯侧移。
+      // 疾影冲刺（Q，8s 冷却）只留给「两条腿真的躲不开」的场合（推演最好的一条单轴 < 20px），
+      // 不再 hp ≤ 18 每发弹都交 —— 那样 8s 冷却全耗在无意义的横跳上，贴脸 / 被围时反而没 Q。
+      const horiz = Math.abs(danger.sh.vx) > Math.abs(danger.sh.vy);
+      const cands = horiz ? ['s', 'w'] : ['d', 'a'];
+      const VEC = { d: [1, 0], a: [-1, 0], s: [0, 1], w: [0, -1] };
+      const wallSet = new Set(solidOf(s));
+      const speedMul = s.slowLeft > 0 ? 0.5 : 1;
+      let ne = null, nd = 1e9;
+      for (const en of s.enemies || []) { const d0 = Math.hypot(en.x - s.px, en.y - s.py); if (d0 < nd) { nd = d0; ne = en; } }
+      // 朝最近敌人的主轴方向（压半步用）：横向弹配横向接近，纵向弹配纵向接近
+      let apx = 0, apy = 0;
+      if (ne) {
+        if (horiz) apx = Math.sign(ne.x - s.px);
+        else apy = Math.sign(ne.y - s.py);
       }
-      // BATCH117 / G5-79：按「真正会拉大距离的一侧」选，而不是永远挑房间中线一侧。
-      // 旧写法只看 openRun，两侧一样大就固定取第一个（横向弹永远 's'），实测弹从下方斜着飞来时
-      // 往 s 躲等于迎着弹线走（垂直间距 15.6px → 越躲越小 → 21px 处吃弹）。
-      // 改成 0.5s 前向推演：把当前所有弹体按速度外推，对比向两侧各走一步后「与所有弹的最小距离」。
-      const cands = Math.abs(danger.sh.vx) > Math.abs(danger.sh.vy) ? ['s', 'w'] : ['d', 'a'];
-      const simScore = (k) => {
-        const [ex, ey] = k === 'd' ? [1, 0] : k === 'a' ? [-1, 0] : k === 's' ? [0, 1] : [0, -1];
-        const run = openRun(s, k, 72);
-        let worst = 1e9;
+      const simScore = (vx, vy) => {
+        let worst = 1e9, cx = s.px, cy = s.py;
         for (let tt = 0.05; tt <= 0.5; tt += 0.05) {
-          const mv = Math.min(run, 96 * tt);
-          const px = s.px + ex * mv, py = s.py + ey * mv;
+          const nx = cx + vx * 96 * speedMul * 0.05, ny = cy + vy * 96 * speedMul * 0.05;
+          if (!wallSet.has(tileOf(nx, ny).join(','))) { cx = nx; cy = ny; }
           for (const sh of s.shots || []) {
-            const d2 = Math.hypot(px - (sh.x + sh.vx * tt), py - (sh.y + sh.vy * tt));
+            const d2 = Math.hypot(cx - (sh.x + sh.vx * tt), cy - (sh.y + sh.vy * tt));
             if (d2 < worst) worst = d2;
+          }
+          // BATCH119 / G5-81：闪避也要躲怪。旧推演只外推弹体，往侧面一「躲」可能正好踩进旁边怪物的
+          // 24px 接触圈（沉水首房 HIT：mollusc:23 接触 5 点，当时正按 dw 斜向躲弹）。把怪也折算成间距：
+          // 最近怪距 −10（接触圈 24 的余量）与「离所有弹的最小距离」取小。
+          for (const en of s.enemies || []) {
+            const de = Math.hypot(cx - en.x, cy - en.y) - 10;
+            if (de < worst) worst = de;
           }
         }
         return worst;
       };
-      let bestScore = -1;
-      for (const k of cands) { const sc = simScore(k); if (sc > bestScore) { bestScore = sc; side = k; } }
-      // 低血时用疾影冲刺吃无敌帧穿弹，不再靠两条腿硬躲。
-      if (s.hp <= 18 && s.qready && now - lastQ > 1200) {
+      let pure = null, diagBest = null;
+      for (const k of cands) {
+        const [x, y] = VEC[k];
+        const sc = simScore(x, y);
+        if (!pure || sc > pure.score) pure = { keys: k, score: sc };
+      }
+      if (apx || apy) {
+        for (const k of cands) {
+          const [x, y] = VEC[k];
+          const vx = (x + apx) * 0.707, vy = (y + apy) * 0.707;
+          const sc = simScore(vx, vy);
+          if (sc >= 24 && (!diagBest || sc > diagBest.score)) diagBest = { keys: k + (apx ? (apx > 0 ? 'd' : 'a') : (apy > 0 ? 's' : 'w')), score: sc };
+        }
+      }
+      // 单轴候选（Q 冲刺 / 贴墙兜底用）：4 向里推演最安全的一条
+      let walkBest = null;
+      for (const k of ['a', 'd', 'w', 's']) {
+        const [x, y] = VEC[k];
+        const sc = simScore(x, y);
+        if (!walkBest || sc > walkBest.score) walkBest = { keys: k, score: sc };
+      }
+      if (walkBest.score < 20 && s.qready && now - lastQ > 1200 && openRun(s, walkBest.keys, 48) >= 16) {
         await release();
-        await page.keyboard.down(side); await page.waitForTimeout(30); await page.keyboard.up(side);
+        await page.keyboard.down(walkBest.keys); await page.waitForTimeout(30); await page.keyboard.up(walkBest.keys);
         await page.keyboard.press('q'); lastQ = now;
         await page.waitForTimeout(150);
         continue;
       }
-      if (held !== side) { await release(); await page.keyboard.down(side); held = side; }
+      // 斜走要同时满足：安全（≥24px）且不比纯侧移差太多 —— 否则宁可多横跳半步也不拿血换进度。
+      const pick = diagBest && diagBest.score >= pure.score - 6 ? diagBest : pure;
+      await holdKeys(pick.keys);
       await page.waitForTimeout(100);
       continue;
     }
@@ -506,7 +619,7 @@ async function runStage(page, stageIndex, attempt) {
           if (s.facing !== { d: 'right', a: 'left', s: 'down', w: 'up' }[awant]) {
             await page.keyboard.down(awant); await page.waitForTimeout(35); await page.keyboard.up(awant);
           }
-          if (now - lastAtk > 340) { await page.keyboard.press('Space'); lastAtk = now; }
+          if (now - lastAtk > atkGate) { await page.keyboard.press('Space'); lastAtk = now; }
           await page.waitForTimeout(220);
           continue;
         }
@@ -557,7 +670,7 @@ async function runStage(page, stageIndex, attempt) {
         continue;
       }
       if (bd <= meleeReach) {
-        if (now - lastAtk > 340) {
+        if (now - lastAtk > atkGate) {
           if (held) await release();
           if (s.facing !== { d: 'right', a: 'left', s: 'down', w: 'up' }[bwant]) {
             await page.keyboard.down(bwant); await page.waitForTimeout(35); await page.keyboard.up(bwant);
@@ -578,11 +691,25 @@ async function runStage(page, stageIndex, attempt) {
           continue;
         }
       } else {
+        // BATCH119 / G5-81：灵婆 / 天狗这类会把距离甩到 150–220px 的 Boss，两条腿在 1.45s 的安全窗里
+        // 只够跑 140px（沉水 Boss 房几次都是跑到半路就被下一轮前摇逼回，整场摸不到几下）。
+        // 距离 ≥130 且 Q 就绪、前方空就跑疾影冲刺贴脸（冲刺 110px + 落地无敌帧）。
+        if (bd >= 130 && bd <= 240 && s.qready && now - lastQ > 1400 && openRun(s, bwant, 96) >= 48) {
+          await release();
+          if (s.facing !== { d: 'right', a: 'left', s: 'down', w: 'up' }[bwant]) {
+            await page.keyboard.down(bwant); await page.waitForTimeout(30); await page.keyboard.up(bwant);
+          }
+          await page.keyboard.press('q'); lastQ = now;
+          await page.waitForTimeout(220);
+          continue;
+        }
         // Boss 房有柱子和窄门，直接朝 Boss 走会顶墙；沿真实可走路径绕。
         const path = pathNear(new Set(solidOf(s)), ...tileOf(s.px, s.py), ...tileOf(b.x, b.y))
           || pathClosest(new Set(solidOf(s)), ...tileOf(s.px, s.py), ...tileOf(b.x, b.y));
-        const moveWant = stepKey(s, path) || bwant;
-        if (moveWant !== held) { await release(); await page.keyboard.down(moveWant); held = moveWant; }
+        // BATCH119 / G5-81：开阔地直走（八方向全速），被柱子/墙角挡住才退回格子 BFS。
+        // 沙海天狗 / 沉水灵婆都会把距离拉到 150–220px 再闪走，stepKey 的格子对齐在 Boss 房来回拐，追不上输出窗口。
+        const moveWant = steerKeys(s, bdx, bdy, new Set(solidOf(s))) || stepKey(s, path) || bwant;
+        await holdKeys(moveWant);
       }
       await page.waitForTimeout(100);
       continue;
@@ -590,7 +717,9 @@ async function runStage(page, stageIndex, attempt) {
     // 独眼/蜥蜴蓄力冲刺、炎魔蓄力冲撞：横向侧移，别沿冲锋线后退（后退必吃）。
     // BATCH117 / G5-79：炎魔冲撞（windup 380ms → charge 220px/s×240ms，5 点伤害）此前完全不在
     // 闪避名单里，机器人贴着炎魔砍时被正面撞中三次（HIT nearFoe demon:17/26/29）。
-    const dashThreat = s.enemies.find((e) => (e.k === 'cyclope' || e.k === 'lizard' || e.k === 'demon')
+    // BATCH119 / G5-81：鱼人冲刺也纳入（沉水首房：windup 320ms → dash 208px/s×260ms，3 点）。
+    // 之前名单只有 cyclope / lizard / demon，鱼人贴墙前摇时机器人还在墙角按反向键，被正面撞中（HIT fish:19）。
+    const dashThreat = s.enemies.find((e) => (e.k === 'cyclope' || e.k === 'lizard' || e.k === 'demon' || e.k === 'fish')
       && (e.ph === 'windup' || e.ph === 'dash' || e.ph === 'charge'));
     if (dashThreat) {
       const ddx = dashThreat.x - s.px, ddy = dashThreat.y - s.py;
@@ -600,11 +729,22 @@ async function runStage(page, stageIndex, attempt) {
       // （a → s → … 震荡，实测 260ms 只挪了 18px），还在原地被冲撞追尾。
       // 现在第一次看到蓄力时把瞄准方向记下来（dashMemo），之后始终按这条固定直线的
       // 垂直距离打分选方向，不再翻转。
-      if (!dashMemo || dashMemo.k !== dashThreat.k || now - dashMemo.t > 900) {
+      // BATCH119 / G5-81：同一房里两只同种怪（两只鱼人 / 两只蜥蜴）先后前摇时，旧的只按种类记 memo
+      // 会把第一只的瞄准线套到第二只身上（900ms 内不刷新）。加当前位置栅格当 key，各记各的。
+      const threatId = dashThreat.k + '@' + Math.round(dashThreat.x / 16) + ',' + Math.round(dashThreat.y / 16);
+      if (!dashMemo || dashMemo.k !== threatId || now - dashMemo.t > 900) {
         const L = Math.hypot(ddx, ddy) || 1;
-        dashMemo = { k: dashThreat.k, t: now, ux: ddx / L, uy: ddy / L };
+        dashMemo = { k: threatId, t: now, ux: ddx / L, uy: ddy / L };
       }
       const ux = dashMemo.ux, uy = dashMemo.uy;
+      // BATCH119 / G5-81：先判断「是否真在这条冲刺线的走廊里」。鱼人只飞 208×0.26≈54px，
+      // 原来 190px 内有鱼人前摇就立刻停手横跳 —— 前摇 320ms、冷却 1350ms，等于每 1.6s 被白骗一次走位。
+      // 走廊：垂直偏离 < 30px（命中半径 24 + 余量）、在前方（沿轴投影 > −12）、且在射程内。
+      const rdx = s.px - dashThreat.x, rdy = s.py - dashThreat.y;
+      const alongP = rdx * ux + rdy * uy, perpP = Math.abs(ux * rdy - uy * rdx);
+      const DASH_REACH = { fish: 56, lizard: 58, cyclope: 70, demon: 56 }[dashThreat.k] || 60;
+      const inLane = perpP < 30 && alongP > -12 && alongP < DASH_REACH + 30;
+      if (inLane) {
       let side = 's', bestRun = -1, bestScore = -1e9;
       for (const k of ['a', 'd', 'w', 's']) {
         const run = openRun(s, k, 72);
@@ -628,6 +768,7 @@ async function runStage(page, stageIndex, attempt) {
       if (held !== side) { await release(); await page.keyboard.down(side); held = side; }
       await page.waitForTimeout(160);
       continue;
+      }
     }
     // BATCH117 / G5-79：接触圈护栏。任何小怪贴到 38px 以内（接触判定 24px）立刻反向拉开。
     // 实测两次状态读取之间（~200ms）炎魔就能从 32px 挤进 24px，靠「保持刀距」分支慢慢算来不及。
@@ -638,8 +779,18 @@ async function runStage(page, stageIndex, attempt) {
         const gdx = near.x - s.px, gdy = near.y - s.py;
         const gwant = Math.abs(gdx) >= Math.abs(gdy) ? (gdx > 0 ? 'd' : 'a') : (gdy > 0 ? 's' : 'w');
         const gaway = { d: 'a', a: 'd', s: 'w', w: 's' }[gwant];
-        if (held !== gaway) { await release(); await page.keyboard.down(gaway); held = gaway; }
-        await page.waitForTimeout(90);
+        // BATCH119 / G5-81：背后贴墙时「反向拉开」原地顶墙，被软体动物（dmg 4）贴着 24px 接触圈连击致死
+        // （沉水 a1 52.3s/52.9s：mollusc:23 → 15，-4 -4）。改成四向里挑「落点离怪最远、且跑得动」的方向。
+        let gk = gaway, gbest = -1e9;
+        for (const k of ['a', 'd', 'w', 's']) {
+          const ex = k === 'a' ? -1 : k === 'd' ? 1 : 0, ey = k === 'w' ? -1 : k === 's' ? 1 : 0;
+          const run = Math.min(openRun(s, k, 72), 56);
+          if (run <= 0) continue;
+          const sc = Math.hypot(s.px + ex * run - near.x, s.py + ey * run - near.y) + run * 0.25;
+          if (sc > gbest) { gbest = sc; gk = k; }
+        }
+        if (held !== gk) { await release(); await page.keyboard.down(gk); held = gk; }
+        await sleepWatch(90);
         continue;
       }
     }
@@ -713,7 +864,10 @@ async function runStage(page, stageIndex, attempt) {
         const p0 = (cross >= 3 && pZ && lenZ <= lenPlain + 8) ? pZ : pPlain;
         const len = p0 ? p0.length : 999;
         const hpPen = Math.min(20, foe.hp || 0) * 1.8;
-        const score = len * 10 + hpPen;
+        // BATCH119 / G5-81：缩壳的河童（shieldCd 3000 → 盾 1500ms，破盾前 0 伤害）先晾着，别把刀砍在盾上。
+        // 沉水 1 房实测 20 HP 河童磨了 12.5s，回放里一半的出手打在盾上。
+        const shPen = (foe.k === 'kappa' && foe.sh > 0) ? 45 : 0;
+        const score = len * 10 + hpPen + shPen;
         if (score < bestScore) { bestScore = score; bestLen = len; e = foe; epath = p0; }
       }
       if (!e) e = s.enemies[0];
@@ -737,7 +891,12 @@ async function runStage(page, stageIndex, attempt) {
         await page.waitForTimeout(220); continue;
       }
       // 低血先面朝反方向疾影冲刺，借落地无敌脱离包围。
-      if (s.hp <= 14 && s.qready && now - lastQ > 1000) {
+      // BATCH119 / G5-81：只在「真被贴住（<38px）或被 ≥2 只近身围住」时才交 Q。
+      // 旧条件只看 hp ≤ 14 —— 沉水 stage 1 打完首房后血量常年在 14 上下，Q 冷却（8s）一到就朝敌人反方向
+      // 冲出 102px，把刚追到 58px 刀口的章鱼 / 蝾螈放走（逐拍实测：28s 只打掉 21 HP 的章鱼，0.75 dps）。
+      const closeFoes = s.enemies.filter((en) => Math.hypot(en.x - s.px, en.y - s.py) < 90).length;
+      const nearestFoe = Math.min(...s.enemies.map((en) => Math.hypot(en.x - s.px, en.y - s.py)));
+      if (s.hp <= 14 && s.qready && now - lastQ > 1000 && (nearestFoe < 38 || closeFoes >= 2)) {
         await release();
         const back = { d: 'a', a: 'd', s: 'w', w: 's' }[want];
         await page.keyboard.down(back); await page.waitForTimeout(30); await page.keyboard.up(back);
@@ -752,7 +911,7 @@ async function runStage(page, stageIndex, attempt) {
           await page.keyboard.down(want); await page.waitForTimeout(30); await page.keyboard.up(want);
         }
         await page.keyboard.press('q'); lastQ = now;
-        await page.waitForTimeout(220); continue;
+        await sleepWatch(220); continue;
       }
       // 小怪也按真实攻击盒出手：忍者刀 reach 30 + box 17 + 小怪 half 12 ≈ 59。
       // 但攻击盒是 34×30 的前向矩形，斜 40px 时纵轴会擦空；先在副轴对齐再砍，
@@ -767,7 +926,9 @@ async function runStage(page, stageIndex, attempt) {
         if (held !== alignKey) { await release(); await page.keyboard.down(alignKey); held = alignKey; }
         await page.waitForTimeout(90); continue;
       }
-      if (dist <= 58 && now - lastAtk > 340) {
+      // BATCH119 / G5-81：退半步也要看背后有没有墙 —— 贴墙时按 away 是原地顶墙白挨打（沉水首房在左下角连吃鱼人冲撞 + 蝾螈弹）。
+      const canBack = openRun(s, away, 48) >= 16;
+      if (dist <= 58 && now - lastAtk > atkGate) {
         if (held) { await release(); }
         if (s.facing !== { d: 'right', a: 'left', s: 'down', w: 'up' }[want]) {
           await page.keyboard.down(want); await page.waitForTimeout(35); await page.keyboard.up(want);
@@ -779,16 +940,22 @@ async function runStage(page, stageIndex, attempt) {
         // 刀口距离是 13–57px（reach 30 ± 半盒 17 + 怪 half），所以 44–58 这段既砍得到、又不碰身体。
         // BATCH117 / G5-79：砍完那一刀后不再按 want 前压。原来 dist>52 时按住 want 走满 230ms（+22px），
         // 从 57px 直接挤进 35px 再进 24px 接触圈 —— 炎魔 5 点、熔灵 2 点都是这么挨的。站在刀口等下一刀即可。
-        const hold = KITE.includes(e.k) ? (dist < 46 ? away : null) : away;
+        // BATCH119 / G5-81：远程环带怪（章鱼 / 火灵 / 鬼灯 / 火魂 / 蝾螈 / 龙）挨刀后被击退约 19px 并继续退距，
+        // 砍完原地站 230ms 等于把刚打出来的距离白送回去：一刀 → 拉开到 ~85px → 再追 0.4–0.6s（实测 3–4 dps，
+        // 沉水 141s 打一只 15HP 蝾螈要 5.6s）。对这些怪改成「砍完顺着刀势跟半步」：等待期间按住 want 追回击退距离，
+        // 下一刀能卡着冷却到点就打。近战怪仍退半步防接触；炎魔不进名单（会蓄力冲撞，不主动贴近）。
+        const PRESS = ['octopus', 'flam', 'lantern', 'spirit', 'axolot', 'dragon'];
+        const hold = PRESS.includes(e.k) ? (dist >= 54 ? want : (canBack ? away : null))
+          : KITE.includes(e.k) ? (dist < 46 && canBack ? away : null) : (canBack ? away : null);
         if (held !== hold) { await release(); if (hold) await page.keyboard.down(hold); held = hold; }
-        await page.waitForTimeout(230); continue;
+        await sleepWatch(230); continue;
       }
       // 攻击冷却中且贴脸：近战小怪退半步避免站桩吃碰撞；风筝怪停在 44–58 的刀口环带里，
       // 太近退半步、太远（怪在后退）贴回去，正好卡在攻击距离内。
       if (dist < 46) {
-        const hold = KITE.includes(e.k) ? (dist < 44 ? away : dist > 52 ? want : null) : away;
+        const hold = KITE.includes(e.k) ? (dist < 44 && canBack ? away : dist > 52 ? want : null) : (canBack ? away : null);
         if (held !== hold) { await release(); if (hold) await page.keyboard.down(hold); held = hold; }
-        await page.waitForTimeout(120); continue;
+        await sleepWatch(120); continue;
       }
       if (dist > 48) {
         // BATCH117 / G5-79：已在刀口外沿（48–58）时不再前压，原地等冷却刀；只有 >58 才真的追。
@@ -796,12 +963,14 @@ async function runStage(page, stageIndex, attempt) {
           if (held) await release();
           await page.waitForTimeout(70); continue;
         }
-        const path = epath;
-        const moveWant = stepKey(s, path) || want;
+        // BATCH119 / G5-81：能直走就直走（八方向全速 96px/s），直走被墙挡才退回格子 BFS。
+        // 旧写法无条件走 stepKey(epath)：先对齐格心再拐弯，追退距风筝怪时有效速度只剩一半。
+        const sk = steerKeys(s, dx, dy, new Set(solidOf(s)));
+        const moveWant = sk || stepKey(s, epath) || want;
         // BATCH116 / G5-78：追远程风筝怪（flam / lantern / dragon）时光靠走追不进 58px，
         // 技能就绪且距离 ≥130 时用突进技拉近，否则熔岩 / 沉水首房会一直在追、一直挨打。
         if (dist >= 130 && await travelDash(moveWant, dist)) continue;
-        if (moveWant !== held) { await release(); await page.keyboard.down(moveWant); held = moveWant; }
+        await holdKeys(moveWant);
       }
     } else {
       // 清房后先捡掉落（金币/心/宝石/强化），再考虑篝火和门。只靠走近拾取，不按任何作弊键。
@@ -812,9 +981,11 @@ async function runStage(page, stageIndex, attempt) {
         const dist = Math.hypot(drop.x - s.px, drop.y - s.py);
         if (dist > 18) {
           const path = pathNear(new Set(solidOf(s)), sx, sy, gx, gy);
-          const moveWant = stepKey(s, path) || keyFor(drop.x - s.px, drop.y - s.py);
-          if (await travelDash(moveWant, dist)) continue;
-          if (moveWant !== held) { await release(); await page.keyboard.down(moveWant); held = moveWant; }
+          // BATCH119 / G5-81：捡掉落也改直走（八方向 96px/s）；清房后 4–6 枚掉落 + 走到门，
+          // 旧 stepKey 的格子对齐让每次换房要多花 3–6s。
+          const moveWant = steerKeys(s, drop.x - s.px, drop.y - s.py, new Set(solidOf(s))) || stepKey(s, path) || keyFor(drop.x - s.px, drop.y - s.py);
+          if (moveWant.length === 1 && await travelDash(moveWant, dist)) continue;
+          await holdKeys(moveWant);
           await page.waitForTimeout(100);
           continue;
         }
@@ -842,8 +1013,12 @@ async function runStage(page, stageIndex, attempt) {
       }
       // 篝火：血量不满且 2 金币时，先走到火堆按 E 付钱回血，再走门。
       // 旧堡 2–6 的篝火免费，不能再用“至少 2 金币”把自己挡在火堆外。
-      const restAffordable = String(s.stageKey || '').startsWith('fort:') || s.coins >= 2;
-      const rest = s.roomType === 'rest' && s.hp < s.maxHp && restAffordable ? s.props.find((x) => x.k === 'rest') : null;
+      // 旧堡 2 关起篝火免费；旧堡 1 关只有首领门前（7 房里的第 6 间，idx5）免费，其余仍要 2 金币。
+      // 旧写法 startsWith('fort:') 把旧堡 1 关也当免费，金币不够时会反复按 E 开一个买不起的面板。
+      const skey = String(s.stageKey || '');
+      const fortFreeRest = /^fort:[2-9]/.test(skey) || (skey === 'fort:1' && s.roomIdx === 5);
+      const restAffordable = fortFreeRest || s.coins >= 2;
+      const rest = s.roomType === 'rest' && s.hp < s.maxHp && restAffordable && restBlocked !== s.roomKey ? s.props.find((x) => x.k === 'rest') : null;
       if (rest) {
         const [sx, sy] = tileOf(s.px, s.py), [gx, gy] = tileOf(rest.x, rest.y);
         const dist = Math.hypot(rest.x - s.px, rest.y - s.py);
@@ -884,13 +1059,31 @@ async function runStage(page, stageIndex, attempt) {
       if (dir) {
         const target = dir === 'l' ? [1, 13] : dir === 'r' ? [22, 13] : dir === 'u' ? [12, 1] : [12, 24];
         const [sx, sy] = tileOf(s.px, s.py);
-        const path = pathTo(new Set(solidOf(s)), sx, sy, target[0], target[1]);
+        // BATCH119 / G5-81：门的目标格被摊棚 / 站定顾客占成实心格时 pathTo 直接返回 null，
+        // 旧代码退化成「一直按门方向键」顶墙（沙海商店房实测卡在右下角 (718,762) 到超时）。
+        // 改走 pathNear：目标格不可达时绕到它四周最近的可走格，再由 checkDoors 的贴边判定触发出门。
+        const doorWalls = new Set(solidOf(s));
+        const path = pathTo(doorWalls, sx, sy, target[0], target[1]) || pathNear(doorWalls, sx, sy, target[0], target[1]);
         let want;
         const step = stepKey(s, path);
-        want = step || (dir === 'l' ? 'a' : dir === 'r' ? 'd' : dir === 'u' ? 'w' : 's');
+        // BATCH119 / G5-81：出房也允许八方向直走（朝路径下一节点），拐角前被挡就退回 stepKey 的格子对齐。
+        // 沉水商店房实测旧逻辑在摊棚下方 (338,460) 顶了 4.5s（w/s 来回）没走到右门。
+        // 注意 pathTo 返回的路径不含起点格，下一节点是 path[0] 而不是 path[1]（取 path[1] 会斜跨拐角 → 顶墙角来回）。
+        const dirKey = dir === 'l' ? 'a' : dir === 'r' ? 'd' : dir === 'u' ? 'w' : 's';
+        // path 为空 = 已经站在门格上（BFS 起点即终点），此时直接按门方向键贴边出门；
+        // 不能拿「朝门格中心」的 steerKeys 顶替：人站在门格边沿时朝中心只会上下抖（竹林商店房实测 (47,429)↔(47,437) 来回）。
+        if (path && path.length) {
+          const nodeX = path[0][0] * TILE + TILE / 2;
+          const nodeY = path[0][1] * TILE + TILE / 2;
+          want = steerKeys(s, nodeX - s.px, nodeY - s.py, doorWalls) || step || dirKey;
+        } else {
+          want = dirKey;
+        }
         const doorDist = Math.hypot(target[0] * TILE + TILE / 2 - s.px, target[1] * TILE + TILE / 2 - s.py);
-        if (await travelDash(want, doorDist)) continue;
-        if (want !== held) { await release(); await page.keyboard.down(want); held = want; }
+        // BATCH119 / G5-81：steerKeys 可能给出两键键串（如 'as'），这里必须走 holdKeys 逐键按下。
+        // 初版直接 page.keyboard.down(want) 在熔岩第 3 次尝试门口抛 Unknown key: "as" 崩掉整跑。
+        if (want.length === 1 && await travelDash(want, doorDist)) continue;
+        await holdKeys(want);
         // 到门边再持续按方向，让 checkDoors 触发。
         const near = (dir === 'l' && s.px < 40) || (dir === 'r' && s.px > 728) || (dir === 'u' && s.py < 40) || (dir === 'd' && s.py > 792);
         if (near) { await page.waitForTimeout(80); }
